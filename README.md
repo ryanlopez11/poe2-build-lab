@@ -132,6 +132,25 @@ bin/lab lua/pointorder.lua --build=out/flame-breath-oracle/ms/best.xml \
 
 Order of notables/keystones with their exact tree text, ascendancy by value, weapon-set nodes.
 
+### Leveling characters (review someone's current character)
+
+The standard config is a level-82 pinnacle boss, which makes a low-level character's numbers meaningless.
+For a character still in the campaign, also write a leveling profile (example:
+[builds/grisst/profile-leveling.json](builds/grisst/profile-leveling.json): enemy not a boss, enemy level near the
+character's, Act resistance penalty, quests not yet reached switched off, each with a `why`). Then:
+
+```bash
+bin/lab lua/eval.lua --build=B --profile=builds/x/profile-leveling.json --sweep --out=out/x/eval-lvl.json
+bin/lab lua/gearcheck.lua --build=B --profile=builds/x/profile-leveling.json --ilvl=20 --out=out/x/gear-lvl.json
+bin/lab lua/supportcheck.lua --build=B --profile=builds/x/profile-leveling.json --group=1 --tier=2
+bin/lab lua/nextpoints.lua --build=B --target=builds/<target>/optimized-pob-code.txt \
+    --profile=builds/x/profile-leveling.json --points=20 --out=out/x/next.json
+```
+
+`nextpoints.lua` values the character's current nodes (flags ones not in the target tree) and lists the next
+points toward a target build's tree, valued with the character's own gear. Check the code for duplicated
+socket groups first (GOTCHAS #37).
+
 ### 8. Filters
 
 ```bash
@@ -161,7 +180,7 @@ The guide itself is a Claude Doc in the Flame Breath Oracle format. Filters go t
 setup.sh, versions.lock, patches/   pinned, patched PoB headless
 bin/lab                             runs a lab script under the pinned LuaJIT
 lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
-lua/eval.lua optimize.lua gearcheck.lua pointorder.lua dumpbases.lua selftest.lua
+lua/eval.lua optimize.lua gearcheck.lua pointorder.lua nextpoints.lua supportcheck.lua dumpbases.lua selftest.lua
 tools/decode.py snapshot.py multistart.py filter.py ninja_extract.js
 configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers

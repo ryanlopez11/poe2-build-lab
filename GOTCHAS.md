@@ -70,3 +70,12 @@ Status: **handled** = the tools deal with it automatically. **check** = needs a 
 | 34 | Alert sounds 12, 13, 14 are used so build drops never sound like NeverSink's currency (1-6). Not yet confirmed in PoE2 1.0 that every id plays a distinct sound. | Possibly silent or duplicate sounds. | **check** in game once; change `SOUNDS` in `tools/filter.py` if needed and note it here. |
 | 35 | NeverSink updates through the league. The bundled base is 1.0.0a; a newer release could not be checked from the cloud session. | Stale economy tiers. | check: every filter header records the version and links the releases page; replace `filters/neversink/` and regenerate. |
 | 36 | Rares drop unidentified, so mod-based rules cannot help with fresh drops. | — | handled: rare rules use base + item level needed for the tiers the gear check found valuable. |
+
+## Leveling characters (added 2026-12-13, Grisst review)
+
+| # | Gotcha | Effect | Status / where |
+|---|---|---|---|
+| 37 | A PoB code made after importing the same character twice holds every socket group twice. | Spirit reservation doubles (Grisst: Spirit −30 instead of 0), attribute deficit appears, the eval picks group 1 but the sweep and support checks see two of everything. | check: count socket groups / look for repeated first gems before evaluating; strip the copies (`builds/grisst/grisst.xml`). |
+| 38 | The standard config (level-82 pinnacle boss, endgame −60% res, every quest done) makes a low-level character look broken: Grisst's Rend 58 DPS standard vs 326 in an Act 1 view; accuracy and Dex dominate the gear check because pinnacle evasion is huge. | Wrong advice for leveling characters. | check: use a leveling profile (enemy not boss, enemy level near the character, Act res penalty, later quests off) alongside standard. README "Leveling characters". |
+| 39 | PoB's `Tier` field is 0 for 474 gems (lineage supports, Bleed I-III, Shred, Rend, Pounce...). | 0 means "unknown", not "tier 1". A support check can recommend a gem the player cannot cut yet. | check: confirm availability in game before recommending a Tier-0 gem. `supportcheck.lua` says so. |
+| 40 | `gearcheck.lua` defaults to `--ilvl=82`. | For a campaign character it recommends mods that cannot drop yet. | check: pass `--ilvl` near the current area level. |
