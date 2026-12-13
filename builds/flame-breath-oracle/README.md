@@ -42,3 +42,26 @@ been run on several different ladder trees.
 | Weapon: best addition (Adds Lightning, top tier) | +35.0% | | |
 
 Chaos resistance is the smallest max hit, so +chaos res is a top addition on most slots.
+
+## Worth-it check (2026-12-13, for Ryan's Grisst)
+
+Ladder (poe.ninja, Conquerors of Wraeclast, latest snapshot): **20 of 1,099 Oracles** use Flame Breath (1.8%);
+3 are level 90+ (91, 90, 90). 19 of 20 also use Rend; 90% use a rare Talisman; 50% wear Crown of Eyes (a trap
+per the gear check above). poe.ninja's own DPS column for them tops out at 373k (their configs, not comparable).
+
+Gear dependence (optimised tree, standard config). One slot emptied / replaced at a time:
+
+| Change | DPS | EHP |
+|---|---:|---:|
+| Weapon → mid-tier rare Maji Talisman (55% phys, 12-22 phys, 55-95 fire, 14% AS, keeps +30 Spirit rune) | −49% | 0 |
+| Yoke of Suffering → rare amulet (life, res, 12% ele) | −24% | +1% |
+| Voll's Protector → rare body | 0 | −14% |
+| Weapon swap (Chiming Staff) removed | −47% | 0 |
+
+The swap's value is Sigil of Power, which is the Chiming Staff **base implicit**, so any Chiming Staff gives it.
+Budget kit (talisman, amulet, body, helmet, gloves all mid-tier rares, cumulative): **216k DPS (−72%)**, EHP 6,068 (−12%).
+Items were written by hand as "mid-tier" guesses; prices were not checked.
+
+Model dependence: stock PoB caps Flame Breath by its 6 s cooldown → **6,198 DPS** standard. The lab number assumes
+the channel is not capped (patch 0001) and uses `lab.rageModel` (channel 5 s + R/3 s, then 6 s cooldown, uptime 0.76).
+PoB lists Rage cost 360/min (6/s); if the channel is extended at R/6 s instead, uptime drops ~10-12%. Not verified in game.
