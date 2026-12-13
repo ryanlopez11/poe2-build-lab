@@ -175,7 +175,10 @@ local function hookBuildModList()
 	local orig = ct.BuildModList
 	ct.BuildModList = function(self, ...)
 		local r = orig(self, ...)
-		for _, m in ipairs(LAB_EXTRAMODS) do self.modList:NewMod(m.name, m.type, m.value, "Lab") end
+		for _, m in ipairs(LAB_EXTRAMODS) do
+			if m.enemy then self.enemyModList:NewMod(m.name, m.type, m.value, "Lab")
+			else self.modList:NewMod(m.name, m.type, m.value, "Lab") end
+		end
 		return r
 	end
 	ct._labHooked = true
@@ -192,12 +195,27 @@ function lab.applyMechanics(profile)
 		if r then
 			local stages = profile.mechanics.releaseStages or r.maxStages
 			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = r.stageVar, type = "BASE", value = stages }
+			-- one release lands per cycle, so about one ignite per ignite duration: PoB otherwise counts
+			-- per-stage "hits" (~16 per duration) and takes the strongest roll, crits included (GOTCHAS #39)
+			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = "Multiplier:IgniteStacks", type = "BASE", value = 1, enemy = true }
+			-- the release happens while channelling, after the whole channel (Burgeon etc. read these)
+			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = "Condition:Channelling", type = "FLAG", value = true }
 			lab.releaseModel = lab.releaseModel or {}
 			lab.releaseModel[name] = { stages = stages, endAnim = r.endAnim }
 			lab.log(string.format("release model: %s at %d stages (+%.2fs end animation)", name, stages, r.endAnim))
 		end
 	end
 	build.configTab:BuildModList() lab.frames(2)
+	if lab.releaseModel then
+		-- second pass: channelling time = the channel time PoB computes for the first scored release skill
+		local g = lab.findGroups(profile.skills)[1]
+		local o = build.calcsTab:GetMiscCalculator()({ mainSocketGroup = g.group }, false, nil, true)
+		if o.ChannelTime then
+			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = "Multiplier:ChannellingTime", type = "BASE", value = o.ChannelTime }
+			lab.log(string.format("release model: channelling time %.2fs", o.ChannelTime))
+			build.configTab:BuildModList() lab.frames(2)
+		end
+	end
 end
 
 -- Rage drained while channelling: average Rage over a cycle and the share of time spent channelling.
@@ -240,17 +258,10 @@ local function dpsOf(o, skillName)
 	if rm and o.AverageHit and o.ChannelTime then
 		local cycle = o.ChannelTime + rm.endAnim
 		local dot = o.TotalDotDPS or 0
-		-- PoB picks the ignite roll from the per-stage hit rate (Speed), i.e. as if ~16 hits landed per
-		-- ignite duration and the strongest one counts. A release skill hits once per cycle, so use the
-		-- average roll (GOTCHAS #39). If the ignite does not last the whole cycle, scale it by uptime.
+		-- Ignite roll/crit selection is fixed by the IgniteStacks override in applyMechanics; here only
+		-- scale Ignite by its uptime if it does not last the whole cycle (GOTCHAS #39).
 		local ig = o.IgniteDPS or 0
-		if ig > 0 and o.IgniteFireMin and o.IgniteFireMax and o.IgniteRollAverage then
-			local lo, hi = o.IgniteFireMin, o.IgniteFireMax
-			local used = lo + (hi - lo) * o.IgniteRollAverage / 100
-			local avg = (lo + hi) / 2
-			local fixed = ig * math.min(1, avg / used) * math.min(1, (o.IgniteDuration or cycle) / cycle)
-			dot = dot - ig + fixed
-		end
+		if ig > 0 then dot = dot - ig + ig * math.min(1, (o.IgniteDuration or cycle) / cycle) end
 		return o.AverageHit / cycle + dot
 	end
 	local d = (o.CombinedDPS and o.CombinedDPS > 0) and o.CombinedDPS or (o.TotalDPS or 0)
