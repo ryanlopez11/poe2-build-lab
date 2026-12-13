@@ -238,7 +238,20 @@ end
 local function dpsOf(o, skillName)
 	local rm = lab.releaseModel and skillName and lab.releaseModel[skillName]
 	if rm and o.AverageHit and o.ChannelTime then
-		return o.AverageHit / (o.ChannelTime + rm.endAnim) + (o.TotalDotDPS or 0)
+		local cycle = o.ChannelTime + rm.endAnim
+		local dot = o.TotalDotDPS or 0
+		-- PoB picks the ignite roll from the per-stage hit rate (Speed), i.e. as if ~16 hits landed per
+		-- ignite duration and the strongest one counts. A release skill hits once per cycle, so use the
+		-- average roll (GOTCHAS #39). If the ignite does not last the whole cycle, scale it by uptime.
+		local ig = o.IgniteDPS or 0
+		if ig > 0 and o.IgniteFireMin and o.IgniteFireMax and o.IgniteRollAverage then
+			local lo, hi = o.IgniteFireMin, o.IgniteFireMax
+			local used = lo + (hi - lo) * o.IgniteRollAverage / 100
+			local avg = (lo + hi) / 2
+			local fixed = ig * math.min(1, avg / used) * math.min(1, (o.IgniteDuration or cycle) / cycle)
+			dot = dot - ig + fixed
+		end
+		return o.AverageHit / cycle + dot
 	end
 	local d = (o.CombinedDPS and o.CombinedDPS > 0) and o.CombinedDPS or (o.TotalDPS or 0)
 	if d <= 0 and o.Minion then d = o.Minion.CombinedDPS or o.Minion.TotalDPS or 0 end
