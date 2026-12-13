@@ -1,0 +1,834 @@
+{
+  "name":"Flameblast Ignite Gemling",
+  "author":"Ryan's build lab",
+  "description":"Mercenary to Gemling Legionnaire. Crossbow grenades and Incendiary Shot until 52, then Flameblast on a Chiming Staff. Passives are numbered in the order to take them; hover a node for its point number and rough level. Pick Intelligence on attribute nodes from about level 30 (Flameblast needs about 92). Levels are estimates from Path of Building, not fixed.",
+  "ascendancy":"Mercenary3",
+  "passives":[{
+      "id":"projectiles18",
+      "level_interval":[2,100],
+      "additional_text":"<b>{Point 1}<grey>{, about level 2.}"
+    },{
+      "id":"dexterity26",
+      "level_interval":[3,100],
+      "additional_text":"<b>{Point 2}<grey>{, about level 3.}"
+    },{
+      "id":"dexterity27",
+      "level_interval":[4,100],
+      "additional_text":"<b>{Point 3}<grey>{, about level 4.}"
+    },{
+      "id":"dexterity28",
+      "level_interval":[5,100],
+      "additional_text":"<b>{Point 4}<grey>{, about level 5.}"
+    },{
+      "id":"dexterity29",
+      "level_interval":[6,100],
+      "additional_text":"<b>{Point 5}<grey>{, about level 6.}"
+    },{
+      "id":"dexterity30_",
+      "level_interval":[7,100],
+      "additional_text":"<b>{Point 6}<grey>{, about level 7.}"
+    },{
+      "id":"strength37",
+      "level_interval":[8,100],
+      "additional_text":"<b>{Point 7}<grey>{, about level 8.}"
+    },{
+      "id":"attributes30_",
+      "level_interval":[9,100],
+      "additional_text":"<b>{Point 8}<grey>{, about level 9.}"
+    },{
+      "id":"dexterity13",
+      "level_interval":[10,100],
+      "additional_text":"<b>{Point 9}<grey>{, about level 10.}"
+    },{
+      "id":"attributes42",
+      "level_interval":[11,100],
+      "additional_text":"<b>{Point 10}<grey>{, about level 11.}"
+    },{
+      "id":"strength82",
+      "level_interval":[12,100],
+      "additional_text":"<b>{Point 11}<grey>{, about level 12.}"
+    },{
+      "id":"fire14",
+      "level_interval":[12,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 12}<grey>{, about level 12.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire_penetration25",
+      "level_interval":[12,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 13}<grey>{, about level 12.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire15",
+      "level_interval":[12,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 14}<grey>{, about level 12.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire39",
+      "level_interval":[12,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 15}<grey>{, about level 12.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"dexterity73",
+      "level_interval":[13,100],
+      "additional_text":"<b>{Point 16}<grey>{, about level 13.}"
+    },{
+      "id":"mercenary_fire9",
+      "level_interval":[14,100],
+      "additional_text":"<b>{Point 17}<grey>{, about level 14.}"
+    },{
+      "id":"mercenary_fire8",
+      "level_interval":[15,100],
+      "additional_text":"<b>{Point 18}<grey>{, about level 15.}"
+    },{
+      "id":"mercenary_fire7",
+      "level_interval":[16,100],
+      "additional_text":"<b>{Point 19}<grey>{, about level 16.}"
+    },{
+      "id":"dexterity79",
+      "level_interval":[17,100],
+      "additional_text":"<b>{Point 20}<grey>{, about level 17.}"
+    },{
+      "id":"strength81",
+      "level_interval":[18,100],
+      "additional_text":"<b>{Point 21}<grey>{, about level 18.}"
+    },{
+      "id":"dexterity77",
+      "level_interval":[19,100],
+      "additional_text":"<b>{Point 22}<grey>{, about level 19.}"
+    },{
+      "id":"attributes8_",
+      "level_interval":[20,100],
+      "additional_text":"<b>{Point 23}<grey>{, about level 20.}"
+    },{
+      "id":"dexterity76",
+      "level_interval":[21,100],
+      "additional_text":"<b>{Point 24}<grey>{, about level 21.}"
+    },{
+      "id":"dexterity75",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Point 25}<grey>{, about level 22.}"
+    },{
+      "id":"ailments15",
+      "level_interval":[23,100],
+      "additional_text":"<b>{Point 26}<grey>{, about level 23.}"
+    },{
+      "id":"ailments14",
+      "level_interval":[24,100],
+      "additional_text":"<b>{Point 27}<grey>{, about level 24.}"
+    },{
+      "id":"ailments16",
+      "level_interval":[25,100],
+      "additional_text":"<b>{Point 28}<grey>{, about level 25.}"
+    },{
+      "id":"ailments17",
+      "level_interval":[26,100],
+      "additional_text":"<b>{Point 29}<grey>{, about level 26.}"
+    },{
+      "id":"attributes37",
+      "level_interval":[27,100],
+      "additional_text":"<b>{Point 30}<grey>{, about level 27.}"
+    },{
+      "id":"attributes20-",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 31}<grey>{, about level 28.}"
+    },{
+      "id":"attributes19",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 32}<grey>{, about level 28.}"
+    },{
+      "id":"dexterity64",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 33}<grey>{, about level 28.}"
+    },{
+      "id":"attributes43",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 34}<grey>{, about level 28.}"
+    },{
+      "id":"ailments23",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 35}<grey>{, about level 28.}"
+    },{
+      "id":"ailments35",
+      "level_interval":[29,100],
+      "additional_text":"<b>{Point 36}<grey>{, about level 29.}"
+    },{
+      "id":"ailments36",
+      "level_interval":[30,100],
+      "additional_text":"<b>{Point 37}<grey>{, about level 30.}"
+    },{
+      "id":"ailments39_",
+      "level_interval":[31,100],
+      "additional_text":"<b>{Point 38}<grey>{, about level 31.}"
+    },{
+      "id":"ailments25",
+      "level_interval":[32,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 39}<grey>{, about level 32.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"ailments22",
+      "level_interval":[33,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 40}<grey>{, about level 33.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"ailments38",
+      "level_interval":[34,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 41}<grey>{, about level 34.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"dexterity63",
+      "level_interval":[35,100],
+      "additional_text":"<b>{Point 42}<grey>{, about level 35.}"
+    },{
+      "id":"exploiting_elemental_ailments1",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Point 43}<grey>{, about level 36.}"
+    },{
+      "id":"exploiting_elemental_ailments2",
+      "level_interval":[37,100],
+      "additional_text":"<b>{Point 44}<grey>{, about level 37.}"
+    },{
+      "id":"exploiting_elemental_ailments15",
+      "level_interval":[38,100],
+      "additional_text":"<b>{Point 45}<grey>{, about level 38.}"
+    },{
+      "id":"mercenary_fire6",
+      "level_interval":[39,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 46}<grey>{, about level 39.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"mercenary_fire5",
+      "level_interval":[40,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 47}<grey>{, about level 40.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"mercenary_fire4",
+      "level_interval":[41,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 48}<grey>{, about level 41.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"mercenary_fire1",
+      "level_interval":[42,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 49}<grey>{, about level 42.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire_penetration7",
+      "level_interval":[43,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 50}<grey>{, about level 43.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"azmerianimals28",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 51}<grey>{, about level 44.}"
+    },{
+      "id":"azmerianimals29",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 52}<grey>{, about level 44.}"
+    },{
+      "id":"ailments45",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 53}<grey>{, about level 44.}"
+    },{
+      "id":"ailments44",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 54}<grey>{, about level 44.}"
+    },{
+      "id":"jewel_slot1960",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 55}<grey>{, about level 44.}"
+    },{
+      "id":"fire62",
+      "level_interval":[45,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 56}<grey>{, about level 45.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire59",
+      "level_interval":[46,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 57}<grey>{, about level 46.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire63_",
+      "level_interval":[47,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 58}<grey>{, about level 47.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"all_attributes2",
+      "level_interval":[48,100],
+      "additional_text":"<b>{Point 59}<grey>{, about level 48.}"
+    },{
+      "id":"all_attributes12",
+      "level_interval":[49,100],
+      "additional_text":"<b>{Point 60}<grey>{, about level 49.}"
+    },{
+      "id":"all_attributes13",
+      "level_interval":[50,100],
+      "additional_text":"<b>{Point 61}<grey>{, about level 50.}"
+    },{
+      "id":"all_attributes15",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 62}<grey>{, about level 51.}"
+    },{
+      "id":"all_attributes10",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 63}<grey>{, about level 51.}"
+    },{
+      "id":"dexterity80",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 64}<grey>{, about level 51.}"
+    },{
+      "id":"charms15",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 65}<grey>{, about level 51.}"
+    },{
+      "id":"charms13",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 66}<grey>{, about level 51.}"
+    },{
+      "id":"charms6",
+      "level_interval":[52,100],
+      "additional_text":"<b>{Point 67}<grey>{, about level 52.}"
+    },{
+      "id":"mercenary11",
+      "level_interval":[53,100],
+      "additional_text":"<b>{Point 68}<grey>{, about level 53.}"
+    },{
+      "id":"strength83",
+      "level_interval":[54,100],
+      "additional_text":"<b>{Point 69}<grey>{, about level 54.}"
+    },{
+      "id":"attributes7",
+      "level_interval":[55,100],
+      "additional_text":"<b>{Point 70}<grey>{, about level 55.}"
+    },{
+      "id":"strength84",
+      "level_interval":[56,100],
+      "additional_text":"<b>{Point 71}<grey>{, about level 56.}"
+    },{
+      "id":"strength85",
+      "level_interval":[57,100],
+      "additional_text":"<b>{Point 72}<grey>{, about level 57.}"
+    },{
+      "id":"attributes85",
+      "level_interval":[58,100],
+      "additional_text":"<b>{Point 73}<grey>{, about level 58.}"
+    },{
+      "id":"strength71",
+      "level_interval":[59,100],
+      "additional_text":"<b>{Point 74}<grey>{, about level 59.}"
+    },{
+      "id":"attributes6",
+      "level_interval":[60,100],
+      "additional_text":"<b>{Point 75}<grey>{, about level 60.}"
+    },{
+      "id":"strength70",
+      "level_interval":[61,100],
+      "additional_text":"<b>{Point 76}<grey>{, about level 61.}"
+    },{
+      "id":"strength69",
+      "level_interval":[62,100],
+      "additional_text":"<b>{Point 77}<grey>{, about level 62.}"
+    },{
+      "id":"attributes71",
+      "level_interval":[63,100],
+      "additional_text":"<b>{Point 78}<grey>{, about level 63.}"
+    },{
+      "id":"strength67",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 79}<grey>{, about level 64.}"
+    },{
+      "id":"strength68",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 80}<grey>{, about level 64.}"
+    },{
+      "id":"slow_attacks2_",
+      "level_interval":[64,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 81}<grey>{, about level 64.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"slow_attacks4",
+      "level_interval":[64,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 82}<grey>{, about level 64.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"slow_attacks6_",
+      "level_interval":[64,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 83}<grey>{, about level 64.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"slow_attacks11",
+      "level_interval":[64,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 84}<grey>{, about level 64.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"strength65_",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 85}<grey>{, about level 64.}"
+    },{
+      "id":"strength64",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 86}<grey>{, about level 64.}"
+    },{
+      "id":"fire_penetration21",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 87}<grey>{, about level 64.}"
+    },{
+      "id":"fire17",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Point 88}<grey>{, about level 65.}"
+    },{
+      "id":"fire21_",
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 89}<grey>{, about level 66.}"
+    },{
+      "id":"fire40",
+      "level_interval":[67,100],
+      "additional_text":"<b>{Point 90}<grey>{, about level 67.}"
+    },{
+      "id":"attributes5",
+      "level_interval":[68,100],
+      "additional_text":"<b>{Point 91}<grey>{, about level 68.}"
+    },{
+      "id":"attributes70",
+      "level_interval":[69,100],
+      "additional_text":"<b>{Point 92}<grey>{, about level 69.}"
+    },{
+      "id":"fire68",
+      "level_interval":[70,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 93}<grey>{, about level 70.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire69",
+      "level_interval":[71,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 94}<grey>{, about level 71.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire70",
+      "level_interval":[72,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 95}<grey>{, about level 72.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire75",
+      "level_interval":[73,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 96}<grey>{, about level 73.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire60_",
+      "level_interval":[74,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 97}<grey>{, about level 74.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"fire20",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Point 98}<grey>{, about level 75.}"
+    },{
+      "id":"attributes17_",
+      "level_interval":[76,100],
+      "additional_text":"<b>{Point 99}<grey>{, about level 76.}"
+    },{
+      "id":"attributes18",
+      "level_interval":[77,100],
+      "additional_text":"<b>{Point 100}<grey>{, about level 77.}"
+    },{
+      "id":"strength76",
+      "level_interval":[78,100],
+      "additional_text":"<b>{Point 101}<grey>{, about level 78.}"
+    },{
+      "id":"fire65",
+      "level_interval":[79,100],
+      "additional_text":"<b>{Point 102}<grey>{, about level 79.}"
+    },{
+      "id":"fire64_",
+      "level_interval":[80,100],
+      "additional_text":"<b>{Point 103}<grey>{, about level 80.}"
+    },{
+      "id":"fire66",
+      "level_interval":[81,100],
+      "additional_text":"<b>{Point 104}<grey>{, about level 81.}"
+    },{
+      "id":"attributes84",
+      "level_interval":[82,100],
+      "additional_text":"<b>{Point 105}<grey>{, about level 82.}"
+    },{
+      "id":"strength48",
+      "level_interval":[83,100],
+      "additional_text":"<b>{Point 106}<grey>{, about level 83.}"
+    },{
+      "id":"ignite_mitigation1",
+      "level_interval":[84,100],
+      "additional_text":"<b>{Point 107}<grey>{, about level 84.}"
+    },{
+      "id":"ignite_mitigation3",
+      "level_interval":[85,100],
+      "additional_text":"<b>{Point 108}<grey>{, about level 85.}"
+    },{
+      "id":"fire49_",
+      "level_interval":[86,100],
+      "additional_text":"<b>{Point 109}<grey>{, about level 86.}"
+    },{
+      "id":"ignite_mitigation8",
+      "level_interval":[87,100],
+      "additional_text":"<b>{Point 110}<grey>{, about level 87.}"
+    },{
+      "id":"ignite_mitigation2",
+      "level_interval":[88,100],
+      "additional_text":"<b>{Point 111}<grey>{, about level 88.}"
+    },{
+      "id":"area_attacks15",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 112}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks11",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 113}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks19",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 114}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades8",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 115}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades3",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 116}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades11",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 117}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades5",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 118}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades7",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 119}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades10",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 120}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades19",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 121}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades25",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 122}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades27",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 123}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks62",
+      "level_interval":[88,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 124}<grey>{, about level 88.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"bleed23",
+      "level_interval":[89,100],
+      "additional_text":"<b>{Point 125}<grey>{, about level 89.}"
+    },{
+      "id":"area_attacks42",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 126}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades2",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 127}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks60",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 128}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"fire61",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 129}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades6",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 130}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks41",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 131}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"grenades24",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 132}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks2",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 133}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks1",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 134}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks26",
+      "level_interval":[89,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 135}<grey>{, about level 89.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"bleed48",
+      "level_interval":[90,100],
+      "additional_text":"<b>{Point 136}<grey>{, about level 90.}"
+    },{
+      "id":"bleed47",
+      "level_interval":[91,100],
+      "additional_text":"<b>{Point 137}<grey>{, about level 91.}"
+    },{
+      "id":"bleed32",
+      "level_interval":[92,100],
+      "additional_text":"<b>{Point 138}<grey>{, about level 92.}"
+    },{
+      "id":"jewel_slot1980",
+      "level_interval":[93,100],
+      "additional_text":"<b>{Point 139}<grey>{, about level 93.}"
+    },{
+      "id":"area_attacks30",
+      "level_interval":[93,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 140}<grey>{, about level 93.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"AscendancyMercenary3Small1",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Skill Gem Quality, then Essence of Virtue.}"
+    },{
+      "id":"AscendancyMercenary3Notable1_",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Skill Gem Quality, then Essence of Virtue.}"
+    },{
+      "id":"AscendancyMercenary3Small4",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Ascendancy trial 2}<grey>{ (about level 36). Take Skill Gem Quality, then Advanced Thaumaturgy.}"
+    },{
+      "id":"AscendancyMercenary3Notable4",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Ascendancy trial 2}<grey>{ (about level 36). Take Skill Gem Quality, then Advanced Thaumaturgy.}"
+    },{
+      "id":"AscendancyMercenary3Small2",
+      "level_interval":[55,100],
+      "additional_text":"<b>{Ascendancy trial 3}<grey>{ (about level 55). Take Skill Gem Quality, then Implanted Gems.}"
+    },{
+      "id":"AscendancyMercenary3Notable2",
+      "level_interval":[55,100],
+      "additional_text":"<b>{Ascendancy trial 3}<grey>{ (about level 55). Take Skill Gem Quality, then Implanted Gems.}"
+    },{
+      "id":"AscendancyMercenary3Small7_",
+      "level_interval":[68,100],
+      "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 68). Take Reduced Attribute Requirements, then Gem Studded.}"
+    },{
+      "id":"AscendancyMercenary3Notable3",
+      "level_interval":[68,100],
+      "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 68). Take Reduced Attribute Requirements, then Gem Studded.}"
+    }],
+  "skills":[{
+      "id":"Metadata/Items/Gem/SkillGemExplosiveGrenade",
+      "level_interval":[1,51],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval":[1,13]
+        }],
+      "additional_text":"Clears packs. From 14 it also detonates Gas Grenade."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemIncendiaryShot",
+      "level_interval":[6,51],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval":[6,51]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemIgnition",
+          "level_interval":[6,13]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemIgnitionTwo",
+          "level_interval":[14,51]
+        }],
+      "additional_text":"Fire bolts that ignite. Your single-target skill until 52."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemGasGrenade",
+      "level_interval":[14,51],
+      "additional_text":"Throw it, then Explosive Grenade to blow up the cloud."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemWitheringPresence",
+      "level_interval":[22,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemChaosMastery",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemPersistenceTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemCannibalism",
+          "level_interval":[52,100]
+        }],
+      "additional_text":"Socket it when you have 30 spare Spirit. +32% damage at the end."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemOilGrenade",
+      "level_interval":[31,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemExpedite",
+          "level_interval":[31,51]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval":[31,51]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemExpediteTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemSuffuse",
+          "level_interval":[52,100]
+        }],
+      "additional_text":"Throw it before you shoot or channel: oiled enemies burn longer."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemFlameblast",
+      "level_interval":[52,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemSearingFlameTwo",
+          "level_interval":[52,100],
+          "additional_text":"1st: +27% (Searing Flame I is fine until you find II)"
+        },{
+          "id":"Metadata/Items/Gem/SupportGemConsideredCasting",
+          "level_interval":[52,100],
+          "additional_text":"2nd: +26%"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval":[52,100],
+          "additional_text":"3rd: +23%"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemControlledDestruction",
+          "level_interval":[52,100],
+          "additional_text":"4th: +17%"
+        },{
+          "id":"Metadata/Items/Gem/SupportGemBurgeonTwo",
+          "level_interval":[52,100],
+          "additional_text":"5th: +17% (Burgeon I until you find II)"
+        }],
+      "additional_text":"The build. Needs a level-13 uncut gem, a Chiming Staff in weapon set 1 and about 92 Intelligence. Add supports in the order listed."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemTornado",
+      "level_interval":[58,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemExpand",
+          "level_interval":[58,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemAdvancingStorm",
+          "level_interval":[58,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemPersistenceTwo",
+          "level_interval":[58,100]
+        }],
+      "additional_text":"Endgame: socket Tornado into Cast on Dodge (tier 14) with Boundless Energy II, Efficiency II and Energy Retention for a free Tornado on every dodge roll. The Build Planner can't show Cast on Dodge (meta gems aren't supported)."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemRipwireBallista",
+      "level_interval":[52,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemCullingStrikeTwo",
+          "level_interval":[52,100]
+        }],
+      "additional_text":"Optional map clear (crossbow, weapon set 2)."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemRapidShot",
+      "level_interval":[52,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemGambleshot",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemNimbleReload",
+          "level_interval":[52,100]
+        }],
+      "additional_text":"Optional (crossbow, weapon set 2)."
+    }],
+  "inventory_slots":[{
+      "inventory_id":"Amulet1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Wrath Torc\nGold Amulet}}\n\n<rgb(136, 136, 255)>{20% increased Rarity of Items found}\n<rgb(136, 136, 255)>{49% increased Armour}\n<rgb(136, 136, 255)>{44% increased Evasion Rating}\n<rgb(136, 136, 255)>{41% increased maximum Energy Shield}\n<rgb(136, 136, 255)>{+3 to Level of all Spell Skills}\n<rgb(136, 136, 255)>{+13% to all Elemental Resistances}\n<rgb(184, 218, 241)>{17% increased Rarity of Items found}"
+    },{
+      "inventory_id":"Belt1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Wrath Shackle\nPlate Belt}}\n\n<rgb(136, 136, 255)>{+157 to Armour}\n<rgb(136, 136, 255)>{Has 2 Charm Slots}\n<rgb(136, 136, 255)>{27% increased Flask Mana Recovery rate}\n<rgb(136, 136, 255)>{+35 to Strength}\n<rgb(136, 136, 255)>{+32% to Cold Resistance}\n<rgb(136, 136, 255)>{+44% to Lightning Resistance}\n<rgb(136, 136, 255)>{Flasks gain 0.48 charges per Second}\n<rgb(136, 136, 255)>{+171 to maximum Life}"
+    },{
+      "inventory_id":"BodyArmour1",
+      "level_interval":[1,64],
+      "additional_text":"Life and resistances. Cap fire, cold and lightning at 75% before maps."
+    },{
+      "inventory_id":"BodyArmour1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Sorrow Veil\nUtzaal Cuirass}}\n\n<rgb(184, 218, 241)>{+26% to Chaos Resistance}\n<rgb(136, 136, 255)>{33% increased Stun Threshold}\n<rgb(136, 136, 255)>{+269 to Armour}\n<rgb(136, 136, 255)>{65% increased Armour}\n<rgb(136, 136, 255)>{+151 to maximum Life}\n<rgb(136, 136, 255)>{+39% to Fire Resistance}\n<rgb(136, 136, 255)>{+23% to Cold Resistance}\n<rgb(136, 136, 255)>{+31% to Lightning Resistance}"
+    },{
+      "inventory_id":"Boots1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Armageddon Urge\nBulwark Greaves}}\n\n<rgb(184, 218, 241)>{Bonded: 30% increased Armour if you haven't Dodge Rolled Recently}\n<rgb(184, 218, 241)>{+0.3 metres to Dodge Roll distance}\n<rgb(136, 136, 255)>{30% increased Movement Speed}\n<rgb(136, 136, 255)>{92% increased Armour}\n<rgb(136, 136, 255)>{+39% to Fire Resistance}\n<rgb(136, 136, 255)>{+34% to Cold Resistance}\n<rgb(136, 136, 255)>{+23% to Lightning Resistance}\n<rgb(184, 218, 241)>{+101 to maximum Life}"
+    },{
+      "inventory_id":"Flask1",
+      "slot_x":2,
+      "unique_name":"Ngamahu's Chosen",
+      "level_interval":[65,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Ngamahu's Chosen\nRuby Charm}}\n\n<rgb(136, 136, 255)>{Used when you take Fire damage from a Hit}\n<rgb(136, 136, 255)>{35% increased maximum Charges}\n<rgb(136, 136, 255)>{Grants up to your maximum Rage on use}"
+    },{
+      "inventory_id":"Gloves1",
+      "unique_name":"Doedre's Tenure",
+      "level_interval":[55,100],
+      "additional_text":"Buy before maps (about 1 Chaos on 13 Dec)."
+    },{
+      "inventory_id":"Helm1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Eagle Guardian\nMasked Greathelm}}\n\n<rgb(184, 218, 241)>{Bonded: +20 to Spirit}\n<rgb(184, 218, 241)>{+1 to maximum Life per 8 Armour on Equipped Helmet}\n<rgb(136, 136, 255)>{91% increased Armour}\n<rgb(136, 136, 255)>{+174 to maximum Life}\n<rgb(136, 136, 255)>{18% increased Rarity of Items found}\n<rgb(136, 136, 255)>{+25 to Strength}\n<rgb(136, 136, 255)>{+40% of Armour also applies to Elemental Damage}\n<rgb(184, 218, 241)>{+32% to Fire Resistance}"
+    },{
+      "inventory_id":"Ring1",
+      "unique_name":"Blackflame",
+      "level_interval":[55,100],
+      "additional_text":"Buy before maps (about 14 Chaos on 13 Dec). Amethyst Ring base, level 20+."
+    },{
+      "inventory_id":"Ring2",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Demon Band\nGold Ring}}\n\n<rgb(136, 136, 255)>{9% increased Rarity of Items found}\n<rgb(136, 136, 255)>{45% increased Fire Damage}\n<rgb(136, 136, 255)>{+90 to maximum Mana}\n<rgb(136, 136, 255)>{+27 to Dexterity}\n<rgb(136, 136, 255)>{+19% to all Elemental Resistances}\n<rgb(136, 136, 255)>{15% increased Rarity of Items found}\n<rgb(184, 218, 241)>{15% increased Rarity of Items found}"
+    },{
+      "inventory_id":"Weapon1",
+      "level_interval":[1,51],
+      "additional_text":"Any crossbow. Keep the starting one until you find a better one."
+    },{
+      "inventory_id":"Weapon1",
+      "level_interval":[52,64],
+      "additional_text":"Chiming Staff with +levels to Fire or Spell skills. The staff gives Sigil of Power: stand in it while you channel on bosses. Move your crossbow to weapon set 2."
+    },{
+      "inventory_id":"Weapon1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Wrath Branch\nChiming Staff}}\n\n<rgb(184, 218, 241)>{+1 to Level of all Spell Skills}\n<rgb(184, 218, 241)>{Bonded: Archon recovery period expires 30% faster}\n<rgb(184, 218, 241)>{+1 to Level of all Nova Skill Gems}\n<rgb(136, 136, 255)>{Grants Skill: Level 17 Sigil of Power}\n<rgb(136, 136, 255)>{Gain 50% of Damage as Extra Fire Damage}\n<rgb(136, 136, 255)>{+5 to Level of all Fire Spell Skills}\n<rgb(136, 136, 255)>{38% increased Cast Speed}\n<rgb(136, 136, 255)>{+17 to Intelligence}\n<rgb(136, 136, 255)>{71% increased Flammability Magnitude}\n<rgb(136, 136, 255)>{72% more Spell Damage}"
+    },{
+      "inventory_id":"Weapon2",
+      "level_interval":[52,64],
+      "additional_text":"Your crossbow, for Oil Grenade, Artillery Ballista and Rapid Shot."
+    },{
+      "inventory_id":"Weapon2",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Blight Core\nBombard Crossbow}}\n\n<rgb(184, 218, 241)>{+45 to Spirit}\n<rgb(136, 136, 255)>{Grenade Skills Fire an additional Projectile}\n<rgb(136, 136, 255)>{+34 to Accuracy Rating}\n<rgb(136, 136, 255)>{+3 to Level of all Projectile Skills}\n<rgb(184, 218, 241)>{15% increased Attack Speed}"
+    }]
+}

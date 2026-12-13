@@ -17,7 +17,7 @@ lab.applyRage(profile)
 local spec = build.spec
 
 -- Oracle-only (and similar) nodes carry unlockConstraint = { ascendancy, nodes = {ids} }: they can only be taken once
--- that ascendancy node is allocated (Comradery needs The Unseen Path, the 3rd Oracle trial). GOTCHAS #41.
+-- that ascendancy node is allocated (Comradery needs The Unseen Path, the 3rd Oracle trial). GOTCHAS #53.
 -- --unlock-at=N: such nodes become eligible only from point N (the point count when the unlocking trial is done).
 local UNLOCK_AT = tonumber(A["unlock-at"] or 0)
 local function needs(n)
