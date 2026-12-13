@@ -15,3 +15,12 @@ Rapid Attacks I + Fire Attunement (+30.6%). Bleed I (+55.6% in PoB) is NOT in th
 
 Next points toward the FBO optimised tree: `bin/lab lua/nextpoints.lua --build=builds/grisst/grisst.xml
 --target=builds/flame-breath-oracle/optimized-pob-code.txt --profile=builds/grisst/profile-leveling.json --points=20`.
+
+## Update 2026-12-13 (second code, `now/`)
+
+Ryan applied the Rend change (Rapid Attacks I + Fire Attunement). Same tree and gear. Leveling view: Rend 426 DPS
+(+30.7%, as predicted). Code was double-imported again; `now/grisst.xml` keeps the first 10 groups.
+Next 50 points: `out/grisst/next50.json` (not committed). Personal road-map guide:
+https://claude.ai/artifact/4J1B1yqpJY3GeQdiyfgqSm
+Flame Breath support removal (optimised tree, standard): Elemental Armament II -20%, Rapid Attacks II -11.2%,
+Burgeon II / Momentum / Rageforged II 0% (PoB does not model channel length or Rage spent).
