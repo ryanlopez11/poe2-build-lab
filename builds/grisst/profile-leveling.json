@@ -1,0 +1,49 @@
+{
+ "name": "Grisst leveling view",
+ "skills": [
+  "Rend"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "questAct 2Spires of DesharSisters of Garukhan Shrine": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "questAct 3Azak BogIgnagduk": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "questAct 3Jiquani's MachinariumBlackjaw": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "questAct 4Eye of HinekoraSilent Hall": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "questInterlude 2Khari CrossingMolten Shrine": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "questInterlude 3Kriar VillageLythara": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "enemyIsBoss": {
+   "value": "None",
+   "why": "leveling view: normal Act 1-2 monsters"
+  },
+  "enemyLevel": {
+   "value": 16,
+   "why": "leveling view: monsters around area level 14-18"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "leveling view: Act 1 has no resistance penalty"
+  }
+ },
+ "notes": "Not a ranking config. Act 1 monsters, Act 1 quest rewards only. Choice rewards from later acts are still set by standard.json but are all Act 2+ (small effect)."
+}

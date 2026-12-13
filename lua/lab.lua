@@ -219,7 +219,7 @@ function lab.applyMechanics(profile)
 end
 
 -- Rage drained while channelling: average Rage over a cycle and the share of time spent channelling.
--- Cycle: channel for T = 5 + R/3 s while Rage falls from R to 0 (Rage builds at ~1 per 0.6 s before).
+-- Cycle: channel for T = 5 + R/3 s while Rage falls from R to 0 (poe2db: 4 s free + 1 s from 20% quality, then 3 Rage/s while Empowered).
 -- These constants came from the Flame Breath Oracle work; check them for any new build that uses it.
 function lab.rageModel(R)
 	local T = 5 + R / 3

@@ -1,5 +1,5 @@
 -- pointorder.lua: the order to take the final tree's passives in, for the guide.
--- Usage: bin/lab lua/pointorder.lua --build=FINAL.xml --profile=P.json [--out=out/x/order.json]
+-- Usage: bin/lab lua/pointorder.lua --build=FINAL.xml --profile=P.json [--out=out/x/order.json] [--unlock-at=N]
 -- Starts from an empty tree (class start only) and repeatedly takes the node of the FINAL tree
 -- whose path (made only of FINAL-tree nodes) gives the most score per point. Values use the
 -- endgame gear and standard config, so treat the order as "what matters most first", not exact
@@ -16,6 +16,16 @@ lab.applyStandardConfig(profile)
 lab.applyRage(profile)
 local spec = build.spec
 
+-- Oracle-only (and similar) nodes carry unlockConstraint = { ascendancy, nodes = {ids} }: they can only be taken once
+-- that ascendancy node is allocated (Comradery needs The Unseen Path, the 3rd Oracle trial). GOTCHAS #41.
+-- --unlock-at=N: such nodes become eligible only from point N (the point count when the unlocking trial is done).
+local UNLOCK_AT = tonumber(A["unlock-at"] or 0)
+local function needs(n)
+	if not (n and n.unlockConstraint) then return nil end
+	local t = {}
+	for _, id in ipairs(n.unlockConstraint.nodes or {}) do local u = build.spec.nodes[id] t[#t + 1] = u and u.dn or tostring(id) end
+	return table.concat(t, ", ")
+end
 local function text(n) return table.concat(n.sd or {}, " / ") end
 local function kind(n) return n.type == "Keystone" and "Keystone" or ((n.type == "Notable" or n.isNotable) and "Notable") or (n.type == "Socket" and "Jewel socket") or n.type end
 
@@ -72,11 +82,13 @@ while remaining > 0 and guard < 400 do
 		if n and not n.alloc and npath and #npath > 0 then
 			local inside = true
 			local add = {}
-			for _, p in ipairs(npath) do if not final[p.id] then inside = false end add[p] = true end
+			local locked = false
+			for _, p in ipairs(npath) do if not final[p.id] then inside = false end add[p] = true if p.unlockConstraint and point < UNLOCK_AT then locked = true end end
+			if locked then inside = false npath = nil end
 			if inside then
 				local g = (ev({ addNodes = add }).score - base) / #npath
 				if not bestG or g > bestG then best, bestG, bestPath = n, g, npath end
-			elseif not fbLen or #npath < fbLen then fallback, fbLen, fbPath = n, #npath, npath end
+			elseif npath and (not fbLen or #npath < fbLen) then fallback, fbLen, fbPath = n, #npath, npath end
 		end
 	end
 	if not best then best, bestPath = fallback, fbPath end
@@ -91,7 +103,7 @@ while remaining > 0 and guard < 400 do
 	for _, p in ipairs(path) do
 		point = point + 1
 		if final[p.id] then remaining = remaining - 1 end
-		order[#order + 1] = { point = point, id = p.id, name = spec.nodes[p.id].dn, kind = kind(p), text = text(spec.nodes[p.id]), offTree = not final[p.id], weaponSet = wsMode[p.id] }
+		order[#order + 1] = { point = point, id = p.id, name = spec.nodes[p.id].dn, kind = kind(p), text = text(spec.nodes[p.id]), offTree = not final[p.id], weaponSet = wsMode[p.id], needs = needs(spec.nodes[p.id]) }
 	end
 end
 
@@ -110,7 +122,7 @@ end
 for _, o in ipairs(order) do
 	if o.kind == "Notable" or o.kind == "Keystone" or o.kind == "Jewel socket" then
 		flush()
-		lab.say("  %3d      %-9s %-32s %s%s%s", o.point, o.kind, o.name, o.text, o.offTree and "  [NOT in final tree]" or "", o.weaponSet and ("  [weapon set " .. o.weaponSet .. "]") or "")
+		lab.say("  %3d      %-9s %-32s %s%s%s%s", o.point, o.kind, o.name, o.text, o.offTree and "  [NOT in final tree]" or "", o.weaponSet and ("  [weapon set " .. o.weaponSet .. "]") or "", o.needs and ("  [needs " .. o.needs .. "]") or "")
 	else run[#run + 1] = o.point end
 end
 flush()
