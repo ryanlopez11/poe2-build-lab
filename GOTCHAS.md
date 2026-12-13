@@ -14,6 +14,9 @@ Status: **handled** = the tools deal with it automatically. **check** = needs a 
 | 3 | Every exporter's config is different (enemy ignited/chilled, crit recently, charges, Rage, nearby enemies). | Exported DPS cannot be compared between players. | handled: rank on `standard` only. `eval.lua --sweep` shows what each exporter toggle is worth. Profile toggles need a written `why`. |
 | 4 | curl/WebFetch get a Cloudflare page or empty shell from poe.ninja. | No data. | check: scrape in the Claude desktop browser pane with `tools/ninja_extract.js`. |
 | 5 | A pobb.in or poe.ninja *link* is not a code. | Decode fails. | handled: `decode.py` says so. |
+| 40 | **New (2026-12-13):** fetching poe.ninja's character JSON API from inside the page (fetch/XHR) is refused by the session's auto-mode safety check. | No bulk download. | check: navigate to each character page in the browser pane and run the extractor there (one page per character). |
+| 41 | **New (2026-12-13):** long codes must be shortened to move them out of the browser pane. Removing gem `quality`, `variantId` (transfigured gems), `skillId` (item-granted skills) or a non-default `enableGlobal2` breaks the build in PoB (`s_format` nil error, see #37). | Wrong or no numbers. | check: slim only Config, Notes, PlayerStat, Calcs, Import, TreeView, Party, ModRange, TimelessData, `Unique ID:` lines and default-valued attributes. A slimmed code has no exporter Config, so `EXPORTED` = PoB defaults and `--sweep` is empty: re-fetch the full code for sweeps. |
+| 42 | **New (2026-12-13):** hand-copied codes pick up transcription errors (`invalid code lengths set`). | Decode fails. | check: compare SHA-1 of each 400-char chunk (browser vs container) and re-copy only the chunk that differs. |
 
 ## Path of Building calculation
 
@@ -27,6 +30,9 @@ Status: **handled** = the tools deal with it automatically. **check** = needs a 
 | 11 | The smallest max hit is usually chaos (low chaos res). | Chaos res shows up as a top gear-check addition. That is real, not a bug. | info |
 | 12 | PoB itself can be wrong for new mechanics. | Any number. | check: confirm key mechanics against the in-game tooltip/character sheet when cheap. |
 | 13 | HeadlessWrapper prints loading chatter to stdout. | Breaks machine-readable output. | handled: `lab.boot` sends it to stderr. |
+| 37 | **New (2026-12-13):** PoB catches errors raised during `OnFrame` and stores them in `launch.promptMsg`. The only visible symptom is `CalcsTab.lua: attempt to index field 'miscCalculator' (a nil value)` later. | Crash with a misleading message. | handled: `lab.load` raises the stored PoB error. |
+| 38 | **New (2026-12-13):** minion and command skills (Tactician Supporting Fire, Skeletal/Wolf summons) have player `CombinedDPS` = 0; the damage is in `output.Minion`. poe.ninja shows 0 DPS for these characters. | Minion builds ranked last. Supporting Fire 0 → 182,610 (gerfz_merel). | handled: `lab.dpsOf` falls back to `Minion.CombinedDPS` (cooldown-limited by PoB). |
+| 39 | **New (2026-12-13):** Flameblast is a channel-and-release skill shown as *average damage per release* (`showAverage`), and PoB 0.25 has no config input for its stage count, so `Multiplier:FlameblastStage` = 0. `CombinedDPS` is then one 0-stage release, and `TotalDPS` multiplies it by the per-stage speed. | OchenDobry: 57,505 "DPS" (0 stages, no ignite) vs 2,713,926 with the release model (10 stages; 2.59 M of it is Ignite). | handled: `lab.RELEASE` injects the stage multiplier (profile `mechanics.releaseStages`, default max 10) and scores hit / (channel time + 0.6 s end animation) + DoT. **Check**: Ignite magnitude per stage and the 0.6 s end animation against the in-game tooltip. Add other channel-release skills to `lab.RELEASE` as they appear. |
 
 ## Optimizer (tree)
 

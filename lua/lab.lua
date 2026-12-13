@@ -61,6 +61,9 @@ function lab.load(path, name)
 	lab.boot()
 	loadBuildFromXML(lab.loadXML(path), name or "lab")
 	lab.frames(3)
+	-- PoB swallows errors raised during OnFrame into launch.promptMsg; the only visible symptom is
+	-- a nil calcsTab.miscCalculator later (GOTCHAS #37). Fail loudly instead.
+	if launch and launch.promptMsg then error("PoB raised an error while loading the build:\n" .. tostring(launch.promptMsg)) end
 	return build
 end
 
@@ -157,9 +160,43 @@ function lab.loadProfile(path)
 	return p
 end
 
+-- Channel-and-release skills that PoB shows as "average damage per release" (showAverage) and whose
+-- stage count PoB 0.25 has no config input for (GOTCHAS #39). The lab injects the stage multiplier and
+-- scores DPS = hit per release / (channel time + end animation) + sustained DoT.
+lab.RELEASE = {
+	Flameblast = { stageVar = "Multiplier:FlameblastStage", maxStages = 10, endAnim = 0.6 },
+}
+
+-- Extra raw mods added after every configTab:BuildModList (so sweeps and rebuilds keep them).
+LAB_EXTRAMODS = LAB_EXTRAMODS or {}
+local function hookBuildModList()
+	local ct = build.configTab
+	if ct._labHooked then return end
+	local orig = ct.BuildModList
+	ct.BuildModList = function(self, ...)
+		local r = orig(self, ...)
+		for _, m in ipairs(LAB_EXTRAMODS) do self.modList:NewMod(m.name, m.type, m.value, "Lab") end
+		return r
+	end
+	ct._labHooked = true
+end
+
 -- Applies globals the patched PoB reads (see patches/) and drain models.
 function lab.applyMechanics(profile)
 	LAB_NOCDCAP = profile.mechanics.noCooldownCap and true or nil
+	hookBuildModList()
+	LAB_EXTRAMODS = {}
+	lab.releaseModel = nil
+	for _, name in ipairs(profile.skills or {}) do
+		local r = lab.RELEASE[name]
+		if r then
+			local stages = profile.mechanics.releaseStages or r.maxStages
+			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = r.stageVar, type = "BASE", value = stages }
+			lab.releaseModel = lab.releaseModel or {}
+			lab.releaseModel[name] = { stages = stages, endAnim = r.endAnim }
+			lab.log(string.format("release model: %s at %d stages (+%.2fs end animation)", name, stages, r.endAnim))
+		end
+	end
 	build.configTab:BuildModList() lab.frames(2)
 end
 
@@ -196,7 +233,17 @@ function lab.groupNames()
 	return t
 end
 
-local function dpsOf(o) return (o.CombinedDPS and o.CombinedDPS > 0) and o.CombinedDPS or (o.TotalDPS or 0) end
+-- Player DPS; falls back to the minion's DPS for minion/command skills (GOTCHAS #38), and uses the
+-- release-cycle model for channel-and-release skills (GOTCHAS #39).
+local function dpsOf(o, skillName)
+	local rm = lab.releaseModel and skillName and lab.releaseModel[skillName]
+	if rm and o.AverageHit and o.ChannelTime then
+		return o.AverageHit / (o.ChannelTime + rm.endAnim) + (o.TotalDotDPS or 0)
+	end
+	local d = (o.CombinedDPS and o.CombinedDPS > 0) and o.CombinedDPS or (o.TotalDPS or 0)
+	if d <= 0 and o.Minion then d = o.Minion.CombinedDPS or o.Minion.TotalDPS or 0 end
+	return d
+end
 lab.dpsOf = dpsOf
 
 local DMG = { "Physical", "Fire", "Cold", "Lightning", "Chaos" }
@@ -240,7 +287,7 @@ function lab.evaluator(profile)
 			-- EHP only needs computing once (it does not depend on the main skill)
 			out = calc(ov, false, nil, i > 1)
 			if i == 1 then skills._def = lab.defense(out) skills._out = out end
-			skills[g.name] = dpsOf(out)
+			skills[g.name] = dpsOf(out, g.name)
 			logsum = logsum + math.log(math.max(skills[g.name], 1))
 		end
 		local first = skills._out
