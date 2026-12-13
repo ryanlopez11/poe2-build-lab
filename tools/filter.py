@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Build-layer item filters on top of NeverSink's filter.
+
+  python3 tools/filter.py builds/<slug>/filter.json [--neversink FILE] [--outdir out/<slug>/filters]
+
+Writes three files you swap between as you progress (all contain the full NeverSink filter below
+the build block):
+  <Name> 1-Leveling.filter     campaign: build weapons and armour type shown, off-build normal/magic hidden
+  <Name> 2-EarlyMaps.filter    maps at area level 65+: rares of build bases at a usable item level
+  <Name> 3-Endgame.filter      only rares that can roll the tiers the gear check says matter
+
+Inputs: the build's filter.json (format in docs/filters.md), the gear-check JSON it points to
+(lua/gearcheck.lua --out), and out/bases.json (bin/lab lua/dumpbases.lua). The NeverSink file
+is filters/neversink/*.filter by default; its VERSION line is recorded in every output.
+
+Sound tiers use built-in alert sounds that NeverSink Regular 1.0.0a does not use (it uses 1-6),
+so a build drop never sounds like currency. See GOTCHAS.md before changing them.
+"""
+import argparse, datetime, glob, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Built-in alert sounds (id, volume). NeverSink Regular uses ids 1-6.
+SOUNDS = {"A": (12, 300), "B": (13, 300), "C": (14, 250)}
+STYLE = {
+    # tier: (font, text RGBA, border RGBA, background RGBA, minimap, effect)
+    "A": (45, "175 96 37 255", "255 0 255 255", "60 0 80 255", "0 Pink Star", "Pink"),
+    "B": (42, "255 255 119 255", "200 0 255 255", "40 0 60 255", "1 Purple Diamond", "Purple Temp"),
+    "C": (38, "255 255 119 255", "150 0 200 255", "25 0 40 230", "2 Purple Circle", None),
+    "D": (35, None, "120 0 160 200", None, None, None),
+}
+CLASS_OF = {
+    "Body Armour": ["Body Armours"], "Helmet": ["Helmets"], "Gloves": ["Gloves"], "Boots": ["Boots"],
+    "Ring": ["Rings"], "Amulet": ["Amulets"], "Belt": ["Belts"], "Focus": ["Foci"], "Quiver": ["Quivers"],
+    "Shield": ["Tower Shields", "Targes", "Crest Shields", "Bucklers"], "Talisman": ["Talismans"],
+    "Crossbow": ["Crossbows"], "Bow": ["Bows"], "Spear": ["Spears"], "Sceptre": ["Sceptres"], "Wand": ["Wands"],
+    "Dagger": ["Daggers"], "Claw": ["Claws"], "Flail": ["Flails"], "Trap": ["Traps"],
+    "One Hand Mace": ["One Hand Maces"], "Two Hand Mace": ["Two Hand Maces"], "One Hand Sword": ["One Hand Swords"],
+    "Two Hand Sword": ["Two Hand Swords"], "One Hand Axe": ["One Hand Axes"], "Two Hand Axe": ["Two Hand Axes"],
+    "Staff": ["Quarterstaves", "Staves"], "Charm": ["Charms"],
+}
+WEAPON_CLASSES = ["Talismans", "Crossbows", "Bows", "Spears", "Sceptres", "Wands", "Daggers", "Claws", "Flails",
+                  "Traps", "One Hand Maces", "Two Hand Maces", "One Hand Swords", "Two Hand Swords",
+                  "Quarterstaves", "Staves", "One Hand Axes", "Two Hand Axes", "Foci", "Quivers",
+                  "Tower Shields", "Targes", "Crest Shields", "Bucklers"]
+ARMOUR_TYPES = {"Body Armour", "Helmet", "Gloves", "Boots"}
+ARMOUR_TAGS = {"str_armour", "dex_armour", "int_armour", "str_dex_armour", "str_int_armour", "dex_int_armour", "str_dex_int_armour"}
+
+
+def q(names):
+    return " ".join(f'"{n}"' for n in sorted(set(names)))
+
+
+def block(tier, comment, conds, sound=True, show=True):
+    font, text, border, bg, icon, effect = STYLE[tier]
+    out = [f"# {comment}", "Show" if show else "Hide"] + [f"\t{c}" for c in conds]
+    if not show:
+        return "\n".join(out) + "\n"
+    out.append(f"\tSetFontSize {font}")
+    if text:
+        out.append(f"\tSetTextColor {text}")
+    if border:
+        out.append(f"\tSetBorderColor {border}")
+    if bg:
+        out.append(f"\tSetBackgroundColor {bg}")
+    if sound and tier in SOUNDS:
+        out.append(f"\tPlayAlertSound {SOUNDS[tier][0]} {SOUNDS[tier][1]}")
+    if effect:
+        out.append(f"\tPlayEffect {effect}")
+    if icon:
+        out.append(f"\tMinimapIcon {icon}")
+    return "\n".join(out) + "\n"
+
+
+def neversink_body(path):
+    text = open(path, encoding="utf-8").read()
+    i = text.find("# NeverSink's Indepth Loot Filter")
+    if i < 0:
+        sys.exit(f"{path} does not look like a NeverSink filter")
+    j = text.rfind("\n#====", 0, i)  # include the ==== line above the title
+    body = text[j + 1:] if j >= 0 else text[i:]
+    ver = re.search(r"# VERSION:\s*(\S+)", body)
+    typ = re.search(r"# TYPE:\s*(\S+)", body)
+    return body, (ver.group(1) if ver else "unknown"), (typ.group(1) if typ else "unknown")
+
+
+def slot_info(gear):
+    """Per slot: filter classes, value (sum of best 3 additions), item level to roll top/next tiers."""
+    rows = []
+    for s in gear.get("slots", []):
+        classes = CLASS_OF.get(s.get("baseType"))
+        if not classes:
+            continue
+        adds = [a for a in s.get("adds", []) if a["top"]["scorePct"] > 0][:3]
+        value = sum(a["top"]["scorePct"] for a in adds)
+        top_lvl = max([a["top"].get("level") or 0 for a in adds] or [0])
+        next_lvl = max([(a.get("next") or a["top"]).get("level") or 0 for a in adds] or [0])
+        existing = sum(max(0, e["scorePct"]) for e in s.get("existing", []))
+        armour_tag = next((t for t in s.get("tags", []) if t in ARMOUR_TAGS), None)
+        rows.append({"slot": s["slot"], "classes": classes, "value": value, "existing": existing,
+                     "topLevel": top_lvl, "nextLevel": next_lvl, "armourTag": armour_tag,
+                     "baseType": s.get("baseType"), "best": [a["top"]["mod"] for a in adds]})
+    rows.sort(key=lambda r: r["value"], reverse=True)
+    # one rule per class: Ring 1 and Ring 2 are the same drop
+    seen, merged = set(), []
+    for r in rows:
+        key = (tuple(r["classes"]), r["armourTag"])
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append(r)
+    return merged
+
+
+def generate(spec, gear, bases, stage):
+    name = spec["name"]
+    slots = slot_info(gear) if gear else []
+    weapon_classes = spec.get("weaponClasses") or sorted({c for r in slots if r["baseType"] not in ARMOUR_TYPES
+                                                          and r["classes"][0] in WEAPON_CLASSES for c in r["classes"]})
+    armour_tags = spec.get("armourTags") or sorted({r["armourTag"] for r in slots if r["armourTag"]})
+    build_armour_bases = [b["name"] for b in bases if b["type"] in ARMOUR_TYPES and not b.get("hidden")
+                          and any(t in armour_tags for t in b["tags"])]
+    off_armour_bases = [b["name"] for b in bases if b["type"] in ARMOUR_TYPES and not b.get("hidden")
+                        and any(t in ARMOUR_TAGS for t in b["tags"]) and not any(t in armour_tags for t in b["tags"])]
+    off_armour_bases = sorted(set(off_armour_bases) - set(build_armour_bases))
+    uniques = spec.get("uniques", [])
+    out = []
+    # 1. build uniques and must-picks: always tier A
+    if uniques:
+        out.append(block("A", "Build uniques (by base; other uniques on these bases also show): "
+                         + ", ".join(u["name"] for u in uniques),
+                         ["Rarity Unique", f"BaseType == {q(u['base'] for u in uniques)}"]))
+    for mp in spec.get("mustPick", []):
+        conds = [f"{k} == {q(v)}" if isinstance(v, list) else f"{k} {v}" for k, v in mp["match"].items()]
+        out.append(block("A", "Must-pick: " + mp["why"], conds))
+    if weapon_classes:
+        out.append(block("A", "Unique build weapons", ["Rarity Unique", f"Class == {q(weapon_classes)}"]))
+
+    if stage == "leveling":
+        if weapon_classes:
+            out.append(block("B", "Rare build weapons (the biggest upgrade while leveling)",
+                             ["Rarity Rare", f"Class == {q(weapon_classes)}", "AreaLevel < 65"]))
+            out.append(block("D", "Normal/magic build weapons while leveling",
+                             ["Rarity Normal Magic", f"Class == {q(weapon_classes)}", "AreaLevel < 65"], sound=False))
+        if build_armour_bases:
+            out.append(block("C", f"Rare armour on build bases ({', '.join(armour_tags)})",
+                             ["Rarity Rare", f"BaseType == {q(build_armour_bases)}", "AreaLevel < 65"]))
+        out.append(block("C", "Rare rings, amulets, belts while leveling",
+                         ["Rarity Rare", 'Class == "Rings" "Amulets" "Belts"', "AreaLevel < 65"]))
+        off_weapons = [c for c in WEAPON_CLASSES if c not in weapon_classes]
+        out.append(block("D", "Hide off-build normal/magic weapons while leveling (rares and uniques still show)",
+                         ["Rarity Normal Magic", f"Class == {q(off_weapons)}", "AreaLevel < 65"], show=False))
+        if off_armour_bases:
+            out.append(block("D", "Hide normal/magic armour of other armour types while leveling",
+                             ["Rarity Normal Magic", f"BaseType == {q(off_armour_bases)}", "AreaLevel < 65"], show=False))
+    else:
+        endgame = stage == "endgame"
+        for i, r in enumerate(slots):
+            lvl = r["topLevel"] if endgame else r["nextLevel"]
+            if r["value"] <= 0 or lvl <= 0:
+                continue
+            tier = "B" if i < 3 else "C"
+            conds = ["Rarity Rare", f"Class == {q(r['classes'])}", f"ItemLevel >= {lvl}"]
+            if r["baseType"] in ARMOUR_TYPES and build_armour_bases:
+                conds[1] = f"BaseType == {q([b for b in build_armour_bases if any(x['name'] == b and x['type'] == r['baseType'] for x in bases)])}"
+            if not endgame:
+                conds.append("AreaLevel >= 65")
+            why = (f"{r['slot']}: gear check value {r['value']:.1f}% from {', '.join(r['best'])[:150]}; "
+                   f"ilvl {lvl} rolls the {'top' if endgame else 'second'} tier")
+            out.append(block(tier, why, conds, sound=(tier == "B" or not endgame)))
+    return out, weapon_classes, armour_tags
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("spec")
+    p.add_argument("--neversink")
+    p.add_argument("--bases", default=os.path.join(ROOT, "out", "bases.json"))
+    p.add_argument("--outdir")
+    a = p.parse_args()
+    spec_dir = os.path.dirname(os.path.abspath(a.spec))
+    spec = json.load(open(a.spec, encoding="utf-8"))
+    ns = a.neversink or (sorted(glob.glob(os.path.join(ROOT, "filters", "neversink", "*.filter"))) or [None])[-1]
+    if not ns:
+        sys.exit("no NeverSink filter found; put one in filters/neversink/ or pass --neversink")
+    body, ver, typ = neversink_body(ns)
+    if not os.path.exists(a.bases):
+        sys.exit(f"{a.bases} missing: run  bin/lab lua/dumpbases.lua --out={a.bases}")
+    bases = json.load(open(a.bases, encoding="utf-8"))["bases"]
+    gear = None
+    if spec.get("gear"):
+        gp = os.path.join(ROOT, spec["gear"]) if not os.path.isabs(spec["gear"]) else spec["gear"]
+        if os.path.exists(gp):
+            gear = json.load(open(gp, encoding="utf-8"))
+        else:
+            print(f"WARNING: gear check {gp} not found; rare rules will be class-only", file=sys.stderr)
+    outdir = a.outdir or os.path.join(ROOT, "out", os.path.basename(spec_dir), "filters")
+    os.makedirs(outdir, exist_ok=True)
+    today = datetime.date.today().isoformat()
+    for n, (stage, label) in enumerate([("leveling", "Leveling"), ("earlymaps", "EarlyMaps"), ("endgame", "Endgame")], 1):
+        blocks, wc, at = generate(spec, gear, bases, stage)
+        head = [
+            "#" + "=" * 78,
+            f"# {spec['name'].upper()} - build layer, stage {n}/3: {label}",
+            f"# Generated {today} by poe2-build-lab tools/filter.py from {os.path.relpath(a.spec, ROOT)}",
+            f"# Base filter: NeverSink {typ} VERSION {ver}. Check https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases",
+            "#   for a newer version and regenerate if there is one (economy tiers change during the league).",
+            f"# Build weapons: {', '.join(wc) or 'none'}; armour type: {', '.join(at) or 'any'}.",
+            f"# Sounds: build drops use alert sounds {', '.join(str(v[0]) for v in SOUNDS.values())}; NeverSink uses 1-6.",
+            "# Swap to the next stage file when you reach maps (area level 65) and again at tier 15+ maps.",
+            "#" + "=" * 78, "",
+        ]
+        foot = ["#" + "=" * 78, f"# END OF {spec['name'].upper()} BUILD LAYER - NeverSink's filter starts below", "#" + "=" * 78, "", ""]
+        text = "\n".join(head) + "\n".join(blocks) + "\n" + "\n".join(foot) + body
+        fn = os.path.join(outdir, f"{spec['name']} {n}-{label}.filter")
+        open(fn, "w", encoding="utf-8", newline="\r\n").write(text)
+        print(f"wrote {fn}  ({len(blocks)} build rules, NeverSink {ver})")
+
+
+if __name__ == "__main__":
+    main()

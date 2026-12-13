@@ -1,0 +1,13 @@
+# Pinned versions. setup.sh reads this file. Change a pin only on purpose,
+# then re-run setup.sh and re-validate (see README "Updating Path of Building").
+POB_REPO=https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git
+POB_COMMIT=868135ae474ee4014a32e3bd6a4a1d7a6e1ad4e9
+POB_VERSION=0.25.0
+# LuaJIT commit that PoB's own Dockerfile pins (stock distro luajit fails on += and ?.)
+LUAJIT_REPO=https://github.com/LuaJIT/LuaJIT.git
+LUAJIT_COMMIT=2460b3ff93a1c955de3d62cfc825de7d68dc272e
+# luautf8 version from PoB's Dockerfile (luarocks luautf8 0.1.6-1)
+LUAUTF8_REPO=https://github.com/starwing/luautf8.git
+LUAUTF8_TAG=0.1.6
+# Game patch these pins were validated against
+GAME_PATCH=1.0 (Conquerors of Wraeclast)

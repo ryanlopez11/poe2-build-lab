@@ -1,0 +1,15 @@
+diff --git a/src/Modules/CalcOffence.lua b/src/Modules/CalcOffence.lua
+index 7098223..514e310 100644
+--- a/src/Modules/CalcOffence.lua
++++ b/src/Modules/CalcOffence.lua
+@@ -3157,7 +3157,9 @@ function calcs.offence(env, actor, activeSkill)
+ 			end
+ 			if globalOutput.Cooldown then
+ 				output.Cooldown = globalOutput.Cooldown
+-				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
++				-- poe2-build-lab: NOCDCAP=1 (or global LAB_NOCDCAP) stops the cooldown capping channelled skills
++				local labNoCdCap = (LAB_NOCDCAP or os.getenv("NOCDCAP") == "1") and activeSkill.skillTypes[SkillType.Channel]
++				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") and not labNoCdCap then
+ 					output.Speed = m_min(output.Speed, 1 / output.Cooldown * output.Repeats)
+ 				end
+ 			end

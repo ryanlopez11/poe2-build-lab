@@ -1,0 +1,12 @@
+{
+  "name": "Flame Breath Oracle",
+  "gear": "out/flame-breath-oracle/gear.json",
+  "weaponClasses": ["Talismans"],
+  "uniques": [
+    { "name": "Voll's Protector", "base": "Plated Vestments" },
+    { "name": "Yoke of Suffering", "base": "Bloodstone Amulet" },
+    { "name": "Defiance of Destiny", "base": "Jade Amulet" },
+    { "name": "Arvil's Wheel", "base": "Hardwood Targe" }
+  ],
+  "mustPick": []
+}

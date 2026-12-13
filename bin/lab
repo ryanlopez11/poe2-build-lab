@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Run a lab Lua script under the pinned LuaJIT, inside PoB's src dir (HeadlessWrapper needs that cwd).
+# Usage: bin/lab <script.lua> [--key=value ...]
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+POB="$ROOT/vendor/PathOfBuilding-PoE2"
+[ -x "$ROOT/vendor/rt/bin/luajit" ] || { echo "Run ./setup.sh first" >&2; exit 1; }
+script="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"; shift
+args=()
+for a in "$@"; do
+  # make relative file paths absolute before we cd
+  if [[ "$a" == --*=* ]]; then
+    k="${a%%=*}"; v="${a#*=}"
+    # values that look like paths (exist, or contain a slash) become absolute
+    if [[ "$v" != /* ]] && { [ -e "$v" ] || [[ "$v" == */* ]]; }; then v="$PWD/$v"; fi
+    args+=("$k=$v")
+  else args+=("$a"); fi
+done
+export LAB_ROOT="$ROOT"
+export LUA_PATH="$ROOT/lua/?.lua;$POB/runtime/lua/?.lua;$POB/runtime/lua/?/init.lua;;"
+export LUA_CPATH="$ROOT/vendor/rt/lib/lua/5.1/?.so;;"
+cd "$POB/src"
+exec "$ROOT/vendor/rt/bin/luajit" "$script" ${args[@]+"${args[@]}"}

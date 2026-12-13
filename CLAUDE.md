@@ -1,0 +1,9 @@
+# Instructions for Claude sessions working in this repo
+
+- This is Ryan's PoE2 build lab. Read README.md (pipeline + exact commands) and GOTCHAS.md before any build work.
+- First command in a fresh container: `./setup.sh`. Then use `bin/lab` and `tools/*.py`; do not rebuild tools per build.
+- Rank and report on the STANDARD config only. Every profile config toggle needs a `why`.
+- Long jobs: run in the foreground, `multistart.py --budget 540`, re-run until it prints the summary.
+- Found a new misread or PoB quirk? Add it to GOTCHAS.md in the same commit as the fix.
+- Never touch Ryan's PC or game files; never suggest anything that could flag his account. Filters are handed to him to place.
+- Style for Ryan: facts first, tables, say when a number is uncertain, no flattery.

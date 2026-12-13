@@ -1,0 +1,17 @@
+{
+  "description": "Standard fight used to compare builds. Every config input is reset to Path of Building's default (enemy = Guardian/Pinnacle boss, endgame resistance penalty, no conditions, no charges, no buffs), quest rewards are switched on, choice rewards are set below, then each build profile may switch on only what it can justify, with a reason.",
+  "version": 1,
+  "questChoices": {
+    "questAct 2Valley of the TitansMedallion": "30% increased Charm Charges Gained",
+    "questAct 3Venom CryptsVenom Draught": "30% increased Elemental Ailment Threshold",
+    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
+    "questAct 4Halls Of The DeadTawhoa's Test": "+5% to Lightning Resistance",
+    "questAct 4Halls Of The DeadTasalio's Test": "+5% to Cold Resistance",
+    "questAct 4Halls Of The DeadNgamahu's Test": "+5% to Fire Resistance",
+    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Life Recovery from Flasks",
+    "questInterlude 2QimahSeven Pillars": "+5% to all Elemental Resistances"
+  },
+  "set": {
+    "enemyIsBoss": { "value": "Pinnacle", "why": "compare against a pinnacle boss (PoB default, stated so it never drifts)" }
+  }
+}

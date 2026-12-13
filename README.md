@@ -1,0 +1,173 @@
+# poe2-build-lab
+
+A repeatable lab for Path of Exile 2 builds: ladder data in, verified numbers, an optimised
+tree, gear advice, a passive order and item filters out. Path of Building (PoE2) does every
+calculation, run headless at a pinned commit so results can be reproduced later.
+
+**Before working on any build, read [GOTCHAS.md](GOTCHAS.md).**
+
+```
+poe.ninja (browser pane)                       this repo (cloud container or Linux/WSL)
+  list page ──┐
+  char pages ─┴─> snapshot.json ──> snapshot.py rank ──> ranking.md   (standard config)
+                                         │
+              pick build + write profile.json
+                                         │
+                eval.lua ──> verified numbers (exported / standard / toggle sweep)
+                multistart.py (optimize.lua × N real trees) ──> best.xml + best-code.txt
+                gearcheck.lua ──> gear.json  ──┐
+                pointorder.lua ──> order.json  │──> guide (Claude Doc)
+                filter.py <────────────────────┘──> 3 filters (leveling / early maps / endgame)
+```
+
+## Setup (once per machine or container)
+
+```bash
+git clone https://github.com/ryanlopez11/poe2-build-lab && cd poe2-build-lab
+./setup.sh            # needs git, make, gcc; ~1 minute; safe to re-run
+```
+
+`setup.sh` builds the LuaJIT commit PoB's own Dockerfile pins (stock luajit fails on `+=` and `?.`),
+builds luautf8 0.1.6, checks out Path of Building at the commit in [versions.lock](versions.lock),
+applies [patches/](patches/), and runs a smoke test. Everything goes in `vendor/` (git-ignored).
+
+Run any lab script with `bin/lab <script.lua> --key=value ...`. Relative paths are fine.
+
+## The pipeline, step by step
+
+Paths below use the Flame Breath Oracle example in `builds/flame-breath-oracle/`.
+
+### 1. Ladder snapshot
+
+Scrape in the Claude desktop browser pane (curl/WebFetch are blocked by Cloudflare):
+open `https://poe.ninja/poe2/builds/<league>?class=<Ascendancy>[&skills=<Skill>]`, wait ~2.5 s, run
+snippet 1 of [tools/ninja_extract.js](tools/ninja_extract.js) for the count and links, then snippet 2 on each
+character page. Save the entries as a JSON list, then:
+
+```bash
+python3 tools/snapshot.py new snapshots/2026-12-13-conquerorsofwraeclast-tactician.json \
+    --league conquerorsofwraeclast --class Tactician --found 4120
+python3 tools/snapshot.py import snapshots/2026-12-13-conquerorsofwraeclast-tactician.json chars.json
+python3 tools/snapshot.py validate snapshots/2026-12-13-conquerorsofwraeclast-tactician.json
+```
+
+Format: [docs/snapshot-format.md](docs/snapshot-format.md). Commit snapshots.
+
+### 2. Rank under one standard config
+
+```bash
+python3 tools/snapshot.py rank snapshots/<file>.json --top 20 [--profile builds/x/profile.json]
+```
+
+Every character is re-evaluated under [configs/standard.json](configs/standard.json) (PoB defaults: pinnacle
+boss, endgame res penalty, no conditions/charges/buffs; quest rewards on, choice rewards set). Without
+a profile each character is scored on its own main skill. The table also shows the exporter's own
+number so you can see how much config inflated it. Writes `out/<snapshot>/ranking.md`.
+
+### 3. Build profile
+
+`builds/<slug>/profile.json` says what to score and which fight assumptions the build can justify:
+
+```json
+{
+  "name": "Flame Breath Oracle",
+  "skills": ["Flame Breath"],                 // first gem name or group label; several = geometric mean
+  "mechanics": { "noCooldownCap": true,       // patches/0001: channelled skills not capped by cooldown
+                 "rage": "channel" },         // Rage drain model (lab.rageModel)
+  "defense": { "metric": "blend", "weight": 0.5 },   // blend | ehp | maxhit | lifees
+  "uptime": 1.0,                               // extra multiplier for skills not used 100% of the time
+  "config": { "conditionEnemyIgnited": { "value": true, "why": "Flame Breath ignites on hit" } },
+  "questChoices": { }                         // optional per-build overrides of standard.json
+}
+```
+
+Every `config` entry must have a `why`. Use the sweep (next step) to decide.
+
+### 4. Verified numbers
+
+```bash
+bin/lab lua/eval.lua --build=builds/flame-breath-oracle/pob-code.txt \
+    --profile=builds/flame-breath-oracle/profile.json --sweep --out=out/flame-breath-oracle/eval.json
+```
+
+Prints EXPORTED (exporter's config), STANDARD (use this) and SWEEP (each exporter toggle alone on top of
+standard, with DPS/EHP/score change). `--build` takes a PoB XML file or a file containing a code.
+
+### 5. Optimise the tree (multi-start)
+
+```bash
+python3 tools/multistart.py --base builds/flame-breath-oracle/pob-code.txt \
+    --profile builds/flame-breath-oracle/profile.json --out out/flame-breath-oracle/ms \
+    --snapshot snapshots/<file>.json --top 5          # and/or --donor other.xml (repeatable)
+```
+
+The base build's gear and gems stay fixed; its own tree is start 0 and the top N same-ascendancy trees from
+the snapshot are the other starts. Each start runs `lua/optimize.lua` (swap search: remove the cheapest
+branch, refill greedily, keep if better; guards in GOTCHAS #14-22). **It stops after `--budget` seconds
+(default 540) - re-run the same command until it prints the summary.** Output: `best.xml`,
+`best-code.txt` (import into PoB), `summary.md`.
+
+Score = DPS × uptime × D^weight, D = sqrt(TotalEHP × smallest max hit) by default. A finished tree must have
+guard violation 0 (resists not below the base tree's, Spirit ≥ 0, attribute requirements met).
+
+Single start by hand: `bin/lab lua/optimize.lua --build=B --profile=P --out=out/x/s0 [--tree-from=D] [--resume]`.
+
+### 6. Gear check
+
+```bash
+bin/lab lua/gearcheck.lua --build=out/flame-breath-oracle/ms/best.xml \
+    --profile=builds/flame-breath-oracle/profile.json --out=out/flame-breath-oracle/gear.json \
+    --uniques="Crown of Eyes,Kaom's Heart"
+```
+
+Per slot: the value of each existing mod, the best additions at the top tier and the tier below (average
+rolls, `[expensive]` and `[no open slot]` flags), and each listed unique in every slot it fits.
+
+### 7. Passive order for the guide
+
+```bash
+bin/lab lua/pointorder.lua --build=out/flame-breath-oracle/ms/best.xml \
+    --profile=builds/flame-breath-oracle/profile.json --out=out/flame-breath-oracle/order.json
+```
+
+Order of notables/keystones with their exact tree text, ascendancy by value, weapon-set nodes.
+
+### 8. Filters
+
+```bash
+bin/lab lua/dumpbases.lua --out=out/bases.json        # once per PoB pin
+python3 tools/filter.py builds/flame-breath-oracle/filter.json
+```
+
+Three files in `out/<slug>/filters/`: 1-Leveling, 2-EarlyMaps, 3-Endgame, each = build layer + NeverSink
+Regular. Details and the `filter.json` format: [docs/filters.md](docs/filters.md).
+
+### 9. Deliverables per build
+
+Put in `builds/<slug>/`: `profile.json`, `filter.json`, the final `pob-code.txt`, and a `README.md` with the
+verified numbers (copy the shape of [builds/flame-breath-oracle/README.md](builds/flame-breath-oracle/README.md)).
+The guide itself is a Claude Doc in the Flame Breath Oracle format. Filters go to Ryan to place himself.
+
+## Updating Path of Building
+
+1. Change `POB_COMMIT` (and `POB_VERSION`) in `versions.lock`.
+2. `./setup.sh` - if a patch no longer applies, fix the patch.
+3. Re-run step 4 on `builds/flame-breath-oracle` and compare with its README numbers. Note any change.
+4. `bin/lab lua/dumpbases.lua` again.
+
+## Layout
+
+```
+setup.sh, versions.lock, patches/   pinned, patched PoB headless
+bin/lab                             runs a lab script under the pinned LuaJIT
+lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
+lua/eval.lua optimize.lua gearcheck.lua pointorder.lua dumpbases.lua selftest.lua
+tools/decode.py snapshot.py multistart.py filter.py ninja_extract.js
+configs/standard.json               the standard fight
+builds/<slug>/                      per-build profile, filter spec, code, verified numbers
+snapshots/                          committed ladder snapshots
+filters/neversink/                  NeverSink base filter (version in file name)
+out/                                generated (git-ignored)
+```
+
+Never edit or add game files. Filters are the only thing that goes into the game folder, and Ryan places them.
