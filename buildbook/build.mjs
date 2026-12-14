@@ -54,7 +54,9 @@ const characters = L.characters.map(c => {
 });
 const version = new Date().toISOString().replace(/[-:]/g, '').slice(0, 13);
 const gems = JSON.parse(fs.readFileSync('src/gems.json', 'utf8'));   // from PoB src/Data/Gems.lua: name -> 1 if support
-const out = { version, updated: L.updated, classes: L.classes, ascendancies: L.ascendancies, quests: L.quests || [], guides, characters, gems };
+// armour base -> [armour, evasion, ES] (statweights.lua via gearcard.py --bases-out), for Compare-an-item on imported items
+const bases = fs.existsSync('src/gear/bases.json') ? JSON.parse(fs.readFileSync('src/gear/bases.json', 'utf8')) : {};
+const out = { version, updated: L.updated, classes: L.classes, ascendancies: L.ascendancies, quests: L.quests || [], guides, characters, gems, bases };
 fs.writeFileSync('site/content.json', JSON.stringify(out));
 fs.writeFileSync('site/version.json', JSON.stringify({ version }));
 // bump the service worker cache name so installed apps pick up new files

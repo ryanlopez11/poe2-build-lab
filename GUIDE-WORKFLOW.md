@@ -44,7 +44,7 @@ Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the
 | 13 | Write the guide | Sections below → `buildbook/src/guides/<id>.md` | Every section present |
 | 14 | Play view entry | `characters` entry in `buildbook/src/library.js` (below) | Stages cover 1-100, no gaps |
 | 15 | Personal road map (if a code was pasted) | "Leveling characters" in README + below | Road map guide + character entry |
-| 15b | Gear upgrades card (if a code was pasted) | README 13 (`gearcheck` + `gearcard.py`) | `buildbook/src/gear/<id>.json` |
+| 15b | Gear upgrades card + Compare an item (if a code was pasted) | README 13 (`gearcheck` + `statweights` + `gearcard.py --weights`) | `buildbook/src/gear/<id>.json` |
 | 16 | Publish | `node buildbook/build.mjs`, test (below), PR. Ryan merges; the site deploys itself. | PR link sent |
 
 ## The guide page (`buildbook/src/guides/<id>.md`)

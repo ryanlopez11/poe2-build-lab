@@ -17,12 +17,7 @@
    "tough": 0,
    "score": 17.3,
    "open": false,
-   "net": {
-    "score": 10.9,
-    "dmg": 10.9,
-    "tough": 0,
-    "out": "20% increased Physical Damage / +29 to Accuracy Rating"
-   },
+   "net": null,
    "pricey": false,
    "lower": {
     "mod": "41% increased Elemental Damage with Attacks",
@@ -37,12 +32,7 @@
    "tough": 0,
    "score": 8.7,
    "open": false,
-   "net": {
-    "score": 8.7,
-    "dmg": 8.7,
-    "tough": 0,
-    "out": "10% increased Chaos Damage"
-   },
+   "net": null,
    "pricey": false,
    "lower": {
     "mod": "Adds 1 to 13 Lightning damage to Attacks",
@@ -57,12 +47,7 @@
    "tough": 0,
    "score": 5.2,
    "open": false,
-   "net": {
-    "score": 4.5,
-    "dmg": 5.2,
-    "tough": -2.8,
-    "out": "+8% to Lightning Resistance"
-   },
+   "net": null,
    "pricey": false,
    "lower": null
   },
@@ -108,13 +93,13 @@
      "mod": "+8% to Lightning Resistance",
      "dmg": 0,
      "tough": 2.8,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "+30 to Accuracy Rating",
      "dmg": 0,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "3.6 Life Regeneration per second",
@@ -131,12 +116,7 @@
      "tough": 0,
      "score": 5.2,
      "open": false,
-     "net": {
-      "score": 4.5,
-      "dmg": 5.2,
-      "tough": -2.8,
-      "out": "+8% to Lightning Resistance"
-     },
+     "net": null,
      "pricey": false,
      "lower": null
     },
@@ -147,12 +127,7 @@
      "tough": 6.5,
      "score": 3.3,
      "open": false,
-     "net": {
-      "score": 3.3,
-      "dmg": 0,
-      "tough": 6.5,
-      "out": "+30 to Accuracy Rating"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+25 to maximum Life",
@@ -166,12 +141,7 @@
      "tough": 5.6,
      "score": 2.8,
      "open": false,
-     "net": {
-      "score": 2.1,
-      "dmg": 0,
-      "tough": 2.8,
-      "out": "+8% to Lightning Resistance"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
@@ -185,35 +155,11 @@
      "tough": 0,
      "score": 2.2,
      "open": false,
-     "net": {
-      "score": 1.5,
-      "dmg": 2.2,
-      "tough": -2.8,
-      "out": "+8% to Lightning Resistance"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "12% increased Critical Damage Bonus",
       "score": 1.5
-     }
-    },
-    {
-     "mod": "+23 to maximum Energy Shield",
-     "kind": "Prefix",
-     "dmg": 0,
-     "tough": 2.9,
-     "score": 1.4,
-     "open": false,
-     "net": {
-      "score": 1.4,
-      "dmg": 0,
-      "tough": 2.9,
-      "out": "+30 to Accuracy Rating"
-     },
-     "pricey": false,
-     "lower": {
-      "mod": "+18 to maximum Energy Shield",
-      "score": 1.1
      }
     },
     {
@@ -223,14 +169,23 @@
      "tough": 1.1,
      "score": 1.8,
      "open": false,
-     "net": {
-      "score": 1.1,
-      "dmg": 0,
-      "tough": -1.6,
-      "out": "+8% to Lightning Resistance"
-     },
+     "net": null,
      "pricey": false,
      "lower": null
+    },
+    {
+     "mod": "17% increased Critical Hit Chance",
+     "kind": "Suffix",
+     "dmg": 1.7,
+     "tough": 0,
+     "score": 1.7,
+     "open": false,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "12% increased Critical Hit Chance",
+      "score": 1.2
+     }
     }
    ]
   },
@@ -244,13 +199,13 @@
      "mod": "+16 to maximum Life",
      "dmg": 0,
      "tough": 3.0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "+7% to Cold Resistance",
      "dmg": 0,
      "tough": 2.5,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "37% increased Mana Recovery from Flasks",
@@ -273,16 +228,36 @@
      "tough": 5.6,
      "score": 2.8,
      "open": false,
-     "net": {
-      "score": 2.2,
-      "dmg": 0,
-      "tough": 3.1,
-      "out": "+7% to Cold Resistance"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
       "score": 2.1
+     }
+    },
+    {
+     "mod": "5% of Damage is taken from Mana before Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 4.9,
+     "score": 2.4,
+     "open": false,
+     "net": null,
+     "pricey": false,
+     "lower": null
+    },
+    {
+     "mod": "+60 to Armour",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 7.6,
+     "score": 1.8,
+     "open": false,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+37 to Armour",
+      "score": 1.2
      }
     },
     {
@@ -292,48 +267,22 @@
      "tough": 1.1,
      "score": 1.8,
      "open": false,
-     "net": {
-      "score": 1.2,
-      "dmg": 0,
-      "tough": -1.3,
-      "out": "+7% to Cold Resistance"
-     },
+     "net": null,
      "pricey": false,
      "lower": null
     },
     {
-     "mod": "5% of Damage is taken from Mana before Life",
+     "mod": "+23 to maximum Energy Shield",
      "kind": "Prefix",
      "dmg": 0,
-     "tough": 4.9,
-     "score": 2.4,
+     "tough": 2.9,
+     "score": 1.4,
      "open": false,
-     "net": {
-      "score": 0.9,
-      "dmg": 0,
-      "tough": 2.0,
-      "out": "+16 to maximum Life"
-     },
-     "pricey": false,
-     "lower": null
-    },
-    {
-     "mod": "+13% to Lightning Resistance",
-     "kind": "Suffix",
-     "dmg": 0,
-     "tough": 4.9,
-     "score": 1.2,
-     "open": false,
-     "net": {
-      "score": 0.6,
-      "dmg": 0,
-      "tough": 2.4,
-      "out": "+7% to Cold Resistance"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
-      "mod": "+8% to Lightning Resistance",
-      "score": 0.7
+      "mod": "+18 to maximum Energy Shield",
+      "score": 1.1
      }
     },
     {
@@ -343,35 +292,11 @@
      "tough": 4.9,
      "score": 1.2,
      "open": false,
-     "net": {
-      "score": 0.6,
-      "dmg": 0,
-      "tough": 2.4,
-      "out": "+7% to Cold Resistance"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+8% to Fire Resistance",
       "score": 0.7
-     }
-    },
-    {
-     "mod": "+60 to Armour",
-     "kind": "Prefix",
-     "dmg": 0,
-     "tough": 7.6,
-     "score": 1.8,
-     "open": false,
-     "net": {
-      "score": 0.3,
-      "dmg": 0,
-      "tough": 4.6,
-      "out": "+16 to maximum Life"
-     },
-     "pricey": false,
-     "lower": {
-      "mod": "+37 to Armour",
-      "score": 1.2
      }
     }
    ]
@@ -386,31 +311,31 @@
      "mod": "25% increased Armour and Energy Shield",
      "dmg": 0,
      "tough": 3.1,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "+8% to Lightning Resistance",
      "dmg": 0,
      "tough": 2.8,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "+40 to Stun Threshold",
      "dmg": 0,
      "tough": 0,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "3.4 Life Regeneration per second",
      "dmg": 0,
      "tough": 0,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "1 to 4 Physical Thorns damage",
      "dmg": 0,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     }
    ],
    "adds": [
@@ -421,12 +346,7 @@
      "tough": 16.5,
      "score": 3.9,
      "open": false,
-     "net": {
-      "score": 3.9,
-      "dmg": 0,
-      "tough": 16.5,
-      "out": "+40 to Stun Threshold"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+17% of Armour also applies to Elemental Damage",
@@ -454,12 +374,7 @@
      "tough": 5.6,
      "score": 2.8,
      "open": false,
-     "net": {
-      "score": 2.8,
-      "dmg": 0,
-      "tough": 5.6,
-      "out": "+40 to Stun Threshold"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
@@ -487,12 +402,7 @@
      "tough": 1.1,
      "score": 1.8,
      "open": false,
-     "net": {
-      "score": 1.8,
-      "dmg": 0,
-      "tough": 1.1,
-      "out": "+40 to Stun Threshold"
-     },
+     "net": null,
      "pricey": false,
      "lower": null
     },
@@ -522,25 +432,25 @@
      "mod": "+24 to maximum Life",
      "dmg": 0,
      "tough": 4.5,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "+13 to maximum Mana",
      "dmg": 0,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "15% increased Armour",
      "dmg": 0,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "7% increased Rarity of Items found",
      "dmg": 0,
      "tough": 0,
-     "kind": "Suffix"
+     "kind": null
     }
    ],
    "adds": [
@@ -579,12 +489,7 @@
      "tough": 10.4,
      "score": 2.5,
      "open": false,
-     "net": {
-      "score": 2.5,
-      "dmg": 0,
-      "tough": 10.4,
-      "out": "+13 to maximum Mana"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+42 to Armour",
@@ -603,6 +508,20 @@
      "lower": null
     },
     {
+     "mod": "+13% to Fire Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 4.9,
+     "score": 1.2,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Fire Resistance",
+      "score": 0.7
+     }
+    },
+    {
      "mod": "+13% to Cold Resistance",
      "kind": "Suffix",
      "dmg": 0,
@@ -613,20 +532,6 @@
      "pricey": false,
      "lower": {
       "mod": "+8% to Cold Resistance",
-      "score": 0.7
-     }
-    },
-    {
-     "mod": "+13% to Lightning Resistance",
-     "kind": "Suffix",
-     "dmg": 0,
-     "tough": 4.9,
-     "score": 1.2,
-     "open": true,
-     "net": null,
-     "pricey": false,
-     "lower": {
-      "mod": "+8% to Lightning Resistance",
       "score": 0.7
      }
     }
@@ -681,31 +586,31 @@
      "mod": "14% increased Critical Hit Chance",
      "dmg": 1.4,
      "tough": 0,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "+8 to maximum Life",
      "dmg": 0,
      "tough": 1.5,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "+6% to Lightning Resistance",
      "dmg": 0,
      "tough": 2.1,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "+12 to maximum Mana",
      "dmg": 0,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "8% increased Armour and Evasion",
      "dmg": 0,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     }
    ],
    "adds": [
@@ -743,7 +648,7 @@
      "dmg": 0,
      "tough": 9.8,
      "score": 2.4,
-     "open": true,
+     "open": false,
      "net": null,
      "pricey": true,
      "lower": {
@@ -763,20 +668,6 @@
      "lower": null
     },
     {
-     "mod": "+13% to Fire Resistance",
-     "kind": "Suffix",
-     "dmg": 0,
-     "tough": 4.9,
-     "score": 1.2,
-     "open": true,
-     "net": null,
-     "pricey": false,
-     "lower": {
-      "mod": "+8% to Fire Resistance",
-      "score": 0.7
-     }
-    },
-    {
      "mod": "+13% to Cold Resistance",
      "kind": "Suffix",
      "dmg": 0,
@@ -787,6 +678,20 @@
      "pricey": false,
      "lower": {
       "mod": "+8% to Cold Resistance",
+      "score": 0.7
+     }
+    },
+    {
+     "mod": "+13% to Fire Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 4.9,
+     "score": 1.2,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Fire Resistance",
       "score": 0.7
      }
     }
@@ -853,7 +758,7 @@
      "mod": "Adds 6 to 11 Fire damage to Attacks",
      "dmg": 13.2,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "Adds 1 to 4 Physical Damage to Attacks",
@@ -865,25 +770,25 @@
      "mod": "+12% to Lightning Resistance",
      "dmg": 0,
      "tough": 4.1,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "10% increased Chaos Damage",
      "dmg": 0,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "12% increased Lightning Damage",
      "dmg": 0,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "3.4 Life Regeneration per second",
      "dmg": 0,
      "tough": 0,
-     "kind": "Suffix"
+     "kind": null
     }
    ],
    "adds": [
@@ -894,12 +799,7 @@
      "tough": 0,
      "score": 8.7,
      "open": false,
-     "net": {
-      "score": 8.7,
-      "dmg": 8.7,
-      "tough": 0,
-      "out": "10% increased Chaos Damage"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "Adds 1 to 13 Lightning damage to Attacks",
@@ -913,12 +813,7 @@
      "tough": 0,
      "score": 6.5,
      "open": false,
-     "net": {
-      "score": 6.5,
-      "dmg": 6.5,
-      "tough": 0,
-      "out": "10% increased Chaos Damage"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "Adds 4 to 7 Cold damage to Attacks",
@@ -932,12 +827,7 @@
      "tough": 0,
      "score": 6.4,
      "open": false,
-     "net": {
-      "score": 6.4,
-      "dmg": 6.4,
-      "tough": 0,
-      "out": "10% increased Chaos Damage"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "Adds 3 to 5 Physical Damage to Attacks",
@@ -951,12 +841,7 @@
      "tough": 0,
      "score": 4.3,
      "open": false,
-     "net": {
-      "score": 4.3,
-      "dmg": 4.3,
-      "tough": 0,
-      "out": "10% increased Chaos Damage"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "10% increased Fire Damage",
@@ -970,12 +855,7 @@
      "tough": 6.5,
      "score": 3.3,
      "open": false,
-     "net": {
-      "score": 3.3,
-      "dmg": 0,
-      "tough": 6.5,
-      "out": "10% increased Chaos Damage"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+25 to maximum Life",
@@ -1008,43 +888,43 @@
      "mod": "Adds 13 to 26 Fire Damage",
      "dmg": 30.3,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "+2 to Level of all Melee Skills",
      "dmg": 12.3,
      "tough": 0,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "Adds 3 to 7 Physical Damage",
      "dmg": 8.5,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "20% increased Physical Damage",
      "dmg": 6.4,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "13% increased Critical Hit Chance",
      "dmg": 1.4,
      "tough": 0,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "Gain 2 Mana per enemy killed",
      "dmg": 0,
      "tough": 0,
-     "kind": "Suffix"
+     "kind": null
     },
     {
      "mod": "+29 to Accuracy Rating",
      "dmg": 0,
      "tough": 0,
-     "kind": "Prefix"
+     "kind": null
     },
     {
      "mod": "79% increased Flammability Magnitude",
@@ -1061,35 +941,11 @@
      "tough": 0,
      "score": 17.3,
      "open": false,
-     "net": {
-      "score": 10.9,
-      "dmg": 10.9,
-      "tough": 0,
-      "out": "20% increased Physical Damage / +29 to Accuracy Rating"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "41% increased Elemental Damage with Attacks",
       "score": 11.7
-     }
-    },
-    {
-     "mod": "12% increased Attack Speed",
-     "kind": "Suffix",
-     "dmg": 10.5,
-     "tough": 0,
-     "score": 10.5,
-     "open": false,
-     "net": {
-      "score": 10.5,
-      "dmg": 10.5,
-      "tough": 0,
-      "out": "Gain 2 Mana per enemy killed"
-     },
-     "pricey": false,
-     "lower": {
-      "mod": "9% increased Attack Speed",
-      "score": 8.3
      }
     },
     {
@@ -1099,12 +955,7 @@
      "tough": 0,
      "score": 15.7,
      "open": false,
-     "net": {
-      "score": 9.3,
-      "dmg": 9.3,
-      "tough": 0,
-      "out": "20% increased Physical Damage / +29 to Accuracy Rating"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "Adds 2 to 21 Lightning Damage",
@@ -1118,16 +969,25 @@
      "tough": 0,
      "score": 11.9,
      "open": false,
-     "net": {
-      "score": 5.5,
-      "dmg": 5.5,
-      "tough": 0,
-      "out": "20% increased Physical Damage / +29 to Accuracy Rating"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "Adds 7 to 11 Cold Damage",
       "score": 7.3
+     }
+    },
+    {
+     "mod": "12% increased Attack Speed",
+     "kind": "Suffix",
+     "dmg": 10.5,
+     "tough": 0,
+     "score": 10.5,
+     "open": false,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "9% increased Attack Speed",
+      "score": 8.3
      }
     },
     {
@@ -1137,12 +997,7 @@
      "tough": 5.6,
      "score": 2.8,
      "open": false,
-     "net": {
-      "score": 2.8,
-      "dmg": 0,
-      "tough": 5.6,
-      "out": "Gain 2 Mana per enemy killed"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
@@ -1156,12 +1011,7 @@
      "tough": 0,
      "score": 1.7,
      "open": false,
-     "net": {
-      "score": 1.7,
-      "dmg": 1.7,
-      "tough": 0,
-      "out": "Gain 2 Mana per enemy killed"
-     },
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+11% to Critical Damage Bonus",
@@ -1240,7 +1090,7 @@
    0.0,
    0.3635
   ],
-  "#% increased flask life recovery rate": [
+  "flasks gain # charges per second": [
    0.0,
    0.0
   ],
@@ -1272,10 +1122,6 @@
    0.0,
    0.0
   ],
-  "#% reduced chill duration on you": [
-   0.0,
-   0.0
-  ],
   "#% increased amount recovered": [
    0.0,
    0.0
@@ -1303,10 +1149,6 @@
   "gain deflection rating equal to #% of evasion rating": [
    0.0,
    0.0359
-  ],
-  "# to dexterity": [
-   0.0,
-   0.0
   ],
   "adds # to # fire damage to attacks": [
    1.5518,
@@ -1372,13 +1214,1097 @@
    0.1292,
    0.0
   ],
-  "leeches #% of physical damage as life": [
+  "grants # life per enemy hit": [
    0.0,
    0.0
   ],
-  "# to intelligence": [
+  "leeches #% of physical damage as mana": [
    0.0,
    0.0
   ]
+ },
+ "cmp": {
+  "level": 21,
+  "w": {
+   "#% increased critical hit chance": [
+    0.0998,
+    0
+   ],
+   "# to level of all physical spell skills": [
+    0,
+    0
+   ],
+   "# to maximum runic ward": [
+    0,
+    0.1866
+   ],
+   "#% increased critical hit chance for attacks": [
+    0.0998,
+    0
+   ],
+   "#% increased critical hit chance for spells": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # ghost dance": [
+    0,
+    0
+   ],
+   "# to level of all chaos spell skills": [
+    0,
+    0
+   ],
+   "#% reduced flask charges used": [
+    0,
+    0
+   ],
+   "ammunition skills load #% increased number of bolts": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # lingering illusion": [
+    0,
+    0
+   ],
+   "# to level of all cold spell skills": [
+    0,
+    0
+   ],
+   "# to level of all minion skills": [
+    0,
+    0
+   ],
+   "gain #% of evasion rating as extra armour": [
+    0,
+    0.0636
+   ],
+   "# to level of all fire spell skills": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # herald of blood": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # defiance banner": [
+    0,
+    0
+   ],
+   "# to maximum number of elemental infusions": [
+    0,
+    0
+   ],
+   "# to level of all attack skills": [
+    5.181,
+    0
+   ],
+   "{variant:#}grants skill: level # herald of plague": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # herald of thunder": [
+    0,
+    0
+   ],
+   "#% to maximum quality": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # eternal rage": [
+    0,
+    0
+   ],
+   "#% increased effect of your mark skills": [
+    0,
+    0
+   ],
+   "# prefix modifiers allowed": [
+    0,
+    0
+   ],
+   "charms applied to you have #% increased effect": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # archmage": [
+    0,
+    0
+   ],
+   "#% more spell damage": [
+    0,
+    0
+   ],
+   "#% increased cast speed": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # rhoa mount": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cast on dodge": [
+    0,
+    0
+   ],
+   "#% increased cast speed during any mana flask effect": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cast on critical": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cast on elemental ailment": [
+    0,
+    0
+   ],
+   "leech #% of physical attack damage as mana": [
+    0,
+    0
+   ],
+   "skills generate # glory when you warcry": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cloak of darkness": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # arctic armour": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # feral invocation": [
+    0,
+    0
+   ],
+   "#% to fire and cold resistances": [
+    0,
+    0.7524
+   ],
+   "{variant:#}grants skill: level # projected mirage": [
+    0,
+    0
+   ],
+   "recover # runic ward when you block": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # sacrifice": [
+    0,
+    0
+   ],
+   "#% to maximum cold resistance": [
+    0,
+    0
+   ],
+   "# to armour": [
+    0,
+    0.1355
+   ],
+   "#% to fire and lightning resistances": [
+    0,
+    0.7524
+   ],
+   "spell skills have #% increased area of effect": [
+    0,
+    0
+   ],
+   "#% increased energy shield": [
+    0,
+    0.035
+   ],
+   "#% increased energy shield recharge rate": [
+    0,
+    0
+   ],
+   "#% increased stun buildup": [
+    0,
+    0
+   ],
+   "minions have #% increased movement speed": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # elemental invocation": [
+    0,
+    0
+   ],
+   "adds # to # cold damage to attacks": [
+    0.81,
+    0
+   ],
+   "{variant:#}grants skill: level # blink": [
+    0,
+    0
+   ],
+   "# to all attributes": [
+    0,
+    0.3732
+   ],
+   "#% reduced poison duration on you": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # iron ward": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # spirits of solerai": [
+    0,
+    0
+   ],
+   "gain # tailwind when you enter stealth": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # jagged edge": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # mana remnants": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # seething metal": [
+    0,
+    0
+   ],
+   "#% increased fire damage": [
+    0.2859,
+    0
+   ],
+   "# to maximum mana": [
+    0,
+    0
+   ],
+   "grants # additional skill slot": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # barkskin": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # savage fury": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # magma barrier": [
+    0,
+    0
+   ],
+   "#% increased chaos damage": [
+    0,
+    0
+   ],
+   "#% increased stun threshold": [
+    0,
+    0
+   ],
+   "regenerate #% of maximum life per second": [
+    0,
+    0
+   ],
+   "adds # to # fire damage to attacks": [
+    1.5135,
+    0
+   ],
+   "# to stun threshold": [
+    0,
+    0
+   ],
+   "#% surpassing chance to pierce a target": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # siphon elements": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # convalescence": [
+    0,
+    0
+   ],
+   "#% reduced attribute requirements": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # trail of caltrops": [
+    0,
+    0
+   ],
+   "#% increased evasion rating": [
+    0,
+    0.067
+   ],
+   "#% increased attack speed": [
+    0.7447,
+    0
+   ],
+   "{variant:#}grants skill: level # ravenous swarm": [
+    0,
+    0
+   ],
+   "# to maximum energy shield": [
+    0,
+    0.1267
+   ],
+   "#% to maximum chaos resistance": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # berserk": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # reaper's invocation": [
+    0,
+    0
+   ],
+   "#% increased accuracy rating": [
+    0,
+    0
+   ],
+   "# prefix modifier allowed": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # alchemist's boon": [
+    0,
+    0
+   ],
+   "adds # to # lightning damage to attacks": [
+    0.8682,
+    0
+   ],
+   "# suffix modifier allowed": [
+    0,
+    0
+   ],
+   "#% increased mana cost efficiency of spells": [
+    0,
+    0
+   ],
+   "# to level of all projectile skills": [
+    0,
+    0
+   ],
+   "#% increased charm effect duration": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # overwhelming presence": [
+    0,
+    0
+   ],
+   "adds # to # physical damage to attacks": [
+    1.2783,
+    0
+   ],
+   "#% increased spell damage": [
+    0,
+    0
+   ],
+   "temporary minion skills have # to limit of minions summoned": [
+    0,
+    0
+   ],
+   "# to level of all lightning spell skills": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # time of need": [
+    0,
+    0
+   ],
+   "#% increased maximum energy shield": [
+    0,
+    0.0331
+   ],
+   "#% reduced ignite duration on you": [
+    0,
+    0
+   ],
+   "#% increased cold damage": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # dread banner": [
+    0,
+    0
+   ],
+   "#% increased evasion and energy shield": [
+    0,
+    0
+   ],
+   "# to level of all skills": [
+    5.181,
+    0
+   ],
+   "#% reduced charm charges used": [
+    0,
+    0
+   ],
+   "{unscalable}has # to maximum runic ward per # player levels": [
+    0,
+    0
+   ],
+   "#% increased elemental ailment threshold": [
+    0,
+    0
+   ],
+   "#% increased chaos damage for each corrupted item equipped": [
+    0,
+    0
+   ],
+   "#% increased mana recovery from flasks": [
+    0,
+    0
+   ],
+   "#% reduced chill duration on you": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # attrition": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # arcane parry": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # scrap collector": [
+    0,
+    0
+   ],
+   "#% reduced duration of bleeding on you": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # raging spirits": [
+    0,
+    0
+   ],
+   "#% increased flask charges gained": [
+    0,
+    0
+   ],
+   "#% reduced shock duration on you": [
+    0,
+    0
+   ],
+   "has # charm slot": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # barrier invocation": [
+    0,
+    0
+   ],
+   "has # sockets": [
+    0,
+    0
+   ],
+   "#% life recovery from flasks also applies to runic ward": [
+    0,
+    0
+   ],
+   "#% of damage is taken from mana before life": [
+    0,
+    0.988
+   ],
+   "{unscalable}has # to evasion rating per # player levels": [
+    0,
+    0
+   ],
+   "#% increased flask life recovery rate": [
+    0,
+    0
+   ],
+   "#% increased flask mana recovery rate": [
+    0,
+    0
+   ],
+   "{unscalable}has # to maximum energy shield per # player levels": [
+    0,
+    0
+   ],
+   "#% of damage taken recouped as life": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # plague bearer": [
+    0,
+    0
+   ],
+   "#% increased armour, evasion and energy shield": [
+    0,
+    0.2638
+   ],
+   "#% of damage taken recouped as mana": [
+    0,
+    0
+   ],
+   "# to level of all spell skills": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # herald of ice": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # herald of ash": [
+    0,
+    0
+   ],
+   "#% increased mana regeneration rate": [
+    0,
+    0
+   ],
+   "# to accuracy rating": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # grim bargain": [
+    0,
+    0
+   ],
+   "#% to all resistances for each corrupted item equipped": [
+    0,
+    0
+   ],
+   "#% of skill mana costs converted to life costs": [
+    0,
+    0
+   ],
+   "#% increased arrow speed": [
+    0,
+    0
+   ],
+   "#% of armour also applies to elemental damage": [
+    0,
+    0.7169
+   ],
+   "#% increased rarity of items found": [
+    0,
+    0
+   ],
+   "#% increased magnitude of poison you inflict": [
+    0,
+    0
+   ],
+   "generate # glory when hit by an enemy": [
+    0,
+    0
+   ],
+   "#% increased life recovery from flasks": [
+    0,
+    0
+   ],
+   "#% increased block chance": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # briarpatch": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # scavenged plating": [
+    0,
+    0
+   ],
+   "#% reduced duration of curses on you": [
+    0,
+    0
+   ],
+   "# to spirit": [
+    0,
+    0
+   ],
+   "#% reduced slowing potency of debuffs on you": [
+    0,
+    0
+   ],
+   "# intelligence requirement": [
+    0,
+    0
+   ],
+   "minions have #% increased immobilisation buildup": [
+    0,
+    0
+   ],
+   "minions deal #% increased damage": [
+    0,
+    0
+   ],
+   "hits against you have #% reduced critical damage bonus": [
+    0,
+    0.0135
+   ],
+   "#% to maximum fire resistance": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # shard scavenger": [
+    0,
+    0
+   ],
+   "grenade skills have # cooldown use": [
+    0,
+    0
+   ],
+   "minions deal #% increased damage with command skills": [
+    0,
+    0
+   ],
+   "# to dexterity": [
+    0,
+    0
+   ],
+   "#% additional physical damage reduction": [
+    0,
+    0.4512
+   ],
+   "# to intelligence": [
+    0,
+    0
+   ],
+   "#% of flask recovery applied instantly": [
+    0,
+    0
+   ],
+   "# to maximum life": [
+    0,
+    0.1866
+   ],
+   "# suffix modifiers allowed": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cast on minion death": [
+    0,
+    0
+   ],
+   "#% increased maximum life for each corrupted item equipped": [
+    0,
+    0
+   ],
+   "# to level of all corrupted skill gems": [
+    0,
+    0
+   ],
+   "#% increased armour": [
+    0,
+    0.1778
+   ],
+   "{variant:#}grants skill: level # charge regulation": [
+    0,
+    0
+   ],
+   "#% increased armour and energy shield": [
+    0,
+    0
+   ],
+   "grants #% of this item's armour to allies in your presence": [
+    0,
+    0
+   ],
+   "#% increased armour and evasion": [
+    0,
+    0.2468
+   ],
+   "{variant:#}grants skill: level # trinity": [
+    0,
+    0
+   ],
+   "# to # physical thorns damage": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # combat frenzy": [
+    0,
+    0
+   ],
+   "# to level of all cold skills": [
+    0,
+    0
+   ],
+   "flasks gain # charges per second": [
+    0,
+    0
+   ],
+   "#% to maximum lightning resistance": [
+    0,
+    0
+   ],
+   "#% to cold resistance": [
+    0,
+    0.3792
+   ],
+   "gain # life per enemy hit with attacks": [
+    0,
+    0
+   ],
+   "#% to cold and lightning resistances": [
+    0,
+    0.783
+   ],
+   "#% increased cooldown recovery rate": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # war banner": [
+    0,
+    0
+   ],
+   "gain # life per enemy killed": [
+    0,
+    0
+   ],
+   "#% reduced elemental ailment duration on you": [
+    0,
+    0
+   ],
+   "#% to all maximum resistances": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # wind dancer": [
+    0,
+    0
+   ],
+   "#% increased maximum life": [
+    0,
+    0.933
+   ],
+   "{variant:#}grants skill: level # withering presence": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # wolf pack": [
+    0,
+    0
+   ],
+   "#% increased runic ward regeneration rate": [
+    0,
+    0
+   ],
+   "remnants can be collected from #% further away": [
+    0,
+    0
+   ],
+   "#% increased maximum mana": [
+    0,
+    0
+   ],
+   "# to level of all melee skills": [
+    5.181,
+    0
+   ],
+   "#% increased maximum runic ward": [
+    0,
+    0
+   ],
+   "gain # mana per enemy killed": [
+    0,
+    0
+   ],
+   "#% increased damage with bow skills": [
+    0,
+    0
+   ],
+   "banner skills have #% increased aura magnitudes": [
+    0,
+    0
+   ],
+   "offering skills have #% increased buff effect": [
+    0,
+    0
+   ],
+   "offering skills have #% increased duration": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # elemental conflux": [
+    0,
+    0
+   ],
+   "#% to chaos resistance": [
+    0,
+    0.192
+   ],
+   "# life regeneration per second": [
+    0,
+    0
+   ],
+   "#% increased charm charges gained": [
+    0,
+    0
+   ],
+   "gain deflection rating equal to #% of evasion rating": [
+    0,
+    0.0312
+   ],
+   "# to strength": [
+    0,
+    0.3732
+   ],
+   "#% increased critical damage bonus": [
+    0.1292,
+    0
+   ],
+   "#% to all elemental resistances": [
+    0,
+    1.1475
+   ],
+   "minions have #% increased area of effect": [
+    0,
+    0
+   ],
+   "# to level of all trap skills": [
+    0,
+    0
+   ],
+   "# to evasion rating": [
+    0,
+    0.1645
+   ],
+   "minions have #% to all elemental resistances": [
+    0,
+    0
+   ],
+   "every # seconds, gain a verisium infusion": [
+    0,
+    0
+   ],
+   "#% to lightning resistance": [
+    0,
+    0.3792
+   ],
+   "attacks have #% chance to maim on hit": [
+    0,
+    0
+   ],
+   "minions have #% increased attack and cast speed": [
+    0,
+    0
+   ],
+   "#% to all maximum elemental resistances": [
+    0,
+    0
+   ],
+   "#% increased critical damage bonus for attack damage": [
+    0.1292,
+    0
+   ],
+   "#% to fire resistance": [
+    0,
+    0.2708
+   ],
+   "minions have #% increased critical damage bonus": [
+    0,
+    0
+   ],
+   "minions have #% increased critical hit chance": [
+    0,
+    0
+   ],
+   "bow attacks have #% surpassing chance to fire an additional projectile": [
+    0,
+    0
+   ],
+   "#% increased movement speed": [
+    0,
+    0
+   ],
+   "#% increased spell damage during any flask effect": [
+    0,
+    0
+   ],
+   "#% increased light radius": [
+    0,
+    0
+   ],
+   "#% increased projectile speed": [
+    0,
+    0
+   ],
+   "#% increased curse magnitudes": [
+    0,
+    0
+   ],
+   "leech #% of physical attack damage as life": [
+    0,
+    0
+   ],
+   "#% increased lightning damage": [
+    0,
+    0
+   ],
+   "#% chance for remnants you pick up to count as picking up an additional remnant": [
+    0,
+    0
+   ],
+   "minions revive #% faster": [
+    0,
+    0
+   ],
+   "#% increased critical spell damage bonus": [
+    0,
+    0
+   ],
+   "#% increased effect of arcane surge on you": [
+    0,
+    0
+   ],
+   "spells have #% increased cooldown recovery rate": [
+    0,
+    0
+   ],
+   "minions have #% increased maximum life": [
+    0,
+    0
+   ],
+   "#% reduced freeze duration on you": [
+    0,
+    0
+   ]
+  },
+  "defence": {
+   "armour": [
+    0,
+    0.14114
+   ],
+   "es": [
+    0,
+    0.12772
+   ],
+   "evasion": [
+    0,
+    0.17095
+   ]
+  },
+  "worn": {
+   "Amulet": {
+    "name": "Precise Crimson Amulet of the Cloud",
+    "base": "Crimson Amulet",
+    "type": "Amulet",
+    "ar": 0,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "3.6 Life Regeneration per second",
+     "+30 to Accuracy Rating",
+     "+8% to Lightning Resistance"
+    ]
+   },
+   "Belt": {
+    "name": "Hale Linen Belt of the Seal",
+    "base": "Linen Belt",
+    "type": "Belt",
+    "ar": 0,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "Has 1 Charm Slot",
+     "37% increased Mana Recovery from Flasks",
+     "+16 to maximum Life",
+     "+7% to Cold Resistance"
+    ]
+   },
+   "Body Armour": {
+    "name": "Glyph Hide, Pelt Mantle",
+    "base": "Pelt Mantle",
+    "type": "Body Armour",
+    "ar": 74,
+    "ev": 0,
+    "es": 30,
+    "mods": [
+     "25% increased Armour and Energy Shield",
+     "+8% to Lightning Resistance",
+     "3.4 Life Regeneration per second",
+     "+40 to Stun Threshold",
+     "1 to 4 Physical Thorns damage"
+    ]
+   },
+   "Boots": {
+    "name": "Storm Dash, Rough Greaves",
+    "base": "Rough Greaves",
+    "type": "Boots",
+    "ar": 25,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "15% increased Armour",
+     "+24 to maximum Life",
+     "+13 to maximum Mana",
+     "7% increased Rarity of Items found"
+    ]
+   },
+   "Gloves": {
+    "name": "Jarngreipr, Ringmail Gauntlets",
+    "base": "Ringmail Gauntlets",
+    "type": "Gloves",
+    "ar": 21,
+    "ev": 17,
+    "es": 0,
+    "mods": [
+     "50% increased Armour and Evasion",
+     "Adds 2 to 5 Physical Damage to Attacks",
+     "+44 to maximum Life",
+     "6% increased Attack Speed",
+     "Strength can satisfy other Attribute Requirements of Melee Weapons and Melee Skills"
+    ]
+   },
+   "Helmet": {
+    "name": "Brood Cowl, Guarded Helm",
+    "base": "Guarded Helm",
+    "type": "Helmet",
+    "ar": 45,
+    "ev": 37,
+    "es": 0,
+    "mods": [
+     "8% increased Armour and Evasion",
+     "+8 to maximum Life",
+     "+12 to maximum Mana",
+     "14% increased Critical Hit Chance",
+     "+6% to Lightning Resistance"
+    ]
+   },
+   "Ring 1": {
+    "name": "Blistering Bond, Ruby Ring",
+    "base": "Ruby Ring",
+    "type": "Ring",
+    "ar": 0,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "+26% to Fire Resistance",
+     "+41 to maximum Life",
+     "+26% to Fire Resistance",
+     "-14% to Cold Resistance",
+     "You take Fire Damage instead of Physical Damage from Bleeding",
+     "Fire Damage also Contributes to Bleeding Magnitude",
+     "Bleeding you inflict deals Fire Damage instead of Physical Damage"
+    ]
+   },
+   "Ring 2": {
+    "name": "Loath Nail, Iron Ring",
+    "base": "Iron Ring",
+    "type": "Ring",
+    "ar": 0,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "Adds 1 to 4 Physical Damage to Attacks",
+     "Adds 6 to 11 Fire damage to Attacks",
+     "12% increased Lightning Damage",
+     "10% increased Chaos Damage",
+     "+12% to Lightning Resistance",
+     "3.4 Life Regeneration per second"
+    ]
+   }
+  }
  }
 }
