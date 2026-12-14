@@ -65,6 +65,26 @@ window.LIBRARY = {
       files: ["Crossbow Tactician 1.0 (NeverSink Regular).filter"] }
   ],
 
+
+  /* Quests every character shares: Spirit and weapon-set points. Used by the Unlocks card. */
+  quests: [
+    { id: "q-kim", group: "Spirit", label: "King in the Mists (Act 1)", gives: "+30 Spirit" },
+    { id: "q-ign", group: "Spirit", label: "Ignagduk (Act 3)", gives: "+30 Spirit" },
+    { id: "q-lyt", group: "Spirit", label: "Lythara (Interlude 3)", gives: "+40 Spirit" },
+    { id: "w-crow", group: "Weapon-set points", label: "Crowbell (Act 1)", gives: "+2 weapon-set points" },
+    { id: "w-una", group: "Weapon-set points", label: "Una's Lute (Act 1)", gives: "+2 weapon-set points" },
+    { id: "w-kab", group: "Weapon-set points", label: "Kabala (Act 2)", gives: "+2 weapon-set points" },
+    { id: "w-letter", group: "Weapon-set points", label: "The Final Letter (Act 2)", gives: "+2 weapon-set points" },
+    { id: "w-silver", group: "Weapon-set points", label: "Mighty Silverfist (Act 3)", gives: "+2 weapon-set points" },
+    { id: "w-blood", group: "Weapon-set points", label: "Blood Sacrifice (Act 3)", gives: "+2 weapon-set points" },
+    { id: "w-beast", group: "Weapon-set points", label: "Blind Beast (Act 4)", gives: "+2 weapon-set points" },
+    { id: "w-hine", group: "Weapon-set points", label: "Hinekora (Act 4)", gives: "+2 weapon-set points" },
+    { id: "w-oswin", group: "Weapon-set points", label: "Oswin (Interludes)", gives: "+2 weapon-set points" },
+    { id: "w-clear", group: "Weapon-set points", label: "Clearing the Way (Interludes)", gives: "+2 weapon-set points" },
+    { id: "w-yeti", group: "Weapon-set points", label: "Abominable Yeti (Interludes)", gives: "+2 weapon-set points" },
+    { id: "w-oriath", group: "Weapon-set points", label: "Siege of Oriath (Epilogue)", gives: "+2 weapon-set points" }
+  ],
+
   /* Road maps by level. Each stage: from/to level, title, do[] (big list), then rows. */
   characters: [
     { id: "grisst", name: "Grisst", who: "Ryan", asc: "oracle", build: "Flame Breath Oracle",
@@ -82,6 +102,13 @@ window.LIBRARY = {
         { label: "Leveling", to: 51, q: '"talisman|cold res|to attacks|attack speed"', what: "Talismans, cold res (your gap), added damage to attacks, attack speed" },
         { label: "Early maps", to: 79, q: '"talisman|resistance|maximum life|crit"', what: "Talismans, resistances, life, crit chance" },
         { label: "Endgame", to: 100, q: '"talisman|melee skills|chaos res|maximum life"', what: "Talismans, +melee skill levels, chaos res, life" }],
+      unlocks: [
+        { id: "t1", label: "1st trial (~22): Critical Damage Bonus on You, then The Lesser Harm", gives: "Enemy hits against you are Unlucky" },
+        { id: "t2", label: "2nd trial (~36): Critical Hit Chance, then Forced Outcome", gives: "Every hit crits. Biggest damage node" },
+        { id: "t3", label: "3rd trial (~50-60): Passive Point, then The Unseen Path", gives: "Opens 16 tree nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom" },
+        { id: "t4", label: "4th trial (~60-75): Passive Point, then Entwined Realities", gives: "Opens Unforgiving (+4 max Rage)" },
+        { id: "i-voll", label: "Voll's Protector (level 59)", gives: "Power Charges on crit. Before it, use Devour or Wing Blast" },
+        { id: "i-maji", label: "Maji Talisman base (level 79, 100 Str, 67 Int)", gives: "The final weapon base" }],
       always: ["Check resistances after every act. Aim for 75% fire, cold and lightning before maps. Cold is your weak spot.",
                "Check vendors for a better Talisman every town visit: % Physical Damage, Adds Physical or Fire, Attack Speed."],
       stages: [
@@ -165,6 +192,13 @@ window.LIBRARY = {
         { label: "Leveling", to: 51, q: '"crossbow|to attacks|resistance|intel"', what: "Crossbows, added damage to attacks, resistances, Intelligence" },
         { label: "Early maps", to: 79, q: '"chiming|spell skills|cast speed|resistance"', what: "Chiming Staffs, +spell skill levels, cast speed, resistances" },
         { label: "Endgame", to: 100, q: '"fire spell|spell skills|chaos res|maximum life"', what: "+Fire spell levels, +spell levels, chaos res, life" }],
+      unlocks: [
+        { id: "t1", label: "1st trial: Skill Gem Quality, then Essence of Virtue", gives: "Virtuous Barrier (+17% toughness)" },
+        { id: "t2", label: "2nd trial: Skill Gem Quality, then Advanced Thaumaturgy", gives: "The biggest node, more than double damage" },
+        { id: "t3", label: "3rd trial: Skill Gem Quality, then Implanted Gems", gives: "" },
+        { id: "t4", label: "4th trial: Reduced Attribute Requirements, then Gem Studded", gives: "" },
+        { id: "i-bf", label: "Blackflame ring (~14 Chaos, before maps)", gives: "Halves your damage if missing" },
+        { id: "i-dt", label: "Doedre's Tenure gloves (~1 Chaos)", gives: "100% increased Spell Damage" }],
       always: ["Check resistances after every act. Fire and lightning first.",
                "On attribute nodes from about level 30, pick Intelligence: Flameblast needs about 92 Int at 52."],
       stages: [
