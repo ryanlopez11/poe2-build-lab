@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Book</title>
+<meta name="description" content="Path of Exile 2 build guides and level-by-level road maps, made to glance at between game sessions. Fan-made.">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0b0a;--panel:#171311;--panel2:#1f1916;--line:#33291f;--ink:#efe6d8;--dim:#a89a86;--gold:#d6aa5c;--ember:#e8682c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -200px,#3a1d0e 0%,transparent 70%) no-repeat,var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.15}
+a{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Marcellus,serif;font-size:22px;color:var(--gold);margin-right:auto;white-space:nowrap;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:50%}
+.tabs{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tabs a{padding:8px 16px;border-radius:9px;min-height:40px;display:flex;align-items:center;font-weight:600;color:var(--dim);text-decoration:none}
+.tabs a[aria-current=page]{background:var(--gold);color:#1a1206}
+.keys{font-size:13px;color:var(--dim)}
+#install{display:none}
+@media(max-width:760px){.keys{display:none}}
+@media(max-width:480px){.brand span{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:15px;font-family:Inter,sans-serif;font-weight:700;color:var(--dim);margin-bottom:12px}
+.sec{font-size:15px;font-weight:700;color:var(--dim);margin-top:26px}
+.meta{color:var(--dim);font-size:15px;margin-top:4px}
+
+/* play */
+.chars{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
+.char{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border:1px solid var(--line);background:var(--panel);border-radius:40px;min-height:56px;text-align:left}
+.char img{width:46px;height:46px;border-radius:50%}
+.char b{display:block;font-size:16px}.char small{color:var(--dim);font-size:13px}
+.char[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:var(--panel2)}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:8px 0 20px}
+.portrait{width:210px;height:210px;border-radius:50%;box-shadow:0 0 0 2px var(--line),0 0 60px -10px var(--ember)}
+.lvl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lvl .num{font-family:Marcellus,serif;font-size:72px;line-height:1;min-width:2ch;text-align:center}
+.lvl label{display:block;font-size:13px;color:var(--dim)}
+.step{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:26px;line-height:1}
+.step:hover{border-color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--ember);height:32px;margin:8px 0 2px}
+.stageTitle{font-size:34px;color:var(--gold);margin-top:6px}
+@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr)}.portrait{width:120px;height:120px}.lvl .num{font-size:56px}.stageTitle{font-size:28px}}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.do{margin:0;padding:0;list-style:none;counter-reset:d}
+.do li{counter-increment:d;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line);font-size:18px}
+.do li:first-child{border-top:0}
+.do li::before{content:counter(d);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--ember);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+.rows{margin:14px 0 0}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row dt{color:var(--dim);font-size:14px;padding-top:2px}.row dd{margin:0}
+.press{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700}
+.press img{width:48px;height:48px;border-radius:8px;box-shadow:0 0 0 1px var(--gold)}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+.next{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.next .when{font-family:Marcellus,serif;font-size:26px;color:var(--gold)}
+.next ul{margin:10px 0 0;padding-left:20px}.next li{margin:6px 0}
+.next button{margin-top:12px}
+.always{margin:0;padding:0;list-style:none}.always li{padding:8px 0 8px 28px;position:relative;font-size:15px}
+.always li::before{content:"";position:absolute;left:6px;top:15px;width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+.side{display:grid;gap:18px}
+.tl{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:10px 0 8px}
+.tl button{flex:none;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;width:190px;min-height:44px}
+.tl button b{display:block;font-size:13px;color:var(--dim);font-weight:600}
+.tl button span{font-size:15px}
+.tl button.done{opacity:.55}
+.tl button[aria-current=true]{border-color:var(--ember);background:var(--panel2);box-shadow:0 0 0 1px var(--ember) inset}
+.tl button[aria-current=true] b{color:var(--ember)}
+
+/* files */
+.file{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.file:first-of-type{border-top:0}
+.file a{overflow-wrap:anywhere;flex:1}
+.file small{color:var(--dim);flex:none}
+.hint{font-size:14px;color:var(--dim);margin-top:10px}
+
+/* library */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.filters input{flex:1 1 220px;min-height:44px;font:inherit;font-size:16px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:0 16px;min-height:40px;font-weight:600;font-size:14px;color:var(--dim)}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+.cls{margin:26px 0 34px}
+.clsHead{display:flex;align-items:center;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.clsHead img{width:76px;height:76px;border-radius:50%}
+.clsHead h2{font-size:34px}.clsHead small{color:var(--dim);display:block;font-size:14px}
+.asc{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-family:Marcellus,serif;font-size:21px;color:var(--gold)}
+.asc img{width:40px;height:40px;border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.g{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.g:hover{border-color:var(--gold)}
+.g img{width:56px;height:56px;border-radius:8px;flex:none}
+.g h4{margin:4px 0;font-size:17px;line-height:1.3}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px}
+.pill.Guide{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold)}
+.pill.Road{background:color-mix(in srgb,var(--ember) 22%,transparent);color:var(--ember)}
+.gMeta{font-size:14px;color:var(--dim)}
+.empty{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+.empty figure{margin:0;text-align:center;font-size:13px;color:var(--dim);width:78px}
+.empty img{width:64px;height:64px;border-radius:50%;filter:grayscale(1);opacity:.45;display:block;margin:0 auto 4px}
+
+/* guide reader */
+.gHead{display:flex;gap:18px;align-items:center;padding:22px 0 14px}
+.gHead img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 40px -8px var(--ember)}
+.gHead h1{font-size:36px}
+.toc{position:sticky;top:60px;z-index:4;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
+.toc a{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;min-height:40px;display:flex;align-items:center}
+.toc a.on{border-color:var(--gold);color:var(--gold)}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start;margin-top:18px}
+@media(max-width:980px){.reader{grid-template-columns:minmax(0,1fr)}.reader aside{order:-1}}
+.md{max-width:900px}
+.md h2{font-size:30px;color:var(--gold);margin:34px 0 12px;padding-top:6px}
+.md h3{font-size:22px;margin:24px 0 10px}
+.md p{margin:10px 0}
+.md ul,.md ol{padding-left:24px;margin:10px 0}.md li{margin:6px 0}
+.md strong{color:#fff}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+.md table{border-collapse:collapse;width:100%;font-size:15px}
+.md th{background:var(--panel2);text-align:left;color:var(--dim);font-weight:700;font-size:13px}
+.md th,.md td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.md tr:first-child th{border-top:0}
+.md td:first-child{font-weight:600}
+@media(max-width:600px){.md table{font-size:14px}.md th,.md td{padding:8px}}
+aside .card{position:sticky;top:130px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1206;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+footer{color:var(--dim);font-size:13px;padding:30px 0 40px;border-top:1px solid var(--line);margin-top:40px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#play"><img src="icon-192.png" alt=""><span>Build Book</span></a>
+  <span class="keys">← → level · L library · Esc back</span>
+  <button class="btn" id="install">Install app</button>
+  <nav class="tabs">
+    <a href="#play" id="nPlay">Play</a>
+    <a href="#library" id="nLib">Library</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="main"><p class="meta" style="padding:40px 0">Loading…</p></main>
+
+<footer class="wrap">Fan-made, not affiliated with or endorsed by Grinding Gear Games. Class, ascendancy and skill art © Grinding Gear Games, via poe2db. Loot filters are built on NeverSink's filter. Levels are typical, not fixed. <span id="ver"></span></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('bb:' + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('bb:' + k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2500); }
+let D;
+
+/* ---------- tiny markdown renderer (headings, lists, tables, bold, italic, links) ---------- */
+function inl(s){
+  s = esc(s);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
+    const href = u.replace(/&amp;/g, '&');
+    const ext = /^https?:/.test(href);
+    const file = /^files\//.test(href);
+    return `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}${file ? ' download' : ''}>${t}</a>`;
+  });
+  return s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+}
+const slug = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function renderMd(src){
+  const L = src.split('\n'); let h = '', i = 0; const toc = [];
+  while (i < L.length){
+    const l = L[i];
+    if (!l.trim()){ i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{2,4}) (.*)/))){
+      const lv = m[1].length, t = m[2], id = 's-' + slug(t);
+      if (lv === 2) toc.push([id, t.replace(/\*\*/g, '')]);
+      h += `<h${lv} id="${id}">${inl(t)}</h${lv}>`; i++; continue;
+    }
+    if (l.startsWith('|')){
+      const rows = [];
+      while (i < L.length && L[i].startsWith('|')){ rows.push(L[i]); i++; }
+      const cells = r => r.replace(/^\|\s?|\s?\|$/g, '').split(' | ');
+      const head = cells(rows[0]), body = rows.slice(2).map(cells);
+      h += `<div class="tw"><table><thead><tr>${head.map(c => `<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      continue;
+    }
+    if (/^\s*([-*]|\d+\.) /.test(l)){
+      const stack = []; let out = '';
+      while (i < L.length && /^\s*([-*]|\d+\.) /.test(L[i])){
+        const mm = L[i].match(/^(\s*)([-*]|\d+\.) (.*)/), d = mm[1].length >> 1, tag = /\d/.test(mm[2]) ? 'ol' : 'ul';
+        while (stack.length > d + 1){ out += `</li></${stack.pop()}>`; }
+        if (stack.length === d + 1){ out += '</li>'; }
+        while (stack.length < d + 1){ out += `<${tag}>`; stack.push(tag); }
+        out += `<li>${inl(mm[3])}`; i++;
+      }
+      while (stack.length){ out += `</li></${stack.pop()}>`; }
+      h += out; continue;
+    }
+    let p = l; i++;
+    while (i < L.length && L[i].trim() && !/^(#|\||\s*([-*]|\d+\.) )/.test(L[i])){ p += ' ' + L[i]; i++; }
+    h += `<p>${inl(p)}</p>`;
+  }
+  return { html: h, toc };
+}
+
+/* ---------- helpers ---------- */
+const guide = id => D.guides.find(g => g.id === id);
+const asc = k => D.ascendancies[k];
+const cls = k => D.classes[asc(k).cls];
+const ext = n => n.split('.').pop();
+const kind = n => ({ filter: 'Loot filter', build: 'Build Planner', txt: 'PoB code' })[ext(n)] || 'File';
+const fileList = fs => fs.map(f => `<div class="file"><a href="${esc(f.url)}" download>${esc(f.name)}</a><small>${kind(f.name)}</small></div>`).join('');
+const HINT = `<div class="hint"><b>Loot filter:</b> put it in Documents\\My Games\\Path of Exile 2\\, then Options › Game › Item Filter.<br><b>Build Planner:</b> put it in Documents\\My Games\\Path of Exile 2\\BuildPlanner\\, then press P in game and click the Build Planner icon.<br><b>PoB code:</b> open the file, copy everything, and in Path of Building use Import/Export › Import from code.</div>`;
+
+/* ---------- play ---------- */
+let ci = 0;
+const C = () => D.characters[ci];
+const level = () => store.get('lvl:' + C().id, C().startLevel);
+const stageAt = (c, l) => c.stages.findIndex(s => l >= s.from && l <= s.to);
+function play(){
+  ci = Math.min(store.get('char', 0), D.characters.length - 1);
+  $('#main').innerHTML = `
+    <div class="chars" id="chars"></div>
+    <div class="hero"><img class="portrait" id="portrait" alt="">
+      <div><div class="lvl"><button class="step" id="minus" aria-label="Level down">−</button>
+        <div><label for="range">Your level</label><div class="num" id="num"></div></div>
+        <button class="step" id="plus" aria-label="Level up">+</button></div>
+        <input type="range" id="range" min="1" max="100" aria-label="Level">
+        <h1 class="stageTitle" id="stageTitle"></h1><div class="meta" id="stageMeta"></div></div></div>
+    <div class="grid">
+      <div class="card"><h3>Do this now</h3><ol class="do" id="do"></ol><dl class="rows" id="rows"></dl></div>
+      <div class="side"><div class="card next" id="next"></div>
+        <div class="card"><h3>Always</h3><ul class="always" id="always"></ul></div>
+        <div class="card"><h3>Open</h3><div class="links" id="links"></div><div id="files" style="margin-top:12px"></div></div></div>
+    </div>
+    <div class="sec">All stages</div><div class="tl" id="tl"></div>`;
+  $('#minus').onclick = () => setLevel(level() - 1);
+  $('#plus').onclick = () => setLevel(level() + 1);
+  $('#range').oninput = e => setLevel(+e.target.value);
+  renderPlay();
+}
+function renderPlay(){
+  const c = C(), a = asc(c.asc), l = level();
+  const si = stageAt(c, l), s = c.stages[si], nx = c.stages[si + 1];
+  $('#chars').innerHTML = D.characters.map((x, i) => `<button class="char" data-i="${i}" aria-pressed="${i === ci}"><img src="${esc(asc(x.asc).img)}" alt=""><span><b>${esc(x.name)}</b><small>${esc(x.build)}</small></span></button>`).join('');
+  $('#portrait').src = a.img; $('#portrait').alt = a.name;
+  $('#num').textContent = l; $('#range').value = l;
+  $('#stageTitle').textContent = s.title;
+  const range = s.from === 1 ? 'up to ' + s.to : s.to === 100 ? s.from + '+' : s.from + '–' + s.to;
+  $('#stageMeta').textContent = `Levels ${range} · ${cls(c.asc).name} · ${a.name} · ${c.build}`;
+  $('#do').innerHTML = s.do.map(t => `<li>${esc(t)}</li>`).join('');
+  const icon = l >= 52 ? guide(c.guide).skill : guide(c.roadmap).skill;
+  $('#rows').innerHTML = [
+    ['Press', `<div class="press"><img src="${esc(icon)}" alt="">${esc(s.press)}</div>`],
+    ['Supports', esc(s.supports)], ['Also on bar', esc(s.bar)], ['Passives', esc(s.passives)], ['Gear', esc(s.gear)],
+    s.play ? ['How to play', esc(s.play)] : null
+  ].filter(Boolean).map(([k, v]) => `<div class="row"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('#next').innerHTML = nx
+    ? `<h3>Next up</h3><div class="when">Level ${nx.from} · in ${nx.from - l} level${nx.from - l === 1 ? '' : 's'}</div><div style="font-weight:700;margin-top:4px">${esc(nx.title)}</div><ul>${nx.do.slice(0, 2).map(t => `<li>${esc(t)}</li>`).join('')}</ul><button class="btn" id="peek">Preview level ${nx.from}</button>`
+    : `<h3>Next up</h3><div class="when">Endgame</div><p>Last stage. The full guide covers mapping and upgrades.</p>`;
+  $('#always').innerHTML = c.always.map(t => `<li>${esc(t)}</li>`).join('');
+  $('#links').innerHTML = `<a class="btn primary" href="#g-${esc(c.roadmap)}">Road map</a><a class="btn" href="#g-${esc(c.guide)}">Full guide</a>`;
+  $('#files').innerHTML = fileList([c.planner, c.filter]);
+  $('#tl').innerHTML = c.stages.map((t, i) => `<button data-s="${i}" class="${i < si ? 'done' : ''}" aria-current="${i === si}"><b>Lv ${t.from === 1 ? '≤' + t.to : t.from + (t.to === 100 ? '+' : '–' + t.to)}</b><span>${esc(t.title)}</span></button>`).join('');
+  const tl = $('#tl'), cur = $('#tl [aria-current=true]');
+  if (cur) tl.scrollLeft = cur.offsetLeft - tl.offsetLeft - tl.clientWidth / 2 + cur.clientWidth / 2;
+}
+function setLevel(l){ store.set('lvl:' + C().id, Math.max(1, Math.min(100, l))); renderPlay(); }
+
+/* ---------- library ---------- */
+let filt = 'all';
+function library(){
+  $('#main').innerHTML = `<div class="filters"><input id="q" type="search" placeholder="Search builds, skills, classes" aria-label="Search">
+    <button class="chip" data-f="all">All</button><button class="chip" data-f="Guide">Guides</button><button class="chip" data-f="Road map">Road maps</button></div><div id="libList"></div>`;
+  $('#q').oninput = renderLib; renderLib();
+}
+function renderLib(){
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === filt));
+  const q = $('#q').value.trim().toLowerCase();
+  const list = D.guides.filter(g => (filt === 'all' || g.type === filt) &&
+    (!q || [g.title, g.build, g.forWho, asc(g.asc).name, cls(g.asc).name].join(' ').toLowerCase().includes(q)));
+  const by = {};
+  for (const g of list){ ((by[asc(g.asc).cls] ??= {})[g.asc] ??= []).push(g); }
+  let h = Object.entries(by).map(([ck, ascs]) => {
+    const k = D.classes[ck], n = Object.values(ascs).flat().length;
+    return `<section class="cls"><div class="clsHead"><img src="${esc(k.img)}" alt=""><div><h2>${esc(k.name)}</h2><small>${n} item${n === 1 ? '' : 's'}</small></div></div>` +
+      Object.entries(ascs).map(([ak, gs]) => `<div class="asc"><img src="${esc(asc(ak).img)}" alt="">${esc(asc(ak).name)}</div><div class="cards">` +
+        gs.sort((x, y) => x.type.localeCompare(y.type)).map(g => `<a class="g" href="#g-${esc(g.id)}"><img src="${esc(g.skill)}" alt=""><div>
+          <span class="pill ${g.type === 'Guide' ? 'Guide' : 'Road'}">${esc(g.type)}</span><h4>${esc(g.title)}</h4>
+          <div class="gMeta">${esc(g.build)} · for ${esc(g.forWho)} · ${esc(g.date)}${g.files.length ? ' · ' + g.files.length + ' download' + (g.files.length === 1 ? '' : 's') : ''}</div></div></a>`).join('') + `</div>`).join('') + `</section>`;
+  }).join('') || `<p class="meta">Nothing matches.</p>`;
+  const used = new Set(D.guides.map(g => asc(g.asc).cls));
+  const rest = Object.entries(D.classes).filter(([k]) => !used.has(k));
+  if (rest.length && !q && filt === 'all') h += `<div class="sec">No guides yet</div><div class="empty">${rest.map(([, k]) => `<figure><img src="${esc(k.img)}" alt="">${esc(k.name)}</figure>`).join('')}</div>`;
+  $('#libList').innerHTML = h;
+}
+
+/* ---------- guide reader ---------- */
+let scrollSave;
+function reader(id){
+  const g = guide(id);
+  if (!g){ location.hash = '#library'; return; }
+  const { html, toc } = renderMd(g.body);
+  const a = asc(g.asc);
+  $('#main').innerHTML = `
+    <div class="gHead"><img src="${esc(a.img)}" alt=""><div><span class="pill ${g.type === 'Guide' ? 'Guide' : 'Road'}">${esc(g.type)}</span>
+      <h1>${esc(g.title)}</h1><div class="meta">${esc(cls(g.asc).name)} · ${esc(a.name)} · for ${esc(g.forWho)} · ${esc(g.date)}</div></div></div>
+    <nav class="toc" id="toc">${toc.map(([i, t]) => `<a href="#${i}" data-to="${i}">${esc(t)}</a>`).join('')}</nav>
+    <div class="reader"><article class="md" id="md">${html}</article>
+      <aside>${g.files.length ? `<div class="card"><h3>Files</h3>${fileList(g.files)}${HINT}</div>` : ''}</aside></div>`;
+  const y = store.get('scroll:' + id, 0);
+  requestAnimationFrame(() => scrollTo(0, y));
+  const hs = [...document.querySelectorAll('#md h2')];
+  scrollSave = () => {
+    store.set('scroll:' + id, scrollY);
+    let cur = hs[0]; for (const h of hs) if (h.getBoundingClientRect().top < 140) cur = h;
+    document.querySelectorAll('#toc a').forEach(x => { const on = !!cur && x.dataset.to === cur.id; if (on && !x.classList.contains('on')){ const t = x.parentNode; t.scrollLeft = x.offsetLeft - t.offsetLeft - 16; } x.classList.toggle('on', on); });
+  };
+  scrollSave();
+}
+addEventListener('scroll', () => { if (scrollSave){ cancelAnimationFrame(scrollSave.r); scrollSave.r = requestAnimationFrame(scrollSave); } }, { passive: true });
+
+/* ---------- routing ---------- */
+let view = '';
+function route(){
+  const h = location.hash.slice(1) || store.get('last', 'play');
+  if (h.startsWith('s-')) return;              // in-guide section jump
+  scrollSave = null;
+  if (h.startsWith('g-')){ view = 'guide'; reader(h.slice(2)); }
+  else if (h === 'library'){ view = 'library'; library(); scrollTo(0, 0); }
+  else { view = 'play'; play(); scrollTo(0, 0); }
+  store.set('last', h);
+  $('#nPlay').setAttribute('aria-current', view === 'play' ? 'page' : 'false');
+  $('#nLib').setAttribute('aria-current', view === 'library' ? 'page' : 'false');
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  const ch = t.closest('.char'); if (ch){ ci = +ch.dataset.i; store.set('char', ci); renderPlay(); return; }
+  const st = t.closest('#tl button'); if (st){ const s = C().stages[+st.dataset.s]; setLevel(s.from === 1 ? Math.min(C().startLevel, s.to) : s.from); return; }
+  if (t.id === 'peek'){ const s = C().stages[stageAt(C(), level()) + 1]; if (s) setLevel(s.from); return; }
+  const chip = t.closest('.chip'); if (chip){ filt = chip.dataset.f; renderLib(); return; }
+  const to = t.closest('[data-to]'); if (to){ e.preventDefault(); document.getElementById(to.dataset.to)?.scrollIntoView(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input[type=search]')) return;
+  if (view === 'play' && e.key === 'ArrowRight'){ e.preventDefault(); setLevel(level() + 1); }
+  else if (view === 'play' && e.key === 'ArrowLeft'){ e.preventDefault(); setLevel(level() - 1); }
+  else if (view === 'play' && /^[1-9]$/.test(e.key) && +e.key <= D.characters.length){ ci = +e.key - 1; store.set('char', ci); renderPlay(); }
+  else if (e.key === 'l' || e.key === 'L') location.hash = view === 'library' ? '#play' : '#library';
+  else if (e.key === 'Escape' && view === 'guide') history.length > 1 ? history.back() : (location.hash = '#library');
+});
+addEventListener('hashchange', route);
+
+/* ---------- install button ---------- */
+let deferred;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').style.display = 'inline-flex'; });
+$('#install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').style.display = 'none'; };
+
+/* ---------- load content (fresh from the site, cached for offline) ---------- */
+(async () => {
+  try {
+    const r = await fetch('content.json', { cache: 'no-cache' });
+    D = await r.json();
+  } catch (e) {
+    $('#main').innerHTML = '<p class="meta" style="padding:40px 0">Could not load the guides. Check your connection and reload.</p>'; return;
+  }
+  const seen = store.get('version', null);
+  if (seen && seen !== D.version) toast('Guides updated');
+  store.set('version', D.version);
+  $('#ver').textContent = 'Content version ' + D.version + '.';
+  route();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+}
+</script>
+</body>
+</html>

@@ -150,8 +150,8 @@ The guide itself is a Claude Doc in the Flame Breath Oracle format. Filters go t
 
 ### 10. Add it to the Build Book
 
-Every finished guide or road map goes into Ryan's Build Book page (his alt-tab companion, sorted by class):
-edit `buildbook/data.js`, republish, commit. Steps and picture method: [buildbook/README.md](buildbook/README.md).
+Every finished guide or road map goes into the Build Book (public site + installable app Ryan shares with friends):
+add it under `buildbook/src/`, `node buildbook/build.mjs`, commit, deploy. Steps and picture method: [buildbook/README.md](buildbook/README.md).
 
 ## Updating Path of Building
 
@@ -172,7 +172,7 @@ configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
 snapshots/                          committed ladder snapshots
 filters/neversink/                  NeverSink base filter (version in file name)
-buildbook/                          Ryan's Build Book page: guides by class, level-by-level road maps
+buildbook/                          Build Book site source: guides by class, level-by-level road maps
 out/                                generated (git-ignored)
 ```
 

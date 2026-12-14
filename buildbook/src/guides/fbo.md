@@ -1,0 +1,223 @@
+# Flame Breath Oracle: Complete Guide (PoE2 1.0, updated Dec 2026)
+
+2026-12-13 ·
+
+## At a glance
+
+Flame Breath Oracle is a Druid that turns into a wyvern and channels a jet of fire. It levels with Rend until the Flame Breath gem unlocks at level 52, then scales hard with a good Talisman. Every number below is Path of Building (PoB v0.25.0), checked on 13 Dec 2026 against one fixed test fight: a pinnacle boss with the endgame resistance penalty.
+
+|  | Damage per second | Effective HP | Smallest hit that kills you | Life | Energy Shield |
+|---|---|---|---|---|---|
+| Top player's character (level 86) | 816,000 | 5,706 | 2,637 | 1,878 | 832 |
+| **This guide's tree** (optimised) | **772,000** | **6,923** | **3,218** | 1,899 | 832 |
+| This guide's tree on mid-tier rares (no Divines) | 216,000 | 6,068 | 2,831 |  |  |
+
+**Where it stands.** On full gear it matches the best Mercenary builds the lab has tested (Arc and Plasma Blast Gemling). On budget rares it still beats every non-Gemling Mercenary tested. It is niche: on poe.ninja, 20 of 1,099 Oracles use Flame Breath, and 3 of them are level 90+.
+
+**What is not certain**
+
+- **The damage is a model.** Flame Breath has a 6-second cooldown. Stock PoB caps it at 6,198 DPS. The lab instead models one long channel extended by Rage, then the cooldown, which works out to 76% uptime. The game data on poe2db matches the model when the channel is Empowered by a Power Charge. The finished build almost always is, but only once it has Forced Outcome and Voll's Protector (level 59). Without a charge, damage would be 12-15% lower. No timed in-game test has been published.
+- **The budget gear is a guess.** The "mid-tier rares" were written by hand, and prices were not checked.
+- **Crown of Eyes is a trap here.** Half of the Flame Breath Oracles on poe.ninja wear it, but on this tree it loses 8% of the overall score.
+
+## How the build works
+
+Flame Breath turns you into a wyvern that breathes fire while you hold the key. Rage keeps the channel going, and when it runs out the skill goes on a 6-second cooldown. The build is about making that one channel as long and as hot as possible.
+
+- **Channel length.** The first 4 seconds cost no Rage (up to 1 s more from gem quality). After that it costs 6 Rage per second, or 3 while Empowered. At the build's 42 max Rage that's about 19 seconds of breath per 25-second cycle (76% uptime).
+- **Empowered.** Flame Breath consumes a Power Charge if you have one, which halves its Rage drain and adds extra Lightning damage. In the finished build, Forced Outcome (2nd trial) makes every hit a crit and **Voll's Protector** (level 59) gives a 25% chance for a Power Charge on crit, so you almost always have one. Before you have both, get charges from Devour or Wing Blast before each breath.
+- **Damage.** Flame Breath converts all physical damage to fire, ignites hard, and hits 8 times as fast as your weapon's base attack speed. That's why the Talisman's damage and attack speed matter so much.
+- **Sigil of Power** comes from the Chiming Staff in weapon set 2. Cast it with the staff out, then swap back to the Talisman. Weapon set 2's passives are skill-duration nodes that make it last longer.
+- **Herald of Ash** and **Eternal Rage** use Spirit. The Talisman's +30 Spirit rune pays for one of them.
+
+## Leveling: Rend to level 52, then Flame Breath
+
+You level as a Rend wyvern and switch your main button to Flame Breath at level 52, when the tier 13 gem can be cut. Rend uses the same Talisman, Rage and Power Charges, so nothing is wasted. 19 of the 20 Flame Breath Oracles on poe.ninja kept Rend.
+
+| When | Skills (supports) | What to do |
+|---|---|---|
+| Levels 1-5 | Volcano, Contagion, Frost Bomb for bosses | Druid starts as a caster. Contagion an enemy, then Volcano |
+| Level 6 | **Rend**, Wing Blast (Impact Shockwave), Pounce | Equip a **Talisman** (wyvern skills need one). Check vendors for a better one every level: physical damage and attack speed |
+| End of Act 1 | **Herald of Ash** (Magnified Area I) | Paid for by King in the Mists' +30 Spirit |
+| Level 14 | Rend: **Rapid Attacks I + Fire Attunement**. Devour (Rapid Attacks I) | Fire Attunement is +31% Rend damage here. Lightning Attunement lowers it. Drop Volcano and Contagion. Devour gives Power Charges and healing |
+| ~14 | Passives: 2× Shapeshifted Damage, then **Bastion of the Forest** | +12% DPS after 3 points, +34% EHP after 5 |
+| Act 2, ~22 | Trial of the Sekhemas: first 2 Oracle points | See Ascendancy |
+| Level 22 | **Cross Slash** (Magnified Area II, Cooldown Recovery II), Ferocious Roar (Raging Cry) | Ferocious Roar gives instant Rage |
+| Level 31 | **Oil Barrage** (Burgeon I, Rapid Attacks I) | Your boss button until Flame Breath |
+| Act 3 | Lingering Illusion | Kill Ignagduk for +30 Spirit to pay for it. Trial of Chaos around 36: next 2 Oracle points |
+| Act 4 | Rend: Rapid Attacks II, Close Combat I | The old guide warns Tivakai's grappling hook is bugged in wyvern form: swap the Talisman off for it (not re-checked) |
+| Level 52 | **Flame Breath** (Elemental Armament II, Burgeon II, Momentum, Rageforged II) | The switch. Rend becomes the Rage builder |
+| Level 58 | **Eternal Rage** | More Rage, longer breaths |
+| Interludes | Freezing Mark, Voltaic Mark (Prolonged Duration II, Charged Mark) | Third Oracle trial: The Unseen Path unlocks the Oracle-only tree nodes |
+
+Skill gem tier to level: tier 3 = 6, 5 = 14, 7 = 22, 9 = 31, 13 = 52, 14 = 58. Support tiers (I to V) are shown in the gemcutting window. Each act lowers your resistances (Act 2 -10% down to -60% in the endgame). Cold is usually the gap, so fill it from open suffixes.
+
+### What unlocks when
+
+Some of this guide's tree, gear and Spirit can't be taken on a fresh character. Everything locked, and what opens it:
+
+| Locked | Opens with | Approx. when |
+|---|---|---|
+| **16 Oracle-only tree nodes**: Comradery and its 3 small nodes, Calculated Hunter and 3 Critical Damage nodes, Hidden Forms and Shapeshifted Elemental Damage, Everlasting Bloom and 5 duration nodes | Ascendancy notable **The Unseen Path** (3rd Oracle trial) | Interludes, level 50-60 |
+| **Unforgiving** | **Entwined Realities** (4th trial). It has no path from the tree otherwise | Early maps |
+| Weapon-set notables (marked WS in the route) | Weapon-set points, 2 per quest: Crowbell and Una's Lute (Act 1), Kabala and The Final Letter (Act 2), Mighty Silverfist and Blood Sacrifice (Act 3), Blind Beast and Hinekora (Act 4), Oswin, Clearing the Way, Abominable Yeti (Interludes), Siege of Oriath (Epilogue). 24 in total | Spread over the campaign |
+| Spirit for Herald of Ash, Eternal Rage, Lingering Illusion | King in the Mists +30 (Act 1), Ignagduk +30 (Act 3), Lythara +40 (Interlude 3). The endgame Talisman's +30 Spirit rune | Act 1 to Interludes |
+| Empowered breaths without Devour or Wing Blast | **Voll's Protector**: "25% chance to gain a Power Charge on Critical Hit". Requires level 59 | Before it, get Power Charges from Devour or Wing Blast before each breath |
+| The reference Talisman's base, Maji Talisman | Level 79, 100 Str, 67 Int | Use any Talisman you can wield until then |
+| Other reference gear | Plated Vestments 59, Bulwark Greaves 65, Signet Cuffs 65, Jade Tiara 50, Prismatic Ring 52, Sapphire Ring 44, Ornate Belt 31, Chiming Staff 25, Bloodstone Amulet 18 | Item level requirements |
+| Gems | Cross Slash and Marks 22, Oil Barrage 31, Flame Breath 52, Eternal Rage 58 | Gem tiers |
+
+## Ascendancy: four trials, in this order
+
+Each trial gives 2 Oracle points. Two of the eight are plain Passive Points that you must take to reach the next notable. **Nothing in a later row can be taken early.**
+
+| Trial | Around level | Points | What it does for you |
+|---|---|---|---|
+| 1. Trial of the Sekhemas | ~22 (Act 2) | Critical Damage Bonus on You, then **The Lesser Harm** | Enemy crits and hits against you are Unlucky. Defence |
+| 2. Trial of Chaos | ~36 (Act 3) | Critical Hit Chance, then **Forced Outcome** | Inevitable Critical Hits. The largest single damage node (+17% score) |
+| 3. Third trial | Interludes, ~50-60 | Passive Point, then **The Unseen Path** | Unlocks the 16 Oracle-only tree nodes, including Comradery |
+| 4. Fourth trial | Early maps, ~60-75 | Passive Point, then **Entwined Realities** | Lets you take Unforgiving (+4 max Rage) near Unwavering Stance without a path |
+
+The trial levels come from the old guide and are typical, not fixed. The order matters: The Unseen Path before Entwined Realities, because the 16 nodes it opens are worth far more than Unforgiving.
+
+## Passive tree route (with unlocks)
+
+The order the optimiser takes the final tree's notables in, valued at each step. Point numbers count every point, weapon-set points included. "Small" is how many plain nodes you take before it. **WS1/WS2** nodes are on weapon set 1 or 2 and are paid with weapon-set points from quests (see What unlocks when), not regular points.
+
+**Locked nodes:** anything marked *The Unseen Path* cannot be allocated until you take that ascendancy node in the 3rd trial. Until then, spend those points further down the list and come back. Unforgiving needs Entwined Realities (4th trial).
+
+| Point | Notable | Main effect | Small before | Locked until |
+|---|---|---|---|---|
+| 5 | **Guardian of the Wilds** | Gain 5% of Damage as Extra Damage of a random Element | 4 | - |
+| 8 | **Harbinger of Disaster** | 10% increased Damage | 2 | - |
+| 12 | **Primal Spirit** (WS1) | 15% increased Physical Damage while Shapeshifted | 3 | - |
+| 18 | **Focused Channel** | 50% increased Stun Threshold while Channelling | 5 | - |
+| 31 | **Spirit of the Wolf** (WS1) | Damage Penetrates 12% of Enemy Elemental Resistances while Shapeshifted | 12 | - |
+| 35 | **Ancient Aegis** | 60% increased Armour from Equipped Body Armour | 3 | - |
+| 36 | **Jewel Socket** |  | 0 | - |
+| 38 | **Frozen Claw** (WS1) | Gain 8% of Damage as Extra Cold Damage while Shapeshifted | 1 | - |
+| 44 | **Spirit of the Wyvern** (WS1) | 20% increased Accuracy Rating while Shapeshifted | 5 | - |
+| 48 | **Stormcharged** | Damage Penetrates 8% of Enemy Elemental Resistances | 3 | - |
+| 50 | **All Natural** | +5% to all Elemental Resistances | 1 | - |
+| 51 | **Electrified Claw** (WS1) | Gain 8% of Damage as Extra Lightning Damage while Shapeshifted | 0 | - |
+| 58 | **Mind Over Matter** | All Damage is taken from Mana before Life | 6 | - |
+| 61 | **Bastion of the Forest** | 15% increased Armour | 2 | - |
+| 65 | **Comradery** | 30% increased Damage | 3 | The Unseen Path |
+| 74 | **Calculated Hunter** | 5% reduced Skill Speed | 8 | The Unseen Path |
+| 80 | **Piercing Claw** | Damage Penetrates 15% of Enemy Elemental Resistances while Shapeshifted | 5 | - |
+| 82 | **Swift Claw** | 8% increased Skill Speed while Shapeshifted | 1 | - |
+| 84 | **Hidden Forms** | Gain 8% of Damage as Extra Damage of a random Element while Shapeshifted | 1 | The Unseen Path |
+| 88 | **Barbaric Strength** | 35% increased Critical Damage Bonus | 3 | - |
+| 91 | **Impact Force** (WS1) | 20% increased Stun Buildup | 2 | - |
+| 93 | **Scales of the Wyvern** (WS1) | 20% faster start of Energy Shield Recharge while Shapeshifted | 1 | - |
+| 100 | **Everlasting Bloom** (WS2) | 30% increased Skill Effect Duration | 6 | The Unseen Path |
+| 112 | **Crushing Verdict** (WS1) | 5% reduced Attack Speed | 11 | - |
+| 116 | **Overwhelming Strike** (WS1) | 25% increased Critical Damage Bonus for Attack Damage | 3 | - |
+| 119 | **Unwavering Stance** | Cannot be Light Stunned | 2 | - |
+| 120 | **Unforgiving** | +4 to Maximum Rage | 0 | Entwined Realities (4th trial) |
+| 125 | **Blessing of the Moon** (WS2) | 8% increased Skill Effect Duration per Enemy you've Frozen in the past 8 seconds, up to 40% | 4 | - |
+| 129 | **Grounded in the Earth** (WS2) | 16% increased Stun Threshold | 3 | - |
+| 131 | **Tides of Change** (WS2) | 25% increased Skill Effect Duration | 1 | - |
+| 132 | **Protraction** (WS2) | 20% increased Skill Effect Duration | 0 | - |
+
+This is the order with the final gear. While leveling, Grisst's own review put **Bastion of the Forest** and **All Natural** much earlier (cold resistance is the weak point), which is fine: those nodes are on the route either way.
+
+## Gems: final setup
+
+Flame Breath carries the damage. Rend builds Rage between channels, and Sigil of Power comes from the weapon-swap staff. This is the top player's level 86 setup, unchanged.
+
+| Skill | Supports | Role |
+|---|---|---|
+| **Flame Breath** | Burgeon II, Momentum, Rageforged II, Elemental Armament II, Rapid Attacks II | Main damage, a channel that ignites |
+| **Rend** | Close Combat II, Rapid Attacks II, Elemental Armament II, Blazing Critical | Filler hits and Rage between channels |
+| **Oil Barrage** | Rapid Attacks II, Elemental Armament II, Burgeon II, Retreat III, Ricochet II | Ranged clear |
+| **Cross Slash** | Elemental Armament II, Magnified Area II, Cooldown Recovery II, Close Combat II, Heavy Swing | Stun and burst |
+| **Wing Blast** | Concentrated Area, Impact Shockwave | Knockback when swarmed |
+| **Freezing Mark** | Charged Mark, Eternal Mark, Prolonged Duration II | Mark the boss |
+| **Voltaic Mark** | Prolonged Duration II, Mark for Death II, Eternal Mark | Second mark |
+| **Herald of Ash** | Magnified Area I | Spirit buff, fire spreads on kill |
+| **Eternal Rage** |  | Spirit buff, Rage |
+| **Sigil of Power** |  | From the Chiming Staff in weapon set 2 |
+| **Pounce** |  | Movement |
+
+Support tiers: Burgeon II 4, Momentum 2, Rageforged II 5, Elemental Armament II 2, Rapid Attacks II 4, Close Combat II 5, Blazing Critical 4, Retreat III 5, Ricochet II 4, Magnified Area II 3, Cooldown Recovery II 4, Heavy Swing 4, Concentrated Area 1, Impact Shockwave 1, Charged Mark 5, Eternal Mark 3, Prolonged Duration II 3, Mark for Death II 4.
+
+## Gear
+
+Spend on the Talisman first. A mid-tier rare Talisman halves the build's damage, and no other slot comes close. With 0 Divines, all five main slots on mid-tier rares gives **216,000 DPS (-72%)** with only 12% less EHP.
+
+**Budget kit to aim for** (hand-written mid-tier rares; prices not checked)
+
+| Slot | Look for | Notes |
+|---|---|---|
+| Talisman (any you can wield; Maji needs level 79, 100 Str, 67 Int) | % increased Physical Damage, Adds Physical, **Adds Fire**, Attack Speed. Socket a **+30 Spirit** rune | The biggest upgrade in the build. Flame Breath and Rend need a Talisman |
+| Weapon swap | **Any Chiming Staff** | Sigil of Power is the staff's base implicit, so a plain white staff works |
+| Amulet | Life, all resistances, % Elemental Damage | Yoke of Suffering is +24% DPS when affordable |
+| Gloves | Life, Attack Speed, Adds Physical to Attacks, Critical Hit Chance | Second damage slot after the weapon |
+| Helmet | Life, Accuracy, Critical Hit Chance, a resistance |  |
+| Body, boots, belt, rings | Life, ES or Armour, resistances, chaos resistance | Pure defence. Fill resistance gaps here |
+
+**Traps and swaps**
+
+- **Crown of Eyes: don't.** -7.8% score on this tree (-1.4% DPS, -19.2% EHP), even though half of the ladder's Flame Breath Oracles wear it.
+- **Kaom's Heart instead of Voll's Protector:** +15.6% score, all from +30% EHP.
+- **Astramentis:** -19.6% score. Avoid.
+- Chaos resistance is the smallest max hit, so +chaos resistance is a top addition on most slots.
+
+## Item filter
+
+Three filters, each NeverSink Regular 1.0.0a with a Flame Breath Oracle layer on top. They are in the project files under filters/flame-breath-oracle/.
+
+| File | Use from | What the build layer does |
+|---|---|---|
+| Flame Breath Oracle 1-Leveling.filter | Level 1 to the end of the campaign | Highlights Talismans and the build's uniques (Voll's Protector, Yoke of Suffering). Hides normal and magic off-build weapons and armour under area level 65 |
+| Flame Breath Oracle 2-EarlyMaps.filter | First maps | Rares on the bases the gear check values, with the item level they need |
+| Flame Breath Oracle 3-Endgame.filter | Once geared | Fewer, stricter highlights |
+
+1. Copy the three files into Documents\My Games\Path of Exile 2\.
+2. In game: Options > Game > Item Filter, pick the stage you're at.
+3. Switch to the next file when you reach that stage. No restart needed.
+
+The build's drop sounds use alert sound ids 12 to 14, so they never sound like currency. That they play distinct sounds in 1.0 has not been checked in game yet.
+
+## How to play
+
+Open with Sigil of Power, then channel Flame Breath until your Rage runs out. Fill the 6-second cooldown with Rend, Oil Barrage and Cross Slash, which also rebuilds Rage.
+
+**Bosses**
+
+1. Swap to the staff, cast **Sigil of Power** on the spot you'll fight from, swap back.
+2. Apply **Freezing Mark** and **Voltaic Mark**.
+3. Channel **Flame Breath** with full Rage. You can move while channelling. The first 4 s cost no Rage, then it drains (half as fast while Empowered by a Power Charge).
+4. During the cooldown: Cross Slash when the boss is stunnable, Rend to rebuild Rage, Wing Blast if adds crowd you.
+
+**Mapping**
+
+- Oil Barrage and Rend clear most packs. Herald of Ash spreads fire on kill.
+- Save Flame Breath for rares, dense packs and bosses.
+- Pounce in and out. Wing Blast if you get swarmed.
+
+**Endgame priorities**
+
+1. A better Talisman, by far the biggest upgrade (see Gear).
+2. Resistances capped at 75% and chaos resistance up. Chaos is the smallest max hit on this build.
+3. Yoke of Suffering once affordable (+24% damage).
+
+## How I checked
+
+All numbers come from Path of Building v0.25.0 (commit 868135ae47), run headless in the build lab (ryanlopez11/poe2-build-lab). Tree, gems and gear start from a real level 86 ladder character.
+
+| Check | Result |
+|---|---|
+| One standard fight for every build | Pinnacle boss, endgame -60% resistances, every campaign quest done, no buffs or conditions except two with a stated reason: enemy ignited (Flame Breath ignites on hit) and crit recently (it crits several times a second) |
+| Quest choice rewards actually applied | ES 706 → 832. The old guide never applied Tribal Medicine |
+| Tree optimiser | 4 swaps from the player's tree: DPS -5.3%, EHP +21%, score +4.4%. Weapon-set points unchanged (24 and 22) |
+| Cooldown cap | Stock PoB: 6,198 DPS. Lab model: one Rage-extended channel per 6 s cooldown, uptime 76% at 42 Rage |
+| Model vs game data | poe2db: Rage cost ignored for the first 4 s (+up to 1 s from quality), then 6 Rage/s, 50% less while Empowered, 6 s cooldown. Empowered with quality matches the model. Not Empowered would be 12-15% lower. The finished build crits every hit (Forced Outcome, 2nd trial) and Voll's Protector (level 59) gives a 25% Power Charge chance on crit, so it should almost always be Empowered |
+| Gear check | Each mod removed, the best addable mods at two tiers, popular uniques tested. Crown of Eyes -7.8%, Kaom's Heart instead of Voll's Protector +15.6% (all from EHP) |
+| Ladder | poe.ninja, Conquerors of Wraeclast, 13 Dec 2026: 20 of 1,099 Oracles use Flame Breath, 3 at level 90+ |
+
+**Still to check in game:** time one Flame Breath channel at full Rage. The model says 5 s + max Rage ÷ 3.
+
+**Sources:** [poe2db: Flame Breath](https://poe2db.tw/us/Flame_Breath) · [poe.ninja Flame Breath Oracles](https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Oracle&skills=Flame+Breath) · [forum: Flame Breath and Oil Barrage](https://fr.pathofexile.com/forum/view-thread/3892369)
+
