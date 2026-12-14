@@ -47,6 +47,12 @@ header .wrap{display:flex;align-items:center;gap:14px;height:60px}
 .sq.on{opacity:1}.sq.on .sl{color:var(--gold);font-weight:700}
 .sq code{font-size:15px;overflow-wrap:anywhere;background:var(--panel2);padding:6px 10px;border-radius:8px}
 .sq small{grid-column:2/4;color:var(--dim);font-size:13px}.sq .copy{min-height:36px}
+.ticks{list-style:none;margin:6px 0 0;padding:0}.ticks li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.ticks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:28px}.ticks input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ember)}
+.ticks small{color:var(--dim);font-size:13px;display:block}.ticks li label > small{display:inline;margin-left:4px}
+.unl li.done span{opacity:.55;text-decoration:line-through}.unl li.done small{text-decoration:none}
+#gems h3 small,#unlocks h3 small{font-weight:400;color:var(--dim);font-size:13px;margin-left:6px}
+#unlocks details{margin-top:10px}#unlocks summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--gold)}
 @media(max-width:560px){.sq{grid-template-columns:minmax(0,1fr) auto}.sq .sl{grid-column:1/3}.sq small{grid-column:1/3}}
 .chars{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
 .char{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border:1px solid var(--line);background:var(--panel);border-radius:40px;min-height:56px;text-align:left}
@@ -269,9 +275,10 @@ function play(){
     <div class="card shop" id="shop"></div>
     <div class="grid">
       <div class="card"><h3>Do this now</h3><ol class="do" id="do"></ol><dl class="rows" id="rows"></dl></div>
-      <div class="side"><div class="card next" id="next"></div>
+      <div class="side"><div class="card" id="gems"></div><div class="card next" id="next"></div>
         <div class="card imp" id="you"></div>
         <div class="card"><h3>Always</h3><ul class="always" id="always"></ul></div>
+        <div class="card" id="unlocks"></div>
         <div class="card"><h3>Open</h3><div class="links" id="links"></div><div id="files" style="margin-top:12px"></div></div></div>
     </div>
     <div class="sec">All stages</div><div class="tl" id="tl"></div>`;
@@ -305,6 +312,8 @@ function renderPlay(){
   $('#tl').innerHTML = c.stages.map((t, i) => `<button data-s="${i}" class="${i < si ? 'done' : ''}" aria-current="${i === si}"><b>Lv ${t.from === 1 ? '≤' + t.to : t.from + (t.to === 100 ? '+' : '–' + t.to)}</b><span>${esc(t.title)}</span></button>`).join('');
   const tl = $('#tl'), cur = $('#tl [aria-current=true]');
   if (cur) tl.scrollLeft = cur.offsetLeft - tl.offsetLeft - tl.clientWidth / 2 + cur.clientWidth / 2;
+  renderGems(c, s);
+  renderUnlocks(c);
   renderShop(c, l);
   renderYou();
 }
@@ -315,6 +324,35 @@ function renderShop(c, l){
   el.innerHTML = `<h3>Shop search <small>paste into the search box at the bottom of a vendor window</small></h3>` +
     c.shop.map((x, i) => `<div class="sq${i === cur ? ' on' : ''}"><span class="sl">${esc(x.label)}</span><code>${esc(x.q)}</code><button class="btn copy" data-q="${esc(x.q)}">Copy</button><small>${esc(x.what)}</small></div>`).join('');
 }
+const ticks = c => new Set(store.get('ticks:' + c.id, []));
+function stageGems(s){ return namesIn([s.press, s.supports, s.bar].join(' , ')); }
+function renderGems(c, s){
+  const el = $('#gems'), plan = stageGems(s), t = ticks(c), me = store.get('pob:' + c.id, null);
+  const fromPob = n => me && me.groups.some(g => [...g.skills, ...g.supports].some(m => m === n || base(m) === base(n)));
+  const got = plan.filter(n => t.has(n) || fromPob(n)).length;
+  el.innerHTML = `<h3>Gems for this stage <small>${got} of ${plan.length}</small></h3>` + (plan.length ? `<ul class="ticks">${plan.map(n => {
+      const pob = fromPob(n), on = pob || t.has(n);
+      return `<li><label><input type="checkbox" data-gem="${esc(n)}"${on ? ' checked' : ''}${pob ? ' disabled' : ''}> ${esc(n)} <small>${D.gems[n] ? 'support' : 'skill'}${pob ? ' · from your PoB import' : ''}</small></label></li>`; }).join('')}</ul>`
+    : '<p class="meta">No gems named for this stage.</p>') + `<div class="meta">Tick each one as you cut or find it. Saved on this device.</div>`;
+}
+function renderUnlocks(c){
+  const el = $('#unlocks'); if (!c.unlocks){ el.style.display = 'none'; return; }
+  el.style.display = '';
+  const done = new Set(store.get('unl:' + c.id, []));
+  const all = [...c.unlocks, ...D.quests], left = all.filter(x => !done.has(x.id)).length;
+  const item = x => `<li class="${done.has(x.id) ? 'done' : ''}"><label><input type="checkbox" data-unl="${esc(x.id)}"${done.has(x.id) ? ' checked' : ''}> <span>${esc(x.label)}${x.gives ? `<small>${esc(x.gives)}</small>` : ''}</span></label></li>`;
+  const grp = g => D.quests.filter(x => x.group === g);
+  const cnt = xs => `${xs.filter(x => done.has(x.id)).length}/${xs.length}`;
+  el.innerHTML = `<h3>Unlocks <small>${all.length - left} of ${all.length} done</small></h3>
+    <div class="sec">Ascendancy and key items</div><ul class="ticks unl">${c.unlocks.map(item).join('')}</ul>
+    <details><summary>Spirit quests (${cnt(grp('Spirit'))})</summary><ul class="ticks unl">${grp('Spirit').map(item).join('')}</ul></details>
+    <details><summary>Weapon-set point quests (${cnt(grp('Weapon-set points'))})</summary><ul class="ticks unl">${grp('Weapon-set points').map(item).join('')}</ul></details>`;
+}
+document.addEventListener('change', e => {
+  const t = e.target, c = D && D.characters ? C() : null; if (!c) return;
+  if (t.dataset.gem !== undefined){ const s = ticks(c); t.checked ? s.add(t.dataset.gem) : s.delete(t.dataset.gem); store.set('ticks:' + c.id, [...s]); renderPlay(); }
+  else if (t.dataset.unl !== undefined){ const s = new Set(store.get('unl:' + c.id, [])); t.checked ? s.add(t.dataset.unl) : s.delete(t.dataset.unl); store.set('unl:' + c.id, [...s]); renderPlay(); }
+});
 function setLevel(l){ store.set('lvl:' + C().id, Math.max(1, Math.min(100, l))); renderPlay(); }
 
 
@@ -399,7 +437,7 @@ function renderYou(){
   const s = c.stages[stageAt(c, level())];
   const plan = namesIn([s.press, s.supports, s.bar].join(' , '));
   const mine = me.groups.flatMap(g => [...g.skills, ...g.supports]);
-  const has = n => mine.some(m => m === n || base(m) === base(n));
+  const tk = ticks(c), has = n => tk.has(n) || mine.some(m => m === n || base(m) === base(n));
   const extra = [...new Set(me.groups.flatMap(g => g.skills))].filter(n => !plan.some(p => base(p) === base(n)));
   const a = me.asc || 'no ascendancy yet';
   const off = (() => { const i = routeFor(me); return i >= 0 && i !== ci ? D.characters[i].name : ''; })();
