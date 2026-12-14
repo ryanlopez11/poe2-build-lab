@@ -135,7 +135,7 @@ window.LIBRARY = {
           bar: "Cross Slash (stuns, bosses), Ferocious Roar (instant Rage), Freezing Mark, Devour, Herald of Ash, Wing Blast, Pounce",
           passives: "Follow the Build Planner. Around 30 points: 3 Channelling Damage nodes, but take them late (they are for Flame Breath).",
           gear: "Talisman first. Elemental Armament II goes into Rend when you find it.",
-          play: "Bosses: swap to the staff (weapon set 2), Freezing Mark, swap back; then Cross Slash when the boss can be stunned. Keep Rending." },
+          play: "Bosses: swap to the staff (weapon set 2), Freezing Mark, swap back; then Cross Slash up close so both claw gouges hit the marked boss: that activates the Mark (extra shockwave + its cold buff). Use it again whenever the boss is Primed for Stun. Keep Rending." },
         { from: 31, to: 35, title: "Act 3: add Oil Barrage", do: [
             "Cut Oil Barrage (tier 9). Supports: Burgeon I, Rapid Attacks I.",
             "Kill Ignagduk for +30 Spirit, then add Lingering Illusion."],
