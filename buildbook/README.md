@@ -14,7 +14,7 @@ offline, and picks up new content automatically on the next open.
 ## Adding a guide or road map (every build thread does this)
 
 1. Export the guide doc to markdown: `src/guides/<id>.md`. Read it with the Docs tools; a large read is saved
-   to a file in the container, and `x2md.py`-style conversion (see git history) turns the XML into markdown.
+   to a file in the container, and `x2md.py`-style conversion (buildbook/x2md.py) turns the XML into markdown.
    Replace "project files" wording with "the Files box", and links to claude.ai docs with `#g-<id>`.
 2. Add the entry to `guides` in `src/library.js`, and its downloads to `DL` in `build.mjs`
    (copy the files into `site/files/<build>/`).
