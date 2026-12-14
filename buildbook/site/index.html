@@ -336,15 +336,16 @@ function renderShop(c, l){
     c.shop.map((x, i) => `<div class="sq${i === cur ? ' on' : ''}"><span class="sl">${esc(x.label)}</span><code>${esc(x.q)}</code><button class="btn copy" data-q="${esc(x.q)}">Copy</button><small>${esc(x.what)}</small></div>`).join('');
 }
 const ticks = c => new Set(store.get('ticks:' + c.id, []));
+const offs = c => new Set(store.get('ticksOff:' + c.id, []));
 function stageGems(s){ return namesIn([s.press, s.supports, s.bar].join(' , ')); }
 function renderGems(c, s){
   const el = $('#gems'), plan = stageGems(s), t = ticks(c), me = store.get('pob:' + c.id, null);
   const fromPob = n => me && me.groups.some(g => [...g.skills, ...g.supports].some(m => m === n || base(m) === base(n)));
-  const got = plan.filter(n => t.has(n) || fromPob(n)).length;
+  const off = offs(c), got = plan.filter(n => t.has(n) || (fromPob(n) && !off.has(n))).length;
   el.innerHTML = `<h3>Gems for this stage <small>${got} of ${plan.length}</small></h3>` + (plan.length ? `<ul class="ticks">${plan.map(n => {
-      const pob = fromPob(n), on = pob || t.has(n);
-      return `<li><label><input type="checkbox" data-gem="${esc(n)}"${on ? ' checked' : ''}${pob ? ' disabled' : ''}> ${esc(n)} <small>${D.gems[n] ? 'support' : 'skill'}${pob ? ' · from your PoB import' : ''}</small></label></li>`; }).join('')}</ul>`
-    : '<p class="meta">No gems named for this stage.</p>') + `<div class="meta">Tick each one as you cut or find it. Saved on this device.</div>`;
+      const pob = fromPob(n), on = t.has(n) || (pob && !off.has(n));
+      return `<li><label><input type="checkbox" data-gem="${esc(n)}" data-pob="${pob ? 1 : 0}"${on ? ' checked' : ''}> ${esc(n)} <small>${D.gems[n] ? 'support' : 'skill'}${pob ? (off.has(n) ? ' · unticked by you (PoB has it)' : ' · from your PoB import') : ''}</small></label></li>`; }).join('')}</ul>`
+    : '<p class="meta">No gems named for this stage.</p>') + `<div class="meta">Tick each one as you cut or find it. You can change any tick, including ones from a PoB import. Saved on this device.</div>`;
 }
 function renderUnlocks(c){
   const el = $('#unlocks'); if (!c.unlocks){ el.style.display = 'none'; return; }
@@ -361,7 +362,9 @@ function renderUnlocks(c){
 }
 document.addEventListener('change', e => {
   const t = e.target, c = D && D.characters ? C() : null; if (!c) return;
-  if (t.dataset.gem !== undefined){ const s = ticks(c); t.checked ? s.add(t.dataset.gem) : s.delete(t.dataset.gem); store.set('ticks:' + c.id, [...s]); renderPlay(); }
+  if (t.dataset.gem !== undefined){ const g = t.dataset.gem, s = ticks(c), o = offs(c);
+    if (t.checked){ s.add(g); o.delete(g); } else { s.delete(g); if (t.dataset.pob === '1') o.add(g); }
+    store.set('ticks:' + c.id, [...s]); store.set('ticksOff:' + c.id, [...o]); renderPlay(); }
   else if (t.dataset.unl !== undefined){ const s = new Set(store.get('unl:' + c.id, [])); t.checked ? s.add(t.dataset.unl) : s.delete(t.dataset.unl); store.set('unl:' + c.id, [...s]); renderPlay(); }
 });
 function setLevel(l){ store.set('lvl:' + C().id, Math.max(1, Math.min(100, l))); renderPlay(); }
@@ -448,7 +451,7 @@ function renderYou(){
   const s = c.stages[stageAt(c, level())];
   const plan = namesIn([s.press, s.supports, s.bar].join(' , '));
   const mine = me.groups.flatMap(g => [...g.skills, ...g.supports]);
-  const tk = ticks(c), has = n => tk.has(n) || mine.some(m => m === n || base(m) === base(n));
+  const tk = ticks(c), tOff = offs(c), has = n => tk.has(n) || (!tOff.has(n) && mine.some(m => m === n || base(m) === base(n)));
   const extra = [...new Set(me.groups.flatMap(g => g.skills))].filter(n => !plan.some(p => base(p) === base(n)));
   const a = me.asc || 'no ascendancy yet';
   const off = (() => { const i = routeFor(me); return i >= 0 && i !== ci ? D.characters[i].name : ''; })();
