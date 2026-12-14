@@ -12,8 +12,8 @@ const DL = {
   fbo: F(fbo, ['Flame Breath Oracle 1-Leveling.filter', 'Flame Breath Oracle 2-EarlyMaps.filter', 'Flame Breath Oracle 3-Endgame.filter', 'flame-breath-oracle-pob-code.txt']),
   grisst: F(fbo, ['Flame Breath Oracle (Grisst).build', 'Flame Breath Oracle 1-Leveling.filter', 'fbo-target-tree-pob-code.txt']),
   wyvern: [],
-  gemling: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Flameblast Gemling 2-EarlyMaps.filter', 'Flameblast Gemling 3-Endgame.filter', 'flameblast-gemling-pob-code (optimised tree).txt', 'flameblast-gemling-pob-code (ladder player tree).txt']),
-  friend: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter']),
+  gemling: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Flameblast Gemling 2-EarlyMaps.filter', 'Flameblast Gemling 3-Endgame.filter', 'flameblast-gemling-pob-code (optimised tree).txt', 'flameblast-gemling-pob-code (ladder player tree).txt', 'Gemling passive tree in order.png']),
+  friend: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Gemling passive tree in order.png']),
   tactician: F('crossbow-tactician', ['Crossbow Tactician 1.0 (NeverSink Regular).filter'])
 };
 for (const list of Object.values(DL)) for (const f of list) if (!fs.existsSync('site/' + decodeURIComponent(f.url))) throw new Error('missing ' + f.url);

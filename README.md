@@ -167,6 +167,15 @@ Put in `builds/<slug>/`: `profile.json`, `filter.json`, the final `pob-code.txt`
 verified numbers (copy the shape of [builds/flame-breath-oracle/README.md](builds/flame-breath-oracle/README.md)).
 The guide itself is a Claude Doc in the Flame Breath Oracle format. Filters go to Ryan to place himself.
 
+### 9b. Numbered passive tree picture
+Draws the tree with every point numbered in the order of a `.build` file (same numbers as the in-game Build Planner).
+```
+bin/lab lua/treedump.lua --build <pob-code.txt> --out out/<slug>/tree.json
+python3 tools/treeimage.py --tree out/<slug>/tree.json --build "<file>.build" --title "..." --subtitle "..." --out out/<slug>/tree.svg
+node tools/svg2png.js out/<slug>/tree.svg out/<slug>/tree.png
+```
+Put the PNG in `buildbook/site/files/<slug>/`, plus a half-size webp for the inline guide image (`![caption](files/...)`, only `files/` paths render).
+
 ### 10. Add it to the Build Book
 
 Every finished guide or road map goes into the Build Book (public site + installable app Ryan shares with friends):
