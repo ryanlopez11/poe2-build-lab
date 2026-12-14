@@ -17,6 +17,12 @@
    "tough": 0,
    "score": 17.3,
    "open": false,
+   "net": {
+    "score": 10.9,
+    "dmg": 10.9,
+    "tough": 0,
+    "out": "20% increased Physical Damage / +29 to Accuracy Rating"
+   },
    "pricey": false,
    "lower": {
     "mod": "41% increased Elemental Damage with Attacks",
@@ -31,6 +37,12 @@
    "tough": 0,
    "score": 8.7,
    "open": false,
+   "net": {
+    "score": 8.7,
+    "dmg": 8.7,
+    "tough": 0,
+    "out": "10% increased Chaos Damage"
+   },
    "pricey": false,
    "lower": {
     "mod": "Adds 1 to 13 Lightning damage to Attacks",
@@ -45,6 +57,12 @@
    "tough": 0,
    "score": 5.2,
    "open": false,
+   "net": {
+    "score": 4.5,
+    "dmg": 5.2,
+    "tough": -2.8,
+    "out": "+8% to Lightning Resistance"
+   },
    "pricey": false,
    "lower": null
   },
@@ -56,6 +74,7 @@
    "tough": 16.5,
    "score": 3.9,
    "open": true,
+   "net": null,
    "pricey": false,
    "lower": {
     "mod": "+17% of Armour also applies to Elemental Damage",
@@ -70,6 +89,7 @@
    "tough": 16.5,
    "score": 3.9,
    "open": true,
+   "net": null,
    "pricey": false,
    "lower": {
     "mod": "+17% of Armour also applies to Elemental Damage",
@@ -87,17 +107,20 @@
     {
      "mod": "+8% to Lightning Resistance",
      "dmg": 0,
-     "tough": 2.8
+     "tough": 2.8,
+     "kind": "Suffix"
     },
     {
      "mod": "+30 to Accuracy Rating",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "3.6 Life Regeneration per second",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     }
    ],
    "adds": [
@@ -108,6 +131,12 @@
      "tough": 0,
      "score": 5.2,
      "open": false,
+     "net": {
+      "score": 4.5,
+      "dmg": 5.2,
+      "tough": -2.8,
+      "out": "+8% to Lightning Resistance"
+     },
      "pricey": false,
      "lower": null
     },
@@ -118,6 +147,12 @@
      "tough": 6.5,
      "score": 3.3,
      "open": false,
+     "net": {
+      "score": 3.3,
+      "dmg": 0,
+      "tough": 6.5,
+      "out": "+30 to Accuracy Rating"
+     },
      "pricey": false,
      "lower": {
       "mod": "+25 to maximum Life",
@@ -131,6 +166,12 @@
      "tough": 5.6,
      "score": 2.8,
      "open": false,
+     "net": {
+      "score": 2.1,
+      "dmg": 0,
+      "tough": 2.8,
+      "out": "+8% to Lightning Resistance"
+     },
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
@@ -144,10 +185,35 @@
      "tough": 0,
      "score": 2.2,
      "open": false,
+     "net": {
+      "score": 1.5,
+      "dmg": 2.2,
+      "tough": -2.8,
+      "out": "+8% to Lightning Resistance"
+     },
      "pricey": false,
      "lower": {
       "mod": "12% increased Critical Damage Bonus",
       "score": 1.5
+     }
+    },
+    {
+     "mod": "+23 to maximum Energy Shield",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 2.9,
+     "score": 1.4,
+     "open": false,
+     "net": {
+      "score": 1.4,
+      "dmg": 0,
+      "tough": 2.9,
+      "out": "+30 to Accuracy Rating"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+18 to maximum Energy Shield",
+      "score": 1.1
      }
     },
     {
@@ -157,21 +223,14 @@
      "tough": 1.1,
      "score": 1.8,
      "open": false,
+     "net": {
+      "score": 1.1,
+      "dmg": 0,
+      "tough": -1.6,
+      "out": "+8% to Lightning Resistance"
+     },
      "pricey": false,
      "lower": null
-    },
-    {
-     "mod": "17% increased Critical Hit Chance",
-     "kind": "Suffix",
-     "dmg": 1.7,
-     "tough": 0,
-     "score": 1.7,
-     "open": false,
-     "pricey": false,
-     "lower": {
-      "mod": "12% increased Critical Hit Chance",
-      "score": 1.2
-     }
     }
    ]
   },
@@ -184,22 +243,26 @@
     {
      "mod": "+16 to maximum Life",
      "dmg": 0,
-     "tough": 3.0
+     "tough": 3.0,
+     "kind": "Prefix"
     },
     {
      "mod": "+7% to Cold Resistance",
      "dmg": 0,
-     "tough": 2.5
+     "tough": 2.5,
+     "kind": "Suffix"
     },
     {
      "mod": "37% increased Mana Recovery from Flasks",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     },
     {
      "mod": "Has 1 Charm Slot",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     }
    ],
    "adds": [
@@ -210,33 +273,16 @@
      "tough": 5.6,
      "score": 2.8,
      "open": false,
+     "net": {
+      "score": 2.2,
+      "dmg": 0,
+      "tough": 3.1,
+      "out": "+7% to Cold Resistance"
+     },
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
       "score": 2.1
-     }
-    },
-    {
-     "mod": "5% of Damage is taken from Mana before Life",
-     "kind": "Prefix",
-     "dmg": 0,
-     "tough": 4.9,
-     "score": 2.4,
-     "open": false,
-     "pricey": false,
-     "lower": null
-    },
-    {
-     "mod": "+60 to Armour",
-     "kind": "Prefix",
-     "dmg": 0,
-     "tough": 7.6,
-     "score": 1.8,
-     "open": false,
-     "pricey": false,
-     "lower": {
-      "mod": "+37 to Armour",
-      "score": 1.2
      }
     },
     {
@@ -246,20 +292,48 @@
      "tough": 1.1,
      "score": 1.8,
      "open": false,
+     "net": {
+      "score": 1.2,
+      "dmg": 0,
+      "tough": -1.3,
+      "out": "+7% to Cold Resistance"
+     },
      "pricey": false,
      "lower": null
     },
     {
-     "mod": "+23 to maximum Energy Shield",
+     "mod": "5% of Damage is taken from Mana before Life",
      "kind": "Prefix",
      "dmg": 0,
-     "tough": 2.9,
-     "score": 1.4,
+     "tough": 4.9,
+     "score": 2.4,
      "open": false,
+     "net": {
+      "score": 0.9,
+      "dmg": 0,
+      "tough": 2.0,
+      "out": "+16 to maximum Life"
+     },
+     "pricey": false,
+     "lower": null
+    },
+    {
+     "mod": "+13% to Lightning Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 4.9,
+     "score": 1.2,
+     "open": false,
+     "net": {
+      "score": 0.6,
+      "dmg": 0,
+      "tough": 2.4,
+      "out": "+7% to Cold Resistance"
+     },
      "pricey": false,
      "lower": {
-      "mod": "+18 to maximum Energy Shield",
-      "score": 1.1
+      "mod": "+8% to Lightning Resistance",
+      "score": 0.7
      }
     },
     {
@@ -269,10 +343,35 @@
      "tough": 4.9,
      "score": 1.2,
      "open": false,
+     "net": {
+      "score": 0.6,
+      "dmg": 0,
+      "tough": 2.4,
+      "out": "+7% to Cold Resistance"
+     },
      "pricey": false,
      "lower": {
       "mod": "+8% to Fire Resistance",
       "score": 0.7
+     }
+    },
+    {
+     "mod": "+60 to Armour",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 7.6,
+     "score": 1.8,
+     "open": false,
+     "net": {
+      "score": 0.3,
+      "dmg": 0,
+      "tough": 4.6,
+      "out": "+16 to maximum Life"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+37 to Armour",
+      "score": 1.2
      }
     }
    ]
@@ -286,27 +385,32 @@
     {
      "mod": "25% increased Armour and Energy Shield",
      "dmg": 0,
-     "tough": 3.1
+     "tough": 3.1,
+     "kind": "Prefix"
     },
     {
      "mod": "+8% to Lightning Resistance",
      "dmg": 0,
-     "tough": 2.8
+     "tough": 2.8,
+     "kind": "Suffix"
     },
     {
      "mod": "+40 to Stun Threshold",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Suffix"
     },
     {
      "mod": "3.4 Life Regeneration per second",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Suffix"
     },
     {
      "mod": "1 to 4 Physical Thorns damage",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     }
    ],
    "adds": [
@@ -317,6 +421,12 @@
      "tough": 16.5,
      "score": 3.9,
      "open": false,
+     "net": {
+      "score": 3.9,
+      "dmg": 0,
+      "tough": 16.5,
+      "out": "+40 to Stun Threshold"
+     },
      "pricey": false,
      "lower": {
       "mod": "+17% of Armour also applies to Elemental Damage",
@@ -330,6 +440,7 @@
      "tough": 6.5,
      "score": 3.3,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+25 to maximum Life",
@@ -343,6 +454,12 @@
      "tough": 5.6,
      "score": 2.8,
      "open": false,
+     "net": {
+      "score": 2.8,
+      "dmg": 0,
+      "tough": 5.6,
+      "out": "+40 to Stun Threshold"
+     },
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
@@ -356,6 +473,7 @@
      "tough": 7.7,
      "score": 2.3,
      "open": true,
+     "net": null,
      "pricey": true,
      "lower": {
       "mod": "+13 to Armour / +7 to maximum Energy Shield",
@@ -369,6 +487,12 @@
      "tough": 1.1,
      "score": 1.8,
      "open": false,
+     "net": {
+      "score": 1.8,
+      "dmg": 0,
+      "tough": 1.1,
+      "out": "+40 to Stun Threshold"
+     },
      "pricey": false,
      "lower": null
     },
@@ -379,6 +503,7 @@
      "tough": 4.7,
      "score": 1.5,
      "open": true,
+     "net": null,
      "pricey": true,
      "lower": {
       "mod": "+4 to Armour / +3 to maximum Energy Shield / 10% increased Armour and Energy Shield",
@@ -396,22 +521,26 @@
     {
      "mod": "+24 to maximum Life",
      "dmg": 0,
-     "tough": 4.5
+     "tough": 4.5,
+     "kind": "Prefix"
     },
     {
      "mod": "+13 to maximum Mana",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "15% increased Armour",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "7% increased Rarity of Items found",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Suffix"
     }
    ],
    "adds": [
@@ -422,6 +551,7 @@
      "tough": 16.5,
      "score": 3.9,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+17% of Armour also applies to Elemental Damage",
@@ -435,6 +565,7 @@
      "tough": 5.6,
      "score": 2.8,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
@@ -448,6 +579,12 @@
      "tough": 10.4,
      "score": 2.5,
      "open": false,
+     "net": {
+      "score": 2.5,
+      "dmg": 0,
+      "tough": 10.4,
+      "out": "+13 to maximum Mana"
+     },
      "pricey": false,
      "lower": {
       "mod": "+42 to Armour",
@@ -461,21 +598,9 @@
      "tough": 1.1,
      "score": 1.8,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": null
-    },
-    {
-     "mod": "+13% to Fire Resistance",
-     "kind": "Suffix",
-     "dmg": 0,
-     "tough": 4.9,
-     "score": 1.2,
-     "open": true,
-     "pricey": false,
-     "lower": {
-      "mod": "+8% to Fire Resistance",
-      "score": 0.7
-     }
     },
     {
      "mod": "+13% to Cold Resistance",
@@ -484,9 +609,24 @@
      "tough": 4.9,
      "score": 1.2,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+8% to Cold Resistance",
+      "score": 0.7
+     }
+    },
+    {
+     "mod": "+13% to Lightning Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 4.9,
+     "score": 1.2,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Lightning Resistance",
       "score": 0.7
      }
     }
@@ -501,27 +641,32 @@
     {
      "mod": "Adds 2 to 5 Physical Damage to Attacks",
      "dmg": 4.6,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     },
     {
      "mod": "6% increased Attack Speed",
      "dmg": 4.5,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     },
     {
      "mod": "+44 to maximum Life",
      "dmg": 0,
-     "tough": 8.2
+     "tough": 8.2,
+     "kind": null
     },
     {
      "mod": "50% increased Armour and Evasion",
      "dmg": 0,
-     "tough": 2.3
+     "tough": 2.3,
+     "kind": null
     },
     {
      "mod": "Strength can satisfy other Attribute Requirements of Melee Weapons and Melee Skills",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     }
    ],
    "adds": []
@@ -535,27 +680,32 @@
     {
      "mod": "14% increased Critical Hit Chance",
      "dmg": 1.4,
-     "tough": 0
+     "tough": 0,
+     "kind": "Suffix"
     },
     {
      "mod": "+8 to maximum Life",
      "dmg": 0,
-     "tough": 1.5
+     "tough": 1.5,
+     "kind": "Prefix"
     },
     {
      "mod": "+6% to Lightning Resistance",
      "dmg": 0,
-     "tough": 2.1
+     "tough": 2.1,
+     "kind": "Suffix"
     },
     {
      "mod": "+12 to maximum Mana",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "8% increased Armour and Evasion",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     }
    ],
    "adds": [
@@ -566,6 +716,7 @@
      "tough": 16.5,
      "score": 3.9,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+17% of Armour also applies to Elemental Damage",
@@ -579,6 +730,7 @@
      "tough": 5.6,
      "score": 2.8,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
@@ -591,7 +743,8 @@
      "dmg": 0,
      "tough": 9.8,
      "score": 2.4,
-     "open": false,
+     "open": true,
+     "net": null,
      "pricey": true,
      "lower": {
       "mod": "+13 to Armour / +8 to Evasion Rating",
@@ -605,21 +758,9 @@
      "tough": 1.1,
      "score": 1.8,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": null
-    },
-    {
-     "mod": "+13% to Cold Resistance",
-     "kind": "Suffix",
-     "dmg": 0,
-     "tough": 4.9,
-     "score": 1.2,
-     "open": true,
-     "pricey": false,
-     "lower": {
-      "mod": "+8% to Cold Resistance",
-      "score": 0.7
-     }
     },
     {
      "mod": "+13% to Fire Resistance",
@@ -628,9 +769,24 @@
      "tough": 4.9,
      "score": 1.2,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+8% to Fire Resistance",
+      "score": 0.7
+     }
+    },
+    {
+     "mod": "+13% to Cold Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 4.9,
+     "score": 1.2,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Cold Resistance",
       "score": 0.7
      }
     }
@@ -645,37 +801,44 @@
     {
      "mod": "+41 to maximum Life",
      "dmg": 0,
-     "tough": 7.7
+     "tough": 7.7,
+     "kind": null
     },
     {
      "mod": "+26% to Fire Resistance",
      "dmg": 0,
-     "tough": 8.5
+     "tough": 8.5,
+     "kind": null
     },
     {
      "mod": "+26% to Fire Resistance",
      "dmg": 0,
-     "tough": 8.5
+     "tough": 8.5,
+     "kind": null
     },
     {
      "mod": "You take Fire Damage instead of Physical Damage from Bleeding",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     },
     {
      "mod": "Bleeding you inflict deals Fire Damage instead of Physical Damage",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     },
     {
      "mod": "Fire Damage also Contributes to Bleeding Magnitude",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     },
     {
      "mod": "-14% to Cold Resistance",
      "dmg": 0,
-     "tough": -5.3
+     "tough": -5.3,
+     "kind": null
     }
    ],
    "adds": []
@@ -689,32 +852,38 @@
     {
      "mod": "Adds 6 to 11 Fire damage to Attacks",
      "dmg": 13.2,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "Adds 1 to 4 Physical Damage to Attacks",
      "dmg": 3.3,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     },
     {
      "mod": "+12% to Lightning Resistance",
      "dmg": 0,
-     "tough": 4.1
+     "tough": 4.1,
+     "kind": "Suffix"
     },
     {
      "mod": "10% increased Chaos Damage",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "12% increased Lightning Damage",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "3.4 Life Regeneration per second",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Suffix"
     }
    ],
    "adds": [
@@ -725,6 +894,12 @@
      "tough": 0,
      "score": 8.7,
      "open": false,
+     "net": {
+      "score": 8.7,
+      "dmg": 8.7,
+      "tough": 0,
+      "out": "10% increased Chaos Damage"
+     },
      "pricey": false,
      "lower": {
       "mod": "Adds 1 to 13 Lightning damage to Attacks",
@@ -738,6 +913,12 @@
      "tough": 0,
      "score": 6.5,
      "open": false,
+     "net": {
+      "score": 6.5,
+      "dmg": 6.5,
+      "tough": 0,
+      "out": "10% increased Chaos Damage"
+     },
      "pricey": false,
      "lower": {
       "mod": "Adds 4 to 7 Cold damage to Attacks",
@@ -751,6 +932,12 @@
      "tough": 0,
      "score": 6.4,
      "open": false,
+     "net": {
+      "score": 6.4,
+      "dmg": 6.4,
+      "tough": 0,
+      "out": "10% increased Chaos Damage"
+     },
      "pricey": false,
      "lower": {
       "mod": "Adds 3 to 5 Physical Damage to Attacks",
@@ -764,6 +951,12 @@
      "tough": 0,
      "score": 4.3,
      "open": false,
+     "net": {
+      "score": 4.3,
+      "dmg": 4.3,
+      "tough": 0,
+      "out": "10% increased Chaos Damage"
+     },
      "pricey": false,
      "lower": {
       "mod": "10% increased Fire Damage",
@@ -777,6 +970,12 @@
      "tough": 6.5,
      "score": 3.3,
      "open": false,
+     "net": {
+      "score": 3.3,
+      "dmg": 0,
+      "tough": 6.5,
+      "out": "10% increased Chaos Damage"
+     },
      "pricey": false,
      "lower": {
       "mod": "+25 to maximum Life",
@@ -790,6 +989,7 @@
      "tough": 5.6,
      "score": 2.8,
      "open": true,
+     "net": null,
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
@@ -807,42 +1007,50 @@
     {
      "mod": "Adds 13 to 26 Fire Damage",
      "dmg": 30.3,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "+2 to Level of all Melee Skills",
      "dmg": 12.3,
-     "tough": 0
+     "tough": 0,
+     "kind": "Suffix"
     },
     {
      "mod": "Adds 3 to 7 Physical Damage",
      "dmg": 8.5,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "20% increased Physical Damage",
      "dmg": 6.4,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "13% increased Critical Hit Chance",
      "dmg": 1.4,
-     "tough": 0
+     "tough": 0,
+     "kind": "Suffix"
     },
     {
      "mod": "Gain 2 Mana per enemy killed",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Suffix"
     },
     {
      "mod": "+29 to Accuracy Rating",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": "Prefix"
     },
     {
      "mod": "79% increased Flammability Magnitude",
      "dmg": 0,
-     "tough": 0
+     "tough": 0,
+     "kind": null
     }
    ],
    "adds": [
@@ -853,10 +1061,35 @@
      "tough": 0,
      "score": 17.3,
      "open": false,
+     "net": {
+      "score": 10.9,
+      "dmg": 10.9,
+      "tough": 0,
+      "out": "20% increased Physical Damage / +29 to Accuracy Rating"
+     },
      "pricey": false,
      "lower": {
       "mod": "41% increased Elemental Damage with Attacks",
       "score": 11.7
+     }
+    },
+    {
+     "mod": "12% increased Attack Speed",
+     "kind": "Suffix",
+     "dmg": 10.5,
+     "tough": 0,
+     "score": 10.5,
+     "open": false,
+     "net": {
+      "score": 10.5,
+      "dmg": 10.5,
+      "tough": 0,
+      "out": "Gain 2 Mana per enemy killed"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "9% increased Attack Speed",
+      "score": 8.3
      }
     },
     {
@@ -866,6 +1099,12 @@
      "tough": 0,
      "score": 15.7,
      "open": false,
+     "net": {
+      "score": 9.3,
+      "dmg": 9.3,
+      "tough": 0,
+      "out": "20% increased Physical Damage / +29 to Accuracy Rating"
+     },
      "pricey": false,
      "lower": {
       "mod": "Adds 2 to 21 Lightning Damage",
@@ -879,23 +1118,16 @@
      "tough": 0,
      "score": 11.9,
      "open": false,
+     "net": {
+      "score": 5.5,
+      "dmg": 5.5,
+      "tough": 0,
+      "out": "20% increased Physical Damage / +29 to Accuracy Rating"
+     },
      "pricey": false,
      "lower": {
       "mod": "Adds 7 to 11 Cold Damage",
       "score": 7.3
-     }
-    },
-    {
-     "mod": "12% increased Attack Speed",
-     "kind": "Suffix",
-     "dmg": 10.5,
-     "tough": 0,
-     "score": 10.5,
-     "open": false,
-     "pricey": false,
-     "lower": {
-      "mod": "9% increased Attack Speed",
-      "score": 8.3
      }
     },
     {
@@ -905,6 +1137,12 @@
      "tough": 5.6,
      "score": 2.8,
      "open": false,
+     "net": {
+      "score": 2.8,
+      "dmg": 0,
+      "tough": 5.6,
+      "out": "Gain 2 Mana per enemy killed"
+     },
      "pricey": false,
      "lower": {
       "mod": "+11 to Strength",
@@ -918,6 +1156,12 @@
      "tough": 0,
      "score": 1.7,
      "open": false,
+     "net": {
+      "score": 1.7,
+      "dmg": 1.7,
+      "tough": 0,
+      "out": "Gain 2 Mana per enemy killed"
+     },
      "pricey": false,
      "lower": {
       "mod": "+11% to Critical Damage Bonus",
@@ -996,7 +1240,7 @@
    0.0,
    0.3635
   ],
-  "flasks gain # charges per second": [
+  "#% increased flask life recovery rate": [
    0.0,
    0.0
   ],
@@ -1028,6 +1272,10 @@
    0.0,
    0.0
   ],
+  "#% reduced chill duration on you": [
+   0.0,
+   0.0
+  ],
   "#% increased amount recovered": [
    0.0,
    0.0
@@ -1055,6 +1303,10 @@
   "gain deflection rating equal to #% of evasion rating": [
    0.0,
    0.0359
+  ],
+  "# to dexterity": [
+   0.0,
+   0.0
   ],
   "adds # to # fire damage to attacks": [
    1.5518,
@@ -1120,11 +1372,11 @@
    0.1292,
    0.0
   ],
-  "grants # life per enemy hit": [
+  "leeches #% of physical damage as life": [
    0.0,
    0.0
   ],
-  "leeches #% of physical damage as mana": [
+  "# to intelligence": [
    0.0,
    0.0
   ]
