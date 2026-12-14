@@ -45,5 +45,13 @@
    "why": "leveling view: Act 1 has no resistance penalty"
   }
  },
- "notes": "Not a ranking config. Act 1-2 monsters, Act 1 quest rewards only."
+ "notes": "Not a ranking config. Act 1-2 monsters, Act 1 quest rewards only.",
+ "mechanics": {
+  "pellets": {
+   "Incendiary Shot": 3,
+   "Fragmentation Rounds": 3,
+   "Permafrost Bolts": 3
+  },
+  "pelletsWhy": "10-pellet crossbow shotgun skills; 3 pellets hit one target at mid range is a guess (point blank ~7). Not measured in game yet (GOTCHAS #63)."
+ }
 }

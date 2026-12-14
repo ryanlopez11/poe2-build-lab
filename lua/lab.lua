@@ -177,6 +177,7 @@ local function hookBuildModList()
 		local r = orig(self, ...)
 		for _, m in ipairs(LAB_EXTRAMODS) do
 			if m.enemy then self.enemyModList:NewMod(m.name, m.type, m.value, "Lab")
+			elseif m.tag then self.modList:NewMod(m.name, m.type, m.value, "Lab", m.tag)
 			else self.modList:NewMod(m.name, m.type, m.value, "Lab") end
 		end
 		return r
@@ -190,6 +191,18 @@ function lab.applyMechanics(profile)
 	hookBuildModList()
 	LAB_EXTRAMODS = {}
 	lab.releaseModel = nil
+	-- Shotgun skills (crossbow pellet skills): PoB 0.25 counts one pellet per shot (GOTCHAS #63).
+	-- profile.mechanics.pellets = { ["Incendiary Shot"] = 3 } -> pellets that hit one target per shot.
+	lab.pelletModel = nil
+	for name, n in pairs(profile.mechanics.pellets or {}) do
+		lab.pelletModel = lab.pelletModel or {}
+		lab.pelletModel[name] = tonumber(n)
+		-- PoB's own "more DPS" multiplier for that skill: hits x N, and ignite/ailment stacks x N before the
+		-- one-ignite cap (CalcOffence ailmentStacks uses output.DpsMultiplier), as its Shrapnel Ballista overlap does.
+		LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = "DPS", type = "MORE", value = (tonumber(n) - 1) * 100,
+			tag = { type = "SkillName", skillName = name } }
+		lab.log(string.format("pellet model: %s, %s pellets hit per shot", name, tostring(n)))
+	end
 	for _, name in ipairs(profile.skills or {}) do
 		local r = lab.RELEASE[name]
 		if r then

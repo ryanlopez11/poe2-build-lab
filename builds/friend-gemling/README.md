@@ -10,7 +10,8 @@ Leveling view: `profile-leveling.json` (Act 1-2 monsters, level 15). PoB 868135a
 | Weapon-set points | none spent (4 expected from Act 1 quests) |
 | Res f/c/l/ch | 16/29/10/0, life 247, Str/Dex/Int 18/36/35 |
 | Explosive Grenade | 40 DPS bare -> 55 CA -> 68 CA+EA I -> 75 FA+CA |
-| Incendiary Shot | FA+EA I +9-19%, +Rapid Attacks I +25-38% (two PoB entries, GOTCHAS #60); Ignite I/II about +1%; Multishot I halves single target |
+| Incendiary Shot (pellet model, GOTCHAS #63) | FA: 21 DPS at 3 pellets / 47 at 7; +EA I 25 / 55; +Rapid Attacks I 28 / 63. Ignite I about +1-3%. Multishot I halves single target |
+| Fragmentation Rounds (EA I + CA) | 14 DPS at 3 pellets / 34 at 7 (ice-shard explosion on frozen not modelled) |
 | Frost Bomb | Elemental Exposure, about +25% fire damage (GOTCHAS #61) |
 | Next points (nextpoints.lua, main tree only) | Str + Fire x3 about +40% |
 

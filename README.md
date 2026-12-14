@@ -75,7 +75,8 @@ number so you can see how much config inflated it. Writes `out/<snapshot>/rankin
   "mechanics": { "noCooldownCap": true,       // patches/0001: channelled skills not capped by cooldown
                  "rage": "channel" },         // Rage drain model (lab.rageModel)
   "defense": { "metric": "blend", "weight": 0.5 },   // blend | ehp | maxhit | lifees
-  "uptime": 1.0,                               // extra multiplier for skills not used 100% of the time
+  "uptime": 1.0,
+  // "mechanics": { "pellets": { "Incendiary Shot": 3 } }  shotgun pellets hitting one target (GOTCHAS #63)                               // extra multiplier for skills not used 100% of the time
   "config": { "conditionEnemyIgnited": { "value": true, "why": "Flame Breath ignites on hit" } },
   "questChoices": { }                         // optional per-build overrides of standard.json
 }
