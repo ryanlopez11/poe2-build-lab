@@ -1,0 +1,45 @@
+{
+ "name": "Spirit Walker friend leveling view (level 33)",
+ "skills": [
+  "Wild Protector"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "questAct 3Azak BogIgnagduk": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "questAct 3Jiquani's MachinariumBlackjaw": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "questAct 4Eye of HinekoraSilent Hall": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "questInterlude 2Khari CrossingMolten Shrine": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "questInterlude 3Kriar VillageLythara": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "enemyIsBoss": {
+   "value": "None",
+   "why": "leveling view: normal Act 3 monsters"
+  },
+  "enemyLevel": {
+   "value": 35,
+   "why": "leveling view: level 33 character, Act 3 monsters around area level 33-37"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "leveling view: PoE2 1.0 applies no resistance penalty before Act 4 (assumption, same as the Gemling friend)"
+  }
+ },
+ "notes": "Not a ranking config. Act 3 monsters, Act 1-2 quest rewards."
+}

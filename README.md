@@ -200,7 +200,7 @@ several entries for one gear slot, and Sigil of Power / ascendancy-granted skill
 ### 10. Numbered passive tree picture
 Draws the tree with every point numbered in the order of a `.build` file (same numbers as the in-game Build Planner).
 ```
-bin/lab lua/treedump.lua --build <pob-code.txt> --out out/<slug>/tree.json
+bin/lab lua/treedump.lua --build=<pob-code.txt or .xml> --out=out/<slug>/tree.json
 python3 tools/treeimage.py --tree out/<slug>/tree.json --build "<file>.build" --title "..." --subtitle "..." --out out/<slug>/tree.svg
 node tools/svg2png.js out/<slug>/tree.svg out/<slug>/tree.png
 ```
