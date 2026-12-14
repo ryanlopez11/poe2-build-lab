@@ -161,6 +161,16 @@ Your first 50 points from here are all unlocked, and they add about +58% damage 
 
 **Skip Crown of Eyes.** Half the Flame Breath Oracles on poe.ninja wear it, but it lowers this build's overall score by 8%.
 
+## Shop search (vendor windows)
+
+Loot filters only change items on the ground; vendor windows ignore them. Instead, type into the **search box at the bottom of the vendor window**: matching items stay lit and everything else dims. Paste one of these lines, quotes included. The `|` means "or".
+
+- **Now, leveling (to level 52):** `"talisman|cold res|to attacks|attack speed"`: Talismans, cold resistance (your gap), added damage to attacks, attack speed
+- **Early maps:** `"talisman|resistance|maximum life|crit"`: Talismans, resistances (cap them at 75%), life, crit chance for helmet and gloves
+- **Endgame:** `"talisman|melee skills|chaos res|maximum life"`: Talismans, +levels to melee skills, chaos resistance (your smallest max hit), life
+
+Not tested in game yet. If nothing lights up, try one word at a time. The box may have a character limit, so each line is kept short.
+
 ## How to play
 
 ### Now, with Rend

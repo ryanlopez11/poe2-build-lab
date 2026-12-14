@@ -180,6 +180,16 @@ Three filters, each NeverSink Regular 1.0.0a with a Flame Breath Oracle layer on
 
 The build's drop sounds use alert sound ids 12 to 14, so they never sound like currency. That they play distinct sounds in 1.0 has not been checked in game yet.
 
+## Shop search (vendor windows)
+
+Loot filters only change items on the ground; vendor windows ignore them. Instead, type into the **search box at the bottom of the vendor window**: matching items stay lit and everything else dims. Paste one of these lines, quotes included. The `|` means "or".
+
+- **Leveling (to level 52):** `"talisman|resistance|to attacks|attack speed"`: Talismans, any resistance, added damage to attacks, attack speed
+- **Early maps:** `"talisman|resistance|maximum life|crit"`: Talismans, resistances (cap them at 75%), life, crit chance for helmet and gloves
+- **Endgame:** `"talisman|melee skills|chaos res|maximum life"`: Talismans, +levels to melee skills, chaos resistance (your smallest max hit), life
+
+Not tested in game yet. If nothing lights up, try one word at a time. The box may have a character limit, so each line is kept short.
+
 ## How to play
 
 Open with Sigil of Power, then channel Flame Breath until your Rage runs out. Fill the 6-second cooldown with Rend, Oil Barrage and Cross Slash, which also rebuilds Rage.

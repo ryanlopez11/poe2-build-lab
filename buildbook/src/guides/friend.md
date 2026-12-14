@@ -167,6 +167,16 @@ Aim to raise fire and lightning resistance first. Act 2 has a lot of fire damage
 | Maps | Life, armour and resistances everywhere else; chaos resistance when you can | Chaos is the smallest hit you can take in maps |
 | When you have currency | Staff with more +Fire levels, then an amulet with +3 to Level of all Spell Skills | The big damage upgrades. Not needed to play the build |
 
+## Shop search (vendor windows)
+
+Loot filters only change items on the ground; vendor windows ignore them. Instead, type into the **search box at the bottom of the vendor window**: matching items stay lit and everything else dims. Paste one of these lines, quotes included. The `|` means "or".
+
+- **Leveling (to level 52):** `"crossbow|to attacks|resistance|intel"`: Crossbows, added damage to attacks, resistances, Intelligence (you need about 92 by level 52)
+- **Early maps:** `"chiming|spell skills|cast speed|resistance"`: Chiming Staffs, +levels to spell skills (staff, amulet, rings), cast speed, resistances
+- **Endgame:** `"fire spell|spell skills|chaos res|maximum life"`: +Fire spell levels, +spell levels, chaos resistance (your smallest max hit), life
+
+Not tested in game yet. If nothing lights up, try one word at a time. The box may have a character limit, so each line is kept short.
+
 ## What's checked and what isn't
 
 All numbers come from Path of Building 0.25 on your own code, set to Act 1-2 monsters (level 15, no boss, no resistance penalty). The code held every skill twice, from importing twice; the copies were removed before checking.
