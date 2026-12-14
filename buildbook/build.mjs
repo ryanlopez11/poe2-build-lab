@@ -10,7 +10,7 @@ const F = (dir, names) => names.map(n => ({ name: n, url: `files/${dir}/${encode
 const fbo = 'flame-breath-oracle', gem = 'flameblast-gemling';
 const DL = {
   fbo: F(fbo, ['Flame Breath Oracle 1-Leveling.filter', 'Flame Breath Oracle 2-EarlyMaps.filter', 'Flame Breath Oracle 3-Endgame.filter', 'flame-breath-oracle-pob-code.txt']),
-  grisst: F(fbo, ['Flame Breath Oracle (Grisst).build', 'Flame Breath Oracle 1-Leveling.filter', 'fbo-target-tree-pob-code.txt']),
+  grisst: F(fbo, ['Flame Breath Oracle (Grisst).build', 'Flame Breath Oracle 1-Leveling.filter', 'fbo-target-tree-pob-code.txt', 'Grisst passive tree in order.png']),
   wyvern: [],
   gemling: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Flameblast Gemling 2-EarlyMaps.filter', 'Flameblast Gemling 3-Endgame.filter', 'flameblast-gemling-pob-code (optimised tree).txt', 'flameblast-gemling-pob-code (ladder player tree).txt', 'Gemling passive tree in order.png']),
   friend: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Gemling passive tree in order.png']),
@@ -41,7 +41,14 @@ const guides = L.guides.filter(g => !g.old).map(g => {
   const { url, files, ...rest } = g;
   return { ...rest, files: DL[g.id], body: md(g.id) };
 });
-const characters = L.characters.map(c => ({ ...c, planner: DL[c.roadmap][0], filter: DL[c.roadmap][1] }));
+const characters = L.characters.map(c => {
+  const planner = DL[c.roadmap][0], tree = DL[c.roadmap].find(f => /passive tree in order/.test(f.name));
+  // [point, level] pairs from the planner file, so the Play view can say "you're about up to point N"
+  const pts = JSON.parse(fs.readFileSync('site/' + decodeURIComponent(planner.url), 'utf8')).passives
+    .map(p => (p.additional_text || '').match(/Point (\d+)\D+level (\d+)/)).filter(Boolean).map(m => [+m[1], +m[2]]);
+  return { ...c, planner, filter: DL[c.roadmap][1],
+    tree: tree ? { full: tree.url, web: tree.url.replace(/[^/]+$/, 'web-tree.webp'), pts } : null };
+});
 const version = new Date().toISOString().replace(/[-:]/g, '').slice(0, 13);
 const gems = JSON.parse(fs.readFileSync('src/gems.json', 'utf8'));   // from PoB src/Data/Gems.lua: name -> 1 if support
 const out = { version, updated: L.updated, classes: L.classes, ascendancies: L.ascendancies, quests: L.quests || [], guides, characters, gems };
