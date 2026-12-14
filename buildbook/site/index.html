@@ -307,21 +307,21 @@ function setLevel(l){ store.set('lvl:' + C().id, Math.max(1, Math.min(100, l)));
 const HOWTO = `<details id="howto"><summary>How to get your Path of Building code</summary>
   <p><b>From the game (most up to date):</b></p>
   <ol>
-    <li>On pathofexile.com, open <b>My Account › Privacy Settings</b> and untick <b>Hide Characters</b>, so Path of Building can read your character.</li>
     <li>Open <b>Path of Building Community (PoE2)</b>. Click <b>New</b>, then the <b>Import/Export Build</b> tab.</li>
-    <li>Under <b>Character import</b>, type your account name (with the #1234 part), pick your realm, and click <b>Start import</b>.</li>
-    <li>Pick your character, then click <b>Passive Tree and Jewels</b> and <b>Items and Skills</b>.</li>
-    <li>Under <b>Export</b> (same tab), click <b>Generate</b>, then <b>Copy</b>.</li>
+    <li>In the <b>Character Import</b> box, sign in with your Path of Exile account when asked (it opens your web browser once; after that it says <i>Character list successfully retrieved</i>).</li>
+    <li>Pick the <b>League</b> (Conquerors of Wraeclast) and your <b>character</b> from the two drop-downs.</li>
+    <li>Click <b>Passive Tree and Jewels</b>, then <b>Items and Skills</b>. Leave the Delete ticks on.</li>
+    <li>In the <b>Build Sharing</b> box, click <b>Generate</b>, then <b>Copy</b>. Use Copy, not Share: Share makes a website link this app can't read.</li>
     <li>Paste it in the box above and click <b>Import</b>.</li>
   </ol>
-  <p><b>Already have the build open in Path of Building?</b> Import/Export Build › Generate › Copy, then paste here.</p>
+  <p><b>Already have the build open in Path of Building?</b> Import/Export Build › Build Sharing › Generate › Copy, then paste here.</p>
   <p>Do it again whenever you level up or change skills. Nothing is sent anywhere: the code is read in your browser and saved only on this computer.</p>
 </details>`;
 
 async function decodePob(text){
   let t = text.trim();
   const url = t.match(/^https?:\/\//);
-  if (url) throw new Error('That is a link. Open it, copy the code itself, and paste that instead.');
+  if (url) throw new Error('That is a Share link. In Path of Building use Generate, then Copy (not Share), and paste that code.');
   if (!t.startsWith('<')){
     const b = atob(t.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/'));
     const bytes = Uint8Array.from(b, c => c.charCodeAt(0));
