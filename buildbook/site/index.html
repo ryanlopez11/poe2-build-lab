@@ -42,6 +42,9 @@ header .wrap{display:flex;align-items:center;gap:14px;height:60px}
 .meta{color:var(--dim);font-size:15px;margin-top:4px}
 
 .treeNote{margin:4px 0 0;color:var(--dim)}.treeNote b{color:var(--text,#f1e3c8)}#tree .pic{margin:10px 0 0}
+.zoom{position:relative;overflow:hidden;margin-top:10px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:zoom-in;background:#120f0d;aspect-ratio:3/2}.zoom.zoomed{cursor:grab}.zoom:active.zoomed{cursor:grabbing}
+.zoom img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+.zbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.zbar .btn{min-width:44px;text-align:center}.zbar small{color:var(--dim)}
 .pic{margin:16px 0}.pic img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.pic figcaption{color:var(--dim);font-size:14px;margin-top:6px}
 /* play */
 .shop{margin-bottom:18px}.shop h3 small{font-weight:400;color:var(--dim);font-size:13px;margin-left:6px}
@@ -338,15 +341,48 @@ function renderPlay(){
   document.querySelectorAll('#main details[data-k]').forEach(d => { if (keepOpen.has(d.dataset.k)) d.open = true; });
 }
 function renderTree(c, l){
-  const el = $('#tree'), t = c.tree; if (!t){ el.style.display = 'none'; return; }
+  const el = $('#tree'), t = c.tree; if (!t){ el.style.display = 'none'; el.dataset.src = ''; return; }
   el.style.display = '';
   const done = t.pts.filter(([, lv]) => lv <= l).map(([n]) => n), upTo = done.length ? Math.max(...done) : 0;
   const next = t.pts.filter(([, lv]) => lv > l).sort((a, b) => a[0] - b[0])[0];
   const where = upTo ? `At level ${l} you should be up to about <b>point ${upTo}</b>.` : `Start at the lowest number.`;
+  const note = `${where}${next ? ` Next: point ${next[0]} at about level ${next[1]}.` : ''} Levels are rough.`;
+  if (el.dataset.src === t.web){ $('#tree .treeNote').innerHTML = note; return; }   // keep the zoom when only the level changed
+  el.dataset.src = t.web;
   el.innerHTML = `<h3>Passive tree, numbered <small>same numbers as the Build Planner</small></h3>
-    <p class="treeNote">${where}${next ? ` Next: point ${next[0]} at about level ${next[1]}.` : ''} Levels are rough.</p>
-    <figure class="pic"><a href="${esc(t.full)}" target="_blank" rel="noopener"><img src="${esc(t.web)}" alt="Passive tree, numbered in order" loading="lazy"></a>
-    <figcaption>Click to open full size and zoom.</figcaption></figure>`;
+    <p class="treeNote">${note}</p>
+    <div class="zoom" tabindex="0" aria-label="Passive tree. Scroll to zoom, drag to move."><img src="${esc(t.web)}" alt="Passive tree, numbered in order" draggable="false"></div>
+    <div class="zbar"><button class="btn" data-z="in" aria-label="Zoom in">+</button><button class="btn" data-z="out" aria-label="Zoom out">−</button><button class="btn" data-z="reset">Reset</button>
+      <a class="btn" href="${esc(t.full)}" target="_blank" rel="noopener">Open full size</a><small>Scroll or pinch to zoom, drag to move, double-click to zoom in.</small></div>`;
+  zoomable($('#tree .zoom'), t.full);
+}
+/* Zoom + pan for a picture: wheel / pinch / drag / double-click. Swaps to the full-size file once zoomed past 1.6x. */
+function zoomable(box, full){
+  const img = box.querySelector('img'); let k = 1, x = 0, y = 0, hi = false;
+  const fit = () => { if (img.naturalWidth && !hi) box.style.aspectRatio = img.naturalWidth + '/' + img.naturalHeight; };
+  if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
+  const ptrs = new Map(); let pinch = null, drag = null;
+  const clamp = () => { const w = box.clientWidth, h = box.clientHeight; x = Math.min(0, Math.max(w - w * k, x)); y = Math.min(0, Math.max(h - h * k, y)); };
+  const draw = () => { clamp(); img.style.transform = `translate(${x}px,${y}px) scale(${k})`; box.classList.toggle('zoomed', k > 1.001);
+    if (!hi && k > 1.6 && full){ hi = true; const big = new Image(); big.onload = () => { img.src = full; }; big.src = full; } };
+  const zoomAt = (f, cx, cy) => { const nk = Math.min(8, Math.max(1, k * f)); x = cx - (cx - x) * nk / k; y = cy - (cy - y) * nk / k; k = nk; draw(); };
+  const local = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  box.addEventListener('wheel', e => { e.preventDefault(); const [cx, cy] = local(e); zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0018)), cx, cy); }, { passive: false });
+  box.addEventListener('dblclick', e => { const [cx, cy] = local(e); zoomAt(2, cx, cy); });
+  box.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, local(e)); box.setPointerCapture(e.pointerId);
+    if (ptrs.size === 2){ const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; drag = null; }
+    else drag = local(e); });
+  box.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; const p = local(e); ptrs.set(e.pointerId, p);
+    if (pinch && ptrs.size === 2){ const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt(d / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch.d = d; }
+    else if (drag && k > 1){ x += p[0] - drag[0]; y += p[1] - drag[1]; drag = p; draw(); } });
+  const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; drag = ptrs.size === 1 ? [...ptrs.values()][0] : null; };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('keydown', e => { const c = [box.clientWidth / 2, box.clientHeight / 2];
+    if (e.key === '+' || e.key === '='){ zoomAt(1.4, ...c); e.preventDefault(); e.stopPropagation(); }
+    if (e.key === '-'){ zoomAt(1 / 1.4, ...c); e.preventDefault(); e.stopPropagation(); } });
+  box.parentNode.querySelector('.zbar').addEventListener('click', e => { const z = e.target.dataset.z; if (!z) return; const c = [box.clientWidth / 2, box.clientHeight / 2];
+    if (z === 'in') zoomAt(1.5, ...c); else if (z === 'out') zoomAt(1 / 1.5, ...c); else { k = 1; x = y = 0; draw(); } });
+  draw();
 }
 function renderShop(c, l){
   const el = $('#shop'); if (!c.shop){ el.style.display = 'none'; return; }
