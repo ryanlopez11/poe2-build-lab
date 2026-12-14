@@ -71,6 +71,13 @@ window.LIBRARY = {
       roadmap: "grisst", guide: "fbo", startLevel: 14,
       planner: "buildplanner/Flame Breath Oracle (Grisst).build",
       filter: "filters/flame-breath-oracle/Flame Breath Oracle 1-Leveling.filter",
+      /* Manual stats targets: stat key, value, by = level it should be met, why. */
+      targets: [
+        { k: "fire", v: 75, by: 60, why: "Cap before maps" }, { k: "cold", v: 75, by: 60, why: "Cap before maps. Your weak spot" },
+        { k: "light", v: 75, by: 60, why: "Cap before maps" },
+        { k: "str", v: 126, by: 60, why: "Tree target by maps (Maji Talisman needs 100 at 79)" },
+        { k: "dex", v: 50, by: 60, why: "Tree target by maps" },
+        { k: "int", v: 80, by: 60, why: "Tree target by maps (Maji Talisman needs 67 at 79)" }],
       shop: [
         { label: "Leveling", to: 51, q: '"talisman|cold res|to attacks|attack speed"', what: "Talismans, cold res (your gap), added damage to attacks, attack speed" },
         { label: "Early maps", to: 79, q: '"talisman|resistance|maximum life|crit"', what: "Talismans, resistances, life, crit chance" },
@@ -150,6 +157,10 @@ window.LIBRARY = {
       roadmap: "friend", guide: "gemling", startLevel: 13,
       planner: "buildplanner/Flameblast Ignite Gemling.build",
       filter: "filters/flameblast-gemling/Flameblast Gemling 1-Leveling.filter",
+      targets: [
+        { k: "fire", v: 75, by: 65, why: "Cap before maps. Fire first in the desert" }, { k: "cold", v: 75, by: 65, why: "Cap before maps" },
+        { k: "light", v: 75, by: 65, why: "Cap before maps" },
+        { k: "int", v: 92, by: 52, why: "Flameblast at 52 (Chiming Staff needs 46)" }],
       shop: [
         { label: "Leveling", to: 51, q: '"crossbow|to attacks|resistance|intel"', what: "Crossbows, added damage to attacks, resistances, Intelligence" },
         { label: "Early maps", to: 79, q: '"chiming|spell skills|cast speed|resistance"', what: "Chiming Staffs, +spell skill levels, cast speed, resistances" },
