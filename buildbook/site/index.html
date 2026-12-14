@@ -41,6 +41,7 @@ header .wrap{display:flex;align-items:center;gap:14px;height:60px}
 .sec{font-size:15px;font-weight:700;color:var(--dim);margin-top:26px}
 .meta{color:var(--dim);font-size:15px;margin-top:4px}
 
+.pic{margin:16px 0}.pic img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.pic figcaption{color:var(--dim);font-size:14px;margin-top:6px}
 /* play */
 .shop{margin-bottom:18px}.shop h3 small{font-weight:400;color:var(--dim);font-size:13px;margin-left:6px}
 .sq{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);opacity:.6}
@@ -249,6 +250,9 @@ function renderMd(src){
       }
       while (stack.length){ out += `</li></${stack.pop()}>`; }
       h += out; continue;
+    }
+    if ((m = l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/)) && /^files\//.test(m[2])){   // image: only our own files
+      h += `<figure class="pic"><a href="${esc(m[2])}" target="_blank" rel="noopener"><img src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy"></a><figcaption>${esc(m[1])} · click to open full size</figcaption></figure>`; i++; continue;
     }
     let p = l; i++;
     while (i < L.length && L[i].trim() && !/^(#|\||\s*([-*]|\d+\.) )/.test(L[i])){ p += ' ' + L[i]; i++; }

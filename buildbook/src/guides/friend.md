@@ -193,3 +193,10 @@ All numbers come from Path of Building 0.25 on your own code, set to Act 1-2 mon
 
 Full build guide (finished build, all numbers, how to play): [Flameblast Ignite Gemling: Complete Guide](https://claude.ai/artifact/ErkbjJGp6n6xPH6HzUZxPd). Loot filter for now: Flameblast Gemling 1-Leveling.filter.
 
+## Passive tree picture
+
+Every passive point numbered in the order to take it, from START to the last point. The numbers are the same ones the in-game Build Planner shows when you hover a node. Colour shows roughly when you take it (green early, red late). A blue ring means a weapon set 1 point and a purple ring a weapon set 2 point, both from quest rewards. The right side lists the notables in order and the four ascendancy trials.
+
+![Gemling passive tree, numbered in order](files/flameblast-gemling/web-tree.webp)
+
+Full-size picture to download and zoom: Gemling passive tree in order.png
