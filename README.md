@@ -167,6 +167,11 @@ Put in `builds/<slug>/`: `profile.json`, `filter.json`, the final `pob-code.txt`
 verified numbers (copy the shape of [builds/flame-breath-oracle/README.md](builds/flame-breath-oracle/README.md)).
 The guide itself is a Claude Doc in the Flame Breath Oracle format. Filters go to Ryan to place himself.
 
+### 10. Add it to the Build Book
+
+Every finished guide or road map goes into the Build Book (public site + installable app Ryan shares with friends):
+add it under `buildbook/src/`, `node buildbook/build.mjs`, commit, deploy. Steps and picture method: [buildbook/README.md](buildbook/README.md).
+
 ## Updating Path of Building
 
 1. Change `POB_COMMIT` (and `POB_VERSION`) in `versions.lock`.
@@ -186,6 +191,7 @@ configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
 snapshots/                          committed ladder snapshots
 filters/neversink/                  NeverSink base filter (version in file name)
+buildbook/                          Build Book site source: guides by class, level-by-level road maps
 out/                                generated (git-ignored)
 ```
 
