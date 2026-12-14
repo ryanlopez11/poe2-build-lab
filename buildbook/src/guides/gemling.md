@@ -1,0 +1,262 @@
+# Flameblast Ignite Gemling: Complete Guide (PoE2 1.0)
+
+2026-12-13 ·
+
+## At a glance
+
+Flameblast Ignite Gemling is the strongest Mercenary build we found on the 1.0 ladder. You channel Flameblast for about 2 seconds, release a huge fire explosion, and the explosion leaves a burn (Ignite) that does most of the damage. It is a boss killer first and a map clearer second.
+
+|  | Value | What it means |
+|---|---|---|
+| Rank | #1 of 16 top Mercenary builds | Re-scored under one fair test setup, not the players' own numbers |
+| Damage, top player's gear | 7.6 million DPS | Optimised passive tree, single boss |
+| Damage, cheap gear | about 1.5 million DPS | No expensive staff or amulet mods; still about 4× the #2 build |
+| Toughness (EHP) | 7,700 (optimised tree) / 9,100 (ladder tree) | Low. Play carefully around big boss slams |
+| Biggest single hit you survive | about 3,400 | Chaos damage is your weak spot |
+| Popularity | 24% of all Gemlings, about 760 characters | A real trend, not one player |
+| Key uniques | Blackflame ring (~14 Chaos), Doedre's Tenure gloves (~1 Chaos) | Both cheap (Dec 13 prices) |
+| Flameblast unlocks | Character level 52 | You level with crossbow and grenade skills first |
+
+**Is it worth playing?** Yes for a new player who can wait until level 52 for the main skill. The two uniques that make the build work cost under 1 Divine together. The expensive parts (a +5 Fire staff and a +3 Spell amulet) multiply the damage, but the build is already top-tier without them.
+
+**One honest caveat.** Path of Building cannot show Flameblast's real damage: it scores every release as if you had not channelled at all. The numbers here come from our own model of a full 10-stage channel. When you first get Flameblast, check the in-game tooltip at full channel against the numbers in the last section.
+
+## How the build works
+
+Every release of Flameblast does two things: a big fire hit, and an Ignite that burns the enemy. The Ignite is about 97% of your damage, so almost everything in the build makes the burn stronger.
+
+- **Channel to 10 stages, then let go.** Each stage makes the explosion bigger and stronger. A full channel takes about 1.9 seconds.
+- **Blackflame ring** turns your Ignite into chaos damage and gives +118% Ignite magnitude. Bosses resist chaos far less than fire.
+- **Withering Presence** (a Spirit aura) stacks Withered on enemies. Blackflame stops Withered from wearing off on burning enemies, so it reaches 10 stacks and keeps raising the damage they take.
+- **Gemling ascendancy: Advanced Thaumaturgy** gives each skill an extra effect from gem quality. It is worth more than double damage. It sits behind Essence of Virtue, so it comes with your second ascendancy trial.
+- **Weapon swap: crossbow.** Your second weapon set is a crossbow for Oil Grenade (enemies take more fire damage), Artillery Ballista and Rapid Shot. You also level with this crossbow.
+
+The burn lasts about 2.8 seconds and a full channel-and-release takes about 2.5, so a boss is never without it if you keep channelling.
+
+## Gem plan by level
+
+You play four skills on the way up: crossbow skills first, grenades in the middle, Oil Grenade from 31, and Flameblast from 52. Skill gems unlock by tier: a tier-N gem needs a level-N uncut skill gem, and the character level shown below is the earliest you can use it.
+
+### Which skill to use at each level
+
+| Your level | Skills on your bar (what you press) | Why |
+|---|---|---|
+| 1–5 | **Explosive Grenade** for packs, your crossbow's normal shot for single enemies, **Frost Bomb** on tough enemies | Grenades clear packs. Frost Bomb lowers enemy fire resistance |
+| 6–13 | **Incendiary Shot** for single enemies, Explosive Grenade for packs, Frost Bomb | Fire bolts that ignite; starts the burn theme |
+| 14–30 | **Gas Grenade, then Explosive Grenade** into the cloud for packs, Incendiary Shot for single enemies, Frost Bomb | Explosive Grenade is a Detonator: it blows up the gas cloud |
+| 31–51 | **Oil Grenade first**, then Incendiary Shot and the grenades | Oiled enemies take more fire damage and burn longer |
+| 52+ | **Flameblast** (staff in weapon set 1), Oil Grenade on the crossbow (weapon set 2) | The real build starts here. Drop Explosive Grenade, Gas Grenade, Incendiary Shot and Frost Bomb |
+
+### Supports for every leveling skill (add them in this order)
+
+Every skill gem starts with 2 support sockets. A Lesser Jeweller's Orb adds a 3rd, a Greater Jeweller's Orb a 4th. Put supports in from the top of each list: the first one is worth the most. You can use the same support gem in more than one skill, so cut a second copy when a list asks for one.
+
+**Why your levels won't match this guide exactly.** A support marked T3 or T4 needs a level-3 or level-4 Uncut Support Gem. Those drop at random, and how high a tier you can cut depends on the zone the gem dropped in. So the level in the "Use it from" column is roughly when to *start looking* for that support, not a fixed rule. If you can cut it earlier, use it earlier. If it hasn't dropped yet, keep using the lower tier (or the support you already have) until it does. The order of the supports never changes.
+
+| Skill | Use it from | 1st support | 2nd | 3rd | 4th |
+|---|---|---|---|---|---|
+| **Explosive Grenade** | 1 | Concentrated Area (T1) | Fire Attunement (T1) | Elemental Armament I (T1), later II (T2) | Cooldown Recovery I (T3), later II (T4) |
+| **Incendiary Shot** | 6 | Fire Attunement (T1) | Elemental Armament I (T1), later II (T2) | Rapid Attacks I (T1), later II (T4) | Streamlined Rounds (T3) |
+| **Gas Grenade** | 14 | Fire Attunement (T1) | Concentrated Area (T1) | Cooldown Recovery I (T3) | — |
+| **Oil Grenade** | 31 | Fire Attunement (T1) | Cooldown Recovery II (T4) | Concentrated Area (T1) | — |
+| **Frost Bomb** | 1 | None needed. Its job is the Exposure debuff, not its own damage |  |  |  |
+| **Withering Presence** | 22 | None needed before 52. It only helps once you wear Blackflame |  |  |  |
+
+Measured in Path of Building on a real level 13 Mercenary (Act 1-2 monsters). Each support adds 20-40% on its own. Don't use Multishot on Incendiary Shot: it halves single-target damage. Ignite I and Ignite II add only about 1%, so they aren't in the lists.
+
+At 52 the leveling skills come off your bar. Move Concentrated Area into Flameblast, and switch Oil Grenade to its endgame supports (table below).
+
+### Your Flameblast setup (add supports in this order)
+
+You will not have six sockets on day one. Add the supports from the top down: each row is worth more than the one below it. The percentages are how much damage you lose if you take that gem out of the finished build.
+
+| Order | Support gem | Tier | Damage it adds | What it does |
+|---|---|---|---|---|
+| 1 | Searing Flame I, then II | 2 / 3 | 27% | Stronger Ignite |
+| 2 | Considered Casting | 2 | 26% | More spell damage, slower cast (fine for a channel) |
+| 3 | Concentrated Area | 1 | 23% | Smaller explosion, more damage |
+| 4 | Controlled Destruction | 1 | 17% | More spell damage, no critical hits (you do not need crits) |
+| 5 | Burgeon I, then II | 1 / 4 | 17% | More damage the longer you channel |
+
+Do not swap Controlled Destruction for a crit support: the build has an 8% crit chance and gains nothing from crits. Deliberation is the only support that comes close (0.3% less), if you cannot find Controlled Destruction.
+
+### Other skills in the finished build
+
+| Skill | Supports | Weapon set | Value | Notes |
+|---|---|---|---|---|
+| Withering Presence (aura, uses Spirit) | Chaos Mastery, Prolonged Duration II, Cannibalism I | Any | 32% damage | Get it as soon as you have spare Spirit. Tier 4 |
+| Sigil of Power (built into a Chiming Staff only) | Efficiency I, Prolonged Duration I, Second Wind I, Cooldown Recovery I | Staff | 13% damage | Stand in it while you channel on bosses |
+| Virtuous Barrier (from your ascendancy) | none | Any | 17% toughness | Keep it up |
+| Oil Grenade | Short Fuse II, Magnified Area II, Encroaching Ground | Crossbow | small | Throw on bosses before channelling |
+| Cast on Dodge + Tornado | Boundless Energy II, Efficiency II, Energy Retention | Any | 2% toughness | Free Tornado when you dodge-roll. Cast on Dodge is tier 14: level 58 |
+| Artillery Ballista, Rapid Shot | Rapid Attacks II, Culling Strike II / Gambleshot, Nimble Reload | Crossbow | small | Optional; extra map clear |
+
+### Which gems to level first
+
+Only skill gems gain levels; support gems come in tiers (I, II, III) instead. Keep Flameblast at the highest level you can, then Withering Presence, then Oil Grenade. Gem **quality** matters more than usual on this build, because Advanced Thaumaturgy turns quality into an extra effect: 20% quality Flameblast gives +10% Ignite magnitude per stage.
+
+Read it left to right: the bold name in each box is the skill you press, the lines under it are its supports. The highlighted box is the finished build, supports numbered in the order to add them.
+
+## Leveling: level 1 to maps
+
+The early passives are Ignite nodes, so they help Incendiary Shot while you level and Flameblast later. You never need to respec.
+
+| Stage | Level (about) | Do this |
+|---|---|---|
+| Start | 1 | Make a **Mercenary**. Keep the starting crossbow. Socket Explosive Grenade with Concentrated Area, then Fire Attunement, as you get support gems. Add Frost Bomb for tough enemies. |
+| Early Act 1 | 6 | Cut a level-3 uncut gem into **Incendiary Shot**. Put Fire Attunement and Elemental Armament I in it. Give Explosive Grenade Concentrated Area and a second Fire Attunement (supports table above). Act 1 quests in Hunting Grounds and Ogham Farmlands give 2 weapon set points each: spend them as soon as you get them (the Build Planner marks them). |
+| Act 1 end | 14 | Add **Gas Grenade** (tier 5) with Fire Attunement and Concentrated Area, and detonate it with Explosive Grenade. When you find tier-3 supports, add Cooldown Recovery I to both grenades. |
+| 1st ascendancy trial | when it opens | Choose **Gemling Legionnaire**. Take Skill Gem Quality, then **Essence of Virtue** (Virtuous Barrier, +17% toughness). Advanced Thaumaturgy is not reachable yet: it sits behind these two. |
+| Spirit available | when you have 30 spare | Socket **Withering Presence** (tier 4, 30 Spirit). No supports needed yet: it only matters once you wear Blackflame. |
+| From about 30 | 30–52 | On every attribute passive, pick **Intelligence**. Flameblast at gem level 13 needs about 92 Intelligence and a Chiming Staff needs 46. A Mercenary starts with only 7. |
+| Act 3 | 31 | Add **Oil Grenade** (tier 9) with Fire Attunement, Cooldown Recovery II and Concentrated Area. Throw it, then shoot. |
+| 2nd ascendancy trial | when it opens | Skill Gem Quality, then **Advanced Thaumaturgy** (the biggest node, more than double damage). |
+| Switch | 52 | Equip a **Chiming Staff** with +Fire or +Spell skill levels. Cut a level-13 uncut gem into **Flameblast**. Move the crossbow to weapon set 2. Add supports in the order from the Flameblast table (move Concentrated Area over from Explosive Grenade). Remove Explosive Grenade, Gas Grenade, Incendiary Shot and Frost Bomb. Give Oil Grenade its endgame supports. |
+| Before maps | 55–65 | Buy **Blackflame** (~14 Chaos; Amethyst Ring base, level 20+) and **Doedre's Tenure** (~1 Chaos). Cap fire, cold and lightning resistance at 75%. |
+| 3rd and 4th trials | endgame | Skill Gem Quality + **Implanted Gems**, then Reduced Attribute Requirements + **Gem Studded**. |
+
+Resistances are the most common reason new players die in the late campaign. Check them after every act: aim for 75% fire, cold and lightning, and pick up chaos resistance when gear offers it.
+
+## Passive tree order
+
+Take the notables in this order; the small nodes between them are just the path. Import the PoB code (last section) to see the exact path. “Set 1” nodes only work with the staff equipped, “set 2” only with the crossbow; you get separate weapon-set points for them.
+
+| Point | Notable | What it gives | Set |
+|---|---|---|---|
+| 13 | Smoke Inhalation | Ignites deal damage 12% faster, +15% ailment duration | 1 |
+| 15 | Incendiary | +60% Flammability, +30% hit damage vs burning enemies | 1 |
+| 29 | Deterioration | +20% ailment magnitude; only one ailment on you at a time |  |
+| 38 | Wasting | +15% ailment duration, +30% hit damage vs ailing enemies |  |
+| 41 | Fast Acting Toxins | Ailments deal damage 12% faster | 1 |
+| 45 | Exploit | +25% hit damage vs elemental ailments, +15% Ignite duration |  |
+| 49 | Stopping Power | Ignites deal damage 12% faster | 1 |
+| 55 | Jewel socket |  |  |
+| 58 | Arsonist | Ignites deal damage 18% faster | 1 |
+| 63 | Jack of all Trades | +2% damage per 5 of your lowest attribute |  |
+| 67 | Lucky Rabbit Foot | +30% damage while a Charm is active |  |
+| 84 | Lasting Trauma | +30% ailment magnitude, +20% ailment duration | 1 |
+| 90 | Fulmination | +80% Flammability, +40% hit damage vs ignited |  |
+| 96 | Flamekeeper | +20% fire damage, +15% Ignite magnitude | 1 |
+| 104 | Searing Heat | +100% Flammability, Ignites 10% faster |  |
+| 110 | Molten Being | 5% of damage as extra fire |  |
+| 117–135 | Cluster Bombs, Grenadier, Utility Ordnance, Engineered Blaze, Primed to Explode, Primal Growth | Grenade and area nodes for Oil Grenade and map clear | 2 |
+| 138 | Coagulation | Larger ground effects |  |
+| 139 | Jewel socket |  |  |
+| 140 | Authority | 10% cooldown recovery, +15% attack area | 2 |
+
+The optimised tree differs from the ladder player's tree by a few small clusters: it moves points from cooldown, slow-resistance and movement nodes into damage. That is +45% damage for −15% toughness. If the character dies too often, use the ladder player's tree instead (both codes are in the last section).
+
+## Gear: budget path and the top player's version
+
+Damage comes almost entirely from three items: the staff, the amulet and the Blackflame ring. Everything else is life, armour and resistances.
+
+### Budget path (under 1 Divine to start)
+
+| Slot | What to get | Approx. cost |
+|---|---|---|
+| Ring 1 | **Blackflame** (unique). Do not play the build without it: it halves your damage when missing | ~14 Chaos |
+| Gloves | **Doedre's Tenure** (unique): 100% increased Spell Damage | ~1 Chaos |
+| Staff | A Chiming Staff (the only staff that grants Sigil of Power; needs level 25 and 46 Intelligence). Look for **+Level of all Fire Spell Skills** or **+Level of all Spell Skills**, then cast speed | cheap at +2/+3 |
+| Amulet | **+Level of all Spell Skills** if you can afford it; otherwise life + resistances | varies |
+| Everything else | Life, armour, resistances to 75%, chaos resistance when you can | cheap |
+| Charms / flasks | Ruby Charm, a life flask and a mana flask | cheap |
+
+### How damage grows with gear
+
+Optimised tree, standard boss test. Each row removes one more expensive part from the top player's gear.
+
+| Gear | DPS |
+|---|---|
+| Top player's full gear | 7.58M |
+| Staff without its desecrated “72% more Spell Damage” | 4.40M |
+| Staff also without “Gain 50% of Damage as Extra Fire” | 2.98M |
+| Staff at +3 instead of +5 Fire spell levels | 2.24M |
+| Amulet without “+3 to Level of all Spell Skills” (**budget setup**) | 1.46M |
+| Budget setup without Blackflame | 0.76M |
+
+### Upgrade order once you have currency
+
+1. Staff: +Fire spell levels (each level is worth a lot), then “Gain % of Damage as Extra Fire”.
+2. Amulet: +3 to Level of all Spell Skills (+35%).
+3. Second ring: +1 to Level of all Spell Skills (+15%), plus fire damage and resistances.
+4. Belt: “increased Spell Damage during any Flask Effect” (+8%).
+5. Chaos resistance on any piece: it is your smallest max hit.
+
+### The top player's items, for reference
+
+| Slot | Item | Key mods |
+|---|---|---|
+| Weapon 1 | Chiming Staff (rare) | +5 Fire spell levels, 72% more Spell Damage (desecrated), 50% extra Fire, 38% cast speed, +1 Spell levels rune |
+| Weapon 2 | Bombard Crossbow (rare) | For Oil Grenade, Ballista, Rapid Shot |
+| Amulet | Gold Amulet (rare) | +3 to Level of all Spell Skills, resistances |
+| Rings | Blackflame; Gold Ring (rare) | Fire damage, resistances |
+| Gloves | Doedre's Tenure | 100% increased Spell Damage |
+| Body, helmet, boots, belt | Rare armour pieces | Life, armour, resistances |
+| Jewel | Prism of Belief (unique Diamond) |  |
+| Charm | Ngamahu's Chosen (unique Ruby Charm) |  |
+
+## How to play
+
+### On a boss
+
+1. Swap to the crossbow and throw **Oil Grenade** on the boss.
+2. Swap back to the staff. Cast **Sigil of Power** under yourself.
+3. Stand in the sigil and **channel Flameblast to full** (about 1.9 seconds), then let go.
+4. Repeat step 3. Re-throw Oil Grenade and re-cast the sigil when they run out.
+5. When the boss winds up a big attack, stop channelling and dodge-roll. The roll casts a free Tornado (Cast on Dodge).
+
+You can walk slowly while channelling (70% slower), so small steps to dodge ground effects do not cost a release.
+
+### In maps
+
+Short channels clear packs fine; you do not need 10 stages on white and blue monsters. Throw Oil Grenade into big packs first. Save full channels for rares and bosses.
+
+### Staying alive
+
+- Toughness is the weak side of this build: 7,700 EHP with the optimised tree.
+- Keep **Virtuous Barrier** up at all times (+17% toughness).
+- Chaos damage is your smallest max hit. Add chaos resistance wherever gear allows.
+- Keep fire, cold and lightning resistance at 75%.
+- If you die a lot in maps, use the ladder player's tree (9,100 EHP) and add life on gear before more damage.
+
+## Loot filters and PoB codes
+
+Three loot filters, each the full NeverSink Regular filter (1.0.0a) with a build layer on top. Use one at a time and switch as you progress.
+
+| File | Use from | What it highlights |
+|---|---|---|
+| Flameblast Gemling 1-Leveling.filter | Level 1 | Staves and crossbows, your armour types, build uniques |
+| Flameblast Gemling 2-EarlyMaps.filter | Maps (area level 65) | Rare staves, rings, amulets and belts at item levels that roll the mods this build wants |
+| Flameblast Gemling 3-Endgame.filter | Tier 15+ maps | Same, at top-tier item levels |
+
+Build uniques (Blackflame, Doedre's Tenure, Ngamahu's Chosen) show with a pink beam and star on every stage. Build drops use alert sounds 12–14.
+
+**To install:** put the .filter files in Documents/My Games/Path of Exile 2/, then pick one under Options → Game → Item Filter.
+
+**PoB codes** (import into Path of Building with Import/Export → Import from code):
+
+- flameblast-gemling-pob-code (optimised tree).txt: the recommended tree, 7.58M DPS / 7,726 EHP.
+- flameblast-gemling-pob-code (ladder player tree).txt: the original level-93 character, 5.22M DPS / 9,118 EHP; safer.
+
+In Path of Building, Flameblast will show only about 57k damage, because it ignores channel stages. That is expected (see the next section).
+
+## Verified numbers and what is uncertain
+
+All numbers come from Path of Building 0.25.0 run headless on a standard boss test (pinnacle boss, quest rewards on, no buffs). The build may assume two things only: the boss is always ignited (Flameblast ignites 100% of the time) and Withered sits at 10 stacks (Blackflame keeps it from expiring).
+
+| Tree | DPS | Hit part | Ignite part | EHP | Smallest max hit |
+|---|---|---|---|---|---|
+| Optimised | 7,583,151 | 234,267 | 7,348,884 | 7,726 | 3,387 |
+| Ladder player (OchenDobry, level 93) | 5,218,157 |  |  | 9,118 | 3,380 |
+
+**How the Flameblast number is built.** Path of Building has no setting for Flameblast's stages, so it scores every release at 0 stages. Our model sets 10 stages and divides one release by the full cycle: a 1.86 s channel plus a 0.6 s release. Ignite is sized for one release per burn (about 2.8 s), not the 16 hits Path of Building would assume.
+
+**Not yet checked in game:**
+
+- The 0.6 s release animation and the damage per stage. Check the Flameblast tooltip at full channel against a hit of about 576k (optimised tree, full gear).
+- Leveling supports were measured in Path of Building on a real level 13 Mercenary; Gas and Oil Grenade use that same level-13 gear, so their order is solid but the damage numbers would be higher later. Support tier timing (when T3 and T4 supports drop) is approximate. Incendiary Shot's pellets are modelled at 3 per shot; the real number isn't measured.
+- The optimised tree was searched with an earlier version of the model. The ranking of nodes should hold, but a re-run could shift a point or two.
+- Prices are poe.ninja values from Dec 13 and move during the league.
+
+Source character: [OchenDobry on poe.ninja](https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/WeJmin-5204/OchenDobry). Ladder snapshot and tools: repository poe2-build-lab, branch claude/project-thread-0fvlo1.
+
