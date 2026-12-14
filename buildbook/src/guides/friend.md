@@ -26,7 +26,7 @@ This road map starts from the PoB code sent on 13 Dec: a level 13 Mercenary, no 
 | 2 | Move supports: Elemental Armament I from Permafrost Bolts into Incendiary Shot (next to Fire Attunement). Concentrated Area and the other Elemental Armament I from Fragmentation Rounds into Explosive Grenade. Then cut a second Fire Attunement for Explosive Grenade | Explosive Grenade goes from about 40 to 68 damage per second (+70%). Incendiary Shot gains about 16%. Since patch 0.3 you can use the same support in more than one skill |
 | 3 | Open the passive tree and spend your weapon set points. Take the 4 nodes the Build Planner marks as points 12-15: Fire Damage, Smoke Inhalation, Flammability Magnitude, Incendiary | Two Act 1 quests (Hunting Grounds and Ogham Farmlands) give 2 weapon set points each. None are spent in your code. Smoke Inhalation and Incendiary are two of the build's ignite notables, and they work now with the crossbow in weapon set 1 |
 | 4 | Fix resistances. Any armour piece or ring with fire, lightning or cold resistance beats what you have. Swap the gloves first: +1 to Level of all Melee Skills does nothing for you | Fire 16% and lightning 10% will get you killed in Act 2 |
-| 5 | At level 14, cut Gas Grenade (tier 5) and give it Fire Attunement and Concentrated Area. Throw it, then throw Explosive Grenade into the cloud | Explosive Grenade is a Detonator: it blows up the gas cloud. This is your pack clear until 31 |
+| 5 | At level 14, cut Gas Grenade (tier 5) and give it Fire Attunement and Concentrated Area. For big packs, rares and bosses: throw it, then throw Explosive Grenade straight away on the same spot (don't wait for the cloud) | Explosive Grenade is a Detonator: it blows up the gas cloud. Weak packs die before the combo goes off, so use Incendiary Shot or Explosive Grenade alone on them |
 
 ## Build Planner: you're already on it
 
@@ -72,7 +72,7 @@ A tier-N skill gem needs a level-N uncut skill gem, so the level shown is the ea
 | Your level | Main skills (what you press) | Also on your bar |
 |---|---|---|
 | 13 (now) | Incendiary Shot for single targets, Explosive Grenade for packs | Frost Bomb on bosses and rares |
-| 14-30 | Same, plus Gas Grenade: throw it, then Explosive Grenade into the cloud | Frost Bomb |
+| 14-30 | Same. Big packs, rares, bosses: Gas Grenade, then Explosive Grenade at once on the same spot | Frost Bomb |
 | 31-51 | Oil Grenade first, then Incendiary Shot | Gas + Explosive Grenade for packs, Withering Presence |
 | 52+ | Flameblast (staff in weapon set 1) | Oil Grenade on the crossbow (weapon set 2), Sigil of Power from the staff, Withering Presence, Virtuous Barrier |
 

@@ -43,7 +43,7 @@ You play four skills on the way up: crossbow skills first, grenades in the middl
 |---|---|---|
 | 1–5 | **Explosive Grenade** for packs, your crossbow's normal shot for single enemies, **Frost Bomb** on tough enemies | Grenades clear packs. Frost Bomb lowers enemy fire resistance |
 | 6–13 | **Incendiary Shot** for single enemies, Explosive Grenade for packs, Frost Bomb | Fire bolts that ignite; starts the burn theme |
-| 14–30 | **Gas Grenade, then Explosive Grenade** into the cloud for packs, Incendiary Shot for single enemies, Frost Bomb | Explosive Grenade is a Detonator: it blows up the gas cloud |
+| 14–30 | **Gas Grenade, then Explosive Grenade** straight away on the same spot for big packs, rares and bosses (weak packs: Explosive Grenade alone), Incendiary Shot for single enemies, Frost Bomb | Explosive Grenade is a Detonator: it blows up the gas cloud |
 | 31–51 | **Oil Grenade first**, then Incendiary Shot and the grenades | Oiled enemies take more fire damage and burn longer |
 | 52+ | **Flameblast** (staff in weapon set 1), Oil Grenade on the crossbow (weapon set 2) | The real build starts here. Drop Explosive Grenade, Gas Grenade, Incendiary Shot and Frost Bomb |
 

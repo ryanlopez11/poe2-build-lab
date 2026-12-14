@@ -214,9 +214,9 @@ window.LIBRARY = {
           gear: "Crossbow: keep it until one has more physical or adds fire. Gloves, rings, armour: resistances and life." },
         { from: 14, to: 21, title: "Gas Grenade combo", do: [
             "Cut Gas Grenade (tier 5). Supports: Fire Attunement, Concentrated Area, Cooldown Recovery I.",
-            "Throw Gas Grenade, then Explosive Grenade into the cloud. This is your pack clear until 31.",
+            "Combo for big packs, rares and bosses: throw Gas Grenade, then Explosive Grenade straight away on the same spot (its fuse gives the cloud time). Weak packs: skip the combo, use Incendiary Shot or Explosive Grenade alone.",
             "Fire resistance first in the Act 2 desert."],
-          press: "Gas Grenade then Explosive Grenade (packs), Incendiary Shot (single target)",
+          press: "Trash: Incendiary Shot or Explosive Grenade alone. Big packs/rares/bosses: Gas Grenade, then Explosive Grenade at once",
           supports: "Gas Grenade: Fire Attunement, Concentrated Area, Cooldown Recovery I",
           bar: "Frost Bomb",
           passives: "Points 17-19: Fire Damage x3. Points 20-28: attributes, 3 ailment nodes, Deterioration (levels ~17-26).",
