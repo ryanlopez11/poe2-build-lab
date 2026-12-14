@@ -1,6 +1,7 @@
 # Instructions for Claude sessions working in this repo
 
 - This is Ryan's PoE2 build lab. Read README.md (pipeline + exact commands) and GOTCHAS.md before any build work.
+- Asked for a new guide or "the best <class>"? Follow GUIDE-WORKFLOW.md step by step (Build Book only, top 3 for Ryan to pick, road map when a PoB code is pasted).
 - First command in a fresh container: `./setup.sh`. Then use `bin/lab` and `tools/*.py`; do not rebuild tools per build.
 - Rank and report on the STANDARD config only. Every profile config toggle needs a `why`.
 - Long jobs: run in the foreground, `multistart.py --budget 540`, re-run until it prints the summary.
