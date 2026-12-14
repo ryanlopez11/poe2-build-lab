@@ -129,12 +129,13 @@ window.LIBRARY = {
         { from: 22, to: 30, title: "1st trial: become an Oracle", do: [
             "Trial of the Sekhemas (~22): choose Oracle. Take Critical Damage Bonus on You, then The Lesser Harm.",
             "Cut Cross Slash and Freezing Mark. Put Ferocious Roar on your bar.",
+            "Freezing Mark needs the staff out: with only the Talisman it says \"No valid Weapon equipped\". Cast it from the Chiming Staff in weapon set 2 (the same staff this road map has you get at 25 for Sigil of Power): swap, Mark, swap back.",
             "From 25: buy or keep any Chiming Staff for weapon set 2. Plain white is fine (Sigil of Power is built in)."],
           press: "Rend", supports: "Fire Attunement, Rapid Attacks I, plus a 3rd when you get the socket",
           bar: "Cross Slash (stuns, bosses), Ferocious Roar (instant Rage), Freezing Mark, Devour, Herald of Ash, Wing Blast, Pounce",
           passives: "Follow the Build Planner. Around 30 points: 3 Channelling Damage nodes, but take them late (they are for Flame Breath).",
           gear: "Talisman first. Elemental Armament II goes into Rend when you find it.",
-          play: "Bosses: open with Freezing Mark, then Cross Slash when the boss can be stunned. Keep Rending." },
+          play: "Bosses: swap to the staff (weapon set 2), Freezing Mark, swap back; then Cross Slash up close so both claw gouges hit the marked boss: that activates the Mark (extra shockwave + its cold buff). Use it again whenever the boss is Primed for Stun. Keep Rending." },
         { from: 31, to: 35, title: "Act 3: add Oil Barrage", do: [
             "Cut Oil Barrage (tier 9). Supports: Burgeon I, Rapid Attacks I.",
             "Kill Ignagduk for +30 Spirit, then add Lingering Illusion."],

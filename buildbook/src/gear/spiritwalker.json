@@ -1,0 +1,2585 @@
+{
+ "level": 33,
+ "date": "2026-12-14",
+ "skills": [
+  "Wild Protector"
+ ],
+ "base": {
+  "dps": 3228.1,
+  "ehp": 1752
+ },
+ "top": [
+  {
+   "slot": "Weapon 1",
+   "mod": "+2 to Level of all Minion Skills",
+   "kind": "Prefix",
+   "dmg": 30.7,
+   "tough": -28.4,
+   "score": 19.7,
+   "open": true,
+   "net": null,
+   "pricey": true,
+   "lower": {
+    "mod": "+1 to Level of all Minion Skills",
+    "score": 4.4
+   }
+  },
+  {
+   "slot": "Body Armour",
+   "mod": "+23% of Armour also applies to Elemental Damage",
+   "kind": "Suffix",
+   "dmg": 0,
+   "tough": 25.4,
+   "score": 5.8,
+   "open": true,
+   "net": null,
+   "pricey": false,
+   "lower": {
+    "mod": "+17% of Armour also applies to Elemental Damage",
+    "score": 4.5
+   }
+  },
+  {
+   "slot": "Gloves",
+   "mod": "+23% of Armour also applies to Elemental Damage",
+   "kind": "Suffix",
+   "dmg": 0,
+   "tough": 25.4,
+   "score": 5.8,
+   "open": true,
+   "net": null,
+   "pricey": false,
+   "lower": {
+    "mod": "+17% of Armour also applies to Elemental Damage",
+    "score": 4.5
+   }
+  },
+  {
+   "slot": "Helmet",
+   "mod": "+23% of Armour also applies to Elemental Damage",
+   "kind": "Suffix",
+   "dmg": 0,
+   "tough": 25.4,
+   "score": 5.8,
+   "open": true,
+   "net": null,
+   "pricey": false,
+   "lower": {
+    "mod": "+17% of Armour also applies to Elemental Damage",
+    "score": 4.5
+   }
+  },
+  {
+   "slot": "Ring 2",
+   "mod": "Minions deal 14% increased Damage",
+   "kind": "Prefix",
+   "dmg": 5.7,
+   "tough": 0,
+   "score": 5.7,
+   "open": true,
+   "net": null,
+   "pricey": false,
+   "lower": {
+    "mod": "Minions deal 11% increased Damage",
+    "score": 4.4
+   }
+  }
+ ],
+ "slots": [
+  {
+   "slot": "Amulet",
+   "item": "Glittering Jade Amulet of the Taskmaster",
+   "base": "Jade Amulet",
+   "rarity": "MAGIC",
+   "existing": [
+    {
+     "mod": "+1 to Level of all Minion Skills",
+     "dmg": 13.2,
+     "tough": 0,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "+23 to maximum Energy Shield",
+     "dmg": 0,
+     "tough": 2.5,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "+13 to Dexterity",
+     "dmg": 0,
+     "tough": 0,
+     "kind": null
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+70 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 10.4,
+     "score": 5.2,
+     "open": false,
+     "net": {
+      "score": 4.0,
+      "dmg": 0,
+      "tough": 8.0,
+      "out": "+23 to maximum Energy Shield"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+50 to maximum Life",
+      "score": 3.7
+     }
+    },
+    {
+     "mod": "4% increased maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 3.6,
+     "score": 1.8,
+     "open": false,
+     "net": {
+      "score": 0.6,
+      "dmg": 0,
+      "tough": 1.1,
+      "out": "+23 to maximum Energy Shield"
+     },
+     "pricey": false,
+     "lower": null
+    }
+   ]
+  },
+  {
+   "slot": "Belt",
+   "item": "Viper Leash, Long Belt",
+   "base": "Long Belt",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "+43 to maximum Life",
+     "dmg": 0,
+     "tough": 6.4,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "18% increased Charm Effect Duration",
+     "dmg": 0,
+     "tough": 0,
+     "kind": null
+    },
+    {
+     "mod": "6 Life Regeneration per second",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "8% reduced Flask Charges used",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "+14 to maximum Mana",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "Has 1 Charm Slot",
+     "dmg": 0,
+     "tough": 0,
+     "kind": null
+    },
+    {
+     "mod": "6% increased Charm Charges gained",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+10% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 1.5,
+     "score": 3.0,
+     "open": false,
+     "net": {
+      "score": 3.0,
+      "dmg": 0,
+      "tough": 1.5,
+      "out": "6 Life Regeneration per second"
+     },
+     "pricey": true,
+     "lower": {
+      "mod": "+6% to Chaos Resistance",
+      "score": 1.8
+     }
+    },
+    {
+     "mod": "+19 to Strength",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.7,
+     "score": 2.8,
+     "open": false,
+     "net": {
+      "score": 2.8,
+      "dmg": 0,
+      "tough": 5.7,
+      "out": "6 Life Regeneration per second"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+15 to Strength",
+      "score": 2.2
+     }
+    },
+    {
+     "mod": "5% of Damage is taken from Mana before Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 4.8,
+     "score": 2.4,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": null
+    },
+    {
+     "mod": "+38 to maximum Energy Shield",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 3.6,
+     "score": 1.9,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+29 to maximum Energy Shield",
+      "score": 1.4
+     }
+    },
+    {
+     "mod": "+18% to Fire Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 6.8,
+     "score": 1.7,
+     "open": false,
+     "net": {
+      "score": 1.7,
+      "dmg": 0,
+      "tough": 6.8,
+      "out": "6 Life Regeneration per second"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+13% to Fire Resistance",
+      "score": 1.2
+     }
+    },
+    {
+     "mod": "+18% to Lightning Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 6.8,
+     "score": 1.7,
+     "open": false,
+     "net": {
+      "score": 1.7,
+      "dmg": 0,
+      "tough": 6.8,
+      "out": "6 Life Regeneration per second"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+13% to Lightning Resistance",
+      "score": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Body Armour",
+   "item": "Soul Ward, Maraketh Cuirass",
+   "base": "Maraketh Cuirass",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "+34 to maximum Life",
+     "dmg": 0,
+     "tough": 5.1,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "+82 to Stun Threshold",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "+36 to Spirit",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "37% reduced Poison Duration on you",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+23% of Armour also applies to Elemental Damage",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 25.4,
+     "score": 5.8,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+17% of Armour also applies to Elemental Damage",
+      "score": 4.5
+     }
+    },
+    {
+     "mod": "+10% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 1.5,
+     "score": 3.0,
+     "open": true,
+     "net": null,
+     "pricey": true,
+     "lower": {
+      "mod": "+6% to Chaos Resistance",
+      "score": 1.8
+     }
+    },
+    {
+     "mod": "+19 to Strength",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.7,
+     "score": 2.8,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+15 to Strength",
+      "score": 2.2
+     }
+    },
+    {
+     "mod": "24% increased Armour / +23 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 4.5,
+     "score": 2.0,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "17% increased Armour / +15 to maximum Life",
+      "score": 1.3
+     }
+    },
+    {
+     "mod": "+18% to Fire Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 6.8,
+     "score": 1.7,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+13% to Fire Resistance",
+      "score": 1.2
+     }
+    },
+    {
+     "mod": "+18% to Lightning Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 6.8,
+     "score": 1.7,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+13% to Lightning Resistance",
+      "score": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Boots",
+   "item": "Spirit Tread, Threaded Shoes",
+   "base": "Threaded Shoes",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "+14% to Cold Resistance",
+     "dmg": 0,
+     "tough": 4.7,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "+8% to Lightning Resistance",
+     "dmg": 0,
+     "tough": 2.8,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "47% increased Evasion and Energy Shield",
+     "dmg": 0,
+     "tough": 1.9,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "10% increased Movement Speed",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "+12 to Dexterity",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "+11 to Stun Threshold",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Prefix"
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+70 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 10.4,
+     "score": 5.2,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+50 to maximum Life",
+      "score": 3.7
+     }
+    },
+    {
+     "mod": "+53 to Evasion Rating / +19 to maximum Energy Shield",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 10.9,
+     "score": 3.3,
+     "open": true,
+     "net": null,
+     "pricey": true,
+     "lower": {
+      "mod": "+26 to Evasion Rating / +12 to maximum Energy Shield",
+      "score": 1.8
+     }
+    },
+    {
+     "mod": "+10% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 1.5,
+     "score": 3.0,
+     "open": false,
+     "net": {
+      "score": 3.0,
+      "dmg": 0,
+      "tough": 1.5,
+      "out": "+12 to Dexterity"
+     },
+     "pricey": true,
+     "lower": {
+      "mod": "+6% to Chaos Resistance",
+      "score": 1.8
+     }
+    },
+    {
+     "mod": "+18% to Fire Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 6.8,
+     "score": 1.7,
+     "open": false,
+     "net": {
+      "score": 1.7,
+      "dmg": 0,
+      "tough": 6.8,
+      "out": "+12 to Dexterity"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+13% to Fire Resistance",
+      "score": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Gloves",
+   "item": "Carrion Paw, Ringmail Gauntlets",
+   "base": "Ringmail Gauntlets",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "+9 to maximum Life",
+     "dmg": 0,
+     "tough": 1.3,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "14% increased Critical Hit Chance",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "7% increased Armour and Evasion",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "+34 to Accuracy Rating",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "5% increased Attack Speed",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+23% of Armour also applies to Elemental Damage",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 25.4,
+     "score": 5.8,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+17% of Armour also applies to Elemental Damage",
+      "score": 4.5
+     }
+    },
+    {
+     "mod": "+10% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 1.5,
+     "score": 3.0,
+     "open": true,
+     "net": null,
+     "pricey": true,
+     "lower": {
+      "mod": "+6% to Chaos Resistance",
+      "score": 1.8
+     }
+    },
+    {
+     "mod": "+19 to Strength",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.7,
+     "score": 2.8,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+15 to Strength",
+      "score": 2.2
+     }
+    },
+    {
+     "mod": "+18% to Lightning Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 6.8,
+     "score": 1.7,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+13% to Lightning Resistance",
+      "score": 1.2
+     }
+    },
+    {
+     "mod": "+18% to Fire Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 6.8,
+     "score": 1.7,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+13% to Fire Resistance",
+      "score": 1.2
+     }
+    },
+    {
+     "mod": "+59 to Armour / +53 to Evasion Rating",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 6.7,
+     "score": 1.6,
+     "open": true,
+     "net": null,
+     "pricey": true,
+     "lower": {
+      "mod": "+32 to Armour / +26 to Evasion Rating",
+      "score": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Helmet",
+   "item": "Apocalypse Corona, Visored Helm",
+   "base": "Visored Helm",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "+1 to Level of all Minion Skills",
+     "dmg": 13.2,
+     "tough": 0,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "45% increased Armour and Evasion",
+     "dmg": 0,
+     "tough": 3.1,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "+9% to Fire Resistance",
+     "dmg": 0,
+     "tough": 3.1,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "+7 to maximum Life",
+     "dmg": 0,
+     "tough": 1.0,
+     "kind": "Prefix"
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+23% of Armour also applies to Elemental Damage",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 25.4,
+     "score": 5.8,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+17% of Armour also applies to Elemental Damage",
+      "score": 4.5
+     }
+    },
+    {
+     "mod": "+10% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 1.5,
+     "score": 3.0,
+     "open": true,
+     "net": null,
+     "pricey": true,
+     "lower": {
+      "mod": "+6% to Chaos Resistance",
+      "score": 1.8
+     }
+    },
+    {
+     "mod": "+19 to Strength",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.7,
+     "score": 2.8,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+15 to Strength",
+      "score": 2.2
+     }
+    },
+    {
+     "mod": "+59 to Armour / +53 to Evasion Rating",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 9.9,
+     "score": 2.4,
+     "open": true,
+     "net": null,
+     "pricey": true,
+     "lower": {
+      "mod": "+32 to Armour / +26 to Evasion Rating",
+      "score": 1.2
+     }
+    },
+    {
+     "mod": "+18% to Lightning Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 6.8,
+     "score": 1.7,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+13% to Lightning Resistance",
+      "score": 1.2
+     }
+    },
+    {
+     "mod": "+18% to Cold Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 6.4,
+     "score": 1.6,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+13% to Cold Resistance",
+      "score": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Ring 1",
+   "item": "Dancer's Sapphire Ring of Talent",
+   "base": "Sapphire Ring",
+   "rarity": "MAGIC",
+   "existing": [
+    {
+     "mod": "+24% to Cold Resistance",
+     "dmg": 0,
+     "tough": 7.8,
+     "kind": null
+    },
+    {
+     "mod": "+27 to Evasion Rating",
+     "dmg": 0,
+     "tough": 2.4,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "12% increased Cast Speed",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    }
+   ],
+   "adds": [
+    {
+     "mod": "Minions deal 14% increased Damage",
+     "kind": "Prefix",
+     "dmg": 5.7,
+     "tough": 0,
+     "score": 5.7,
+     "open": false,
+     "net": {
+      "score": 5.1,
+      "dmg": 5.7,
+      "tough": -2.4,
+      "out": "+27 to Evasion Rating"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "Minions deal 11% increased Damage",
+      "score": 4.4
+     }
+    },
+    {
+     "mod": "+70 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 10.4,
+     "score": 5.2,
+     "open": false,
+     "net": {
+      "score": 4.6,
+      "dmg": 0,
+      "tough": 8.0,
+      "out": "+27 to Evasion Rating"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+50 to maximum Life",
+      "score": 3.7
+     }
+    },
+    {
+     "mod": "+10% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 1.5,
+     "score": 3.0,
+     "open": false,
+     "net": {
+      "score": 3.0,
+      "dmg": 0,
+      "tough": 1.5,
+      "out": "12% increased Cast Speed"
+     },
+     "pricey": true,
+     "lower": {
+      "mod": "+6% to Chaos Resistance",
+      "score": 1.8
+     }
+    },
+    {
+     "mod": "Minions have 4% increased Attack and Cast Speed",
+     "kind": "Suffix",
+     "dmg": 2.9,
+     "tough": 0,
+     "score": 2.9,
+     "open": false,
+     "net": {
+      "score": 2.9,
+      "dmg": 2.9,
+      "tough": 0,
+      "out": "12% increased Cast Speed"
+     },
+     "pricey": false,
+     "lower": null
+    },
+    {
+     "mod": "+19 to Strength",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.7,
+     "score": 2.8,
+     "open": false,
+     "net": {
+      "score": 2.8,
+      "dmg": 0,
+      "tough": 5.7,
+      "out": "12% increased Cast Speed"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+15 to Strength",
+      "score": 2.2
+     }
+    },
+    {
+     "mod": "+7% to all Elemental Resistances",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 8.1,
+     "score": 2.0,
+     "open": false,
+     "net": {
+      "score": 2.0,
+      "dmg": 0,
+      "tough": 8.1,
+      "out": "12% increased Cast Speed"
+     },
+     "pricey": true,
+     "lower": {
+      "mod": "+4% to all Elemental Resistances",
+      "score": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Ring 2",
+   "item": "Spirit Loop, Lazuli Ring",
+   "base": "Lazuli Ring",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "+9 to Strength",
+     "dmg": 0,
+     "tough": 2.7,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "+27 to maximum Mana",
+     "dmg": 0,
+     "tough": 0,
+     "kind": null
+    },
+    {
+     "mod": "8% increased Rarity of Items found",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "13% increased Lightning Damage",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "21% increased Mana Regeneration Rate",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    }
+   ],
+   "adds": [
+    {
+     "mod": "Minions deal 14% increased Damage",
+     "kind": "Prefix",
+     "dmg": 5.7,
+     "tough": 0,
+     "score": 5.7,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "Minions deal 11% increased Damage",
+      "score": 4.4
+     }
+    },
+    {
+     "mod": "+70 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 10.4,
+     "score": 5.2,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+50 to maximum Life",
+      "score": 3.7
+     }
+    },
+    {
+     "mod": "+10% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 1.5,
+     "score": 3.0,
+     "open": false,
+     "net": {
+      "score": 3.0,
+      "dmg": 0,
+      "tough": 1.5,
+      "out": "8% increased Rarity of Items found"
+     },
+     "pricey": true,
+     "lower": {
+      "mod": "+6% to Chaos Resistance",
+      "score": 1.8
+     }
+    },
+    {
+     "mod": "Minions have 4% increased Attack and Cast Speed",
+     "kind": "Suffix",
+     "dmg": 2.9,
+     "tough": 0,
+     "score": 2.9,
+     "open": false,
+     "net": {
+      "score": 2.9,
+      "dmg": 2.9,
+      "tough": 0,
+      "out": "8% increased Rarity of Items found"
+     },
+     "pricey": false,
+     "lower": null
+    },
+    {
+     "mod": "+94 to Evasion Rating",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 9.4,
+     "score": 2.3,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+66 to Evasion Rating",
+      "score": 1.6
+     }
+    },
+    {
+     "mod": "+7% to all Elemental Resistances",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 8.1,
+     "score": 2.0,
+     "open": false,
+     "net": {
+      "score": 2.0,
+      "dmg": 0,
+      "tough": 8.1,
+      "out": "8% increased Rarity of Items found"
+     },
+     "pricey": true,
+     "lower": {
+      "mod": "+4% to all Elemental Resistances",
+      "score": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Weapon 1",
+   "item": "Grim Smasher, Rattling Sceptre",
+   "base": "Rattling Sceptre",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "Allies in your Presence deal 35% increased Damage",
+     "dmg": 14.1,
+     "tough": 28.4,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "Allies in your Presence deal 1 to 12 added Attack Lightning Damage",
+     "dmg": 8.2,
+     "tough": 28.4,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "Allies in your Presence have 12% increased Critical Hit Chance",
+     "dmg": 0.6,
+     "tough": 28.4,
+     "kind": "Suffix"
+    },
+    {
+     "mod": "Grants Skill: Level 8 Skeletal Warrior Minion",
+     "dmg": 0,
+     "tough": 28.4,
+     "kind": null
+    },
+    {
+     "mod": "Allies in your Presence Regenerate 1.2 Life per second",
+     "dmg": 0,
+     "tough": 28.4,
+     "kind": "Suffix"
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+2 to Level of all Minion Skills",
+     "kind": "Prefix",
+     "dmg": 30.7,
+     "tough": -28.4,
+     "score": 19.7,
+     "open": true,
+     "net": null,
+     "pricey": true,
+     "lower": {
+      "mod": "+1 to Level of all Minion Skills",
+      "score": 4.4
+     }
+    },
+    {
+     "mod": "Allies in your Presence deal 10 to 16 added Attack Fire Damage",
+     "kind": "Prefix",
+     "dmg": 12.0,
+     "tough": -28.4,
+     "score": 2.5,
+     "open": true,
+     "net": null,
+     "pricey": true,
+     "lower": {
+      "mod": "Allies in your Presence deal 7 to 12 added Attack Fire Damage",
+      "score": -0.4
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Weapon 2",
+   "item": "Anointed Emblem Crest Shield of Reinforced Skin",
+   "base": "Emblem Crest Shield",
+   "rarity": "MAGIC",
+   "existing": [
+    {
+     "mod": "+9 to maximum Energy Shield",
+     "dmg": 0,
+     "tough": 0.9,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "+40 to Armour",
+     "dmg": 0,
+     "tough": 1.1,
+     "kind": "Prefix"
+    },
+    {
+     "mod": "Grants Skill: Raise Shield",
+     "dmg": 0,
+     "tough": 0,
+     "kind": null
+    },
+    {
+     "mod": "+27 to Stun Threshold",
+     "dmg": 0,
+     "tough": 0,
+     "kind": "Suffix"
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+23% of Armour also applies to Elemental Damage",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 25.4,
+     "score": 5.8,
+     "open": false,
+     "net": {
+      "score": 5.8,
+      "dmg": 0,
+      "tough": 25.4,
+      "out": "+27 to Stun Threshold"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+17% of Armour also applies to Elemental Damage",
+      "score": 4.5
+     }
+    },
+    {
+     "mod": "+70 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 10.4,
+     "score": 5.2,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "+50 to maximum Life",
+      "score": 3.7
+     }
+    },
+    {
+     "mod": "+10% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 1.5,
+     "score": 3.0,
+     "open": false,
+     "net": {
+      "score": 3.0,
+      "dmg": 0,
+      "tough": 1.5,
+      "out": "+27 to Stun Threshold"
+     },
+     "pricey": true,
+     "lower": {
+      "mod": "+6% to Chaos Resistance",
+      "score": 1.8
+     }
+    },
+    {
+     "mod": "+19 to Strength",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.7,
+     "score": 2.8,
+     "open": false,
+     "net": {
+      "score": 2.8,
+      "dmg": 0,
+      "tough": 5.7,
+      "out": "+27 to Stun Threshold"
+     },
+     "pricey": false,
+     "lower": {
+      "mod": "+15 to Strength",
+      "score": 2.2
+     }
+    },
+    {
+     "mod": "+7% to all Elemental Resistances",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 8.1,
+     "score": 2.0,
+     "open": false,
+     "net": {
+      "score": 2.0,
+      "dmg": 0,
+      "tough": 8.1,
+      "out": "+27 to Stun Threshold"
+     },
+     "pricey": true,
+     "lower": {
+      "mod": "+4% to all Elemental Resistances",
+      "score": 1.1
+     }
+    },
+    {
+     "mod": "22% increased Block chance",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 6.9,
+     "score": 1.7,
+     "open": true,
+     "net": null,
+     "pricey": false,
+     "lower": {
+      "mod": "17% increased Block chance",
+      "score": 1.3
+     }
+    }
+   ]
+  }
+ ],
+ "weights": {
+  "# to level of all minion skills": [
+   13.9685,
+   -10.6413
+  ],
+  "# to maximum energy shield": [
+   0.0,
+   0.0999
+  ],
+  "# to dexterity": [
+   0.0,
+   0.0
+  ],
+  "# to maximum life": [
+   0.0,
+   0.1488
+  ],
+  "#% to chaos resistance": [
+   0.0,
+   0.1494
+  ],
+  "# to strength": [
+   0.0,
+   0.0892
+  ],
+  "#% to all elemental resistances": [
+   0.0,
+   1.134
+  ],
+  "# to all attributes": [
+   0.0,
+   0.2977
+  ],
+  "#% increased maximum life": [
+   0.0,
+   0.893
+  ],
+  "#% to fire resistance": [
+   0.0,
+   0.3745
+  ],
+  "#% to lightning resistance": [
+   0.0,
+   0.374
+  ],
+  "#% increased charm effect duration": [
+   0.0,
+   0.0
+  ],
+  "# life regeneration per second": [
+   0.0,
+   0.0
+  ],
+  "#% reduced flask charges used": [
+   0.0,
+   0.0
+  ],
+  "# to maximum mana": [
+   0.0,
+   0.0
+  ],
+  "has # charm slot": [
+   0.0,
+   0.0
+  ],
+  "#% increased charm charges gained": [
+   0.0,
+   0.0
+  ],
+  "#% of damage is taken from mana before life": [
+   0.0,
+   0.9509
+  ],
+  "#% to cold resistance": [
+   0.0,
+   0.3585
+  ],
+  "# to armour": [
+   0.0,
+   0.0214
+  ],
+  "# to stun threshold": [
+   0.0,
+   0.0
+  ],
+  "# to spirit": [
+   0.0,
+   0.0
+  ],
+  "#% reduced poison duration on you": [
+   0.0,
+   0.0
+  ],
+  "#% of armour also applies to elemental damage": [
+   0.0,
+   1.1123
+  ],
+  "#% increased evasion and energy shield": [
+   0.0,
+   0.04
+  ],
+  "#% increased movement speed": [
+   0.0,
+   0.0
+  ],
+  "gain deflection rating equal to #% of evasion rating": [
+   0.0,
+   0.069
+  ],
+  "#% increased rarity of items found": [
+   0.0,
+   0.0
+  ],
+  "#% reduced attribute requirements": [
+   0.0,
+   0.0
+  ],
+  "# to intelligence": [
+   0.0,
+   0.0
+  ],
+  "recover # life when used": [
+   0.0,
+   0.0
+  ],
+  "#% increased charges gained": [
+   0.0,
+   0.0
+  ],
+  "#% increased maximum charges": [
+   0.0,
+   0.0
+  ],
+  "#% increased recovery rate": [
+   0.0,
+   0.0
+  ],
+  "#% reduced charges per use": [
+   0.0,
+   0.0
+  ],
+  "#% increased critical hit chance": [
+   0.0,
+   0.0
+  ],
+  "#% increased armour and evasion": [
+   0.0,
+   0.0344
+  ],
+  "# to accuracy rating": [
+   0.0,
+   0.0
+  ],
+  "#% increased attack speed": [
+   0.0,
+   0.0
+  ],
+  "# to evasion rating": [
+   0.0,
+   0.0964
+  ],
+  "#% increased cast speed": [
+   0.0,
+   0.0
+  ],
+  "minions deal #% increased damage": [
+   0.4046,
+   0.0
+  ],
+  "minions have #% increased attack and cast speed": [
+   0.7194,
+   0.0
+  ],
+  "#% increased lightning damage": [
+   0.0,
+   0.0
+  ],
+  "#% increased mana regeneration rate": [
+   0.0,
+   0.0
+  ],
+  "allies in your presence deal #% increased damage": [
+   0.4038,
+   0.8108
+  ],
+  "allies in your presence deal # to # added attack lightning damage": [
+   8.2465,
+   28.3768
+  ],
+  "allies in your presence have #% increased critical hit chance": [
+   0.0482,
+   2.3647
+  ],
+  "grants skill: level # skeletal warrior minion": [
+   0.0,
+   3.5471
+  ],
+  "allies in your presence regenerate # life per second": [
+   0.0,
+   23.6473
+  ],
+  "allies in your presence deal # to # added attack fire damage": [
+   1.231,
+   -3.4458
+  ],
+  "allies in your presence deal # to # added attack physical damage": [
+   2.0264,
+   -7.5671
+  ],
+  "allies in your presence deal # to # added attack cold damage": [
+   1.1658,
+   -4.1383
+  ],
+  "allies in your presence have #% increased attack speed": [
+   0.7194,
+   -2.7589
+  ],
+  "allies in your presence have #% increased critical damage bonus": [
+   0.054,
+   -1.4795
+  ],
+  "#% increased presence area of effect": [
+   0.0,
+   -0.6921
+  ],
+  "#% increased block chance": [
+   0.0,
+   0.3173
+  ]
+ },
+ "cmp": {
+  "level": 33,
+  "w": {
+   "# to level of all physical spell skills": [
+    0,
+    0
+   ],
+   "# to level of all chaos spell skills": [
+    0,
+    0
+   ],
+   "# to all attributes": [
+    0,
+    0.2977
+   ],
+   "{variant:#}grants skill: level # rhoa mount": [
+    0,
+    0
+   ],
+   "#% reduced flask charges used": [
+    0,
+    0
+   ],
+   "# to level of all lightning spell skills": [
+    0,
+    0
+   ],
+   "# to level of all cold spell skills": [
+    0,
+    0
+   ],
+   "#% to fire resistance": [
+    0,
+    0.3878
+   ],
+   "#% to cold resistance": [
+    0,
+    0.2799
+   ],
+   "#% increased evasion rating": [
+    0,
+    0.1054
+   ],
+   "#% to lightning resistance": [
+    0,
+    0.3878
+   ],
+   "#% to all elemental resistances": [
+    0,
+    1.1972
+   ],
+   "minions revive #% faster": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # reaper's invocation": [
+    0,
+    0
+   ],
+   "#% to chaos resistance": [
+    0,
+    0.1498
+   ],
+   "#% increased armour": [
+    0,
+    0.06
+   ],
+   "# to maximum life": [
+    0,
+    0.1488
+   ],
+   "#% increased flask mana recovery rate": [
+    0,
+    0
+   ],
+   "#% increased armour and energy shield": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # scavenged plating": [
+    0,
+    0
+   ],
+   "#% increased armour and evasion": [
+    0,
+    0.1669
+   ],
+   "# to maximum mana": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # berserk": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # herald of ash": [
+    0,
+    0
+   ],
+   "# to level of all attack skills": [
+    0,
+    0
+   ],
+   "#% reduced freeze duration on you": [
+    0,
+    0
+   ],
+   "#% increased maximum runic ward": [
+    0,
+    0
+   ],
+   "# to level of all projectile skills": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # alchemist's boon": [
+    0,
+    0
+   ],
+   "adds # to # lightning damage to attacks": [
+    0,
+    0
+   ],
+   "flasks gain # charges per second": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # herald of thunder": [
+    0,
+    0
+   ],
+   "# to level of all trap skills": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # herald of plague": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # arctic armour": [
+    0,
+    0
+   ],
+   "# to maximum runic ward": [
+    0,
+    0.1488
+   ],
+   "adds # to # physical damage to attacks": [
+    0,
+    0
+   ],
+   "#% increased evasion and energy shield": [
+    0,
+    0
+   ],
+   "#% to all resistances for each corrupted item equipped": [
+    0,
+    0
+   ],
+   "# prefix modifier allowed": [
+    0,
+    0
+   ],
+   "ammunition skills load #% increased number of bolts": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # siphon elements": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # attrition": [
+    0,
+    0
+   ],
+   "minions deal #% increased damage": [
+    0.4063,
+    0
+   ],
+   "#% reduced duration of curses on you": [
+    0,
+    0
+   ],
+   "# intelligence requirement": [
+    0,
+    0
+   ],
+   "every # seconds, gain a verisium infusion": [
+    0,
+    0
+   ],
+   "#% increased runic ward regeneration rate": [
+    0,
+    0
+   ],
+   "minions deal #% increased damage with command skills": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # barrier invocation": [
+    0,
+    0
+   ],
+   "#% of armour also applies to elemental damage": [
+    0,
+    1.0741
+   ],
+   "#% increased life recovery from flasks": [
+    0,
+    0
+   ],
+   "#% increased stun buildup": [
+    0,
+    0
+   ],
+   "#% to all maximum elemental resistances": [
+    0,
+    0
+   ],
+   "#% to maximum lightning resistance": [
+    0,
+    0
+   ],
+   "#% increased damage with bow skills": [
+    0,
+    0
+   ],
+   "#% to maximum fire resistance": [
+    0,
+    0
+   ],
+   "#% increased magnitude of poison you inflict": [
+    0,
+    0
+   ],
+   "has # sockets": [
+    0,
+    0
+   ],
+   "#% increased block chance": [
+    0,
+    0.3824
+   ],
+   "grenade skills have # cooldown use": [
+    0,
+    0
+   ],
+   "#% increased cooldown recovery rate": [
+    0,
+    0
+   ],
+   "#% increased arrow speed": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # blink": [
+    0,
+    0
+   ],
+   "#% of skill mana costs converted to life costs": [
+    0,
+    0
+   ],
+   "#% increased effect of arcane surge on you": [
+    0,
+    0
+   ],
+   "#% more spell damage": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # withering presence": [
+    0,
+    0
+   ],
+   "spell skills have #% increased area of effect": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # jagged edge": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # scrap collector": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # seething metal": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # barkskin": [
+    0,
+    0
+   ],
+   "remnants can be collected from #% further away": [
+    0,
+    0
+   ],
+   "#% increased fire damage": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # savage fury": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # briarpatch": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # time of need": [
+    0,
+    0
+   ],
+   "#% to fire and lightning resistances": [
+    0,
+    0.7915
+   ],
+   "{variant:#}grants skill: level # trail of caltrops": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # convalescence": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # herald of blood": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # ravenous swarm": [
+    0,
+    0
+   ],
+   "# to maximum number of elemental infusions": [
+    0,
+    0
+   ],
+   "# to level of all corrupted skill gems": [
+    0,
+    0
+   ],
+   "#% reduced duration of bleeding on you": [
+    0,
+    0
+   ],
+   "spells have #% increased cooldown recovery rate": [
+    0,
+    0
+   ],
+   "{unscalable}has # to maximum runic ward per # player levels": [
+    0,
+    0
+   ],
+   "# prefix modifiers allowed": [
+    0,
+    0
+   ],
+   "#% increased cast speed": [
+    0,
+    0
+   ],
+   "# suffix modifiers allowed": [
+    0,
+    0
+   ],
+   "#% increased critical damage bonus": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # war banner": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cast on elemental ailment": [
+    0,
+    0
+   ],
+   "temporary minion skills have # to limit of minions summoned": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cast on minion death": [
+    0,
+    0
+   ],
+   "# suffix modifier allowed": [
+    0,
+    0
+   ],
+   "#% reduced ignite duration on you": [
+    0,
+    0
+   ],
+   "#% to all maximum resistances": [
+    0,
+    0
+   ],
+   "#% to cold and lightning resistances": [
+    0,
+    0.7915
+   ],
+   "#% increased critical damage bonus for attack damage": [
+    0,
+    0
+   ],
+   "#% to fire and cold resistances": [
+    0,
+    0.7915
+   ],
+   "grants # additional skill slot": [
+    0,
+    0
+   ],
+   "#% increased maximum energy shield": [
+    0,
+    0.0496
+   ],
+   "{variant:#}grants skill: level # spirits of solerai": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # combat frenzy": [
+    0,
+    0
+   ],
+   "minions have #% increased attack and cast speed": [
+    0.7194,
+    0
+   ],
+   "#% increased maximum life": [
+    0,
+    0.893
+   ],
+   "offering skills have #% increased duration": [
+    0,
+    0
+   ],
+   "# to level of all cold skills": [
+    0,
+    0
+   ],
+   "#% increased mana cost efficiency of spells": [
+    0,
+    0
+   ],
+   "# to level of all skills": [
+    14.0805,
+    0
+   ],
+   "# to level of all fire spell skills": [
+    0,
+    0
+   ],
+   "#% increased maximum mana": [
+    0,
+    0
+   ],
+   "#% increased attack speed": [
+    0,
+    0
+   ],
+   "minions have #% increased critical hit chance": [
+    0.0482,
+    0
+   ],
+   "#% reduced attribute requirements": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # overwhelming presence": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # shard scavenger": [
+    0,
+    0
+   ],
+   "#% increased spell damage": [
+    0,
+    0
+   ],
+   "#% increased spell damage during any flask effect": [
+    0,
+    0
+   ],
+   "#% increased critical hit chance": [
+    0,
+    0
+   ],
+   "minions have #% increased immobilisation buildup": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # charge regulation": [
+    0,
+    0
+   ],
+   "has # charm slot": [
+    0,
+    0
+   ],
+   "minions have #% increased movement speed": [
+    0,
+    0
+   ],
+   "#% increased chaos damage": [
+    0,
+    0
+   ],
+   "# to armour": [
+    0,
+    0.0193
+   ],
+   "{variant:#}grants skill: level # raging spirits": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # defiance banner": [
+    0,
+    0
+   ],
+   "minions have #% increased maximum life": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # wind dancer": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # dread banner": [
+    0,
+    0
+   ],
+   "#% increased mana recovery from flasks": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # elemental conflux": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # arcane parry": [
+    0,
+    0
+   ],
+   "# to evasion rating": [
+    0,
+    0.0926
+   ],
+   "#% of damage is taken from mana before life": [
+    0,
+    0.9819
+   ],
+   "banner skills have #% increased aura magnitudes": [
+    0,
+    0
+   ],
+   "grants #% of this item's armour to allies in your presence": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # ghost dance": [
+    0,
+    0
+   ],
+   "#% reduced elemental ailment duration on you": [
+    0,
+    0
+   ],
+   "# to maximum energy shield": [
+    0,
+    0.0973
+   ],
+   "#% increased energy shield": [
+    0,
+    0.0496
+   ],
+   "{variant:#}grants skill: level # herald of ice": [
+    0,
+    0
+   ],
+   "#% of damage taken recouped as mana": [
+    0,
+    0.0
+   ],
+   "#% reduced shock duration on you": [
+    0,
+    0
+   ],
+   "regenerate #% of maximum life per second": [
+    0,
+    0
+   ],
+   "#% increased critical hit chance for attacks": [
+    0,
+    0
+   ],
+   "#% increased critical hit chance for spells": [
+    0,
+    0
+   ],
+   "#% surpassing chance to pierce a target": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cloak of darkness": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # grim bargain": [
+    0,
+    0
+   ],
+   "bow attacks have #% surpassing chance to fire an additional projectile": [
+    0,
+    0
+   ],
+   "#% additional physical damage reduction": [
+    0,
+    0.3616
+   ],
+   "{variant:#}grants skill: level # feral invocation": [
+    0,
+    0
+   ],
+   "#% increased effect of your mark skills": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # projected mirage": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # sacrifice": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # elemental invocation": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # wolf pack": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # eternal rage": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # trinity": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # archmage": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cast on dodge": [
+    0,
+    0
+   ],
+   "#% increased elemental ailment threshold": [
+    0,
+    0
+   ],
+   "# to accuracy rating": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # cast on critical": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # iron ward": [
+    0,
+    0
+   ],
+   "#% increased maximum life for each corrupted item equipped": [
+    0,
+    0
+   ],
+   "#% increased accuracy rating": [
+    0,
+    0
+   ],
+   "#% life recovery from flasks also applies to runic ward": [
+    0,
+    0
+   ],
+   "{unscalable}has # to evasion rating per # player levels": [
+    0,
+    0
+   ],
+   "#% of flask recovery applied instantly": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # lingering illusion": [
+    0,
+    0
+   ],
+   "#% reduced slowing potency of debuffs on you": [
+    0,
+    0
+   ],
+   "gain # tailwind when you enter stealth": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # magma barrier": [
+    0,
+    0
+   ],
+   "gain #% of evasion rating as extra armour": [
+    0,
+    0.0509
+   ],
+   "#% increased projectile speed": [
+    0,
+    0
+   ],
+   "offering skills have #% increased buff effect": [
+    0.3274,
+    0
+   ],
+   "# to spirit": [
+    0,
+    0
+   ],
+   "{variant:#}grants skill: level # mana remnants": [
+    0,
+    0
+   ],
+   "leech #% of physical attack damage as life": [
+    0,
+    0
+   ],
+   "recover # runic ward when you block": [
+    0,
+    0.0
+   ],
+   "leech #% of physical attack damage as mana": [
+    0,
+    0
+   ],
+   "# to # physical thorns damage": [
+    0,
+    0
+   ],
+   "#% to maximum quality": [
+    0,
+    0
+   ],
+   "# life regeneration per second": [
+    0,
+    0
+   ],
+   "attacks have #% chance to maim on hit": [
+    0,
+    0
+   ],
+   "# to level of all spell skills": [
+    0.0866,
+    0
+   ],
+   "#% increased armour, evasion and energy shield": [
+    0,
+    0.2131
+   ],
+   "{unscalable}has # to maximum energy shield per # player levels": [
+    0,
+    0
+   ],
+   "#% increased chaos damage for each corrupted item equipped": [
+    0,
+    0
+   ],
+   "#% increased mana regeneration rate": [
+    0,
+    0
+   ],
+   "#% increased charm effect duration": [
+    0,
+    0
+   ],
+   "minions have #% increased critical damage bonus": [
+    0.054,
+    0
+   ],
+   "charms applied to you have #% increased effect": [
+    0,
+    0
+   ],
+   "adds # to # fire damage to attacks": [
+    0,
+    0
+   ],
+   "#% increased stun threshold": [
+    0,
+    0
+   ],
+   "# to level of all melee skills": [
+    0,
+    0
+   ],
+   "generate # glory when hit by an enemy": [
+    0,
+    0
+   ],
+   "#% of damage taken recouped as life": [
+    0,
+    0.0
+   ],
+   "#% increased critical spell damage bonus": [
+    0,
+    0
+   ],
+   "# to stun threshold": [
+    0,
+    0
+   ],
+   "#% increased curse magnitudes": [
+    0.0577,
+    0
+   ],
+   "#% increased flask charges gained": [
+    0,
+    0
+   ],
+   "gain # life per enemy hit with attacks": [
+    0,
+    0
+   ],
+   "# to strength": [
+    0,
+    0.2977
+   ],
+   "{variant:#}grants skill: level # plague bearer": [
+    0,
+    0
+   ],
+   "#% increased charm charges gained": [
+    0,
+    0
+   ],
+   "# to level of all minion skills": [
+    15.3642,
+    0
+   ],
+   "minions have #% to all elemental resistances": [
+    0,
+    0
+   ],
+   "gain # life per enemy killed": [
+    0,
+    0
+   ],
+   "# to dexterity": [
+    0,
+    0
+   ],
+   "#% increased light radius": [
+    0,
+    0
+   ],
+   "#% increased energy shield recharge rate": [
+    0,
+    0
+   ],
+   "minions have #% increased area of effect": [
+    0,
+    0
+   ],
+   "#% increased cast speed during any mana flask effect": [
+    0,
+    0
+   ],
+   "# to intelligence": [
+    0,
+    0
+   ],
+   "hits against you have #% reduced critical damage bonus": [
+    0,
+    0.0118
+   ],
+   "#% increased lightning damage": [
+    0,
+    0
+   ],
+   "#% increased cold damage": [
+    0,
+    0
+   ],
+   "#% to maximum cold resistance": [
+    0,
+    0
+   ],
+   "#% to maximum chaos resistance": [
+    0,
+    0
+   ],
+   "#% reduced charm charges used": [
+    0,
+    0
+   ],
+   "#% increased movement speed": [
+    0,
+    0
+   ],
+   "gain # mana per enemy killed": [
+    0,
+    0
+   ],
+   "adds # to # cold damage to attacks": [
+    0,
+    0
+   ],
+   "#% chance for remnants you pick up to count as picking up an additional remnant": [
+    0,
+    0
+   ],
+   "#% reduced chill duration on you": [
+    0,
+    0
+   ],
+   "#% increased flask life recovery rate": [
+    0,
+    0
+   ],
+   "#% increased rarity of items found": [
+    0,
+    0
+   ],
+   "skills generate # glory when you warcry": [
+    0,
+    0
+   ],
+   "gain deflection rating equal to #% of evasion rating": [
+    0,
+    0.0734
+   ],
+   "#% reduced poison duration on you": [
+    0,
+    0
+   ]
+  },
+  "defence": {
+   "armour": [
+    0,
+    0.02153
+   ],
+   "es": [
+    0,
+    0.09674
+   ],
+   "evasion": [
+    0,
+    0.10377
+   ]
+  },
+  "worn": {
+   "Amulet": {
+    "name": "Glittering Jade Amulet of the Taskmaster",
+    "base": "Jade Amulet",
+    "type": "Amulet",
+    "ar": 0,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "+13 to Dexterity",
+     "+23 to maximum Energy Shield",
+     "+1 to Level of all Minion Skills"
+    ]
+   },
+   "Belt": {
+    "name": "Viper Leash, Long Belt",
+    "base": "Long Belt",
+    "type": "Belt",
+    "ar": 0,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "18% increased Charm Effect Duration",
+     "Has 1 Charm Slot",
+     "+43 to maximum Life",
+     "+14 to maximum Mana",
+     "6 Life Regeneration per second",
+     "8% reduced Flask Charges used",
+     "6% increased Charm Charges gained"
+    ]
+   },
+   "Body Armour": {
+    "name": "Soul Ward, Maraketh Cuirass",
+    "base": "Maraketh Cuirass",
+    "type": "Body Armour",
+    "ar": 178,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "+34 to maximum Life",
+     "+36 to Spirit",
+     "+82 to Stun Threshold",
+     "37% reduced Poison Duration on you"
+    ]
+   },
+   "Boots": {
+    "name": "Spirit Tread, Threaded Shoes",
+    "base": "Threaded Shoes",
+    "type": "Boots",
+    "ar": 0,
+    "ev": 51,
+    "es": 22,
+    "mods": [
+     "10% increased Movement Speed",
+     "47% increased Evasion and Energy Shield",
+     "+12 to Dexterity",
+     "+14% to Cold Resistance",
+     "+8% to Lightning Resistance",
+     "+11 to Stun Threshold"
+    ]
+   },
+   "Gloves": {
+    "name": "Carrion Paw, Ringmail Gauntlets",
+    "base": "Ringmail Gauntlets",
+    "type": "Gloves",
+    "ar": 15,
+    "ev": 12,
+    "es": 0,
+    "mods": [
+     "7% increased Armour and Evasion",
+     "+34 to Accuracy Rating",
+     "+9 to maximum Life",
+     "14% increased Critical Hit Chance",
+     "5% increased Attack Speed"
+    ]
+   },
+   "Helmet": {
+    "name": "Apocalypse Corona, Visored Helm",
+    "base": "Visored Helm",
+    "type": "Helmet",
+    "ar": 78,
+    "ev": 67,
+    "es": 0,
+    "mods": [
+     "45% increased Armour and Evasion",
+     "+7 to maximum Life",
+     "+1 to Level of all Minion Skills",
+     "+9% to Fire Resistance"
+    ]
+   },
+   "Ring 1": {
+    "name": "Dancer's Sapphire Ring of Talent",
+    "base": "Sapphire Ring",
+    "type": "Ring",
+    "ar": 0,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "+24% to Cold Resistance",
+     "+27 to Evasion Rating",
+     "12% increased Cast Speed"
+    ]
+   },
+   "Ring 2": {
+    "name": "Spirit Loop, Lazuli Ring",
+    "base": "Lazuli Ring",
+    "type": "Ring",
+    "ar": 0,
+    "ev": 0,
+    "es": 0,
+    "mods": [
+     "+27 to maximum Mana",
+     "13% increased Lightning Damage",
+     "8% increased Rarity of Items found",
+     "+9 to Strength",
+     "21% increased Mana Regeneration Rate"
+    ]
+   },
+   "Weapon 2": {
+    "name": "Anointed Emblem Crest Shield of Reinforced Skin",
+    "base": "Emblem Crest Shield",
+    "type": "Shield",
+    "ar": 74,
+    "ev": 0,
+    "es": 21,
+    "mods": [
+     "Grants Skill: Raise Shield",
+     "+40 to Armour",
+     "+9 to maximum Energy Shield",
+     "+27 to Stun Threshold"
+    ]
+   }
+  }
+ }
+}

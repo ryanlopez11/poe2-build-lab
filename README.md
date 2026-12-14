@@ -222,12 +222,17 @@ From a character's current PoB code: what each worn mod is worth and the best ad
 % toughness (EHP), shown on the Play view. Use a leveling profile that scores the skills the player presses at that stage.
 ```
 bin/lab lua/gearcheck.lua --build=builds/x/now.xml --profile=builds/x/profile-now.json --ilvl=<level+2> --out=out/x/gear.json
-python3 tools/gearcard.py --gear out/x/gear.json --char <characters id> --level <L> --skills "A,B" --out buildbook/src/gear/<id>.json
+bin/lab lua/statweights.lua --build=builds/x/now.xml --profile=builds/x/profile-now.json --level=<L> --out=out/x/weights.json
+python3 tools/gearcard.py --gear out/x/gear.json --char <characters id> --level <L> --skills "A,B" --out buildbook/src/gear/<id>.json \
+    --weights out/x/weights.json --bases-out buildbook/src/gear/bases.json
 node buildbook/build.mjs
 ```
 `gearcard.py` also saves per-stat weights (% per point, from the same run). When the player imports a newer code in the
 app, items that changed are valued with those weights: linear estimates, median error ~2%, 90% within ~11% on the
 friend's level-18 gear (2026-12-14). They drift after a new weapon or ~10 levels; refresh from a new code then.
+`statweights.lua` + `--weights` add the **Compare an item** box (Play view): the player pastes an item copied in game
+(Ctrl+C) and gets ~% damage / toughness and resistance changes vs the worn item, armour and jewellery only (weapons
+point to PoB's Items > Create custom). Checked with `lua/cmptest.lua` (exact PoB swaps): GOTCHAS #69.
 
 ## Updating Path of Building
 

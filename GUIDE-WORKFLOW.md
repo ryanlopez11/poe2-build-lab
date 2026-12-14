@@ -13,6 +13,7 @@ and **what each output must contain**.
 | Which build | Rank the class, show Ryan the **top 3** with numbers, **he picks**. Never go straight to #1. |
 | Personal road map | **Yes, automatically** whenever a character's PoB code is pasted (theirs or a friend's). |
 | Style | Facts first, tables, say when a number is uncertain, no flattery. Beginner-clear: leave no questions. |
+| Odd things in game | When Ryan reports an error or something not working, **scan our own guides and road maps first** for the explanation, then PoB data and outside sites (GOTCHAS #70). |
 | Safety | Never touch Ryan's PC files or game folder. Never suggest anything that could flag an account. He places filters and .build files himself. |
 
 ## The request
@@ -36,7 +37,7 @@ Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the
 | 5 | Optimise tree | README 5, `--budget 540`, re-run until summary | Guard violation 0 |
 | 6 | Gear + budget path | README 6. Price key items on the trade site / poe.ninja in the browser pane (date them). Run a "remove the expensive mods" table. | Budget DPS and full DPS both known |
 | 7 | Gems + supports | `supportcheck.lua`, `supportorder.lua`, `groups.lua` for **every** skill on the bar at every stage, not only the main one (GOTCHAS #64) | Ordered supports per skill per stage |
-| 8 | Lock check | GOTCHAS #44-48, #53: trial order, ascendancy-only nodes (`unlockConstraint`), attribute needs of off-class gems, gem tiers vs level, item level and base requirements, weapon-implicit skills | Every locked thing has a "Locked until" note |
+| 8 | Lock check | GOTCHAS #44-48, #53: trial order, ascendancy-only nodes (`unlockConstraint`), attribute needs of off-class gems, gem tiers vs level, item level and base requirements, weapon-implicit skills, which weapon set each skill is used from (#70: in-game weapon rules can be missing from PoB/poe2db) | Every locked thing has a "Locked until" note |
 | 9 | Point order + Build Planner file | README 7 and 9 (`pointorder.lua --unlock-at`, `buildplanner.lua`, `check_build.py`) | `.build` passes the checker |
 | 10 | Numbered tree picture | README 10 (`treedump.lua`, `treeimage.py`, `svg2png.js`) from the `.build` file | PNG + `web-tree.webp`, numbers match the planner |
 | 11 | Filters | README 8 (3 files on NeverSink Regular) | 3 `.filter` files |
@@ -44,7 +45,7 @@ Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the
 | 13 | Write the guide | Sections below → `buildbook/src/guides/<id>.md` | Every section present |
 | 14 | Play view entry | `characters` entry in `buildbook/src/library.js` (below) | Stages cover 1-100, no gaps |
 | 15 | Personal road map (if a code was pasted) | "Leveling characters" in README + below | Road map guide + character entry |
-| 15b | Gear upgrades card (if a code was pasted) | README 13 (`gearcheck` + `gearcard.py`) | `buildbook/src/gear/<id>.json` |
+| 15b | Gear upgrades card + Compare an item (if a code was pasted) | README 13 (`gearcheck` + `statweights` + `gearcard.py --weights`) | `buildbook/src/gear/<id>.json` |
 | 16 | Publish | `node buildbook/build.mjs`, test (below), PR. Ryan merges; the site deploys itself. | PR link sent |
 
 ## The guide page (`buildbook/src/guides/<id>.md`)

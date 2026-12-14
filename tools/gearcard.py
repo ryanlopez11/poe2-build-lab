@@ -16,6 +16,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--gear', required=True); ap.add_argument('--char', required=True)
 ap.add_argument('--level', type=int, required=True); ap.add_argument('--skills', default='')
 ap.add_argument('--out', required=True); ap.add_argument('--top', type=int, default=5)
+ap.add_argument('--weights', help='statweights.lua output: adds the Compare-an-item data (armour and jewellery)')
+ap.add_argument('--bases-out', help='write the armour base -> defences table here (shared by all characters)')
 A = ap.parse_args()
 G = json.load(open(A.gear))
 
@@ -89,5 +91,16 @@ top = sorted(top, key=lambda t: -(t['net']['score'] if t.get('net') else t['scor
 
 out = dict(level=A.level, date=datetime.date.today().isoformat(), skills=[x for x in A.skills.split(',') if x],
            base=dict(dps=round(G['base']['dps'], 1), ehp=round(G['base']['ehp'])), top=top, slots=slots, weights=weights)
+if A.weights:
+    W = json.load(open(A.weights))
+    cw = {}
+    for w in W['weights']:
+        k = pattern(w['line'])
+        if k not in cw: cw[k] = [round(w['dmg'], 4), round(w['tough'], 4)]
+    out['cmp'] = dict(level=W['level'], w=cw, defence={k: [round(v[0], 5), round(v[1], 5)] for k, v in W['defence'].items()},
+                      worn={x['slot']: dict(name=x['name'], base=x['base'], type=x['type'], ar=x['armour'], ev=x['evasion'],
+                                            es=x['es'], mods=x['mods']) for x in W['worn']})
+    if A.bases_out:
+        json.dump({k: v for k, v in sorted(W['bases'].items())}, open(A.bases_out, 'w'), separators=(',', ':'))
 json.dump(out, open(A.out, 'w'), indent=1)
 print(f'{A.out}: {len(slots)} slots, {len(weights)} stat weights, top: ' + '; '.join(f"{t['slot']} {t['mod']} +{t['score']}%" + (f" (net +{t['net']['score']}% replacing {t['net']['out']})" if t.get('net') else '') for t in top))
