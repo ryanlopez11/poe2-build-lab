@@ -71,6 +71,10 @@ window.LIBRARY = {
       roadmap: "grisst", guide: "fbo", startLevel: 14,
       planner: "buildplanner/Flame Breath Oracle (Grisst).build",
       filter: "filters/flame-breath-oracle/Flame Breath Oracle 1-Leveling.filter",
+      shop: [
+        { label: "Leveling", to: 51, q: '"talisman|cold res|to attacks|attack speed"', what: "Talismans, cold res (your gap), added damage to attacks, attack speed" },
+        { label: "Early maps", to: 79, q: '"talisman|resistance|maximum life|crit"', what: "Talismans, resistances, life, crit chance" },
+        { label: "Endgame", to: 100, q: '"talisman|melee skills|chaos res|maximum life"', what: "Talismans, +melee skill levels, chaos res, life" }],
       always: ["Check resistances after every act. Aim for 75% fire, cold and lightning before maps. Cold is your weak spot.",
                "Check vendors for a better Talisman every town visit: % Physical Damage, Adds Physical or Fire, Attack Speed."],
       stages: [
@@ -146,6 +150,10 @@ window.LIBRARY = {
       roadmap: "friend", guide: "gemling", startLevel: 13,
       planner: "buildplanner/Flameblast Ignite Gemling.build",
       filter: "filters/flameblast-gemling/Flameblast Gemling 1-Leveling.filter",
+      shop: [
+        { label: "Leveling", to: 51, q: '"crossbow|to attacks|resistance|intel"', what: "Crossbows, added damage to attacks, resistances, Intelligence" },
+        { label: "Early maps", to: 79, q: '"chiming|spell skills|cast speed|resistance"', what: "Chiming Staffs, +spell skill levels, cast speed, resistances" },
+        { label: "Endgame", to: 100, q: '"fire spell|spell skills|chaos res|maximum life"', what: "+Fire spell levels, +spell levels, chaos res, life" }],
       always: ["Check resistances after every act. Fire and lightning first.",
                "On attribute nodes from about level 30, pick Intelligence: Flameblast needs about 92 Int at 52."],
       stages: [
