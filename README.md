@@ -174,7 +174,7 @@ bin/lab lua/treedump.lua --build <pob-code.txt> --out out/<slug>/tree.json
 python3 tools/treeimage.py --tree out/<slug>/tree.json --build "<file>.build" --title "..." --subtitle "..." --out out/<slug>/tree.svg
 node tools/svg2png.js out/<slug>/tree.svg out/<slug>/tree.png
 ```
-Put the PNG in `buildbook/site/files/<slug>/`, plus a half-size webp for the inline guide image (`![caption](files/...)`, only `files/` paths render).
+Planner entries saying "already have" draw as grey ticks; "Locked until X (trial N)" adds an orange dot. Put the PNG in `buildbook/site/files/<slug>/` (name it "... passive tree in order.png" so the Play view picks it up), plus a half-size `web-tree.webp` in the same folder; plus a half-size webp for the inline guide image (`![caption](files/...)`, only `files/` paths render).
 
 ### 10. Add it to the Build Book
 

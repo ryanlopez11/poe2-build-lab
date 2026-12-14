@@ -201,3 +201,11 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 | Devour at 14, the Tivakai hook bug | From the old guide, not re-checked |
 | Flame Breath endgame damage (816k) | A model of the channel. Matches poe2db's data, not timed in game |
 
+
+## Passive tree picture
+
+Every passive point numbered in the order to take it, starting from Grisst at level 14. The numbers are the same ones the in-game Build Planner shows when you hover a node. Grey ticks are the 11 points you already had, so numbering starts at 12. Colour shows roughly when you take it (green early, red late). A blue ring means a weapon set 1 point, a purple ring a weapon set 2 point. An orange dot means the node stays locked until The Unseen Path (3rd trial). The right side lists the notables in order and the four ascendancy trials.
+
+![Grisst passive tree, numbered in order](files/flame-breath-oracle/web-tree.webp)
+
+Full-size picture to download and zoom: Grisst passive tree in order.png

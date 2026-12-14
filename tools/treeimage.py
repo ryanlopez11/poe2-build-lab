@@ -18,22 +18,27 @@ byid = {n['id']: n for n in T}
 bysid = {n['sid']: n for n in T if n.get('sid')}
 B = json.load(open(A.build))
 
-pts, asc = [], []
+pts, asc, have = [], [], []
 for p in B['passives']:
     n = bysid[p['id']]
     txt = re.sub(r'<[^>]*>|[{}]', '', p.get('additional_text', ''))
     if n.get('asc'):
         asc.append((n, txt)); continue
+    if 'already have' in txt:
+        have.append(n); continue
+    lk = re.search(r'Locked until ([^.(]+?)\s*\(trial (\d)\)', txt)
     m = re.search(r'Point (\d+)', txt); lv = re.search(r'about level (\d+)', txt)
     pts.append(dict(n=n, num=int(m.group(1)) if m else len(pts) + 1, lvl=int(lv.group(1)) if lv else p['level_interval'][0],
-                    ws=p.get('weapon_set')))
+                    ws=p.get('weapon_set'), lock=(lk.group(1).strip(), lk.group(2)) if lk else None))
 alloc = {p['n']['id']: p for p in pts}
+for n in have: alloc[n['id']] = dict(n=n, num=0, have=True)
+LOCK = '#ff7a3d'
 
 S, PAD = A.scale, 260
-xs = [p['n']['x'] for p in pts]; ys = [p['n']['y'] for p in pts]
+xs = [p['n']['x'] for p in alloc.values()]; ys = [p['n']['y'] for p in alloc.values()]
 # include the class start nearest the first point so the path visibly starts somewhere
 starts = [n for n in T if n['type'] == 'ClassStart']
-first = min(pts, key=lambda p: p['num'])['n']
+first = (have or [min(pts, key=lambda p: p['num'])['n']])[0]
 start = min(starts, key=lambda s: math.dist((s['x'], s['y']), (first['x'], first['y'])))
 xs.append(start['x']); ys.append(start['y'])
 x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
@@ -81,6 +86,10 @@ for n in list(alloc.values()):
             w(f'<line x1="{X(nn["x"]):.1f}" y1="{Y(nn["y"]):.1f}" x2="{X(m["x"]):.1f}" y2="{Y(m["y"]):.1f}" stroke="#d9a441" stroke-width="6" stroke-linecap="round"/>')
 w(f'<rect x="{X(start["x"]) - 56:.1f}" y="{Y(start["y"]) - 22:.1f}" width="112" height="44" rx="22" fill="#d9a441"/>'
   f'<text x="{X(start["x"]):.1f}" y="{Y(start["y"]) + 8:.1f}" text-anchor="middle" font-size="22" font-weight="800" fill="#120f0d">START</text>')
+for n in have:
+    cx, cy = X(n['x']), Y(n['y'])
+    w(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="15" fill="#8a8177" stroke="#120f0d" stroke-width="2.5"/>'
+      f'<path d="M{cx-7:.1f},{cy:.1f} l5,5 l9,-10" fill="none" stroke="#120f0d" stroke-width="3.5" stroke-linecap="round"/>')
 labels = []
 for p in sorted(pts, key=lambda p: p['num']):
     n = p['n']; cx, cy = X(n['x']), Y(n['y'])
@@ -92,6 +101,8 @@ for p in sorted(pts, key=lambda p: p['num']):
     fs = 17 if p['num'] < 100 else 14
     if big: fs += 3
     w(f'<text x="{cx:.1f}" y="{cy + fs * 0.36:.1f}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="#120f0d">{p["num"]}</text>')
+    if p['lock']:
+        w(f'<circle cx="{cx + r * 0.8:.1f}" cy="{cy - r * 0.8:.1f}" r="9" fill="{LOCK}" stroke="#120f0d" stroke-width="2"/>')
     if big:
         labels.append((cx, cy, r, n['name']))
 placed = []
@@ -125,12 +136,17 @@ for name, col in BANDS:
 for k, col in WSC.items():
     w(f'<circle cx="{px + 62}" cy="{yy - 9}" r="15" fill="none" stroke="{col}" stroke-width="5"/>'
       f'<text x="{px + 90}" y="{yy}" font-size="25" fill="#d8ccb6">Ring: weapon set {k} point (from quests)</text>'); yy += 42
+if have:
+    w(f'<circle cx="{px + 62}" cy="{yy - 9}" r="14" fill="#8a8177"/><text x="{px + 90}" y="{yy}" font-size="25" fill="#d8ccb6">Grey tick: you already have it</text>'); yy += 40
+locks = sorted({p['lock'] for p in pts if p['lock']}, key=lambda l: l[1])
+for nm, tr in locks:
+    w(f'<circle cx="{px + 62}" cy="{yy - 9}" r="9" fill="{LOCK}"/><text x="{px + 90}" y="{yy}" font-size="25" fill="#d8ccb6">Orange dot: locked until {html.escape(nm)} (trial {tr})</text>'); yy += 40
 yy += 20
 w(f'<text x="{px + 40}" y="{yy}" font-size="34" font-weight="700" fill="#f1e3c8">Notables, in order</text>'); yy += 46
 for p in sorted(pts, key=lambda p: p['num']):
     n = p['n']
     if not (n['type'] in ('Notable', 'Keystone') or n.get('notable') or n['type'] == 'Socket'): continue
-    tag = f'  WS{p["ws"]}' if p['ws'] else ''
+    tag = (f'  WS{p["ws"]}' if p['ws'] else '') + (f'  · after trial {p["lock"][1]}' if p['lock'] else '')
     w(f'<circle cx="{px + 62}" cy="{yy - 9}" r="15" fill="{band(p["lvl"])}"/>'
       f'<text x="{px + 62}" y="{yy - 2}" text-anchor="middle" font-size="15" font-weight="800" fill="#120f0d">{p["num"]}</text>'
       f'<text x="{px + 92}" y="{yy}" font-size="25" fill="#f1e3c8">{html.escape(n["name"])}<tspan fill="#9d907b" font-size="21">  · level ~{p["lvl"]}{tag}</tspan></text>')

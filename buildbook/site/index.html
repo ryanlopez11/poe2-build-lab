@@ -41,6 +41,7 @@ header .wrap{display:flex;align-items:center;gap:14px;height:60px}
 .sec{font-size:15px;font-weight:700;color:var(--dim);margin-top:26px}
 .meta{color:var(--dim);font-size:15px;margin-top:4px}
 
+.treeNote{margin:4px 0 0;color:var(--dim)}.treeNote b{color:var(--text,#f1e3c8)}#tree .pic{margin:10px 0 0}
 .pic{margin:16px 0}.pic img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.pic figcaption{color:var(--dim);font-size:14px;margin-top:6px}
 /* play */
 .shop{margin-bottom:18px}.shop h3 small{font-weight:400;color:var(--dim);font-size:13px;margin-left:6px}
@@ -287,7 +288,8 @@ function play(){
         <h1 class="stageTitle" id="stageTitle"></h1><div class="meta" id="stageMeta"></div></div></div>
     <div class="card shop" id="shop"></div>
     <div class="grid">
-      <div class="card"><h3>Do this now</h3><ol class="do" id="do"></ol><dl class="rows" id="rows"></dl></div>
+      <div class="side"><div class="card"><h3>Do this now</h3><ol class="do" id="do"></ol><dl class="rows" id="rows"></dl></div>
+        <div class="card" id="tree"></div></div>
       <div class="side"><div class="card" id="gems"></div><div class="card next" id="next"></div>
         <div class="card imp" id="you"></div>
         <div class="card" id="stats"></div>
@@ -330,9 +332,21 @@ function renderPlay(){
   renderGems(c, s);
   renderUnlocks(c);
   renderShop(c, l);
+  renderTree(c, l);
   renderYou();
   renderStats();
   document.querySelectorAll('#main details[data-k]').forEach(d => { if (keepOpen.has(d.dataset.k)) d.open = true; });
+}
+function renderTree(c, l){
+  const el = $('#tree'), t = c.tree; if (!t){ el.style.display = 'none'; return; }
+  el.style.display = '';
+  const done = t.pts.filter(([, lv]) => lv <= l).map(([n]) => n), upTo = done.length ? Math.max(...done) : 0;
+  const next = t.pts.filter(([, lv]) => lv > l).sort((a, b) => a[0] - b[0])[0];
+  const where = upTo ? `At level ${l} you should be up to about <b>point ${upTo}</b>.` : `Start at the lowest number.`;
+  el.innerHTML = `<h3>Passive tree, numbered <small>same numbers as the Build Planner</small></h3>
+    <p class="treeNote">${where}${next ? ` Next: point ${next[0]} at about level ${next[1]}.` : ''} Levels are rough.</p>
+    <figure class="pic"><a href="${esc(t.full)}" target="_blank" rel="noopener"><img src="${esc(t.web)}" alt="Passive tree, numbered in order" loading="lazy"></a>
+    <figcaption>Click to open full size and zoom.</figcaption></figure>`;
 }
 function renderShop(c, l){
   const el = $('#shop'); if (!c.shop){ el.style.display = 'none'; return; }
