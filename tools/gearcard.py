@@ -57,13 +57,15 @@ for s in G['slots']:
 for k, v in samples.items():
     weights[k] = [round(sum(x for x, _ in v) / len(v), 4), round(sum(y for _, y in v) / len(v), 4)]
 
-best = sorted(((s['slot'], a) for s in slots for a in s['adds']), key=lambda x: -x[1]['score'])
-# one line per slot in the headline list, so it isn't five ring mods
-top, seen = [], set()
-for slot, a in best:
-    if slot in seen: continue
-    seen.add(slot); top.append(dict(slot=slot, **a))
-    if len(top) == A.top: break
+# headline list: one line per slot; prefer a mod that fits a free slot (crafting or a new item with the same mods
+# plus this one) unless replacing a mod is worth more than twice as much
+top = []
+for sl in slots:
+    if not sl['adds']: continue
+    b = max(sl['adds'], key=lambda a: a['score'])
+    o = max((a for a in sl['adds'] if a['open']), key=lambda a: a['score'], default=None)
+    top.append(dict(slot=sl['slot'], **(o if o and o['score'] * 2 >= b['score'] else b)))
+top = sorted(top, key=lambda t: -t['score'])[:A.top]
 
 out = dict(level=A.level, date=datetime.date.today().isoformat(), skills=[x for x in A.skills.split(',') if x],
            base=dict(dps=round(G['base']['dps'], 1), ehp=round(G['base']['ehp'])), top=top, slots=slots, weights=weights)

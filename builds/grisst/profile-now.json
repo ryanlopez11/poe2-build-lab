@@ -1,0 +1,49 @@
+{
+ "name": "Grisst level 21 view (gear card)",
+ "skills": [
+  "Rend"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "questAct 2Spires of DesharSisters of Garukhan Shrine": {
+   "value": false,
+   "why": "level 21: quest not reached yet"
+  },
+  "questAct 3Azak BogIgnagduk": {
+   "value": false,
+   "why": "level 21: quest not reached yet"
+  },
+  "questAct 3Jiquani's MachinariumBlackjaw": {
+   "value": false,
+   "why": "level 21: quest not reached yet"
+  },
+  "questAct 4Eye of HinekoraSilent Hall": {
+   "value": false,
+   "why": "level 21: quest not reached yet"
+  },
+  "questInterlude 2Khari CrossingMolten Shrine": {
+   "value": false,
+   "why": "level 21: quest not reached yet"
+  },
+  "questInterlude 3Kriar VillageLythara": {
+   "value": false,
+   "why": "level 21: quest not reached yet"
+  },
+  "enemyIsBoss": {
+   "value": "None",
+   "why": "leveling view: normal Act 2 monsters"
+  },
+  "enemyLevel": {
+   "value": 23,
+   "why": "level 21 character in Act 2, monsters around area level 21-25"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "kept at 0 as in the level-14 view; a campaign resistance penalty, if any at this act, is not modelled (resistances are tracked on the Stats card instead)"
+  }
+ },
+ "notes": "Not a ranking config. Act 2 monsters, Act 1 quest rewards. Scores Rend (his only damage skill until 52)."
+}
