@@ -541,7 +541,7 @@ function runCmp(){
     return r.d >= 0.5 && r.t >= -0.5 || r.t >= 0.5 && r.d >= -0.5 ? `<b class="cUp">Better</b> than` : r.d <= -0.5 && r.t <= 0.5 || r.t <= -0.5 && r.d <= 0.5 ? `<b class="cDn">Worse</b> than` : Math.abs(s) < 0.5 ? `<b>About the same</b> as` : `<b>Trade-off</b> vs`; };
   const resTxt = r => { const x = Object.entries(r).filter(([, v]) => Math.abs(v) >= 1).map(([k, v]) => `${k} ${v > 0 ? '+' : '−'}${Math.abs(Math.round(v))}%`); return x.length ? `Resistances: ${x.join(', ')}` : 'Resistances: no change'; };
   const block = r => `<div class="gBox"><div class="gHd">${verdict(r)} ${r.empty ? `an empty ${esc(r.sl)} slot` : `your ${esc(r.sl)} (${esc(r.w.name)})`}</div>
-    <ul class="gList"><li><span class="gMod">Change</span><b class="gPct">~${(r.d >= 0 ? '+' : '−') + Math.abs(r.d).toFixed(1)}% damage, ${(r.t >= 0 ? '+' : '−') + Math.abs(r.t).toFixed(1)}% toughness</b></li>
+    <ul class="gList"><li><span class="gMod">Change</span><b class="gPct">≈ ${(r.d >= 0 ? '+' : '−') + Math.abs(r.d).toFixed(1)}% damage, ${(r.t >= 0 ? '+' : '−') + Math.abs(r.t).toFixed(1)}% toughness</b></li>
     <li class="gRest">${resTxt(r.res)}${r.note ? ` · ${esc(r.note)}` : ''}</li></ul></div>`;
   const zero = nv.used.filter(v => Math.abs(v.d) < 0.05 && Math.abs(v.t) < 0.05).map(v => v.m);
   const val = nv.used.filter(v => Math.abs(v.d) >= 0.05 || Math.abs(v.t) >= 0.05).sort((a, b) => Math.abs(b.d) + Math.abs(b.t) - Math.abs(a.d) - Math.abs(a.t));
