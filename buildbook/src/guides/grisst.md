@@ -90,7 +90,7 @@ The finished Rend uses Close Combat II, Rapid Attacks II, Elemental Armament II 
 |---|---|---|
 | Oil Barrage | Rapid Attacks II, Elemental Armament II, Burgeon II, Retreat III, Ricochet II | Ranged clear |
 | Cross Slash | Elemental Armament II, Magnified Area II, Cooldown Recovery II, Close Combat II, Heavy Swing | Stun and burst |
-| Freezing Mark / Voltaic Mark | Charged Mark, Eternal Mark, Prolonged Duration II / Mark for Death II | Mark the boss |
+| Freezing Mark / Voltaic Mark | Charged Mark, Eternal Mark, Prolonged Duration II / Mark for Death II | Mark the boss. Needs a staff equipped in game (weapon set 2) |
 | Herald of Ash | Magnified Area I | Spirit buff |
 | Eternal Rage | none | Spirit buff, more Rage |
 | Sigil of Power | none | Comes with any Chiming Staff in weapon set 2 (level 25 base) |

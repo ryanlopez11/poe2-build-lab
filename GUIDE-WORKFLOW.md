@@ -36,7 +36,7 @@ Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the
 | 5 | Optimise tree | README 5, `--budget 540`, re-run until summary | Guard violation 0 |
 | 6 | Gear + budget path | README 6. Price key items on the trade site / poe.ninja in the browser pane (date them). Run a "remove the expensive mods" table. | Budget DPS and full DPS both known |
 | 7 | Gems + supports | `supportcheck.lua`, `supportorder.lua`, `groups.lua` for **every** skill on the bar at every stage, not only the main one (GOTCHAS #64) | Ordered supports per skill per stage |
-| 8 | Lock check | GOTCHAS #44-48, #53: trial order, ascendancy-only nodes (`unlockConstraint`), attribute needs of off-class gems, gem tiers vs level, item level and base requirements, weapon-implicit skills | Every locked thing has a "Locked until" note |
+| 8 | Lock check | GOTCHAS #44-48, #53: trial order, ascendancy-only nodes (`unlockConstraint`), attribute needs of off-class gems, gem tiers vs level, item level and base requirements, weapon-implicit skills, which weapon set each skill is used from (#70: in-game weapon rules can be missing from PoB/poe2db) | Every locked thing has a "Locked until" note |
 | 9 | Point order + Build Planner file | README 7 and 9 (`pointorder.lua --unlock-at`, `buildplanner.lua`, `check_build.py`) | `.build` passes the checker |
 | 10 | Numbered tree picture | README 10 (`treedump.lua`, `treeimage.py`, `svg2png.js`) from the `.build` file | PNG + `web-tree.webp`, numbers match the planner |
 | 11 | Filters | README 8 (3 files on NeverSink Regular) | 3 `.filter` files |
