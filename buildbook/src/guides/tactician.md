@@ -85,6 +85,16 @@ The leveling skills carry straight into maps. The endgame adds more buffs and a 
 
 Cap resistances at 75% before pushing harder maps.
 
+## Shop search (vendor windows)
+
+Loot filters only change items on the ground; vendor windows ignore them. Instead, type into the **search box at the bottom of the vendor window**: matching items stay lit and everything else dims. Paste one of these lines, quotes included. The `|` means "or".
+
+- **Leveling:** `"crossbow|to attacks|movement speed|resistance"`: Crossbows, added damage to attacks, movement speed boots, resistances
+- **Early maps:** `"crossbow|projectile skills|movement|resistance"`: Crossbows, +levels to projectile skills, movement speed, resistances
+- **Endgame:** `"projectile skills|to attacks|chaos res|maximum life"`: +projectile skill levels, added damage to attacks, chaos resistance, life
+
+Not tested in game yet. If nothing lights up, try one word at a time. The box may have a character limit, so each line is kept short.
+
 ## Common mistakes
 
 - **Throwing every grenade at once.** In 1.0 each grenade has its own cooldown, so spamming leaves you with nothing. Throw one, then shoot.

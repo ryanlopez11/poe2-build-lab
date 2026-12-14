@@ -1,0 +1,7 @@
+{
+  "name": "Grisst (lvl 14 Druid, leveling toward Flame Breath Oracle)",
+  "skills": ["Rend"],
+  "defense": { "metric": "blend", "weight": 0.5 },
+  "config": {},
+  "notes": "Leveling check only. Standard config is a level-82 pinnacle boss, so absolute DPS/EHP are far below what a level 14 sees in Act 1-2; use them for relative comparisons only."
+}

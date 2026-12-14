@@ -107,6 +107,16 @@ With spare Spirit, add **Berserk**, **Eternal Rage** and **Charge Regulation**. 
 - Turn Strength into Dexterity where you need it for Lingering Illusion.
 - Use the in-game tree search box to find each notable. None of the 1.0 guides publish a point-by-point tree.
 
+## Shop search (vendor windows)
+
+Loot filters only change items on the ground; vendor windows ignore them. Instead, type into the **search box at the bottom of the vendor window**: matching items stay lit and everything else dims. Paste one of these lines, quotes included. The `|` means "or".
+
+- **Leveling:** `"talisman|resistance|to attacks|attack speed"`: Talismans, any resistance, added damage to attacks, attack speed
+- **Early maps:** `"talisman|resistance|maximum life|crit"`: Talismans, resistances (cap them at 75%), life, crit chance for helmet and gloves
+- **Endgame:** `"talisman|melee skills|chaos res|maximum life"`: Talismans, +levels to melee skills, chaos resistance (your smallest max hit), life
+
+Not tested in game yet. If nothing lights up, try one word at a time. The box may have a character limit, so each line is kept short.
+
 ## How to play it
 
 **Packs:** Devour a corpse, clear the screen with Rend and Wing Blast, Devour again, then Pounce to the next pack. Prime with Rend, then Wing Blast to kill.
