@@ -567,10 +567,11 @@ function renderYou(){
   const tk = ticks(c), tOff = offs(c), has = n => tk.has(n) || (!tOff.has(n) && mine.some(m => m === n || base(m) === base(n)));
   const extra = [...new Set(me.groups.flatMap(g => g.skills))].filter(n => !plan.some(p => base(p) === base(n)));
   const a = me.asc || 'no ascendancy yet';
-  const off = (() => { const i = routeFor(me); return i >= 0 && i !== ci ? D.characters[i].name : ''; })();
+  const off = me.nodes <= 1 ? '' : (() => { const i = routeFor(me); return i >= 0 && i !== ci ? D.characters[i].name : ''; })();
   el.innerHTML = `<h3>Your character</h3>
     <div style="font-weight:700">Level ${me.level} ${esc(me.cls)} · ${esc(a)}</div><div class="meta" style="margin-top:0">Imported ${esc(me.at)}${level() !== me.level ? ` · showing level ${level()}` : ''}</div>
     ${me.dupes ? `<div class="err">Your Path of Building build has ${me.dupes} skill group${me.dupes > 1 ? 's' : ''} in it twice, so its Spirit and DPS numbers are off (the app ignores the copies). Fix: in Path of Building, start a <b>New</b> build and import again with <b>Delete skills</b> and <b>Delete equipment</b> ticked.</div>` : ''}
+    ${me.nodes <= 1 && me.groups.length ? `<div class="err">This code has your skills but no passive tree (Path of Building shows a level 1 ${esc(me.cls)}). In Character Import, click <b>Passive Tree and Jewels</b> as well as <b>Items and Skills</b>, then Generate and Copy again.</div>` : ''}
     ${off ? `<div class="err">This character looks like a ${esc(me.asc || me.cls)}. This road map is for ${esc(asc(c.asc).name)}.</div>` : ''}
     <div class="stats"><div class="stat">Life<b>${me.life}</b></div>${me.es ? `<div class="stat">Energy Shield<b>${me.es}</b></div>` : ''}<div class="stat">Str / Dex / Int<b>${me.str ?? '?'} / ${me.dex ?? '?'} / ${me.int ?? '?'}</b></div><div class="stat">Passives<b>${me.nodes}</b></div></div>
     <div class="sec" style="margin-top:12px">This stage's gems</div>
