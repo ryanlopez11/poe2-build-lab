@@ -1,0 +1,1008 @@
+{
+ "level": 18,
+ "date": "2026-12-14",
+ "skills": [
+  "Explosive Grenade",
+  "Incendiary Shot"
+ ],
+ "base": {
+  "dps": 61.0,
+  "ehp": 748
+ },
+ "top": [
+  {
+   "slot": "Weapon 1",
+   "mod": "Adds 13 to 22 Fire Damage",
+   "kind": "Prefix",
+   "dmg": 70.7,
+   "tough": 0,
+   "score": 70.7,
+   "open": true,
+   "pricey": true,
+   "lower": {
+    "mod": "Adds 7 to 12 Fire Damage",
+    "score": 35.0
+   }
+  },
+  {
+   "slot": "Ring 1",
+   "mod": "Adds 7 to 12 Fire damage to Attacks",
+   "kind": "Prefix",
+   "dmg": 35.0,
+   "tough": 0,
+   "score": 35.0,
+   "open": true,
+   "pricey": false,
+   "lower": {
+    "mod": "Adds 4 to 8 Fire damage to Attacks",
+    "score": 22.6
+   }
+  },
+  {
+   "slot": "Ring 2",
+   "mod": "Adds 7 to 12 Fire damage to Attacks",
+   "kind": "Prefix",
+   "dmg": 35.0,
+   "tough": 0,
+   "score": 35.0,
+   "open": true,
+   "pricey": false,
+   "lower": {
+    "mod": "Adds 4 to 8 Fire damage to Attacks",
+    "score": 22.6
+   }
+  },
+  {
+   "slot": "Body Armour",
+   "mod": "+23% of Armour also applies to Elemental Damage",
+   "kind": "Suffix",
+   "dmg": 0,
+   "tough": 39.8,
+   "score": 8.7,
+   "open": false,
+   "pricey": false,
+   "lower": {
+    "mod": "+17% of Armour also applies to Elemental Damage",
+    "score": 6.7
+   }
+  },
+  {
+   "slot": "Helmet",
+   "mod": "+23% of Armour also applies to Elemental Damage",
+   "kind": "Suffix",
+   "dmg": 0,
+   "tough": 39.8,
+   "score": 8.7,
+   "open": false,
+   "pricey": false,
+   "lower": {
+    "mod": "+17% of Armour also applies to Elemental Damage",
+    "score": 6.7
+   }
+  }
+ ],
+ "slots": [
+  {
+   "slot": "Belt",
+   "item": "Blood Lock, Wide Belt",
+   "base": "Wide Belt",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "+16 to maximum Life",
+     "dmg": 0,
+     "tough": 4.5
+    },
+    {
+     "mod": "+13 to maximum Mana",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "10% reduced Flask Charges used",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "Has 1 Charm Slot",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "28% increased Flask Charges gained",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "10% reduced Charm Charges used",
+     "dmg": 0,
+     "tough": 0
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+15 to Strength",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 8.4,
+     "score": 4.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "+11 to Strength",
+      "score": 3.1
+     }
+    },
+    {
+     "mod": "+23 to maximum Energy Shield",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 5.2,
+     "score": 2.3,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "+18 to maximum Energy Shield",
+      "score": 1.9
+     }
+    },
+    {
+     "mod": "+6% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 0.9,
+     "score": 1.8,
+     "open": true,
+     "pricey": false,
+     "lower": null
+    },
+    {
+     "mod": "+13% to Lightning Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.0,
+     "score": 1.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Lightning Resistance",
+      "score": 0.7
+     }
+    },
+    {
+     "mod": "+13% to Fire Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.0,
+     "score": 1.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Fire Resistance",
+      "score": 0.7
+     }
+    },
+    {
+     "mod": "+13% to Cold Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.0,
+     "score": 1.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Cold Resistance",
+      "score": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Body Armour",
+   "item": "Swordsman's Vagabond Armour of the Mongoose",
+   "base": "Vagabond Armour",
+   "rarity": "MAGIC",
+   "existing": [
+    {
+     "mod": "12% increased Armour and Evasion",
+     "dmg": 0,
+     "tough": 1.6
+    },
+    {
+     "mod": "+5 to Armour",
+     "dmg": 0,
+     "tough": 0.4
+    },
+    {
+     "mod": "+3 to Evasion Rating",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "+5 to Dexterity",
+     "dmg": 0,
+     "tough": 0
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+23% of Armour also applies to Elemental Damage",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 39.8,
+     "score": 8.7,
+     "open": false,
+     "pricey": false,
+     "lower": {
+      "mod": "+17% of Armour also applies to Elemental Damage",
+      "score": 6.7
+     }
+    },
+    {
+     "mod": "+35 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 9.8,
+     "score": 4.8,
+     "open": false,
+     "pricey": false,
+     "lower": {
+      "mod": "+25 to maximum Life",
+      "score": 3.5
+     }
+    },
+    {
+     "mod": "+15 to Strength",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 8.4,
+     "score": 4.2,
+     "open": false,
+     "pricey": false,
+     "lower": {
+      "mod": "+11 to Strength",
+      "score": 3.1
+     }
+    },
+    {
+     "mod": "+6% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 0.9,
+     "score": 1.8,
+     "open": false,
+     "pricey": false,
+     "lower": null
+    },
+    {
+     "mod": "+13% to Cold Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.0,
+     "score": 1.2,
+     "open": false,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Cold Resistance",
+      "score": 0.7
+     }
+    },
+    {
+     "mod": "+13% to Lightning Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.0,
+     "score": 1.2,
+     "open": false,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Lightning Resistance",
+      "score": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Boots",
+   "item": "Legionstride, Rough Greaves",
+   "base": "Rough Greaves",
+   "rarity": "UNIQUE",
+   "existing": [
+    {
+     "mod": "+10% to Block chance",
+     "dmg": 0,
+     "tough": 10.1
+    },
+    {
+     "mod": "-10 Physical damage taken from Projectile Attacks",
+     "dmg": 0,
+     "tough": 6.5
+    },
+    {
+     "mod": "+67 to Armour",
+     "dmg": 0,
+     "tough": 2.8
+    },
+    {
+     "mod": "+66 to Stun Threshold",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "100% increased Block chance while Sprinting",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "20% increased Movement Speed while Sprinting",
+     "dmg": 0,
+     "tough": 0
+    }
+   ],
+   "adds": []
+  },
+  {
+   "slot": "Gloves",
+   "item": "Gravebind, Rope Cuffs",
+   "base": "Rope Cuffs",
+   "rarity": "UNIQUE",
+   "existing": [
+    {
+     "mod": "+10% to Cold Resistance",
+     "dmg": 0,
+     "tough": 3.5
+    },
+    {
+     "mod": "59% increased Armour and Energy Shield",
+     "dmg": 0,
+     "tough": 1.8
+    },
+    {
+     "mod": "Your other Modifiers to Rarity of Items found do not apply",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "20% increased Rarity of Items found",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "Gain 8 Life per enemy killed",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "Gain 5 Mana per enemy killed",
+     "dmg": 0,
+     "tough": 0
+    },
+    {
+     "mod": "Enemies in your Presence killed by anyone count as being killed by you instead",
+     "dmg": 0,
+     "tough": 0
+    }
+   ],
+   "adds": []
+  },
+  {
+   "slot": "Helmet",
+   "item": "Doom Crest, Iron Crown",
+   "base": "Iron Crown",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "+19 to maximum Life",
+     "dmg": 0,
+     "tough": 5.3
+    },
+    {
+     "mod": "+7 to Strength",
+     "dmg": 0,
+     "tough": 3.9
+    },
+    {
+     "mod": "+9% to Cold Resistance",
+     "dmg": 0,
+     "tough": 3.2
+    },
+    {
+     "mod": "+6% to Fire Resistance",
+     "dmg": 0,
+     "tough": 2.1
+    },
+    {
+     "mod": "+10 to maximum Mana",
+     "dmg": 0,
+     "tough": 0
+    }
+   ],
+   "adds": [
+    {
+     "mod": "+23% of Armour also applies to Elemental Damage",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 39.8,
+     "score": 8.7,
+     "open": false,
+     "pricey": false,
+     "lower": {
+      "mod": "+17% of Armour also applies to Elemental Damage",
+      "score": 6.7
+     }
+    },
+    {
+     "mod": "17% increased Armour and Energy Shield / +15 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 5.0,
+     "score": 2.4,
+     "open": true,
+     "pricey": true,
+     "lower": {
+      "mod": "10% increased Armour and Energy Shield / +9 to maximum Life",
+      "score": 1.4
+     }
+    },
+    {
+     "mod": "+6% to Chaos Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 0.9,
+     "score": 1.8,
+     "open": false,
+     "pricey": false,
+     "lower": null
+    },
+    {
+     "mod": "+32 to Armour / +12 to maximum Energy Shield",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 3.9,
+     "score": 1.5,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "+13 to Armour / +7 to maximum Energy Shield",
+      "score": 1.0
+     }
+    },
+    {
+     "mod": "17% increased Critical Hit Chance",
+     "kind": "Suffix",
+     "dmg": 1.5,
+     "tough": 0,
+     "score": 1.5,
+     "open": false,
+     "pricey": false,
+     "lower": {
+      "mod": "12% increased Critical Hit Chance",
+      "score": 1.0
+     }
+    },
+    {
+     "mod": "+13% to Lightning Resistance",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 5.0,
+     "score": 1.2,
+     "open": false,
+     "pricey": false,
+     "lower": {
+      "mod": "+8% to Lightning Resistance",
+      "score": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Ring 1",
+   "item": "Iron Ring of the Pupil",
+   "base": "Iron Ring",
+   "rarity": "MAGIC",
+   "existing": [
+    {
+     "mod": "Adds 1 to 4 Physical Damage to Attacks",
+     "dmg": 11.7,
+     "tough": 0
+    },
+    {
+     "mod": "+8 to Intelligence",
+     "dmg": 0,
+     "tough": 0
+    }
+   ],
+   "adds": [
+    {
+     "mod": "Adds 7 to 12 Fire damage to Attacks",
+     "kind": "Prefix",
+     "dmg": 35.0,
+     "tough": 0,
+     "score": 35.0,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "Adds 4 to 8 Fire damage to Attacks",
+      "score": 22.6
+     }
+    },
+    {
+     "mod": "Adds 3 to 7 Physical Damage to Attacks",
+     "kind": "Prefix",
+     "dmg": 16.1,
+     "tough": 0,
+     "score": 16.1,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "Adds 3 to 5 Physical Damage to Attacks",
+      "score": 11.8
+     }
+    },
+    {
+     "mod": "Adds 1 to 19 Lightning damage to Attacks",
+     "kind": "Prefix",
+     "dmg": 14.2,
+     "tough": 0,
+     "score": 14.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "Adds 1 to 13 Lightning damage to Attacks",
+      "score": 10.0
+     }
+    },
+    {
+     "mod": "Adds 6 to 10 Cold damage to Attacks",
+     "kind": "Prefix",
+     "dmg": 10.2,
+     "tough": 0,
+     "score": 10.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "Adds 4 to 7 Cold damage to Attacks",
+      "score": 6.3
+     }
+    },
+    {
+     "mod": "15% increased Fire Damage",
+     "kind": "Prefix",
+     "dmg": 8.2,
+     "tough": 0,
+     "score": 8.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "10% increased Fire Damage",
+      "score": 6.2
+     }
+    },
+    {
+     "mod": "+35 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 9.8,
+     "score": 4.8,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "+25 to maximum Life",
+      "score": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Ring 2",
+   "item": "Iron Ring of the Whelpling",
+   "base": "Iron Ring",
+   "rarity": "MAGIC",
+   "existing": [
+    {
+     "mod": "Adds 1 to 4 Physical Damage to Attacks",
+     "dmg": 11.7,
+     "tough": 0
+    },
+    {
+     "mod": "+10% to Fire Resistance",
+     "dmg": 0,
+     "tough": 3.5
+    }
+   ],
+   "adds": [
+    {
+     "mod": "Adds 7 to 12 Fire damage to Attacks",
+     "kind": "Prefix",
+     "dmg": 35.0,
+     "tough": 0,
+     "score": 35.0,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "Adds 4 to 8 Fire damage to Attacks",
+      "score": 22.6
+     }
+    },
+    {
+     "mod": "Adds 3 to 7 Physical Damage to Attacks",
+     "kind": "Prefix",
+     "dmg": 16.1,
+     "tough": 0,
+     "score": 16.1,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "Adds 3 to 5 Physical Damage to Attacks",
+      "score": 11.8
+     }
+    },
+    {
+     "mod": "Adds 1 to 19 Lightning damage to Attacks",
+     "kind": "Prefix",
+     "dmg": 14.2,
+     "tough": 0,
+     "score": 14.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "Adds 1 to 13 Lightning damage to Attacks",
+      "score": 10.0
+     }
+    },
+    {
+     "mod": "Adds 6 to 10 Cold damage to Attacks",
+     "kind": "Prefix",
+     "dmg": 10.2,
+     "tough": 0,
+     "score": 10.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "Adds 4 to 7 Cold damage to Attacks",
+      "score": 6.3
+     }
+    },
+    {
+     "mod": "15% increased Fire Damage",
+     "kind": "Prefix",
+     "dmg": 8.2,
+     "tough": 0,
+     "score": 8.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "10% increased Fire Damage",
+      "score": 6.2
+     }
+    },
+    {
+     "mod": "+35 to maximum Life",
+     "kind": "Prefix",
+     "dmg": 0,
+     "tough": 9.8,
+     "score": 4.8,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "+25 to maximum Life",
+      "score": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "slot": "Weapon 1",
+   "item": "Honour Core, Tense Crossbow",
+   "base": "Tense Crossbow",
+   "rarity": "RARE",
+   "existing": [
+    {
+     "mod": "Adds 6 to 10 Physical Damage",
+     "dmg": 37.5,
+     "tough": 0
+    },
+    {
+     "mod": "48% increased Physical Damage",
+     "dmg": 32.0,
+     "tough": 0
+    },
+    {
+     "mod": "7% increased Attack Speed",
+     "dmg": 3.2,
+     "tough": 0
+    },
+    {
+     "mod": "15% increased Critical Hit Chance",
+     "dmg": 1.1,
+     "tough": 0
+    },
+    {
+     "mod": "+10% to Critical Damage Bonus",
+     "dmg": 0.9,
+     "tough": 0
+    },
+    {
+     "mod": "23% increased Bolt Speed",
+     "dmg": 0,
+     "tough": 0
+    }
+   ],
+   "adds": [
+    {
+     "mod": "Adds 13 to 22 Fire Damage",
+     "kind": "Prefix",
+     "dmg": 70.7,
+     "tough": 0,
+     "score": 70.7,
+     "open": true,
+     "pricey": true,
+     "lower": {
+      "mod": "Adds 7 to 12 Fire Damage",
+      "score": 35.0
+     }
+    },
+    {
+     "mod": "60% increased Elemental Damage with Attacks",
+     "kind": "Prefix",
+     "dmg": 42.2,
+     "tough": 0,
+     "score": 42.2,
+     "open": true,
+     "pricey": false,
+     "lower": {
+      "mod": "41% increased Elemental Damage with Attacks",
+      "score": 27.4
+     }
+    },
+    {
+     "mod": "Adds 2 to 34 Lightning Damage",
+     "kind": "Prefix",
+     "dmg": 26.9,
+     "tough": 0,
+     "score": 26.9,
+     "open": true,
+     "pricey": true,
+     "lower": {
+      "mod": "Adds 2 to 21 Lightning Damage",
+      "score": 15.4
+     }
+    },
+    {
+     "mod": "Adds 11 to 18 Cold Damage",
+     "kind": "Prefix",
+     "dmg": 19.7,
+     "tough": 0,
+     "score": 19.7,
+     "open": true,
+     "pricey": true,
+     "lower": {
+      "mod": "Adds 7 to 11 Cold Damage",
+      "score": 11.0
+     }
+    },
+    {
+     "mod": "+2 to Level of all Projectile Skills",
+     "kind": "Suffix",
+     "dmg": 15.4,
+     "tough": 0,
+     "score": 15.4,
+     "open": false,
+     "pricey": false,
+     "lower": null
+    },
+    {
+     "mod": "+15 to Strength",
+     "kind": "Suffix",
+     "dmg": 0,
+     "tough": 8.4,
+     "score": 4.2,
+     "open": false,
+     "pricey": false,
+     "lower": {
+      "mod": "+11 to Strength",
+      "score": 3.1
+     }
+    }
+   ]
+  }
+ ],
+ "weights": {
+  "# life regeneration per second": [
+   0.0,
+   0.0
+  ],
+  "# to maximum life": [
+   0.0,
+   0.279
+  ],
+  "# to maximum mana": [
+   0.0,
+   0.0
+  ],
+  "#% reduced flask charges used": [
+   0.0,
+   0.0
+  ],
+  "has # charm slot": [
+   0.0,
+   0.0
+  ],
+  "#% increased flask charges gained": [
+   0.0,
+   0.0
+  ],
+  "#% reduced charm charges used": [
+   0.0,
+   0.0
+  ],
+  "# to strength": [
+   0.0,
+   0.558
+  ],
+  "# to maximum energy shield": [
+   0.0,
+   0.229
+  ],
+  "#% to chaos resistance": [
+   0.0,
+   0.1541
+  ],
+  "#% to lightning resistance": [
+   0.0,
+   0.3789
+  ],
+  "#% to fire resistance": [
+   0.0,
+   0.3706
+  ],
+  "#% to cold resistance": [
+   0.0,
+   0.37
+  ],
+  "# to armour": [
+   0.0,
+   0.0423
+  ],
+  "offering skills have #% increased duration": [
+   0.0,
+   0.0
+  ],
+  "#% increased armour and evasion": [
+   0.0,
+   0.1292
+  ],
+  "# to evasion rating": [
+   0.0,
+   0.0
+  ],
+  "# to dexterity": [
+   0.0,
+   0.0
+  ],
+  "#% of armour also applies to elemental damage": [
+   0.0,
+   1.7392
+  ],
+  "gain deflection rating equal to #% of evasion rating": [
+   0.0,
+   0.0517
+  ],
+  "#% to block chance": [
+   0.0,
+   1.0127
+  ],
+  "# physical damage taken from projectile attacks": [
+   0.0,
+   0.6472
+  ],
+  "# to stun threshold": [
+   0.0,
+   0.0
+  ],
+  "#% increased block chance while sprinting": [
+   0.0,
+   0.0
+  ],
+  "#% increased movement speed while sprinting": [
+   0.0,
+   0.0
+  ],
+  "#% reduced charges per use": [
+   0.0,
+   0.0
+  ],
+  "#% increased armour and energy shield": [
+   0.0,
+   0.0471
+  ],
+  "#% increased rarity of items found": [
+   0.0,
+   0.0
+  ],
+  "gain # life per enemy killed": [
+   0.0,
+   0.0
+  ],
+  "gain # mana per enemy killed": [
+   0.0,
+   0.0
+  ],
+  "#% increased critical hit chance": [
+   0.0829,
+   0.0
+  ],
+  "adds # to # physical damage to attacks": [
+   3.6161,
+   0.0
+  ],
+  "# to intelligence": [
+   0.0,
+   0.0
+  ],
+  "adds # to # fire damage to attacks": [
+   3.7284,
+   0.0
+  ],
+  "adds # to # lightning damage to attacks": [
+   1.4233,
+   0.0
+  ],
+  "adds # to # cold damage to attacks": [
+   1.2082,
+   0.0
+  ],
+  "#% increased fire damage": [
+   0.5852,
+   0.0
+  ],
+  "# to all attributes": [
+   0.0,
+   0.558
+  ],
+  "adds # to # physical damage": [
+   4.6926,
+   0.0
+  ],
+  "#% increased physical damage": [
+   0.6669,
+   0.0
+  ],
+  "#% increased attack speed": [
+   0.4611,
+   0.0
+  ],
+  "#% to critical damage bonus": [
+   0.0892,
+   0.0
+  ],
+  "#% increased bolt speed": [
+   0.0,
+   0.0
+  ],
+  "adds # to # fire damage": [
+   3.8637,
+   0.0
+  ],
+  "#% increased elemental damage with attacks": [
+   0.6863,
+   0.0
+  ],
+  "adds # to # lightning damage": [
+   1.4176,
+   0.0
+  ],
+  "adds # to # cold damage": [
+   1.2892,
+   0.0
+  ],
+  "# to level of all projectile skills": [
+   7.7166,
+   0.0
+  ],
+  "leeches #% of physical damage as mana": [
+   0.0,
+   0.0
+  ]
+ }
+}

@@ -4,7 +4,8 @@ A repeatable lab for Path of Exile 2 builds: ladder data in, verified numbers, a
 tree, gear advice, a passive order and item filters out. Path of Building (PoE2) does every
 calculation, run headless at a pinned commit so results can be reproduced later.
 
-**Before working on any build, read [GOTCHAS.md](GOTCHAS.md).**
+**Before working on any build, read [GOTCHAS.md](GOTCHAS.md).** Making a new guide ("best <class>")? Follow
+[GUIDE-WORKFLOW.md](GUIDE-WORKFLOW.md): steps, required guide sections and Ryan's standing decisions.
 
 ```
 poe.ninja (browser pane)                       this repo (cloud container or Linux/WSL)
@@ -75,7 +76,8 @@ number so you can see how much config inflated it. Writes `out/<snapshot>/rankin
   "mechanics": { "noCooldownCap": true,       // patches/0001: channelled skills not capped by cooldown
                  "rage": "channel" },         // Rage drain model (lab.rageModel)
   "defense": { "metric": "blend", "weight": 0.5 },   // blend | ehp | maxhit | lifees
-  "uptime": 1.0,                               // extra multiplier for skills not used 100% of the time
+  "uptime": 1.0,
+  // "mechanics": { "pellets": { "Incendiary Shot": 3 } }  shotgun pellets hitting one target (GOTCHAS #63)                               // extra multiplier for skills not used 100% of the time
   "config": { "conditionEnemyIgnited": { "value": true, "why": "Flame Breath ignites on hit" } },
   "questChoices": { }                         // optional per-build overrides of standard.json
 }
@@ -149,7 +151,7 @@ bin/lab lua/nextpoints.lua --build=B --target=builds/<target>/optimized-pob-code
 
 `nextpoints.lua` values the character's current nodes (flags ones not in the target tree) and lists the next
 points toward a target build's tree, valued with the character's own gear. Check the code for duplicated
-socket groups first (GOTCHAS #37).
+socket groups first (GOTCHAS #49).
 
 ### 8. Filters
 
@@ -161,13 +163,41 @@ python3 tools/filter.py builds/flame-breath-oracle/filter.json
 Three files in `out/<slug>/filters/`: 1-Leveling, 2-EarlyMaps, 3-Endgame, each = build layer + NeverSink
 Regular. Details and the `filter.json` format: [docs/filters.md](docs/filters.md).
 
-### 9. Deliverables per build
+### 9. In-game Build Planner file (.build)
 
-Put in `builds/<slug>/`: `profile.json`, `filter.json`, the final `pob-code.txt`, and a `README.md` with the
-verified numbers (copy the shape of [builds/flame-breath-oracle/README.md](builds/flame-breath-oracle/README.md)).
-The guide itself is a Claude Doc in the Flame Breath Oracle format. Filters go to Ryan to place himself.
+PoE2's official Build Planner (PC, since patch 0.5) shows a plan on the passive tree, gems and gear slots. Format:
+GGG's developer docs, "Build Planner" (version 1, experimental). `lua/buildplanner.lua` writes one file per build,
+staged by character level, from the final tree, the point order and a per-build `builds/<slug>/planner.json`.
 
-### 9b. Numbered passive tree picture
+```bash
+bin/lab lua/pointorder.lua --build=builds/x/final.txt --profile=builds/x/profile.json \
+    --unlock-at=70 --out=out/x/order.json                     # --unlock-at: see GOTCHAS #53
+bin/lab lua/buildplanner.lua --build=builds/x/final.txt --plan=builds/x/planner.json \
+    --order=out/x/order.json --out="out/x/<Build Name>.build"
+python3 tools/check_build.py "out/x/<Build Name>.build"      # schema + every id against PoB's game data
+```
+
+For a character already in progress add `--current=<their build>` (nodes they have, listed first) and
+`--prefix=<nextpoints.lua --out json>` (their next points, valued on their own gear). Example: `builds/grisst/planner.json`.
+
+What it does: passives in point order, each with `level_interval [L, 100]` (L = PoB's own level estimate for that
+many points; ascendancy-locked nodes never before their trial) and hover text "Point N, about level L"; ascendancy
+nodes at `trialLevels`; skills and supports from `planner.json` with level ranges (`finalSupportsFrom` adds the final
+build's supports); gear notes per slot plus the final build's items as endgame targets (`finalItemsFrom`). Ids come
+from PoB data the way PoB's own exporter (`src/Modules/BuildExportPoE2.lua`) does it (GOTCHAS #54). It refuses to write
+a file if any id is unknown, a passive is disconnected from earlier ones, a skill starts before its gem tier
+allows, or a meta gem is listed (the format does not support them).
+
+`planner.json` keys: `name`, `author`, `description`, `link`, `trialLevels` (4 levels), `currentLevel` (optional),
+`skills` [{`gem`, `levels`, `text`, `supports` [name or {`gem`, `levels`, `text`}], `finalSupportsFrom`}], `skipSkills`,
+`items` [{`slot` (PoB slot name), `levels`, `unique`, `text`}], `finalItemsFrom`, `finalItemLevels` {slot: level},
+`skipFinalSlots`. Markup in `text`: `<b>{...}`, `<red>{...}`, `<rgb(r,g,b)>{...}` (see the GGG docs).
+
+Not verified in game (as of 2026-12-13): how the planner treats `level_interval` (we assume "show from level L"),
+several entries for one gear slot, and Sigil of Power / ascendancy-granted skills (left out). Ryan places the file in
+`Documents\My Games\Path of Exile 2\BuildPlanner\` himself.
+
+### 10. Numbered passive tree picture
 Draws the tree with every point numbered in the order of a `.build` file (same numbers as the in-game Build Planner).
 ```
 bin/lab lua/treedump.lua --build <pob-code.txt> --out out/<slug>/tree.json
@@ -176,10 +206,28 @@ node tools/svg2png.js out/<slug>/tree.svg out/<slug>/tree.png
 ```
 Planner entries saying "already have" draw as grey ticks; "Locked until X (trial N)" adds an orange dot. Put the PNG in `buildbook/site/files/<slug>/` (name it "... passive tree in order.png" so the Play view picks it up), plus a half-size `web-tree.webp` in the same folder; plus a half-size webp for the inline guide image (`![caption](files/...)`, only `files/` paths render).
 
-### 10. Add it to the Build Book
+### 11. Deliverables per build
+
+Put in `builds/<slug>/`: `profile.json`, `filter.json`, `planner.json`, the `.build` file, the final `pob-code.txt`, and a `README.md` with the
+verified numbers (copy the shape of [builds/flame-breath-oracle/README.md](builds/flame-breath-oracle/README.md)).
+The guide itself is a Build Book page (GUIDE-WORKFLOW.md lists its required sections; no Claude Doc copy since 2026-12-14). Filters go to Ryan to place himself.
+
+### 12. Add it to the Build Book
 
 Every finished guide or road map goes into the Build Book (public site + installable app Ryan shares with friends):
 add it under `buildbook/src/`, `node buildbook/build.mjs`, commit, deploy. Steps and picture method: [buildbook/README.md](buildbook/README.md).
+
+### 13. Gear upgrades card (Play view)
+From a character's current PoB code: what each worn mod is worth and the best additions per slot, in % damage and
+% toughness (EHP), shown on the Play view. Use a leveling profile that scores the skills the player presses at that stage.
+```
+bin/lab lua/gearcheck.lua --build=builds/x/now.xml --profile=builds/x/profile-now.json --ilvl=<level+2> --out=out/x/gear.json
+python3 tools/gearcard.py --gear out/x/gear.json --char <characters id> --level <L> --skills "A,B" --out buildbook/src/gear/<id>.json
+node buildbook/build.mjs
+```
+`gearcard.py` also saves per-stat weights (% per point, from the same run). When the player imports a newer code in the
+app, items that changed are valued with those weights: linear estimates, median error ~2%, 90% within ~11% on the
+friend's level-18 gear (2026-12-14). They drift after a new weapon or ~10 levels; refresh from a new code then.
 
 ## Updating Path of Building
 
@@ -194,8 +242,8 @@ add it under `buildbook/src/`, `node buildbook/build.mjs`, commit, deploy. Steps
 setup.sh, versions.lock, patches/   pinned, patched PoB headless
 bin/lab                             runs a lab script under the pinned LuaJIT
 lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
-lua/eval.lua optimize.lua gearcheck.lua pointorder.lua nextpoints.lua supportcheck.lua dumpbases.lua selftest.lua
-tools/decode.py snapshot.py multistart.py filter.py ninja_extract.js
+lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua
+tools/decode.py snapshot.py multistart.py filter.py check_build.py ninja_extract.js
 configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
 snapshots/                          committed ladder snapshots

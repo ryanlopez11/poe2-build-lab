@@ -41,6 +41,10 @@ header .wrap{display:flex;align-items:center;gap:14px;height:60px}
 .sec{font-size:15px;font-weight:700;color:var(--dim);margin-top:26px}
 .meta{color:var(--dim);font-size:15px;margin-top:4px}
 
+.gList{list-style:none;margin:6px 0 0;padding:0}.gList li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
+.gList li:not(:has(.gSlot)){grid-template-columns:minmax(0,1fr) auto}.gSlot{color:var(--dim);font-size:14px;min-width:5.5em}.gPct{color:var(--gold);white-space:nowrap;font-size:15px}
+.gList li.gRest{display:block;color:var(--dim);font-size:14px}.gTag{grid-column:1/-1;color:var(--dim);font-size:13px}.gTag.warn{color:var(--ember)}.gBox{margin-top:12px}.gHd{margin-bottom:4px}
+@media(max-width:600px){.gList li{grid-template-columns:minmax(0,1fr) auto}.gSlot{grid-column:1/-1}}#gear details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--gold)}
 .treeNote{margin:4px 0 0;color:var(--dim)}.treeNote b{color:var(--text,#f1e3c8)}#tree .pic{margin:10px 0 0}
 .zoom{position:relative;overflow:hidden;margin-top:10px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:zoom-in;background:#120f0d;aspect-ratio:3/2}.zoom.zoomed{cursor:grab}.zoom:active.zoomed{cursor:grabbing}
 .zoom img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
@@ -295,6 +299,7 @@ function play(){
         <div class="card" id="tree"></div></div>
       <div class="side"><div class="card" id="gems"></div><div class="card next" id="next"></div>
         <div class="card imp" id="you"></div>
+        <div class="card" id="gear"></div>
         <div class="card" id="stats"></div>
         <div class="card"><h3>Always</h3><ul class="always" id="always"></ul></div>
         <div class="card" id="unlocks"></div>
@@ -337,6 +342,7 @@ function renderPlay(){
   renderShop(c, l);
   renderTree(c, l);
   renderYou();
+  renderGear();
   renderStats();
   document.querySelectorAll('#main details[data-k]').forEach(d => { if (keepOpen.has(d.dataset.k)) d.open = true; });
 }
@@ -383,6 +389,44 @@ function zoomable(box, full){
   box.parentNode.querySelector('.zbar').addEventListener('click', e => { const z = e.target.dataset.z; if (!z) return; const c = [box.clientWidth / 2, box.clientHeight / 2];
     if (z === 'in') zoomAt(1.5, ...c); else if (z === 'out') zoomAt(1 / 1.5, ...c); else { k = 1; x = y = 0; draw(); } });
   draw();
+}
+/* ---------- gear upgrades (tools/gearcard.py data + estimates for imported items) ---------- */
+const NUMRE = /[+-]?\d+(?:\.\d+)?/g;
+const gPat = m => m.trim().toLowerCase().replace(NUMRE, '#').replace(/\+#/g, '#');
+const gMag = m => { const n = (m.match(NUMRE) || []).map(v => Math.abs(+v)); return /^adds [\d.]+ to [\d.]+/i.test(m) && n.length > 1 ? (n[0] + n[1]) / 2 : (n[0] || 0); };
+const pct = (d, t) => [d >= 0.05 ? `+${d.toFixed(1)}% damage` : '', t >= 0.05 ? `+${t.toFixed(1)}% toughness` : ''].filter(Boolean).join(', ') || 'no value for this build';
+function estMod(g, m){ const w = g.weights[gPat(m)]; if (!w) return null; const k = gMag(m); return { dmg: w[0] * k, tough: w[1] * k }; }
+function renderGear(){
+  const c = C(), el = $('#gear'); if (!el) return;
+  const g = c.gear; if (!g){ el.style.display = 'none'; return; }
+  el.style.display = '';
+  const me = store.get('pob:' + c.id, null), mine = me && me.items ? me.items : null;
+  const changed = s => mine && mine[s.slot] && mine[s.slot].name && !mine[s.slot].name.includes(s.item.split(',')[0]);
+  const tag = a => [a.open ? '' : 'replaces a mod', a.pricey && a.lower ? `top roll costs more; ${esc(a.lower.mod)} gives +${a.lower.score}%` : ''].filter(Boolean).map(t => `<small class="gTag">${t}</small>`).join('');
+  const addRow = (a, slot) => `<li><span class="gSlot">${esc(slot || a.kind)}</span><span class="gMod">${esc(a.mod)}</span><b class="gPct">${pct(a.dmg, a.tough)}</b>${tag(a)}</li>`;
+  const slotBox = s => {
+    const now = changed(s) ? mine[s.slot] : null;
+    let h = `<div class="gBox"><div class="gHd"><b>${esc(s.slot)}</b> · ${esc(now ? now.name : s.item)}${now ? ' <small class="gTag warn">changed since the check: estimates</small>' : ''}</div>`;
+    if (now){
+      const vals = now.mods.map(m => [m, estMod(g, m)]);
+      const val = vals.filter(([, v]) => v && (v.dmg >= 0.05 || v.tough >= 0.05)), rest = vals.length - val.length;
+      h += `<div class="sec">Your mods are worth (estimate)</div><ul class="gList">${val.map(([m, v]) => `<li><span class="gMod">${esc(m)}</span><b class="gPct">~${pct(v.dmg, v.tough)}</b></li>`).join('')}${rest ? `<li class="gRest">${rest} other mod${rest > 1 ? 's' : ''}: no value for this build, or not one the check knows</li>` : ''}</ul>`;
+      const have = new Set(now.mods.map(gPat));
+      const adds = s.adds.filter(a => !have.has(gPat(a.mod)));
+      if (adds.length) h += `<div class="sec">Best additions (if it has a free ${[...new Set(adds.map(a => a.kind.toLowerCase()))].join(' / ')})</div><ul class="gList">${adds.slice(0, 4).map(a => addRow({ ...a, open: true })).join('')}</ul>`;
+    } else {
+      const val = s.existing.filter(e => e.dmg >= 0.05 || e.tough >= 0.05), rest = s.existing.length - val.length;
+      if (s.existing.length) h += `<div class="sec">Your mods are worth</div><ul class="gList">${val.map(e => `<li><span class="gMod">${esc(e.mod)}</span><b class="gPct">${pct(e.dmg, e.tough)}</b></li>`).join('')}${rest ? `<li class="gRest">${rest} other mod${rest > 1 ? 's' : ''}: no value for this build</li>` : ''}</ul>`;
+      if (s.adds.length) h += `<div class="sec">Best additions</div><ul class="gList">${s.adds.slice(0, 4).map(a => addRow(a)).join('')}</ul>`;
+    }
+    return h + '</div>';
+  };
+  const top = g.top.map(t => { const s = g.slots.find(x => x.slot === t.slot); return addRow(t, t.slot + (s && changed(s) ? ' *' : '')); }).join('');
+  el.innerHTML = `<h3>Gear upgrades <small>checked at level ${g.level} · ${esc(g.date)}</small></h3>
+    <p class="meta" style="margin-top:0">Path of Building numbers for ${esc(g.skills.join(' + ') || 'the main skill')}, average rolls. Damage and toughness are separate. Cap resistances first anyway: the Stats card shows what you're missing.</p>
+    <div class="sec">Best upgrade per slot</div><ul class="gList">${top}</ul>
+    ${mine && g.slots.some(changed) ? `<p class="meta">* You changed this item since the check. Its numbers below are estimates (usually within ~10%). Send a fresh code to reset them.</p>` : ''}
+    <details data-k="gearall" style="margin-top:8px"><summary>Every slot: what your mods are worth, best additions</summary>${g.slots.map(slotBox).join('')}</details>`;
 }
 function renderShop(c, l){
   const el = $('#shop'); if (!c.shop){ el.style.display = 'none'; return; }
@@ -478,7 +522,18 @@ async function decodePob(text){
   const spec = (as && tr.querySelectorAll('Spec')[+as - 1]) || x.querySelector('Spec');
   const nodes = (spec?.getAttribute('nodes') || '').split(',').filter(Boolean).length;
   const asc = B.getAttribute('ascendClassName');
-  return { level: +B.getAttribute('level') || 1, cls: B.getAttribute('className'), asc: asc && asc !== 'None' ? asc : '',
+  const byId = {}; x.querySelectorAll('Items > Item').forEach(it => byId[it.getAttribute('id')] = it);
+  const items = {};
+  x.querySelectorAll('Items Slot, ItemSet Slot').forEach(sl => {
+    const it = byId[sl.getAttribute('itemId')], name = sl.getAttribute('name');
+    if (!it || items[name] || / Swap| Set \d/.test(name)) return;
+    const lines = [...it.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('\n').split('\n').map(l => l.trim()).filter(Boolean);
+    const rar = (lines[0] || '').replace(/^Rarity:\s*/i, ''), ii = lines.findIndex(l => /^Implicits:/.test(l));
+    let e = lines.findIndex((l, i) => i > 0 && /:/.test(l)); if (e < 0) e = Math.min(3, lines.length);
+    const head = lines.slice(1, e);
+    items[name] = { name: head.join(', '), rarity: rar, mods: ii >= 0 ? lines.slice(ii + 1).map(l => l.replace(/^\{[^}]*\}/g, '')) : [] };
+  });
+  return { items, level: +B.getAttribute('level') || 1, cls: B.getAttribute('className'), asc: asc && asc !== 'None' ? asc : '',
     life: Math.round(stat.Life || 0), es: Math.round(stat.EnergyShield || 0), str: stat.Str, dex: stat.Dex, int: stat.Int,
     nodes, groups, dupes, at: new Date().toLocaleDateString() };
 }
@@ -512,10 +567,11 @@ function renderYou(){
   const tk = ticks(c), tOff = offs(c), has = n => tk.has(n) || (!tOff.has(n) && mine.some(m => m === n || base(m) === base(n)));
   const extra = [...new Set(me.groups.flatMap(g => g.skills))].filter(n => !plan.some(p => base(p) === base(n)));
   const a = me.asc || 'no ascendancy yet';
-  const off = (() => { const i = routeFor(me); return i >= 0 && i !== ci ? D.characters[i].name : ''; })();
+  const off = me.nodes <= 1 ? '' : (() => { const i = routeFor(me); return i >= 0 && i !== ci ? D.characters[i].name : ''; })();
   el.innerHTML = `<h3>Your character</h3>
     <div style="font-weight:700">Level ${me.level} ${esc(me.cls)} · ${esc(a)}</div><div class="meta" style="margin-top:0">Imported ${esc(me.at)}${level() !== me.level ? ` · showing level ${level()}` : ''}</div>
     ${me.dupes ? `<div class="err">Your Path of Building build has ${me.dupes} skill group${me.dupes > 1 ? 's' : ''} in it twice, so its Spirit and DPS numbers are off (the app ignores the copies). Fix: in Path of Building, start a <b>New</b> build and import again with <b>Delete skills</b> and <b>Delete equipment</b> ticked.</div>` : ''}
+    ${me.nodes <= 1 && me.groups.length ? `<div class="err">This code has your skills but no passive tree (Path of Building shows a level 1 ${esc(me.cls)}). In Character Import, click <b>Passive Tree and Jewels</b> as well as <b>Items and Skills</b>, then Generate and Copy again.</div>` : ''}
     ${off ? `<div class="err">This character looks like a ${esc(me.asc || me.cls)}. This road map is for ${esc(asc(c.asc).name)}.</div>` : ''}
     <div class="stats"><div class="stat">Life<b>${me.life}</b></div>${me.es ? `<div class="stat">Energy Shield<b>${me.es}</b></div>` : ''}<div class="stat">Str / Dex / Int<b>${me.str ?? '?'} / ${me.dex ?? '?'} / ${me.int ?? '?'}</b></div><div class="stat">Passives<b>${me.nodes}</b></div></div>
     <div class="sec" style="margin-top:12px">This stage's gems</div>
@@ -609,7 +665,7 @@ function reader(id){
   const { html, toc } = renderMd(g.body);
   const a = asc(g.asc);
   $('#main').innerHTML = `
-    <div class="gHead"><img src="${esc(a.img)}" alt=""><div><span class="pill ${g.type === 'Guide' ? 'Guide' : 'Road'}">${esc(g.type)}</span>
+    <div class="gHd"><img src="${esc(a.img)}" alt=""><div><span class="pill ${g.type === 'Guide' ? 'Guide' : 'Road'}">${esc(g.type)}</span>
       <h1>${esc(g.title)}</h1><div class="meta">${esc(cls(g.asc).name)} · ${esc(a.name)} · for ${esc(g.forWho)} · ${esc(g.date)}</div></div></div>
     <nav class="toc" id="toc">${toc.map(([i, t]) => `<a href="#${i}" data-to="${i}">${esc(t)}</a>`).join('')}</nav>
     <div class="reader"><article class="md" id="md">${html}</article>

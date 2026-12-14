@@ -91,6 +91,8 @@ def slot_info(gear):
         classes = CLASS_OF.get(s.get("baseType"))
         if not classes:
             continue
+        if s.get("baseType") == "Staff":  # PoB types both as "Staff"; quarterstaves carry the warstaff tag (GOTCHAS #43)
+            classes = ["Quarterstaves"] if "warstaff" in s.get("tags", []) else ["Staves"]
         adds = [a for a in s.get("adds", []) if a["top"]["scorePct"] > 0][:3]
         value = sum(a["top"]["scorePct"] for a in adds)
         top_lvl = max([a["top"].get("level") or 0 for a in adds] or [0])

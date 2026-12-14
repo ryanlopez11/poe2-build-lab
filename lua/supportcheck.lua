@@ -4,7 +4,7 @@
 -- Tier <= --tier in that slot (level 1, no quality) and prints the top 25 by DPS change, plus
 -- the DPS change from removing each current support. Tier 0 in PoB data means "tier unknown"
 -- (474 gems, including lineage supports and Bleed I-III), not "available from the start":
--- check in game before recommending one of those (GOTCHAS #39).
+-- check in game before recommending one of those (GOTCHAS #51).
 local lab = require("lab")
 local A = lab.args()
 local profile = lab.loadProfile(A.profile)
