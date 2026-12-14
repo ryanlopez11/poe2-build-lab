@@ -307,10 +307,10 @@ function setLevel(l){ store.set('lvl:' + C().id, Math.max(1, Math.min(100, l)));
 const HOWTO = `<details id="howto"><summary>How to get your Path of Building code</summary>
   <p><b>From the game (most up to date):</b></p>
   <ol>
-    <li>Open <b>Path of Building Community (PoE2)</b>. Click <b>New</b>, then the <b>Import/Export Build</b> tab.</li>
+    <li>Open <b>Path of Building Community (PoE2)</b>. Click <b>New</b> (a fresh build each time is safest), then the <b>Import/Export Build</b> tab.</li>
     <li>In the <b>Character Import</b> box, sign in with your Path of Exile account when asked (it opens your web browser once; after that it says <i>Character list successfully retrieved</i>).</li>
     <li>Pick the <b>League</b> (Conquerors of Wraeclast) and your <b>character</b> from the two drop-downs.</li>
-    <li>Click <b>Passive Tree and Jewels</b>, then <b>Items and Skills</b>. Leave the Delete ticks on.</li>
+    <li>Click <b>Passive Tree and Jewels</b>, then <b>Items and Skills</b>, once each. Keep <b>Delete jewels</b>, <b>Delete skills</b> and <b>Delete equipment</b> ticked: without them, importing again adds a second copy of everything and your stats come out doubled.</li>
     <li>In the <b>Build Sharing</b> box, click <b>Generate</b>, then <b>Copy</b>. Use Copy, not Share: Share makes a website link this app can't read.</li>
     <li>Paste it in the box above and click <b>Import</b>.</li>
   </ol>
@@ -335,7 +335,7 @@ async function decodePob(text){
   const sk = x.querySelector('Skills');
   const setId = sk?.getAttribute('activeSkillSet');
   const set = (setId && sk.querySelector(`SkillSet[id="${setId}"]`)) || sk?.querySelector('SkillSet') || sk;
-  const seen = new Set(), groups = [];
+  const seen = new Set(), groups = []; let dupes = 0;
   (set ? [...set.querySelectorAll('Skill')] : []).forEach(el => {
     if (el.getAttribute('enabled') === 'false') return;
     const gems = [...el.querySelectorAll('Gem')].filter(g => g.getAttribute('enabled') !== 'false').map(g => {
@@ -346,7 +346,7 @@ async function decodePob(text){
     const act = gems.filter(g => !g.sup), sup = gems.filter(g => g.sup);
     if (!act.length) return;
     const key = gems.map(g => g.name).join('|');
-    if (seen.has(key)) return; seen.add(key);           // PoB codes can hold every group twice
+    if (seen.has(key)) { dupes++; return; } seen.add(key);           // PoB codes can hold every group twice
     groups.push({ skills: act.map(g => g.name), supports: sup.map(g => g.name), lvl: act[0].lvl });
   });
   const tr = x.querySelector('Tree'), as = tr?.getAttribute('activeSpec');
@@ -355,7 +355,7 @@ async function decodePob(text){
   const asc = B.getAttribute('ascendClassName');
   return { level: +B.getAttribute('level') || 1, cls: B.getAttribute('className'), asc: asc && asc !== 'None' ? asc : '',
     life: Math.round(stat.Life || 0), es: Math.round(stat.EnergyShield || 0), str: stat.Str, dex: stat.Dex, int: stat.Int,
-    nodes, groups, at: new Date().toLocaleDateString() };
+    nodes, groups, dupes, at: new Date().toLocaleDateString() };
 }
 
 const base = n => n.replace(/\s+(I|II|III|IV|V)$/, '');
@@ -390,6 +390,7 @@ function renderYou(){
   const off = (() => { const i = routeFor(me); return i >= 0 && i !== ci ? D.characters[i].name : ''; })();
   el.innerHTML = `<h3>Your character</h3>
     <div style="font-weight:700">Level ${me.level} ${esc(me.cls)} · ${esc(a)}</div><div class="meta" style="margin-top:0">Imported ${esc(me.at)}${level() !== me.level ? ` · showing level ${level()}` : ''}</div>
+    ${me.dupes ? `<div class="err">Your Path of Building build has ${me.dupes} skill group${me.dupes > 1 ? 's' : ''} in it twice, so its Spirit and DPS numbers are off (the app ignores the copies). Fix: in Path of Building, start a <b>New</b> build and import again with <b>Delete skills</b> and <b>Delete equipment</b> ticked.</div>` : ''}
     ${off ? `<div class="err">This character looks like a ${esc(me.asc || me.cls)}. This road map is for ${esc(asc(c.asc).name)}.</div>` : ''}
     <div class="stats"><div class="stat">Life<b>${me.life}</b></div>${me.es ? `<div class="stat">Energy Shield<b>${me.es}</b></div>` : ''}<div class="stat">Str / Dex / Int<b>${me.str ?? '?'} / ${me.dex ?? '?'} / ${me.int ?? '?'}</b></div><div class="stat">Passives<b>${me.nodes}</b></div></div>
     <div class="sec" style="margin-top:12px">This stage's gems</div>
