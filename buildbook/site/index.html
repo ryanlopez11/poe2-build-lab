@@ -298,6 +298,7 @@ function play(){
   renderPlay();
 }
 function renderPlay(){
+  const keepOpen = new Set([...document.querySelectorAll('#main details[data-k][open]')].map(d => d.dataset.k));
   const c = C(), a = asc(c.asc), l = level();
   const si = stageAt(c, l), s = c.stages[si], nx = c.stages[si + 1];
   $('#chars').innerHTML = D.characters.map((x, i) => `<button class="char" data-i="${i}" aria-pressed="${i === ci}"><img src="${esc(asc(x.asc).img)}" alt=""><span><b>${esc(x.name)}</b><small>${esc(x.build)}</small></span></button>`).join('');
@@ -327,6 +328,7 @@ function renderPlay(){
   renderShop(c, l);
   renderYou();
   renderStats();
+  document.querySelectorAll('#main details[data-k]').forEach(d => { if (keepOpen.has(d.dataset.k)) d.open = true; });
 }
 function renderShop(c, l){
   const el = $('#shop'); if (!c.shop){ el.style.display = 'none'; return; }
@@ -347,6 +349,7 @@ function renderGems(c, s){
       return `<li><label><input type="checkbox" data-gem="${esc(n)}" data-pob="${pob ? 1 : 0}"${on ? ' checked' : ''}> ${esc(n)} <small>${D.gems[n] ? 'support' : 'skill'}${pob ? (off.has(n) ? ' · unticked by you (PoB has it)' : ' · from your PoB import') : ''}</small></label></li>`; }).join('')}</ul>`
     : '<p class="meta">No gems named for this stage.</p>') + `<div class="meta">Tick each one as you cut or find it. You can change any tick, including ones from a PoB import. Saved on this device.</div>`;
 }
+const openUnl = new Set();   // folded lists stay open when a tick re-renders the page
 function renderUnlocks(c){
   const el = $('#unlocks'); if (!c.unlocks){ el.style.display = 'none'; return; }
   el.style.display = '';
@@ -357,8 +360,9 @@ function renderUnlocks(c){
   const cnt = xs => `${xs.filter(x => done.has(x.id)).length}/${xs.length}`;
   el.innerHTML = `<h3>Unlocks <small>${all.length - left} of ${all.length} done</small></h3>
     <div class="sec">Ascendancy and key items</div><ul class="ticks unl">${c.unlocks.map(item).join('')}</ul>
-    <details><summary>Spirit quests (${cnt(grp('Spirit'))})</summary><ul class="ticks unl">${grp('Spirit').map(item).join('')}</ul></details>
-    <details><summary>Weapon-set point quests (${cnt(grp('Weapon-set points'))})</summary><ul class="ticks unl">${grp('Weapon-set points').map(item).join('')}</ul></details>`;
+    <details data-k="spirit"${openUnl.has('spirit') ? ' open' : ''}><summary>Spirit quests (${cnt(grp('Spirit'))})</summary><ul class="ticks unl">${grp('Spirit').map(item).join('')}</ul></details>
+    <details data-k="ws"${openUnl.has('ws') ? ' open' : ''}><summary>Weapon-set point quests (${cnt(grp('Weapon-set points'))})</summary><ul class="ticks unl">${grp('Weapon-set points').map(item).join('')}</ul></details>`;
+  el.querySelectorAll('details[data-k]').forEach(d => d.ontoggle = () => d.open ? openUnl.add(d.dataset.k) : openUnl.delete(d.dataset.k));
 }
 document.addEventListener('change', e => {
   const t = e.target, c = D && D.characters ? C() : null; if (!c) return;
@@ -463,7 +467,7 @@ function renderYou(){
     <div class="sec" style="margin-top:12px">This stage's gems</div>
     <ul class="chk">${plan.map(n => `<li class="${has(n) ? 'ok' : 'no'}">${esc(n)} <small>${D.gems[n] ? 'support' : 'skill'}${has(n) ? '' : ' · missing'}</small></li>`).join('') || '<li class="ex">No gems named for this stage</li>'}</ul>
     ${extra.length ? `<div class="sec" style="margin-top:12px">On your bar but not in this stage</div><ul class="chk">${extra.map(n => `<li class="ex">${esc(n)}</li>`).join('')}</ul><div class="meta">Fine to keep if it helps you, but the road map doesn't use it here.</div>` : ''}
-    <details style="margin-top:10px"><summary>Your skill groups (${me.groups.length})</summary>${me.groups.map(g => `<div class="grp"><b>${esc(g.skills.join(', '))}</b>${g.supports.length ? ' · ' + esc(g.supports.join(', ')) : ''}</div>`).join('')}</details>
+    <details data-k="groups" style="margin-top:10px"><summary>Your skill groups (${me.groups.length})</summary>${me.groups.map(g => `<div class="grp"><b>${esc(g.skills.join(', '))}</b>${g.supports.length ? ' · ' + esc(g.supports.join(', ')) : ''}</div>`).join('')}</details>
     <div class="links" style="margin-top:12px"><button class="btn" id="pobNew">Update from Path of Building</button><button class="btn" id="pobDel">Forget</button></div>`;
 }
 
