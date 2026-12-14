@@ -233,6 +233,10 @@ friend's level-18 gear (2026-12-14). They drift after a new weapon or ~10 levels
 `statweights.lua` + `--weights` add the **Compare an item** box (Play view): the player pastes an item copied in game
 (Ctrl+C) and gets ~% damage / toughness and resistance changes vs the worn item, armour and jewellery only (weapons
 point to PoB's Items > Create custom). Checked with `lua/cmptest.lua` (exact PoB swaps): GOTCHAS #69.
+Since 2026-12-14 it is the full-width **Compare gear** card at the top of the Play view: a slot board of the worn
+items (tap one to see what each line is worth), auto-compare on paste, one verdict with an overall % (same weighting
+as the lab score: damage x toughness^0.25), damage / toughness / resistance tiles, and the worn and new item side by
+side. Rings are compared against both; a resistance drop below 75% (from the Your stats card) turns the verdict amber.
 
 ## Updating Path of Building
 
