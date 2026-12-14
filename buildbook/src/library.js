@@ -129,7 +129,7 @@ window.LIBRARY = {
         { from: 22, to: 30, title: "1st trial: become an Oracle", do: [
             "Trial of the Sekhemas (~22): choose Oracle. Take Critical Damage Bonus on You, then The Lesser Harm.",
             "Cut Cross Slash and Freezing Mark. Put Ferocious Roar on your bar.",
-            "Freezing Mark needs the staff out: with only the Talisman it says \"No valid Weapon equipped\". Keep a Chiming Staff in weapon set 2 and Mark from that set (swap, Mark, swap back).",
+            "Freezing Mark needs the staff out: with only the Talisman it says \"No valid Weapon equipped\". Cast it from the Chiming Staff in weapon set 2 (the same staff this road map has you get at 25 for Sigil of Power): swap, Mark, swap back.",
             "From 25: buy or keep any Chiming Staff for weapon set 2. Plain white is fine (Sigil of Power is built in)."],
           press: "Rend", supports: "Fire Attunement, Rapid Attacks I, plus a 3rd when you get the socket",
           bar: "Cross Slash (stuns, bosses), Ferocious Roar (instant Rage), Freezing Mark, Devour, Herald of Ash, Wing Blast, Pounce",

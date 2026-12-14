@@ -8,3 +8,4 @@
 - Found a new misread or PoB quirk? Add it to GOTCHAS.md in the same commit as the fix.
 - Never touch Ryan's PC or game files; never suggest anything that could flag his account. Filters are handed to him to place.
 - Style for Ryan: facts first, tables, say when a number is uncertain, no flattery.
+- Ryan reports something odd in game (an error, a locked node, a skill not working)? Scan our own guides and road maps (`buildbook/src/`) for an explanation FIRST, before PoB data or external sites (his rule, 2026-12-14; GOTCHAS #70).

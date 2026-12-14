@@ -90,7 +90,7 @@ The finished Rend uses Close Combat II, Rapid Attacks II, Elemental Armament II 
 |---|---|---|
 | Oil Barrage | Rapid Attacks II, Elemental Armament II, Burgeon II, Retreat III, Ricochet II | Ranged clear |
 | Cross Slash | Elemental Armament II, Magnified Area II, Cooldown Recovery II, Close Combat II, Heavy Swing | Stun and burst |
-| Freezing Mark / Voltaic Mark | Charged Mark, Eternal Mark, Prolonged Duration II / Mark for Death II | Mark the boss. Needs a staff equipped in game (weapon set 2) |
+| Freezing Mark / Voltaic Mark | Charged Mark, Eternal Mark, Prolonged Duration II / Mark for Death II | Mark the boss. Cast from the Chiming Staff in weapon set 2 (needs a staff equipped in game) |
 | Herald of Ash | Magnified Area I | Spirit buff |
 | Eternal Rage | none | Spirit buff, more Rage |
 | Sigil of Power | none | Comes with any Chiming Staff in weapon set 2 (level 25 base) |
@@ -108,7 +108,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | **Now** | 14 | The five steps at the top. Devour onto your bar |
 | Act 2 | 15-22 | Passives through Bastion of the Forest. Keep fixing cold resistance |
 | **1st trial** (Trial of the Sekhemas) | ~22 | Choose **Oracle**. Take Critical Damage Bonus on You, then **The Lesser Harm** (enemy hits against you are Unlucky) |
-| Act 2-3 | 22 | Cut Cross Slash and Freezing Mark. Ferocious Roar on your bar. **Freezing Mark needs a staff equipped** (any Chiming Staff in weapon set 2): swap, Mark, swap back |
+| Act 2-3 | 22 | Cut Cross Slash and Freezing Mark. Ferocious Roar on your bar. **Freezing Mark needs a staff equipped**: cast it from the Chiming Staff in weapon set 2 (the one you get at 25 for Sigil of Power): swap, Mark, swap back |
 | Act 3 | 25+ | Buy or keep any **Chiming Staff** for weapon set 2 (level 25 base). Plain white is fine: Sigil of Power is built into the staff |
 | Act 3 | 31 | Cut **Oil Barrage**. Kill Ignagduk for +30 Spirit, then add Lingering Illusion |
 | **2nd trial** (Trial of Chaos) | ~36 | Critical Hit Chance, then **Forced Outcome** (every hit crits). The biggest damage node in the build |

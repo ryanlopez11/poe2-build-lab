@@ -196,7 +196,7 @@ Open with Sigil of Power, then channel Flame Breath until your Rage runs out. Fi
 
 **Bosses**
 
-1. Swap to the staff, cast **Sigil of Power** on the spot you'll fight from and **Freezing Mark** on the boss (it needs a staff equipped in game), swap back.
+1. Swap to the staff, cast **Sigil of Power** on the spot you'll fight from and **Freezing Mark** on the boss from the same Chiming Staff (it needs a staff equipped in game), swap back.
 2. Apply **Freezing Mark** and **Voltaic Mark**.
 3. Channel **Flame Breath** with full Rage. You can move while channelling. The first 4 s cost no Rage, then it drains (half as fast while Empowered by a Power Charge).
 4. During the cooldown: Cross Slash when the boss is stunnable, Rend to rebuild Rage, Wing Blast if adds crowd you.

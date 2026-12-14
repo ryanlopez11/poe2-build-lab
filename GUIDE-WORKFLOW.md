@@ -13,6 +13,7 @@ and **what each output must contain**.
 | Which build | Rank the class, show Ryan the **top 3** with numbers, **he picks**. Never go straight to #1. |
 | Personal road map | **Yes, automatically** whenever a character's PoB code is pasted (theirs or a friend's). |
 | Style | Facts first, tables, say when a number is uncertain, no flattery. Beginner-clear: leave no questions. |
+| Odd things in game | When Ryan reports an error or something not working, **scan our own guides and road maps first** for the explanation, then PoB data and outside sites (GOTCHAS #70). |
 | Safety | Never touch Ryan's PC files or game folder. Never suggest anything that could flag an account. He places filters and .build files himself. |
 
 ## The request
