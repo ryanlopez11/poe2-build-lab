@@ -179,7 +179,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 - Pounce into a pack, Rend until it's dead, Pounce to the next.
 - Wing Blast when you're surrounded.
 - Devour on a corpse when you need life or want a Power Charge.
-- Bosses: keep hitting with Rend. From 22, swap to the staff, open with Freezing Mark, swap back, then Cross Slash up close so both claw gouges hit the marked boss: that activates the Mark (extra shockwave + its cold buff). Use Cross Slash again whenever the boss is Primed for Stun.
+- Bosses: keep hitting with Rend. From 22, swap to the staff, open with Freezing Mark, swap back, then Cross Slash up close so both claw gouges hit the marked boss: that activates the Mark (extra shockwave + its cold buff). Use Cross Slash again whenever the boss is Primed for Stun. From 31, add Oil Barrage: after the Mark and Cross Slash, channel Oil Barrage in short bursts (it costs more mana per second than you regenerate) and Rend while your mana refills. Oil Barrage is added to the bar; it does not replace the Mark or Cross Slash.
 
 ### From 52, with Flame Breath
 
