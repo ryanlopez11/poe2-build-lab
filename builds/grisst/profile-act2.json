@@ -1,0 +1,45 @@
+{
+ "name": "Grisst Act 2 boss view",
+ "skills": [
+  "Rend"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "questAct 3Azak BogIgnagduk": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "questAct 3Jiquani's MachinariumBlackjaw": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "questAct 4Eye of HinekoraSilent Hall": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "questInterlude 2Khari CrossingMolten Shrine": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "questInterlude 3Kriar VillageLythara": {
+   "value": false,
+   "why": "level 14: quest not reached yet"
+  },
+  "enemyIsBoss": {
+   "value": "Boss",
+   "why": "Act 2 final boss"
+  },
+  "enemyLevel": {
+   "value": 33,
+   "why": "Act 2 final boss area ~level 32-33 (approx)"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "leveling view: Act 1 has no resistance penalty"
+  }
+ },
+ "notes": "Act 2 boss fight, Act 1-2 quests done, later quests off."
+}

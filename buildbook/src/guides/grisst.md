@@ -107,6 +107,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 |---|---|---|
 | **Now** | 14 | The five steps at the top. Devour onto your bar |
 | Act 2 | 15-22 | Passives through Bastion of the Forest. Keep fixing cold resistance |
+| **Act 2 boss** (Jamanra) | ~31 | He hits with lightning, fire and physical. Get **lightning resistance to 75%** first (at 55% your biggest lightning hit is 1,804; at 75% it is 3,401, PoB). Swap Fire Attunement for Concentrated Area on Rend for the fight (+20%, 734 to 883 DPS). Run past him when he throws the beacons |
 | **1st trial** (Trial of the Sekhemas) | ~22 | Choose **Oracle**. Take Critical Damage Bonus on You, then **The Lesser Harm** (enemy hits against you are Unlucky) |
 | Act 2-3 | 22 | Cut Cross Slash and Freezing Mark. Ferocious Roar on your bar. **Freezing Mark needs a staff equipped**: cast it from the Chiming Staff in weapon set 2 (the one you get at 25 for Sigil of Power): swap, Mark, swap back |
 | Act 3 | 25+ | Buy or keep any **Chiming Staff** for weapon set 2 (level 25 base). Plain white is fine: Sigil of Power is built into the staff |

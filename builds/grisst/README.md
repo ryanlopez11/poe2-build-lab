@@ -24,3 +24,10 @@ Next 50 points: `out/grisst/next50.json` (not committed). Personal road-map guid
 https://claude.ai/artifact/4J1B1yqpJY3GeQdiyfgqSm
 Flame Breath support removal (optimised tree, standard): Elemental Armament II -20%, Rapid Attacks II -11.2%,
 Burgeon II / Momentum / Rageforged II 0% (PoB does not model channel length or Rage spent).
+
+## Update 2026-12-14 (level 31 Oracle, Act 2 boss, `act2/`)
+
+`act2/pob-code.txt` + `act2/grisst.xml` (not double-imported this time). Profile `profile-act2.json`: boss, enemy level 33
+(approx), Act 1-2 quests on, no res penalty. Rend 734 DPS, life 776, res f/c/l/ch 88/80/55/0 (uncapped).
+Concentrated Area instead of Fire Attunement on Rend: 883 DPS (+20.3%). Amulet with +40 life / +25% lightning res
+instead of the current one: lightning max hit 1,804 -> 3,401, Rend -1.5%.
