@@ -47,7 +47,9 @@ const characters = L.characters.map(c => {
   const pts = JSON.parse(fs.readFileSync('site/' + decodeURIComponent(planner.url), 'utf8')).passives
     .map(p => (p.additional_text || '').match(/Point (\d+)\D+level (\d+)/)).filter(Boolean).map(m => [+m[1], +m[2]]);
   return { ...c, planner, filter: DL[c.roadmap][1],
-    tree: tree ? { full: tree.url, web: tree.url.replace(/[^/]+$/, 'web-tree.webp'), pts } : null };
+    tree: tree ? { full: tree.url, web: tree.url.replace(/[^/]+$/, 'web-tree.webp'), pts } : null,
+    // Gear upgrades card: tools/gearcard.py output, if this character has one
+    gear: fs.existsSync(`src/gear/${c.id}.json`) ? JSON.parse(fs.readFileSync(`src/gear/${c.id}.json`, 'utf8')) : null };
 });
 const version = new Date().toISOString().replace(/[-:]/g, '').slice(0, 13);
 const gems = JSON.parse(fs.readFileSync('src/gems.json', 'utf8'));   // from PoB src/Data/Gems.lua: name -> 1 if support
