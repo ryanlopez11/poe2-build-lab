@@ -22,7 +22,8 @@ window.LIBRARY = {
   ascendancies: {
     oracle:    { name: "Oracle",              cls: "druid",     img: "img/asc_oracle.webp" },
     gemling:   { name: "Gemling Legionnaire", cls: "mercenary", img: "img/asc_gemling.webp" },
-    tactician: { name: "Tactician",           cls: "mercenary", img: "img/asc_tactician.webp" }
+    tactician: { name: "Tactician",           cls: "mercenary", img: "img/asc_tactician.webp" },
+    spiritwalker: { name: "Spirit Walker",    cls: "huntress",  img: "img/asc_spiritwalker.webp" }
   },
 
   guides: [
@@ -59,6 +60,9 @@ window.LIBRARY = {
       asc: "gemling", skill: "img/skill_flameblast.webp", forWho: "Friend", date: "2026-12-13",
       url: "https://claude.ai/artifact/GuPATKicQ6rnr5pceGR3eR",
       files: ["buildplanner/Flameblast Ignite Gemling.build", "filters/flameblast-gemling/Flameblast Gemling 1-Leveling.filter"] },
+    { id: "spiritwalker", type: "Road map", title: "Minion Army Spirit Walker road map (from level 33)", build: "Minion Army Spirit Walker (Maxroll)",
+      asc: "spiritwalker", skill: "img/skill_wildprotector.webp", forWho: "Friend", date: "2026-12-14",
+      note: "Follows Maxroll's guide by Helm Breaker, checked against his character" },
     { id: "tactician", type: "Guide", title: "Tactician Leveling Guide (PoE2)", build: "Crossbow Tactician",
       asc: "tactician", skill: "img/skill_galvanic.webp", forWho: "Friend", date: "2026-12-13", note: "Easy leveling guide",
       url: "https://claude.ai/artifact/YWNGb5MLDkSBxnmLM1t4gb",
@@ -274,6 +278,84 @@ window.LIBRARY = {
           bar: "Oil Grenade (Short Fuse II, Magnified Area II, Encroaching Ground), Sigil of Power, Withering Presence, Cast on Dodge",
           passives: "Finish the Build Planner tree.",
           gear: "Full list in the complete guide." }
+      ] }
+    ,
+    { id: "spiritwalker", name: "Friend's Spirit Walker", who: "Friend", asc: "spiritwalker", build: "Minion Army Spirit Walker (Maxroll)",
+      roadmap: "spiritwalker", guide: "spiritwalker", startLevel: 33,
+      targets: [
+        { k: "fire", v: 75, by: 65, why: "Cap before maps. Yours is low now" }, { k: "cold", v: 75, by: 65, why: "Cap before maps" },
+        { k: "light", v: 75, by: 65, why: "Cap before maps. Yours is low now" },
+        { k: "int", v: 137, by: 60, why: "Maxroll: 137-157 Int for the Int gems in maps (level 18 gems need less)" },
+        { k: "dex", v: 157, by: 60, why: "Maxroll: about 157 Dex in maps" }],
+      shop: [
+        { label: "Leveling", to: 59, q: '"minion skills|allies in|resistance|movement"', what: "+ minion levels, sceptre ally mods, resistances, boots speed" },
+        { label: "Early maps", to: 79, q: '"minion skills|spirit|energy shield|resistance"', what: "+ minion levels, Spirit, energy shield, resistances" },
+        { label: "Endgame", to: 100, q: '"minion skills|spirit|maximum energy|chaos res"', what: "+ minion levels, Spirit, % energy shield, chaos res" }],
+      unlocks: [
+        { id: "t1", label: "1st trial: Shared Companion Damage, then Wild Protector", gives: "Your main damage until the monkey" },
+        { id: "t2", label: "2nd trial (~35): Companion Life and Area, then The Natural Order", gives: "Tame Beast can capture unique beasts" },
+        { id: "i-monkey", label: "Tame Mighty Silverfist (Act 3, Jungle Ruins)", gives: "Your strongest minion until maps" },
+        { id: "t3", label: "3rd trial (~60): Shared Companion Damage, then The Catha's Balance (PoB: The Mórrigan's Balance)", gives: "Companions get 60% of your main-hand weapon's damage" },
+        { id: "i-tg", label: "Tyranny's Grip, runemastered (after the 3rd trial)", gives: "Main hand for the 3rd-trial node" },
+        { id: "t4", label: "4th trial (~75): Spirit, then Idolatry", gives: "Idolatry only if you can cover its -4% resistances" }],
+      always: ["Summon as many Skeletal Snipers and Warriors as your Spirit allows (Snipers first) until maps.",
+               "Cast Pain Offering on a skeleton before every rare or boss.",
+               "Look at every sceptre, helmet and amulet for + to Level of all Minion Skills."],
+      stages: [
+        { from: 1, to: 32, title: "Already done", do: ["You followed the guide to here: your 42 points are the guide's first 42."],
+          press: "Wild Protector fights; Pain Offering, Despair, Freezing Mark", supports: "See the next stage", bar: "-",
+          passives: "Points 1-40 and trial 1 done.", gear: "-" },
+        { from: 33, to: 34, title: "Now: small fixes", do: [
+            "Feeding Frenzy I in Wild Protector (3rd support): +31% damage in PoB. No socket? Put it in place of Minion Splash I on bosses.",
+            "Spend free Spirit (about 70) on more Skeletal Snipers.",
+            "Ravenous Swarm: Brutality II, Feeding Frenzy I, Overabundance I. Freezing Mark: Mark for Death I.",
+            "Fire and lightning resistance on your next gear."],
+          press: "Pain Offering, Despair, Freezing Mark on rares; Ravenous Swarm",
+          supports: "Wild Protector: Minion Splash I, Lightning Attunement, Feeding Frenzy I. Skeletal Warrior: Last Gasp, Meat Shield I. Skeletal Sniper: Last Gasp, Maim. Pain Offering: Meat Shield I, Danse Macabre, Prolonged Duration I. Ravenous Swarm: Brutality II, Feeding Frenzy I, Overabundance I. Freezing Mark: Mark for Death I",
+          bar: "Wild Protector, Skeletal Warrior, Skeletal Sniper, Pain Offering, Ravenous Swarm, Freezing Mark, Despair",
+          passives: "Points 41-42: Inspiring Ally, Companion Reservation.", gear: "Sceptre with + minion levels is the biggest upgrade." },
+        { from: 35, to: 39, title: "2nd trial: tame the monkey", do: [
+            "2nd trial: Companion Life and Area, then The Natural Order.",
+            "Jungle Ruins (Act 3): Tame Beast on Mighty Silverfist. Keep your minions off it so they don't kill it.",
+            "Add Wolf Pack as a second companion (Loyalty, Deathmarch, Last Gasp).",
+            "Despair: Cursed Ground, Efficiency I."],
+          press: "Pain Offering, Despair, Freezing Mark; let the monkey and bear fight",
+          supports: "Wild Protector: Minion Splash I, Feeding Frenzy I, Brutality II. Monkey: Feeding Frenzy I, Lightning Attunement, Rapid Attacks I, Chaos Attunement. Pain Offering: + Prolonged Duration II",
+          bar: "+ Tamed monkey, Wolf Pack",
+          passives: "Points 43-46: Easy Going, Unspoken Bond, area nodes.", gear: "Body: Enfolding Dawn (+100 Spirit) or Soul Mantle from 36." },
+        { from: 40, to: 49, title: "Act 4: more supports", do: [
+            "Hulking Minions on Wild Protector and the monkey; Rapid Attacks II on the monkey and Ravenous Swarm.",
+            "Deathmarch on Skeletal Warrior, Chain II on Skeletal Sniper. Upgrade Meat Shield, Mark for Death and Efficiency to II.",
+            "Trusted Kinship (point 48) lets you keep two companions."],
+          press: "Same", supports: "Wild Protector: Minion Splash I, Hulking Minions, Brutality II, Feeding Frenzy I. Monkey: Feeding Frenzy I, Lightning Attunement, Rapid Attacks II, Hulking Minions",
+          bar: "Same", passives: "Points 47-60: Long Distance Relationship, Trusted Kinship, Sturdy Ally, Captivating Companionship, Emergency Aid.",
+          gear: "Resistances; helmet and amulet with + minion levels." },
+        { from: 50, to: 59, title: "Act 5-6: Sniper's Mark, Rage III", do: [
+            "Sniper's Mark replaces Freezing Mark: Mark for Death I, Eternal Mark, Charged Mark, Second Wind II.",
+            "Rage III on Wild Protector, the monkey, Wolf Pack and Ravenous Swarm. Elemental Army on Pain Offering. Heightened Curse on Despair.",
+            "52: Skeletal Cleric (Last Gasp, Meat Shield II, Rapid Casting II)."],
+          press: "Sniper's Mark on bosses, Pain Offering, Despair", supports: "Wild Protector: Feeding Frenzy I, Minion Splash II, Rage III, Hulking Minions. Monkey: Feeding Frenzy I, Rage III, Rapid Attacks II, Hulking Minions",
+          bar: "+ Sniper's Mark, Skeletal Cleric", passives: "Points 61-75: Sic 'Em, then evasion: Enhanced Reflexes, Beastial Skin.",
+          gear: "Start looking for an evasion + energy shield body armour." },
+        { from: 60, to: 74, title: "Maps: second beast, evasion and ES", do: [
+            "Skeletal Sniper out, Ghost Dance in. Wind Dancer (Surprise Attack, Maim, Magnified Area II).",
+            "Wolf Pack out: tame a beast with the Haste Aura modifier (Infested Barrens, Troubled Camp checkpoint).",
+            "3rd trial: Shared Companion Damage, then The Catha's Balance. Then Tyranny's Grip in the main hand.",
+            "Switch to the 2-EarlyMaps filter."],
+          press: "Same", supports: "Wild Protector: Feeding Frenzy I, Loyalty, Hulking Minions, Rage III, Rapid Attacks II. Both beasts: Feeding Frenzy, Rage III, Rapid Attacks II, Hulking Minions or Minion Splash II, Chaos Attunement",
+          bar: "Ghost Dance, Wind Dancer instead of Skeletal Sniper", passives: "Points 76-97: Escape Strategy, Careful Consideration, Spectral Ward, First Principle of the Hollow, First Teachings of the Keeper, The Hollowkeeper.",
+          gear: "Evasion + ES on every armour slot; body armour first. Two sceptres with + minion levels." },
+        { from: 75, to: 89, title: "Zekoa and the 4th trial", do: [
+            "Replace the monkey with Zekoa, the Headcrusher with extra rare modifiers (Enraged, Extra Crits first). The guide explains the map setup.",
+            "4th trial: Spirit, then Idolatry only if your resistances allow -4%.",
+            "Switch to the 3-Endgame filter in tier 15+ maps."],
+          press: "Same", supports: "As in maps; Feeding Frenzy II when you have it", bar: "Same",
+          passives: "Points 98-112: jewel socket, Escape Velocity, The Wild Cat, The Soul Meridian.", gear: "Sapphire jewels: % energy shield, minion resistances, presence area, minion speed or damage." },
+        { from: 90, to: 100, title: "Chaos Inoculation", do: [
+            "Respec into Chaos Inoculation (life becomes 1, immune to chaos damage). The guide drops Nourishing Ally and Bond of the Owl here.",
+            "Convalescence (Cooldown Recovery II, Prolonged Duration II, Rapid Casting II)."],
+          press: "Same", supports: "See the guide's Mid CI and Late setups", bar: "+ Convalescence",
+          passives: "Points 113-125: Chaos Inoculation, Abasement, Shimmering Mirage, last companion nodes.", gear: "Maximum energy shield everywhere; chaos resistance no longer matters." }
       ] }
   ]
 };

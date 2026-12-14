@@ -1,0 +1,7 @@
+{
+ "name": "Minion Army Spirit Walker (Maxroll), friend's character",
+ "skills": ["Wild Protector"],
+ "defense": {"metric": "blend", "weight": 0.5},
+ "config": {},
+ "notes": "Standard config. Used only for the gear check that sets filter item levels. Wild Protector is the guide's main damage until the tamed unique beast at the 2nd ascendancy."
+}

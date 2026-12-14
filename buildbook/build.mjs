@@ -7,13 +7,14 @@ const L = ctx.window.LIBRARY;
 
 // downloadable files per guide (folder under site/files/)
 const F = (dir, names) => names.map(n => ({ name: n, url: `files/${dir}/${encodeURIComponent(n).replace(/\(/g, '%28').replace(/\)/g, '%29')}` }));
-const fbo = 'flame-breath-oracle', gem = 'flameblast-gemling';
+const fbo = 'flame-breath-oracle', gem = 'flameblast-gemling', msw = 'minion-spirit-walker';
 const DL = {
   fbo: F(fbo, ['Flame Breath Oracle 1-Leveling.filter', 'Flame Breath Oracle 2-EarlyMaps.filter', 'Flame Breath Oracle 3-Endgame.filter', 'flame-breath-oracle-pob-code.txt']),
   grisst: F(fbo, ['Flame Breath Oracle (Grisst).build', 'Flame Breath Oracle 1-Leveling.filter', 'fbo-target-tree-pob-code.txt', 'Grisst passive tree in order.png']),
   wyvern: [],
   gemling: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Flameblast Gemling 2-EarlyMaps.filter', 'Flameblast Gemling 3-Endgame.filter', 'flameblast-gemling-pob-code (optimised tree).txt', 'flameblast-gemling-pob-code (ladder player tree).txt', 'Gemling passive tree in order.png']),
   friend: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Gemling passive tree in order.png']),
+  spiritwalker: F(msw, ['Minion Army Spirit Walker (friend).build', 'Minion Spirit Walker 1-Leveling.filter', 'Minion Spirit Walker 2-EarlyMaps.filter', 'Minion Spirit Walker 3-Endgame.filter', 'Spirit Walker passive tree in order.png']),
   tactician: F('crossbow-tactician', ['Crossbow Tactician 1.0 (NeverSink Regular).filter'])
 };
 for (const list of Object.values(DL)) for (const f of list) if (!fs.existsSync('site/' + decodeURIComponent(f.url))) throw new Error('missing ' + f.url);

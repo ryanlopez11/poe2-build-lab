@@ -1,0 +1,797 @@
+{
+  "name":"Minion Army Spirit Walker (friend)",
+  "author":"Ryan's build lab",
+  "description":"Road map from level 33 to the end of Maxroll's Minion Army Spirit Walker (Helm Breaker, updated 14 Dec 2026). Passives are numbered in the guide's own order; the first 42 are the ones you already have. Hover a node for its point number and rough level. Levels are estimates from Path of Building. The guide's Chaos Inoculation respec (about level 85-90) removes 6 life nodes; they are not shown here.",
+  "ascendancy":"Huntress2",
+  "passives":[{
+      "id":"evasion11",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity25",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity24_",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity23_",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"ranger_huntress_notable1",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity22",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity21",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity20",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes29",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity34",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes36",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity12_",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions56",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity54",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions55",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity55",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions27",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity82_",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity52",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity81",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity51",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions67",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions60",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes9",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes10",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions63",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions61",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"dexterity80",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions10",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions62__",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions66",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes37",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions11",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions52",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions58",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions9",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions68",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions69",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions18",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions54",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"companions2",
+      "level_interval":[34,100],
+      "additional_text":"<b>{Point 41}<grey>{, about level 34.}"
+    },{
+      "id":"companions15",
+      "level_interval":[35,100],
+      "additional_text":"<b>{Point 42}<grey>{, about level 35.}"
+    },{
+      "id":"companions1_",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Point 43}<grey>{, about level 36.}"
+    },{
+      "id":"companions25",
+      "level_interval":[37,100],
+      "additional_text":"<b>{Point 44}<grey>{, about level 37.}"
+    },{
+      "id":"companions6",
+      "level_interval":[38,100],
+      "additional_text":"<b>{Point 45}<grey>{, about level 38.}"
+    },{
+      "id":"companions12",
+      "level_interval":[39,100],
+      "additional_text":"<b>{Point 46}<grey>{, about level 39.}"
+    },{
+      "id":"companions5",
+      "level_interval":[40,100],
+      "additional_text":"<b>{Point 47}<grey>{, about level 40.}"
+    },{
+      "id":"passive_keystone_two_companions",
+      "level_interval":[41,100],
+      "additional_text":"<b>{Point 48}<grey>{, about level 41.}"
+    },{
+      "id":"dexterity75",
+      "level_interval":[42,100],
+      "additional_text":"<b>{Point 49}<grey>{, about level 42.}"
+    },{
+      "id":"dexterity76",
+      "level_interval":[43,100],
+      "additional_text":"<b>{Point 50}<grey>{, about level 43.}"
+    },{
+      "id":"duelist_minions1",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 51}<grey>{, about level 44.}"
+    },{
+      "id":"duelist_minions8",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 52}<grey>{, about level 44.}"
+    },{
+      "id":"duelist_minions11",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 53}<grey>{, about level 44.}"
+    },{
+      "id":"companions33",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 54}<grey>{, about level 44.}"
+    },{
+      "id":"companions4",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 55}<grey>{, about level 44.}"
+    },{
+      "id":"duelist_minions2",
+      "level_interval":[45,100],
+      "additional_text":"<b>{Point 56}<grey>{, about level 45.}"
+    },{
+      "id":"passive_keystone_emergency_aid",
+      "level_interval":[46,100],
+      "additional_text":"<b>{Point 57}<grey>{, about level 46.}"
+    },{
+      "id":"attributes20-",
+      "level_interval":[47,100],
+      "additional_text":"<b>{Point 58}<grey>{, about level 47.}"
+    },{
+      "id":"attributes19",
+      "level_interval":[48,100],
+      "additional_text":"<b>{Point 59}<grey>{, about level 48.}"
+    },{
+      "id":"dexterity64",
+      "level_interval":[49,100],
+      "additional_text":"<b>{Point 60}<grey>{, about level 49.}"
+    },{
+      "id":"duelist_minions3_",
+      "level_interval":[50,100],
+      "additional_text":"<b>{Point 61}<grey>{, about level 50.}"
+    },{
+      "id":"duelist_minions4",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 62}<grey>{, about level 51.}"
+    },{
+      "id":"duelist_minions5_",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 63}<grey>{, about level 51.}"
+    },{
+      "id":"companions19_",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 64}<grey>{, about level 51.}"
+    },{
+      "id":"companions21",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 65}<grey>{, about level 51.}"
+    },{
+      "id":"dexterity50",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 66}<grey>{, about level 51.}"
+    },{
+      "id":"evasion24_",
+      "level_interval":[52,100],
+      "additional_text":"<b>{Point 67}<grey>{, about level 52.}"
+    },{
+      "id":"evasion27",
+      "level_interval":[53,100],
+      "additional_text":"<b>{Point 68}<grey>{, about level 53.}"
+    },{
+      "id":"evasion22",
+      "level_interval":[54,100],
+      "additional_text":"<b>{Point 69}<grey>{, about level 54.}"
+    },{
+      "id":"evasion32",
+      "level_interval":[55,100],
+      "additional_text":"<b>{Point 70}<grey>{, about level 55.}"
+    },{
+      "id":"evasion16",
+      "level_interval":[56,100],
+      "additional_text":"<b>{Point 71}<grey>{, about level 56.}"
+    },{
+      "id":"evasion26",
+      "level_interval":[57,100],
+      "additional_text":"<b>{Point 72}<grey>{, about level 57.}"
+    },{
+      "id":"evasion33",
+      "level_interval":[58,100],
+      "additional_text":"<b>{Point 73}<grey>{, about level 58.}"
+    },{
+      "id":"evasion8",
+      "level_interval":[59,100],
+      "additional_text":"<b>{Point 74}<grey>{, about level 59.}"
+    },{
+      "id":"evasion15",
+      "level_interval":[60,100],
+      "additional_text":"<b>{Point 75}<grey>{, about level 60.}"
+    },{
+      "id":"evasion6",
+      "level_interval":[61,100],
+      "additional_text":"<b>{Point 76}<grey>{, about level 61.}"
+    },{
+      "id":"evasion10",
+      "level_interval":[62,100],
+      "additional_text":"<b>{Point 77}<grey>{, about level 62.}"
+    },{
+      "id":"evasion7_",
+      "level_interval":[63,100],
+      "additional_text":"<b>{Point 78}<grey>{, about level 63.}"
+    },{
+      "id":"attributes34",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 79}<grey>{, about level 64.}"
+    },{
+      "id":"dexterity48",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 80}<grey>{, about level 64.}"
+    },{
+      "id":"attributes11",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 81}<grey>{, about level 64.}"
+    },{
+      "id":"dexterity47",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 82}<grey>{, about level 64.}"
+    },{
+      "id":"dexterity46",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 83}<grey>{, about level 64.}"
+    },{
+      "id":"dexterity7",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 84}<grey>{, about level 64.}"
+    },{
+      "id":"dexterity9",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 85}<grey>{, about level 64.}"
+    },{
+      "id":"evasion_and_energy_shield5",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 86}<grey>{, about level 64.}"
+    },{
+      "id":"evasion_and_energy_shield8",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 87}<grey>{, about level 64.}"
+    },{
+      "id":"evasion_and_energy_shield22",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Point 88}<grey>{, about level 65.}"
+    },{
+      "id":"evasion_and_energy_shield11",
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 89}<grey>{, about level 66.}"
+    },{
+      "id":"evasion_and_energy_shield33",
+      "level_interval":[67,100],
+      "additional_text":"<b>{Point 90}<grey>{, about level 67.}"
+    },{
+      "id":"evasion_and_energy_shield32",
+      "level_interval":[68,100],
+      "additional_text":"<b>{Point 91}<grey>{, about level 68.}"
+    },{
+      "id":"evasion_and_energy_shield31",
+      "level_interval":[69,100],
+      "additional_text":"<b>{Point 92}<grey>{, about level 69.}"
+    },{
+      "id":"evasion_and_energy_shield36",
+      "level_interval":[70,100],
+      "additional_text":"<b>{Point 93}<grey>{, about level 70.}"
+    },{
+      "id":"evasion_and_energy_shield30",
+      "level_interval":[71,100],
+      "additional_text":"<b>{Point 94}<grey>{, about level 71.}"
+    },{
+      "id":"evasion_and_energy_shield34",
+      "level_interval":[72,100],
+      "additional_text":"<b>{Point 95}<grey>{, about level 72.}"
+    },{
+      "id":"evasion_and_energy_shield28",
+      "level_interval":[73,100],
+      "additional_text":"<b>{Point 96}<grey>{, about level 73.}"
+    },{
+      "id":"evasion_and_energy_shield37",
+      "level_interval":[74,100],
+      "additional_text":"<b>{Point 97}<grey>{, about level 74.}<orange>{ Needs First Teachings of the Keeper and First Principle of the Hollow first.}"
+    },{
+      "id":"jewel_slot1964",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Point 98}<grey>{, about level 75.}"
+    },{
+      "id":"evasion17_",
+      "level_interval":[76,100],
+      "additional_text":"<b>{Point 99}<grey>{, about level 76.}"
+    },{
+      "id":"evasion31",
+      "level_interval":[77,100],
+      "additional_text":"<b>{Point 100}<grey>{, about level 77.}"
+    },{
+      "id":"azmerianimals38",
+      "level_interval":[78,100],
+      "additional_text":"<b>{Point 101}<grey>{, about level 78.}"
+    },{
+      "id":"azmerianimals40",
+      "level_interval":[79,100],
+      "additional_text":"<b>{Point 102}<grey>{, about level 79.}"
+    },{
+      "id":"azmerianimals41",
+      "level_interval":[80,100],
+      "additional_text":"<b>{Point 103}<grey>{, about level 80.}"
+    },{
+      "id":"azmerianimals42",
+      "level_interval":[81,100],
+      "additional_text":"<b>{Point 104}<grey>{, about level 81.}"
+    },{
+      "id":"intelligence67",
+      "level_interval":[82,100],
+      "additional_text":"<b>{Point 105}<grey>{, about level 82.}"
+    },{
+      "id":"attributes12",
+      "level_interval":[83,100],
+      "additional_text":"<b>{Point 106}<grey>{, about level 83.}"
+    },{
+      "id":"energy_shield_recovery8",
+      "level_interval":[84,100],
+      "additional_text":"<b>{Point 107}<grey>{, about level 84.}"
+    },{
+      "id":"energy_shield_recovery7",
+      "level_interval":[85,100],
+      "additional_text":"<b>{Point 108}<grey>{, about level 85.}"
+    },{
+      "id":"energy_shield_recovery6",
+      "level_interval":[86,100],
+      "additional_text":"<b>{Point 109}<grey>{, about level 86.}"
+    },{
+      "id":"energy_shield_recovery13",
+      "level_interval":[87,100],
+      "additional_text":"<b>{Point 110}<grey>{, about level 87.}"
+    },{
+      "id":"intelligence68",
+      "level_interval":[88,100],
+      "additional_text":"<b>{Point 111}<grey>{, about level 88.}"
+    },{
+      "id":"intelligence69",
+      "level_interval":[89,100],
+      "additional_text":"<b>{Point 112}<grey>{, about level 89.}"
+    },{
+      "id":"passive_keystone_chaos_inoculation",
+      "level_interval":[90,100],
+      "additional_text":"<b>{Point 113}<grey>{, about level 90.}"
+    },{
+      "id":"stun_threshold_from_energy_shield13",
+      "level_interval":[91,100],
+      "additional_text":"<b>{Point 114}<grey>{, about level 91.}"
+    },{
+      "id":"stun_threshold_from_energy_shield18",
+      "level_interval":[92,100],
+      "additional_text":"<b>{Point 115}<grey>{, about level 92.}"
+    },{
+      "id":"stun_threshold_from_energy_shield19_",
+      "level_interval":[93,100],
+      "additional_text":"<b>{Point 116}<grey>{, about level 93.}"
+    },{
+      "id":"jewel_slot1996",
+      "level_interval":[94,100],
+      "additional_text":"<b>{Point 117}<grey>{, about level 94.}"
+    },{
+      "id":"stun_threshold_from_energy_shield20",
+      "level_interval":[95,100],
+      "additional_text":"<b>{Point 118}<grey>{, about level 95.}"
+    },{
+      "id":"stun_threshold_from_energy_shield21",
+      "level_interval":[96,100],
+      "additional_text":"<b>{Point 119}<grey>{, about level 96.}"
+    },{
+      "id":"companions24",
+      "level_interval":[97,100],
+      "additional_text":"<b>{Point 120}<grey>{, about level 97.}"
+    },{
+      "id":"companions14",
+      "level_interval":[98,100],
+      "additional_text":"<b>{Point 121}<grey>{, about level 98.}"
+    },{
+      "id":"companions16",
+      "level_interval":[99,100],
+      "additional_text":"<b>{Point 122}<grey>{, about level 99.}"
+    },{
+      "id":"companions17",
+      "level_interval":[100,100],
+      "additional_text":"<b>{Point 123}<grey>{, about level 100.}"
+    },{
+      "id":"duelist_minions7",
+      "level_interval":[100,100],
+      "additional_text":"<b>{Point 124}<grey>{, about level 100.}"
+    },{
+      "id":"companions20",
+      "level_interval":[100,100],
+      "additional_text":"<b>{Point 125}<grey>{, about level 100.}"
+    },{
+      "id":"AscendancyHuntress2Small3",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Shared Companion Damage, then Wild Protector.}"
+    },{
+      "id":"AscendancyHuntress2Notable3",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Shared Companion Damage, then Wild Protector.}"
+    },{
+      "id":"AscendancyHuntress2Small7",
+      "level_interval":[35,100],
+      "additional_text":"<b>{Ascendancy trial 2}<grey>{ (about level 35). Take Companion Life and Area, then The Natural Order.}"
+    },{
+      "id":"AscendancyHuntress2Notable7",
+      "level_interval":[35,100],
+      "additional_text":"<b>{Ascendancy trial 2}<grey>{ (about level 35). Take Companion Life and Area, then The Natural Order.}"
+    },{
+      "id":"AscendancyHuntress2Small4",
+      "level_interval":[60,100],
+      "additional_text":"<b>{Ascendancy trial 3}<grey>{ (about level 60). Take Shared Companion Damage, then The Mórrigan's Balance.}"
+    },{
+      "id":"AscendancyHuntress2Notable4",
+      "level_interval":[60,100],
+      "additional_text":"<b>{Ascendancy trial 3}<grey>{ (about level 60). Take Shared Companion Damage, then The Mórrigan's Balance.}"
+    },{
+      "id":"AscendancyHuntress2Small8",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 75). Take Spirit, then Idolatry.}"
+    },{
+      "id":"AscendancyHuntress2Notable8",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 75). Take Spirit, then Idolatry.}"
+    }],
+  "skills":[{
+      "id":"Metadata/Items/Gem/SkillGemWildProtector",
+      "level_interval":[33,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemMinionMeleeSplash",
+          "level_interval":[33,49],
+          "additional_text":"Clear. Swap to Rage I for bosses."
+        },{
+          "id":"Metadata/Items/Gems/SupportGemLightningInfusion",
+          "level_interval":[33,34],
+          "additional_text":"Moves to the tamed beast at 35."
+        },{
+          "id":"Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval":[33,100],
+          "additional_text":"Add now: +31% damage in PoB."
+        },{
+          "id":"Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval":[35,49]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemEnormity",
+          "level_interval":[40,59]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemRageThree",
+          "level_interval":[50,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemLoyalty",
+          "level_interval":[60,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval":[60,100]
+        }],
+      "additional_text":"Your main damage until the tamed monkey. Summon it and let it fight."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemTameBeast",
+      "level_interval":[35,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval":[35,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemLightningInfusion",
+          "level_interval":[35,49]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval":[35,39]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemChaosInfusion",
+          "level_interval":[35,39]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval":[40,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemEnormity",
+          "level_interval":[40,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemRageThree",
+          "level_interval":[50,100]
+        }],
+      "additional_text":"After The Natural Order (2nd trial): tame Mighty Silverfist in Act 3 Jungle Ruins. In maps, replace it with Zekoa, the Headcrusher with extra rare modifiers."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+      "level_interval":[33,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval":[33,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMeatShield",
+          "level_interval":[33,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemDeathmarch",
+          "level_interval":[40,100]
+        }],
+      "additional_text":"From the sceptre. Body blockers and Pain Offering targets."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemSkeletalSniper",
+      "level_interval":[33,59],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval":[33,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMaim",
+          "level_interval":[33,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemChainTwo",
+          "level_interval":[40,59]
+        }],
+      "additional_text":"Summon as many as your Spirit allows. Dropped for Ghost Dance in maps."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemPainOffering",
+      "level_interval":[33,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemMeatShield",
+          "level_interval":[33,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemDanseMacabre",
+          "level_interval":[33,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemPersistence",
+          "level_interval":[33,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemElementalArmy",
+          "level_interval":[50,100]
+        }],
+      "additional_text":"Cast on a skeleton: more damage and attack speed for Wild Protector and the monkey."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemRavenousSwarm",
+      "level_interval":[33,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval":[33,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval":[33,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemOverabundance",
+          "level_interval":[33,100]
+        }],
+      "additional_text":"Breaks armour on enemies."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemFreezingMark",
+      "level_interval":[33,49],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemSingleOut",
+          "level_interval":[33,100]
+        }],
+      "additional_text":"Mark bosses. Replaced by Sniper's Mark in Act 5-6."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemDespair",
+      "level_interval":[33,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemCursedGround",
+          "level_interval":[35,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemInspiration",
+          "level_interval":[35,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemHeightenedCurse",
+          "level_interval":[50,100]
+        }],
+      "additional_text":"Curse for more damage."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemWolfPack",
+      "level_interval":[35,59],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemLoyalty",
+          "level_interval":[35,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemDeathmarch",
+          "level_interval":[35,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval":[35,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval":[40,59]
+        }],
+      "additional_text":"Second companion until maps."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemSnipersMark",
+      "level_interval":[50,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemSingleOut",
+          "level_interval":[50,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemEternalMark",
+          "level_interval":[50,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemChargedMark",
+          "level_interval":[50,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemSecondWindTwo",
+          "level_interval":[50,100]
+        }],
+      "additional_text":"Once you have Charged Mark."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemSkeletalCleric",
+      "level_interval":[52,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMeatShieldTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+          "level_interval":[52,100]
+        }],
+      "additional_text":"Heals your minions."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemGhostDance",
+      "level_interval":[60,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemIngenuityTwo",
+          "level_interval":[60,100]
+        }],
+      "additional_text":"Energy shield recovery."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemWindDancer",
+      "level_interval":[60,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemBlind",
+          "level_interval":[60,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMaim",
+          "level_interval":[60,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+          "level_interval":[60,100]
+        }]
+    },{
+      "id":"Metadata/Items/Gem/SkillGemConvalescence",
+      "level_interval":[85,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemIngenuityTwo",
+          "level_interval":[85,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemPersistenceTwo",
+          "level_interval":[85,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+          "level_interval":[85,100]
+        }],
+      "additional_text":"With Chaos Inoculation."
+    }],
+  "inventory_slots":[{
+      "inventory_id":"Weapon1",
+      "level_interval":[33,74],
+      "additional_text":"Sceptre with + to Level of all Minion Skills first, then Allies in your Presence added damage. Check vendors every town. Rattling Sceptre (Skeletal Warrior) is best."
+    },{
+      "inventory_id":"Weapon1",
+      "unique_name":"Tyranny's Grip",
+      "level_interval":[75,100],
+      "additional_text":"After the 3rd trial (60% of its damage goes to your companions). Runemastered, as much physical damage as you can afford. Sceptre moves to the offhand."
+    },{
+      "inventory_id":"Offhand1",
+      "level_interval":[33,59],
+      "additional_text":"Shield with life and resistances until maps. Then a second sceptre with + minion levels."
+    },{
+      "inventory_id":"BodyArmour1",
+      "unique_name":"Enfolding Dawn",
+      "level_interval":[33,59],
+      "additional_text":"+100 Spirit (more minions). Soul Mantle from 36 is the tougher choice."
+    },{
+      "inventory_id":"BodyArmour1",
+      "level_interval":[60,100],
+      "additional_text":"Highest evasion + energy shield body you can get, plus Spirit. Beastial Skin and Spectral Ward scale off it."
+    },{
+      "inventory_id":"Helm1",
+      "level_interval":[33,100],
+      "additional_text":"+1 Minion skill level, life/ES, resistances."
+    },{
+      "inventory_id":"Amulet1",
+      "level_interval":[33,100],
+      "additional_text":"+1 Minion skill level, Spirit, life/ES."
+    },{
+      "inventory_id":"Boots1",
+      "level_interval":[33,100],
+      "additional_text":"Movement speed, resistances."
+    }]
+}

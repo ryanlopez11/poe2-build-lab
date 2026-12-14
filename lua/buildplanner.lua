@@ -168,7 +168,20 @@ for i, s in ipairs(seq) do
 		if L1 >= extraFrom then L = L1 elseif L > extraFrom then L = extraFrom end
 	end
 	local why = ""
-	if s.node.unlockConstraint then
+	local mainUnlock = s.node.unlockConstraint and not s.node.unlockConstraint.ascendancy
+	if mainUnlock then
+		-- unlocked by main-tree nodes (The Hollowkeeper needs First Teachings + First Principle, GOTCHAS #68):
+		-- those must come earlier in the order
+		local names = {}
+		for _, uid in ipairs(s.node.unlockConstraint.nodes or {}) do
+			if not placed[uid] or (function() for j = 1, i - 1 do if seq[j].id == uid then return false end end return true end)() then
+				bad("%s needs %s earlier in the order", s.node.dn, spec.nodes[uid] and spec.nodes[uid].dn or tostring(uid))
+			end
+			names[#names + 1] = spec.nodes[uid] and spec.nodes[uid].dn or tostring(uid)
+		end
+		why = " Needs " .. table.concat(names, " and ") .. " first."
+	end
+	if s.node.unlockConstraint and not mainUnlock then
 		local t = 0
 		for _, uid in ipairs(s.node.unlockConstraint.nodes or {}) do t = math.max(t, trialOf[uid] or 0) end
 		if t == 0 then bad("%s needs an unlock that is not in the ascendancy plan", s.node.dn)

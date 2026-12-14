@@ -1,0 +1,47 @@
+{
+  "name": "Minion Spirit Walker",
+  "gear": "out/spirit-walker-friend/gear-filter.json",
+  "weaponClasses": [
+    "Sceptres",
+    "Spears",
+    "One Hand Maces",
+    "Crest Shields"
+  ],
+  "armourTags": [
+    "dex_int_armour",
+    "int_armour",
+    "dex_armour"
+  ],
+  "uniques": [
+    {
+      "name": "Enfolding Dawn",
+      "base": "Pilgrim Vestments"
+    },
+    {
+      "name": "Soul Mantle",
+      "base": "Sacrificial Mantle"
+    },
+    {
+      "name": "Trenchtimbre",
+      "base": "Spiked Club"
+    },
+    {
+      "name": "Tyranny's Grip",
+      "base": "Ironhead Spear"
+    },
+    {
+      "name": "Evergrasping Ring",
+      "base": "Pearl Ring"
+    },
+    {
+      "name": "Nascent Hope",
+      "base": "Thawing Charm"
+    }
+  ],
+  "mustPick": [],
+  "why": {
+    "weaponClasses": "Maxroll guide: sceptre (+minion levels, allies-in-presence damage) in every stage; Trenchtimbre (one hand mace) while leveling; Tyranny's Grip (spear) main hand from the 3rd ascendancy; crest shield offhand in the campaign.",
+    "armourTags": "Guide goes evasion + energy shield from early maps (Beastial Skin, Spectral Ward, later Chaos Inoculation). Campaign str hybrids (Enfolding Dawn, Soul Mantle) still show as uniques; rares of every type always show.",
+    "gear": "gear.json minus the Weapon 2 (shield) slot: the guide drops the shield for a second sceptre in maps, and a Shield slot would highlight every rare shield class."
+  }
+}
