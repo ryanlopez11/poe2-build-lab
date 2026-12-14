@@ -43,7 +43,8 @@ const guides = L.guides.filter(g => !g.old).map(g => {
 });
 const characters = L.characters.map(c => ({ ...c, planner: DL[c.roadmap][0], filter: DL[c.roadmap][1] }));
 const version = new Date().toISOString().replace(/[-:]/g, '').slice(0, 13);
-const out = { version, updated: L.updated, classes: L.classes, ascendancies: L.ascendancies, guides, characters };
+const gems = JSON.parse(fs.readFileSync('src/gems.json', 'utf8'));   // from PoB src/Data/Gems.lua: name -> 1 if support
+const out = { version, updated: L.updated, classes: L.classes, ascendancies: L.ascendancies, guides, characters, gems };
 fs.writeFileSync('site/content.json', JSON.stringify(out));
 fs.writeFileSync('site/version.json', JSON.stringify({ version }));
 // bump the service worker cache name so installed apps pick up new files
