@@ -1,0 +1,11 @@
+{
+  "name": "Flameblast Gemling",
+  "gear": "out/flameblast-gemling/gear.json",
+  "weaponClasses": ["Staves", "Crossbows"],
+  "uniques": [
+    { "name": "Blackflame", "base": "Amethyst Ring" },
+    { "name": "Doedre's Tenure", "base": "Stitched Gloves" },
+    { "name": "Ngamahu's Chosen", "base": "Ruby Charm" }
+  ],
+  "mustPick": []
+}

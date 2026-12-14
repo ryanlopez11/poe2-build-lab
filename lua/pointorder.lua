@@ -17,7 +17,7 @@ lab.applyRage(profile)
 local spec = build.spec
 
 -- Oracle-only (and similar) nodes carry unlockConstraint = { ascendancy, nodes = {ids} }: they can only be taken once
--- that ascendancy node is allocated (Comradery needs The Unseen Path, the 3rd Oracle trial). GOTCHAS #41.
+-- that ascendancy node is allocated (Comradery needs The Unseen Path, the 3rd Oracle trial). GOTCHAS #53.
 -- --unlock-at=N: such nodes become eligible only from point N (the point count when the unlocking trial is done).
 local UNLOCK_AT = tonumber(A["unlock-at"] or 0)
 local function needs(n)
@@ -128,6 +128,52 @@ end
 flush()
 lab.say("\nASCENDANCY (score lost if removed, highest first; take in this order where the tree allows)")
 for _, r in ipairs(ascRows) do lab.say("  %+7.2f%%  %-30s %s", r.valuePct, r.name, r.text) end
+
+-- Ascendancy by trial: notables by value, each preceded by the path nodes it needs (GOTCHAS #44).
+-- Points come 2 per trial, so a notable deep in the tree cannot be the first pick.
+local ascPlan = {}
+do
+	local inAsc, startNode = {}, nil
+	for _, n in ipairs(asc) do inAsc[n.id] = n end
+	for _, n in pairs(spec.allocNodes) do if n.ascendancyName and n.type == "AscendClassStart" then startNode = n end end
+	if startNode then
+		local parent, q = { [startNode.id] = false }, { startNode }
+		while #q > 0 do
+			local c = table.remove(q, 1)
+			for _, l in ipairs(c.linked) do
+				if inAsc[l.id] and parent[l.id] == nil then parent[l.id] = c q[#q + 1] = l end
+			end
+		end
+		local taken = {}
+		local rows = {}
+		for _, r in ipairs(ascRows) do rows[#rows + 1] = r end
+		for _, n in ipairs(asc) do -- notables missing from ascRows (no value) go last
+			local seen = false
+			for _, r in ipairs(rows) do if r.name == n.dn then seen = true end end
+			if not seen and (n.type == "Notable" or n.isNotable) then rows[#rows + 1] = { name = n.dn, valuePct = 0 } end
+		end
+		for _, r in ipairs(rows) do
+			local target
+			for _, n in ipairs(asc) do if n.dn == r.name then target = n end end
+			if target then
+				local chain, c = {}, target
+				while c and c ~= startNode do table.insert(chain, 1, c) c = parent[c.id] end
+				for _, c2 in ipairs(chain) do if not taken[c2.id] then taken[c2.id] = true ascPlan[#ascPlan + 1] = c2.dn end end
+			end
+		end
+		-- small nodes not on any notable's path
+		for _, n in ipairs(asc) do if not taken[n.id] then taken[n.id] = true ascPlan[#ascPlan + 1] = n.dn end end
+		lab.say("\nASCENDANCY BY TRIAL (2 points per trial, path nodes included)")
+		for i = 1, #ascPlan, 2 do lab.say("  trial %d: %s%s", (i + 1) / 2, ascPlan[i], ascPlan[i + 1] and (", " .. ascPlan[i + 1]) or "") end
+	end
+end
+-- nodes that need a specific ascendancy before they can be allocated (e.g. Oracle-only tree nodes)
+for id in pairs(final) do
+	local n = spec.nodes[id]
+	if n and n.unlockConstraint then
+		lab.say("WARNING: %s needs %s before it can be allocated", n.dn, tostring(n.unlockConstraint.ascendancy or "an unlock"))
+	end
+end
 lab.say("\nWEAPON-SET NODES (%d)", #ws)
 table.sort(ws, function(a, b) return (a.allocMode or 0) < (b.allocMode or 0) end)
 for _, n in ipairs(ws) do if n.type == "Notable" or n.isNotable then lab.say("  set %d  %-30s %s", n.allocMode, n.dn, text(n)) end end
@@ -138,6 +184,6 @@ if A.out then
 	os.execute("mkdir -p \"$(dirname '" .. A.out .. "')\"")
 	local wsOut = {}
 	for _, n in ipairs(ws) do wsOut[#wsOut + 1] = { set = n.allocMode, name = n.dn, kind = kind(n), text = text(n) } end
-	lab.write(A.out, lab.json({ order = order, ascendancy = ascRows, weaponSet = wsOut }))
+	lab.write(A.out, lab.json({ order = order, ascendancy = ascRows, ascendancyByTrial = ascPlan, weaponSet = wsOut }))
 	lab.say("wrote %s", A.out)
 end

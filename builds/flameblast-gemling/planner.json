@@ -1,0 +1,306 @@
+{
+  "name": "Flameblast Ignite Gemling",
+  "author": "Ryan's build lab",
+  "description": "Mercenary to Gemling Legionnaire. Crossbow grenades and Incendiary Shot until 52, then Flameblast on a Chiming Staff. Passives are numbered in the order to take them; hover a node for its point number and rough level. Pick Intelligence on attribute nodes from about level 30 (Flameblast needs about 92). Levels are estimates from Path of Building, not fixed.",
+  "trialLevels": [
+    22,
+    36,
+    55,
+    68
+  ],
+  "skills": [
+    {
+      "gem": "Explosive Grenade",
+      "levels": [
+        1,
+        51
+      ],
+      "text": "Packs. From 14 it also blows up Gas Grenade's cloud. Add supports in the order listed.",
+      "supports": [
+        {
+          "gem": "Concentrated Area",
+          "levels": [
+            1,
+            51
+          ],
+          "text": "1st"
+        },
+        {
+          "gem": "Fire Attunement",
+          "levels": [
+            1,
+            51
+          ],
+          "text": "2nd"
+        },
+        {
+          "gem": "Elemental Armament I",
+          "levels": [
+            1,
+            51
+          ],
+          "text": "3rd (Elemental Armament II when you find it)"
+        },
+        {
+          "gem": "Cooldown Recovery I",
+          "levels": [
+            14,
+            51
+          ],
+          "text": "4th, tier 3 (Cooldown Recovery II at tier 4)"
+        }
+      ]
+    },
+    {
+      "gem": "Frost Bomb",
+      "levels": [
+        1,
+        51
+      ],
+      "text": "Drop it on tough enemies and bosses. Its pulses lower their fire resistance (Elemental Exposure). No supports needed."
+    },
+    {
+      "gem": "Incendiary Shot",
+      "levels": [
+        6,
+        51
+      ],
+      "text": "Fire bolts that ignite. Your single-target skill until 52. Shoot from close range: more pellets hit.",
+      "supports": [
+        {
+          "gem": "Fire Attunement",
+          "levels": [
+            6,
+            51
+          ],
+          "text": "1st"
+        },
+        {
+          "gem": "Elemental Armament I",
+          "levels": [
+            6,
+            51
+          ],
+          "text": "2nd (Elemental Armament II when you find it)"
+        },
+        {
+          "gem": "Rapid Attacks I",
+          "levels": [
+            6,
+            51
+          ],
+          "text": "3rd (Rapid Attacks II at tier 4)"
+        },
+        {
+          "gem": "Streamlined Rounds",
+          "levels": [
+            14,
+            51
+          ],
+          "text": "4th, tier 3"
+        }
+      ]
+    },
+    {
+      "gem": "Gas Grenade",
+      "levels": [
+        14,
+        51
+      ],
+      "text": "Throw it, then Explosive Grenade into the cloud to blow it up.",
+      "supports": [
+        {
+          "gem": "Fire Attunement",
+          "levels": [
+            14,
+            51
+          ],
+          "text": "1st"
+        },
+        {
+          "gem": "Concentrated Area",
+          "levels": [
+            14,
+            51
+          ],
+          "text": "2nd"
+        },
+        {
+          "gem": "Cooldown Recovery I",
+          "levels": [
+            14,
+            51
+          ],
+          "text": "3rd, tier 3"
+        }
+      ]
+    },
+    {
+      "gem": "Withering Presence",
+      "levels": [
+        22,
+        100
+      ],
+      "text": "Socket it when you have 30 spare Spirit. No supports needed before 52: it only helps once you wear Blackflame.",
+      "finalSupportsFrom": 52
+    },
+    {
+      "gem": "Oil Grenade",
+      "levels": [
+        31,
+        100
+      ],
+      "text": "Throw it first: oiled enemies burn longer. At 52 switch to the endgame supports.",
+      "supports": [
+        {
+          "gem": "Fire Attunement",
+          "levels": [
+            31,
+            51
+          ],
+          "text": "1st"
+        },
+        {
+          "gem": "Cooldown Recovery II",
+          "levels": [
+            31,
+            51
+          ],
+          "text": "2nd, tier 4"
+        },
+        {
+          "gem": "Concentrated Area",
+          "levels": [
+            31,
+            51
+          ],
+          "text": "3rd"
+        }
+      ],
+      "finalSupportsFrom": 52
+    },
+    {
+      "gem": "Flameblast",
+      "levels": [
+        52,
+        100
+      ],
+      "text": "The build. Needs a level-13 uncut gem, a Chiming Staff in weapon set 1 and about 92 Intelligence. Add supports in the order listed (move Concentrated Area over from Explosive Grenade). Remove Explosive Grenade, Gas Grenade, Incendiary Shot and Frost Bomb.",
+      "supports": [
+        {
+          "gem": "Searing Flame II",
+          "text": "1st: +27% (Searing Flame I is fine until you find II)"
+        },
+        {
+          "gem": "Considered Casting",
+          "text": "2nd: +26%"
+        },
+        {
+          "gem": "Concentrated Area",
+          "text": "3rd: +23%"
+        },
+        {
+          "gem": "Controlled Destruction",
+          "text": "4th: +17%"
+        },
+        {
+          "gem": "Burgeon II",
+          "text": "5th: +17% (Burgeon I until you find II)"
+        }
+      ]
+    },
+    {
+      "gem": "Tornado",
+      "levels": [
+        58,
+        100
+      ],
+      "text": "Endgame: socket Tornado into Cast on Dodge (tier 14) with Boundless Energy II, Efficiency II and Energy Retention for a free Tornado on every dodge roll. The Build Planner can't show Cast on Dodge (meta gems aren't supported).",
+      "finalSupportsFrom": 58
+    },
+    {
+      "gem": "Artillery Ballista",
+      "levels": [
+        52,
+        100
+      ],
+      "text": "Optional extra map clear (crossbow, weapon set 2). Skip it if you're unsure.",
+      "finalSupportsFrom": 52
+    },
+    {
+      "gem": "Rapid Shot",
+      "levels": [
+        52,
+        100
+      ],
+      "text": "Optional extra map clear (crossbow, weapon set 2). Skip it if you're unsure.",
+      "finalSupportsFrom": 52
+    }
+  ],
+  "skipSkills": [
+    "Sigil of Power",
+    "Virtuous Barrier",
+    "Cast on Dodge"
+  ],
+  "items": [
+    {
+      "slot": "Weapon 1",
+      "levels": [
+        1,
+        51
+      ],
+      "text": "Any crossbow. Keep the starting one until you find one with more physical damage."
+    },
+    {
+      "slot": "Weapon 1",
+      "levels": [
+        52,
+        64
+      ],
+      "text": "Chiming Staff with +levels to Fire or Spell skills. The staff gives Sigil of Power: stand in it while you channel on bosses. Move your crossbow to weapon set 2."
+    },
+    {
+      "slot": "Weapon 1 Swap",
+      "levels": [
+        52,
+        64
+      ],
+      "text": "Your crossbow, for Oil Grenade, Artillery Ballista and Rapid Shot."
+    },
+    {
+      "slot": "Ring 1",
+      "levels": [
+        55,
+        100
+      ],
+      "unique": "Blackflame",
+      "text": "Buy before maps (about 14 Chaos on 13 Dec). Amethyst Ring base, level 20+."
+    },
+    {
+      "slot": "Gloves",
+      "levels": [
+        55,
+        100
+      ],
+      "unique": "Doedre's Tenure",
+      "text": "Buy before maps (about 1 Chaos on 13 Dec)."
+    },
+    {
+      "slot": "Body Armour",
+      "levels": [
+        1,
+        64
+      ],
+      "text": "Life and resistances. Cap fire, cold and lightning at 75% before maps."
+    }
+  ],
+  "finalItemsFrom": 65,
+  "skipFinalSlots": [
+    "Ring 1",
+    "Gloves",
+    "Flask 1",
+    "Flask 2",
+    "Charm 2",
+    "Charm 3"
+  ]
+}

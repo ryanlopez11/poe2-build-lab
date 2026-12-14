@@ -1,0 +1,24 @@
+{
+  "name": "Flameblast Ignite Gemling Legionnaire",
+  "skills": [
+    "Flameblast"
+  ],
+  "mechanics": {
+    "releaseStages": 10
+  },
+  "defense": {
+    "metric": "blend",
+    "weight": 0.5
+  },
+  "config": {
+    "conditionEnemyIgnited": {
+      "value": true,
+      "why": "Flameblast has 100% ignite chance and releases every ~2.5 s, inside the 4 s ignite duration, so the boss is always ignited"
+    },
+    "multiplierWitheredStackCount": {
+      "value": 10,
+      "why": "Withering Presence is up permanently and the tree's 'Withered does not expire on Enemies Ignited by you' keeps stacks from falling off an ignited boss, so they reach the cap"
+    }
+  },
+  "notes": "Source: OchenDobry (WeJmin-5204), level 93, poe.ninja 2026-12-13. Flameblast scored with the release model (lab.RELEASE, GOTCHAS #39): full 10-stage channel then release. Not assumed: enemy chilled / bleeding (+8.1% each in the sweep): nothing in the build applies them reliably to bosses."
+}

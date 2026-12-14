@@ -1,0 +1,45 @@
+{
+  "name": "Flame Breath Oracle (Grisst)",
+  "author": "Ryan's build lab",
+  "description": "Grisst's road map from level 14 to the finished Flame Breath Oracle. Rend until 52, then Flame Breath. Passives are numbered in the order to take them; hover a node for its point number and rough level. Nodes that need The Unseen Path (3rd trial) or Entwined Realities (4th) only show from those trials. Levels are estimates from Path of Building, not fixed.",
+  "trialLevels": [22, 36, 55, 68],
+  "currentLevel": 14,
+  "skills": [
+    { "gem": "Rend", "levels": [1, 100], "text": "Main skill until 52. After that it builds Rage for Flame Breath.",
+      "supports": [ { "gem": "Fire Attunement", "levels": [1, 51] }, { "gem": "Rapid Attacks I", "levels": [1, 51] } ],
+      "finalSupportsFrom": 52 },
+    { "gem": "Herald of Ash", "levels": [6, 100], "supports": ["Magnified Area I"] },
+    { "gem": "Wing Blast", "levels": [6, 100], "text": "Knockback when you are surrounded. Also a Power Charge source until 59.", "finalSupportsFrom": 14 },
+    { "gem": "Pounce", "levels": [6, 100], "text": "Movement." },
+    { "gem": "Devour", "levels": [14, 58], "text": "Power Charges and healing. Drop it at 59, when Voll's Protector gives charges." },
+    { "gem": "Cross Slash", "levels": [22, 100], "text": "Stun and burst on bosses.", "finalSupportsFrom": 52 },
+    { "gem": "Freezing Mark", "levels": [22, 100], "text": "Mark the boss.", "finalSupportsFrom": 52 },
+    { "gem": "Ferocious Roar", "levels": [22, 51], "text": "Instant Rage while leveling." },
+    { "gem": "Oil Barrage", "levels": [31, 100], "text": "Ranged clear and early bosses.",
+      "supports": [ { "gem": "Burgeon I", "levels": [31, 51] }, { "gem": "Rapid Attacks I", "levels": [31, 51] } ],
+      "finalSupportsFrom": 52 },
+    { "gem": "Lingering Illusion", "levels": [31, 57], "text": "Uses the +30 Spirit from Ignagduk (Act 3). Swap for Eternal Rage at 58." },
+    { "gem": "Flame Breath", "levels": [52, 100], "text": "The build. Channel on rares and bosses. Add supports in the order listed.",
+      "supports": [
+        { "gem": "Elemental Armament II", "text": "1st: +20% damage" },
+        { "gem": "Rapid Attacks II", "text": "2nd: +11% damage" },
+        { "gem": "Rageforged II", "text": "3rd: longer channels (PoB can't measure it)" },
+        { "gem": "Burgeon II", "text": "4th (PoB can't measure it)" },
+        { "gem": "Momentum", "text": "5th (PoB can't measure it)" } ] },
+    { "gem": "Voltaic Mark", "levels": [52, 100], "text": "Second mark for bosses.", "finalSupportsFrom": 52 },
+    { "gem": "Eternal Rage", "levels": [58, 100], "text": "Uses Spirit. More Rage for longer channels." }
+  ],
+  "skipSkills": ["Sigil of Power"],
+  "items": [
+    { "slot": "Weapon 1", "levels": [1, 78], "text": "Any Talisman you can wield. Look for % increased Physical Damage, Adds Physical or Fire Damage, Attack Speed. Check vendors every town: the Talisman is most of your damage." },
+    { "slot": "Weapon 1 Swap", "levels": [25, 100], "text": "Any Chiming Staff (level 25 base) in weapon set 2. A plain white one is fine: Sigil of Power is built into the staff. Cast it on bosses, swap back." },
+    { "slot": "Body Armour", "levels": [1, 58], "text": "Life and cold resistance. Cold resistance is your weak spot." },
+    { "slot": "Helmet", "levels": [1, 64], "text": "Life, cold resistance, % of Armour also applies to Elemental Damage." },
+    { "slot": "Boots", "levels": [1, 64], "text": "Life, movement speed, resistances." },
+    { "slot": "Gloves", "levels": [1, 64], "text": "Adds Fire or Lightning Damage to Attacks." },
+    { "slot": "Ring 2", "levels": [1, 64], "text": "Adds Fire Damage to Attacks, cold resistance." }
+  ],
+  "finalItemsFrom": 65,
+  "finalItemLevels": { "Body Armour": 59, "Weapon 1": 79, "Amulet": 60 },
+  "skipFinalSlots": ["Weapon 1 Swap", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3"]
+}

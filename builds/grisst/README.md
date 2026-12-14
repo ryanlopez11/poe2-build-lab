@@ -1,7 +1,7 @@
 # Grisst: level 14 Druid review (2026-12-13)
 
 Ryan's own character, heading for Flame Breath Oracle. Source: `pob-code.txt` (PoB import, every socket group
-was duplicated, GOTCHAS #37); `grisst.xml` is the same build with the copies removed. PoB 868135ae47.
+was duplicated, GOTCHAS #49); `grisst.xml` is the same build with the copies removed. PoB 868135ae47.
 
 | View | Rend DPS | TotalEHP | Smallest max hit | Life |
 |---|---:|---:|---:|---:|
@@ -10,7 +10,7 @@ was duplicated, GOTCHAS #37); `grisst.xml` is the same build with the copies rem
 | Leveling view (`profile-leveling.json`, Act 1 monsters lvl 16) | 326 | 714 | 382 | 382 |
 
 Rend support swaps (leveling view, level 1 supports): see `out/` runs in the thread summary; best found:
-Rapid Attacks I + Fire Attunement (+30.6%). Bleed I (+55.6% in PoB) is NOT in the 1.0 gemcutting list (GOTCHAS #39). Lightning Attunement is
+Rapid Attacks I + Fire Attunement (+30.6%). Bleed I (+55.6% in PoB) is NOT in the 1.0 gemcutting list (GOTCHAS #51). Lightning Attunement is
 −4.7% (removing it gains DPS).
 
 Next points toward the FBO optimised tree: `bin/lab lua/nextpoints.lua --build=builds/grisst/grisst.xml
