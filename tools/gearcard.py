@@ -37,7 +37,22 @@ def learn(mod, dps, ehp):
 
 slots = []
 for s in G['slots']:
-    existing = [dict(mod=e['mod'], dmg=round(e['dpsPct'], 1), tough=round(e['ehpPct'], 1)) for e in s['existing']]
+    existing = [dict(mod=e['mod'], dmg=round(e['dpsPct'], 1), tough=round(e['ehpPct'], 1), kind=e.get('kind')) for e in s['existing']]
+    # weakest worn mod of each affix type: what a "no open slot" addition most likely pushes out
+    # one entry per affix: a hybrid's two lines count as one mod worth their sum
+    affixes = {}
+    for e in s['existing']:
+        k = e.get('kind')
+        if not k: continue
+        key = ('h', e['hybrid']) if e.get('hybrid') else ('m', e['mod'])
+        cur = affixes.setdefault(key, dict(kind=k, mod=[], scorePct=0, dpsPct=0, ehpPct=0))
+        cur['mod'].append(e['mod'])
+        for f in ('scorePct', 'dpsPct', 'ehpPct'): cur[f] += e[f]
+    weakest = {}
+    for e in affixes.values():
+        e['mod'] = ' / '.join(e['mod'])
+        k = e['kind']
+        if k not in weakest or e['scorePct'] < weakest[k]['scorePct']: weakest[k] = e
     for e in s['existing']: learn(e['mod'], e['dpsPct'], e['ehpPct'])
     adds = []
     for a in s['adds']:
@@ -45,14 +60,18 @@ for s in G['slots']:
         learn(t['mod'], t['dpsPct'], t['ehpPct'])
         if a.get('next'): learn(a['next']['mod'], a['next']['dpsPct'], a['next']['ehpPct'])
         if t['scorePct'] < 0.5: continue
+        w = None if a.get('open') else weakest.get(a['type'])
+        net = dict(score=round(t['scorePct'] - w['scorePct'], 1), dmg=round(t['dpsPct'] - w['dpsPct'], 1),
+                   tough=round(t['ehpPct'] - w['ehpPct'], 1), out=w['mod']) if w else None
+        if not a.get('open') and net and net['score'] <= 0.2: continue      # not an upgrade once it pushes a mod out
         adds.append(dict(mod=t['mod'], kind=a['type'], dmg=round(t['dpsPct'], 1), tough=round(t['ehpPct'], 1),
-                         score=round(t['scorePct'], 1), open=bool(a.get('open')),
+                         score=round(t['scorePct'], 1), open=bool(a.get('open')), net=net,
                          # same rule as gearcheck.lua: the tier below keeps under 60% of the value
                          pricey=bool(a.get('next') and a['next']['scorePct'] < t['scorePct'] * 0.6),
                          lower=(dict(mod=a['next']['mod'], score=round(a['next']['scorePct'], 1)) if a.get('next') else None)))
     if not adds and not any(e['dmg'] or e['tough'] for e in existing): continue
     slots.append(dict(slot=s['slot'], item=s['item'], base=s.get('baseName', ''), rarity=s['rarity'],
-                      existing=existing, adds=adds[:6]))
+                      existing=existing, adds=sorted(adds, key=lambda a: -(a['net']['score'] if a.get('net') else a['score']))[:6]))
 
 for k, v in samples.items():
     weights[k] = [round(sum(x for x, _ in v) / len(v), 4), round(sum(y for _, y in v) / len(v), 4)]
@@ -62,12 +81,13 @@ for k, v in samples.items():
 top = []
 for sl in slots:
     if not sl['adds']: continue
-    b = max(sl['adds'], key=lambda a: a['score'])
+    val = lambda a: a['net']['score'] if a.get('net') else a['score']
+    b = max(sl['adds'], key=val)
     o = max((a for a in sl['adds'] if a['open']), key=lambda a: a['score'], default=None)
-    top.append(dict(slot=sl['slot'], **(o if o and o['score'] * 2 >= b['score'] else b)))
-top = sorted(top, key=lambda t: -t['score'])[:A.top]
+    top.append(dict(slot=sl['slot'], **(o if o and o['score'] * 2 >= val(b) else b)))
+top = sorted(top, key=lambda t: -(t['net']['score'] if t.get('net') else t['score']))[:A.top]
 
 out = dict(level=A.level, date=datetime.date.today().isoformat(), skills=[x for x in A.skills.split(',') if x],
            base=dict(dps=round(G['base']['dps'], 1), ehp=round(G['base']['ehp'])), top=top, slots=slots, weights=weights)
 json.dump(out, open(A.out, 'w'), indent=1)
-print(f'{A.out}: {len(slots)} slots, {len(weights)} stat weights, top: ' + '; '.join(f"{t['slot']} {t['mod']} +{t['score']}%" for t in top))
+print(f'{A.out}: {len(slots)} slots, {len(weights)} stat weights, top: ' + '; '.join(f"{t['slot']} {t['mod']} +{t['score']}%" + (f" (net +{t['net']['score']}% replacing {t['net']['out']})" if t.get('net') else '') for t in top))

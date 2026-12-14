@@ -402,8 +402,12 @@ function renderGear(){
   el.style.display = '';
   const me = store.get('pob:' + c.id, null), mine = me && me.items ? me.items : null;
   const changed = s => mine && mine[s.slot] && mine[s.slot].name && !mine[s.slot].name.includes(s.item.split(',')[0]);
-  const tag = a => [a.open ? '' : 'replaces a mod', a.pricey && a.lower ? `top roll costs more; ${esc(a.lower.mod)} gives +${a.lower.score}%` : ''].filter(Boolean).map(t => `<small class="gTag">${t}</small>`).join('');
-  const addRow = (a, slot) => `<li><span class="gSlot">${esc(slot || a.kind)}</span><span class="gMod">${esc(a.mod)}</span><b class="gPct">${pct(a.dmg, a.tough)}</b>${tag(a)}</li>`;
+  const sg = (d, t) => [Math.abs(d) >= 0.05 ? `${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(1)}% damage` : '', Math.abs(t) >= 0.05 ? `${t > 0 ? '+' : '−'}${Math.abs(t).toFixed(1)}% toughness` : ''].filter(Boolean).join(', ') || 'no change';
+  const netTxt = a => { const lw = a.score - a.net.score; const lost = lw >= 0.05 ? `worth ${pct(a.dmg - a.net.dmg, a.tough - a.net.tough).replace(/\+/g, '')}` : 'worth nothing to this build';
+    return `no free ${a.kind.toLowerCase()}: on a new item it takes the place of ${esc(a.net.out)} (${lost}). Net: ${sg(a.net.dmg, a.net.tough)}` + (lw >= 0.05 ? `. On its own it adds ${pct(a.dmg, a.tough)}` : ''); };
+  const tag = a => [a.open ? '' : a.net ? netTxt(a) : 'replaces a mod',
+    a.pricey && a.lower ? `top roll costs more; ${esc(a.lower.mod)} gives +${a.lower.score}%` : ''].filter(Boolean).map(t => `<small class="gTag">${t}</small>`).join('');
+  const addRow = (a, slot) => `<li><span class="gSlot">${esc(slot || a.kind)}</span><span class="gMod">${esc(a.mod)}</span><b class="gPct">${a.net && !a.open ? sg(a.net.dmg, a.net.tough) : pct(a.dmg, a.tough)}</b>${tag(a)}</li>`;
   const slotBox = s => {
     const now = changed(s) ? mine[s.slot] : null;
     let h = `<div class="gBox"><div class="gHd"><b>${esc(s.slot)}</b> · ${esc(now ? now.name : s.item)}${now ? ' <small class="gTag warn">changed since the check: estimates</small>' : ''}</div>`;

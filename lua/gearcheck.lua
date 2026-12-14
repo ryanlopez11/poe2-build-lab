@@ -87,7 +87,8 @@ for _, slotName in ipairs(slotNames) do
 			for j, x in ipairs(lines) do if j ~= i then t[#t + 1] = x end end
 			local r = tryItem(slotName, table.concat(t, "\n"))
 			if r then
-				local row = { mod = l:gsub("^{[^}]*}", ""), scorePct = -pct(r), dpsPct = -dpct(r), ehpPct = -epct(r) }
+				local row = { mod = l:gsub("^{[^}]*}", ""), scorePct = -pct(r), dpsPct = -dpct(r), ehpPct = -epct(r),
+					implicit = i < explicitStart or nil, _shape = shape(l:gsub("^{[^}]*}", "")) }
 				S.existing[#S.existing + 1] = row
 			end
 		end
@@ -115,6 +116,25 @@ for _, slotName in ipairs(slotNames) do
 			if t == "Prefix" then nPre = nPre + 1 elseif t == "Suffix" then nSuf = nSuf + 1 end
 		end
 		local maxAff = item.rarity == "RARE" and 3 or 1
+		S.prefixes, S.suffixes = nPre, nSuf
+		-- tag each worn explicit mod with its affix type, so a "no open slot" addition can be netted against
+		-- the weakest mod of the same type (tools/gearcard.py)
+		for _, r in ipairs(S.existing) do if not r.implicit then r.kind = shapeType[r._shape] end end
+		-- hybrid mods (two lines, one affix, e.g. "% increased Physical Damage" + "+ to Accuracy Rating"): give both
+		-- lines the same hybrid id and count the affix once
+		local byShape = {}
+		for _, r in ipairs(S.existing) do if not r.implicit then byShape[r._shape] = r end end
+		local hid = 0
+		for _, m in pairs(data.itemMods.Item) do
+			if (m.type == "Prefix" or m.type == "Suffix") and m[1] and m[2] and eligible(m, tags) then
+				local r1, r2 = byShape[shape(m[1])], byShape[shape(m[2])]
+				if r1 and r2 and r1 ~= r2 and not r1.hybrid and not r2.hybrid then
+					hid = hid + 1
+					r1.hybrid, r2.hybrid, r1.kind, r2.kind = hid, hid, m.type, m.type
+					if m.type == "Prefix" then nPre = nPre - 1 else nSuf = nSuf - 1 end
+				end
+			end
+		end
 		S.prefixes, S.suffixes = nPre, nSuf
 		local groups = {}
 		for id, m in pairs(data.itemMods.Item) do
@@ -178,6 +198,7 @@ end
 
 if A.out then
 	os.execute("mkdir -p \"$(dirname '" .. A.out .. "')\"")
+	for _, S in ipairs(result.slots or {}) do for _, r in ipairs(S.existing or {}) do r._shape = nil end end
 	lab.write(A.out, lab.json(result))
 	lab.say("\nwrote %s", A.out)
 end
