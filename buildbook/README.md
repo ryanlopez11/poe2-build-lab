@@ -8,8 +8,8 @@ offline, and picks up new content automatically on the next open.
   and `src/guides/<id>.md` (guide text).
 - Build: `node build.mjs` writes `site/content.json`, `site/version.json` and bumps the service worker cache.
 - Site: everything in `site/` is what gets published (index.html, sw.js, manifest, icons, img/, files/).
-- Published from the public repo `ryanlopez11/build-book` (GitHub Pages, branch `main`, folder `/`).
-  Deploy = copy `site/*` to that repo's root and push. Friends' apps update on their next open.
+- Published to https://ryanlopez11.github.io/poe2-build-lab/ by `.github/workflows/pages.yml` on every push to
+  `main` that touches `buildbook/` (repo is public; Pages source = GitHub Actions). Friends' apps update on their next open.
 
 ## Adding a guide or road map (every build thread does this)
 
@@ -21,7 +21,7 @@ offline, and picks up new content automatically on the next open.
 3. Road map with levels: add a `characters` entry whose `stages` cover levels 1-100 with no gaps. Every line
    comes from the road map doc.
 4. New ascendancy or skill picture: see Pictures. `node build.mjs`, test locally
-   (`cd site && python3 -m http.server`), commit here, deploy to `build-book`.
+   (`cd site && python3 -m http.server`), commit, merge to main (the workflow deploys).
 
 Charts and diagrams embedded in docs are not carried over (the converter skips embeds); put the key numbers
 in a table if they matter.
