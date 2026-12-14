@@ -648,28 +648,65 @@
       "id":"Metadata/Items/Gem/SkillGemExplosiveGrenade",
       "level_interval":[1,51],
       "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval":[1,51],
+          "additional_text":"1st"
+        },{
           "id":"Metadata/Items/Gems/SupportGemFireInfusion",
-          "level_interval":[1,13]
+          "level_interval":[1,51],
+          "additional_text":"2nd"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemPrimalArmament",
+          "level_interval":[1,51],
+          "additional_text":"3rd (Elemental Armament II when you find it)"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemIngenuity",
+          "level_interval":[14,51],
+          "additional_text":"4th, tier 3 (Cooldown Recovery II at tier 4)"
         }],
-      "additional_text":"Clears packs. From 14 it also detonates Gas Grenade."
+      "additional_text":"Packs. From 14 it also blows up Gas Grenade's cloud. Add supports in the order listed."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemFrostBomb",
+      "level_interval":[1,51],
+      "additional_text":"Drop it on tough enemies and bosses. Its pulses lower their fire resistance (Elemental Exposure). No supports needed."
     },{
       "id":"Metadata/Items/Gem/SkillGemIncendiaryShot",
       "level_interval":[6,51],
       "support_skills":[{
           "id":"Metadata/Items/Gems/SupportGemFireInfusion",
-          "level_interval":[6,51]
+          "level_interval":[6,51],
+          "additional_text":"1st"
         },{
-          "id":"Metadata/Items/Gems/SupportGemIgnition",
-          "level_interval":[6,13]
+          "id":"Metadata/Items/Gems/SupportGemPrimalArmament",
+          "level_interval":[6,51],
+          "additional_text":"2nd (Elemental Armament II when you find it)"
         },{
-          "id":"Metadata/Items/Gems/SupportGemIgnitionTwo",
-          "level_interval":[14,51]
+          "id":"Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval":[6,51],
+          "additional_text":"3rd (Rapid Attacks II at tier 4)"
+        },{
+          "id":"Metadata/Items/Gem/SupportGemStreamlinedRounds",
+          "level_interval":[14,51],
+          "additional_text":"4th, tier 3"
         }],
-      "additional_text":"Fire bolts that ignite. Your single-target skill until 52."
+      "additional_text":"Fire bolts that ignite. Your single-target skill until 52. Shoot from close range: more pellets hit."
     },{
       "id":"Metadata/Items/Gem/SkillGemGasGrenade",
       "level_interval":[14,51],
-      "additional_text":"Throw it, then Explosive Grenade to blow up the cloud."
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval":[14,51],
+          "additional_text":"1st"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval":[14,51],
+          "additional_text":"2nd"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemIngenuity",
+          "level_interval":[14,51],
+          "additional_text":"3rd, tier 3"
+        }],
+      "additional_text":"Throw it, then Explosive Grenade into the cloud to blow it up."
     },{
       "id":"Metadata/Items/Gem/SkillGemWitheringPresence",
       "level_interval":[22,100],
@@ -683,16 +720,22 @@
           "id":"Metadata/Items/Gems/SupportGemCannibalism",
           "level_interval":[52,100]
         }],
-      "additional_text":"Socket it when you have 30 spare Spirit. +32% damage at the end."
+      "additional_text":"Socket it when you have 30 spare Spirit. No supports needed before 52: it only helps once you wear Blackflame."
     },{
       "id":"Metadata/Items/Gem/SkillGemOilGrenade",
       "level_interval":[31,100],
       "support_skills":[{
-          "id":"Metadata/Items/Gem/SupportGemExpedite",
-          "level_interval":[31,51]
+          "id":"Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval":[31,51],
+          "additional_text":"1st"
         },{
-          "id":"Metadata/Items/Gems/SupportGemMagnifiedEffect",
-          "level_interval":[31,51]
+          "id":"Metadata/Items/Gems/SupportGemIngenuityTwo",
+          "level_interval":[31,51],
+          "additional_text":"2nd, tier 4"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval":[31,51],
+          "additional_text":"3rd"
         },{
           "id":"Metadata/Items/Gem/SupportGemExpediteTwo",
           "level_interval":[52,100]
@@ -703,7 +746,7 @@
           "id":"Metadata/Items/Gem/SupportGemSuffuse",
           "level_interval":[52,100]
         }],
-      "additional_text":"Throw it before you shoot or channel: oiled enemies burn longer."
+      "additional_text":"Throw it first: oiled enemies burn longer. At 52 switch to the endgame supports."
     },{
       "id":"Metadata/Items/Gems/SkillGemFlameblast",
       "level_interval":[52,100],
@@ -728,7 +771,7 @@
           "level_interval":[52,100],
           "additional_text":"5th: +17% (Burgeon I until you find II)"
         }],
-      "additional_text":"The build. Needs a level-13 uncut gem, a Chiming Staff in weapon set 1 and about 92 Intelligence. Add supports in the order listed."
+      "additional_text":"The build. Needs a level-13 uncut gem, a Chiming Staff in weapon set 1 and about 92 Intelligence. Add supports in the order listed (move Concentrated Area over from Explosive Grenade). Remove Explosive Grenade, Gas Grenade, Incendiary Shot and Frost Bomb."
     },{
       "id":"Metadata/Items/Gems/SkillGemTornado",
       "level_interval":[58,100],
@@ -753,7 +796,7 @@
           "id":"Metadata/Items/Gem/SupportGemCullingStrikeTwo",
           "level_interval":[52,100]
         }],
-      "additional_text":"Optional map clear (crossbow, weapon set 2)."
+      "additional_text":"Optional extra map clear (crossbow, weapon set 2). Skip it if you're unsure."
     },{
       "id":"Metadata/Items/Gem/SkillGemRapidShot",
       "level_interval":[52,100],
@@ -764,7 +807,7 @@
           "id":"Metadata/Items/Gem/SupportGemNimbleReload",
           "level_interval":[52,100]
         }],
-      "additional_text":"Optional (crossbow, weapon set 2)."
+      "additional_text":"Optional extra map clear (crossbow, weapon set 2). Skip it if you're unsure."
     }],
   "inventory_slots":[{
       "inventory_id":"Amulet1",
@@ -813,7 +856,7 @@
     },{
       "inventory_id":"Weapon1",
       "level_interval":[1,51],
-      "additional_text":"Any crossbow. Keep the starting one until you find a better one."
+      "additional_text":"Any crossbow. Keep the starting one until you find one with more physical damage."
     },{
       "inventory_id":"Weapon1",
       "level_interval":[52,64],

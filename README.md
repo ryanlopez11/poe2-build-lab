@@ -215,7 +215,7 @@ The guide itself is a Claude Doc in the Flame Breath Oracle format. Filters go t
 setup.sh, versions.lock, patches/   pinned, patched PoB headless
 bin/lab                             runs a lab script under the pinned LuaJIT
 lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
-lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua nextpoints.lua supportcheck.lua buildplanner.lua dumpbases.lua selftest.lua
+lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua
 tools/decode.py snapshot.py multistart.py filter.py check_build.py ninja_extract.js
 configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
