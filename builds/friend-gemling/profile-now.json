@@ -1,5 +1,5 @@
 {
- "name": "Friend's Gemling, level 18-21 view (gear card)",
+ "name": "Friend's Gemling, level 22 view (gear card)",
  "skills": [
   "Explosive Grenade",
   "Incendiary Shot"
@@ -11,35 +11,35 @@
  "config": {
   "questAct 2Spires of DesharSisters of Garukhan Shrine": {
    "value": false,
-   "why": "level 18: quest not reached yet"
+   "why": "level 22: quest not reached yet"
   },
   "questAct 3Azak BogIgnagduk": {
    "value": false,
-   "why": "level 18: quest not reached yet"
+   "why": "level 22: quest not reached yet"
   },
   "questAct 3Jiquani's MachinariumBlackjaw": {
    "value": false,
-   "why": "level 18: quest not reached yet"
+   "why": "level 22: quest not reached yet"
   },
   "questAct 4Eye of HinekoraSilent Hall": {
    "value": false,
-   "why": "level 18: quest not reached yet"
+   "why": "level 22: quest not reached yet"
   },
   "questInterlude 2Khari CrossingMolten Shrine": {
    "value": false,
-   "why": "level 18: quest not reached yet"
+   "why": "level 22: quest not reached yet"
   },
   "questInterlude 3Kriar VillageLythara": {
    "value": false,
-   "why": "level 18: quest not reached yet"
+   "why": "level 22: quest not reached yet"
   },
   "enemyIsBoss": {
    "value": "None",
    "why": "leveling view: normal Act 2 monsters"
   },
   "enemyLevel": {
-   "value": 20,
-   "why": "level 18 character in Act 2, monsters around area level 18-22"
+   "value": 24,
+   "why": "level 22 character in Act 2-3, monsters around area level 22-26"
   },
   "resistancePenalty": {
    "value": 0,
