@@ -58,7 +58,7 @@ Skill gems unlock by tier. A tier-N gem needs a level-N uncut skill gem, so the 
 | Your level | Main skill (what you press) | Supports in it | Add to your bar |
 |---|---|---|---|
 | **14-21 (now)** | Rend | Rapid Attacks I, Fire Attunement | Devour, Herald of Ash, Wing Blast, Pounce |
-| 22-30 | Rend | Same, plus a 3rd support when you get the socket (see below) | **Cross Slash** (tier 7) for stuns and bosses, Ferocious Roar for instant Rage, Pounce (marks bosses with Predator's Mark) |
+| 22-30 | Rend | Same, plus a 3rd support when you get the socket (see below) | **Cross Slash** (tier 7) for stuns and bosses, Ferocious Roar for instant Rage, Freezing Mark |
 | 31-51 | Rend for packs, **Oil Barrage** (tier 9) for bosses and range | Oil Barrage: Burgeon I, Rapid Attacks I | Lingering Illusion once Ignagduk's +30 Spirit is in (Act 3) |
 | **52+** | **Flame Breath** (tier 13) | See the Flame Breath table | Rend stays, as your Rage builder |
 | 58+ | Flame Breath |  | **Eternal Rage** (tier 14, uses Spirit) |
@@ -108,7 +108,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | **Now** | 14 | The five steps at the top. Devour onto your bar |
 | Act 2 | 15-22 | Passives through Bastion of the Forest. Keep fixing cold resistance |
 | **1st trial** (Trial of the Sekhemas) | ~22 | Choose **Oracle**. Take Critical Damage Bonus on You, then **The Lesser Harm** (enemy hits against you are Unlucky) |
-| Act 2-3 | 22 | Cut Cross Slash. Ferocious Roar on your bar. Pounce: Cooldown Recovery I, Magnified Area I, Mark socket empty (Predator's Mark) |
+| Act 2-3 | 22 | Cut Cross Slash and Freezing Mark. Ferocious Roar on your bar. **Freezing Mark needs a staff equipped** (any Chiming Staff in weapon set 2): swap, Mark, swap back |
 | Act 3 | 25+ | Buy or keep any **Chiming Staff** for weapon set 2 (level 25 base). Plain white is fine: Sigil of Power is built into the staff |
 | Act 3 | 31 | Cut **Oil Barrage**. Kill Ignagduk for +30 Spirit, then add Lingering Illusion |
 | **2nd trial** (Trial of Chaos) | ~36 | Critical Hit Chance, then **Forced Outcome** (every hit crits). The biggest damage node in the build |
@@ -178,7 +178,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 - Pounce into a pack, Rend until it's dead, Pounce to the next.
 - Wing Blast when you're surrounded.
 - Devour on a corpse when you need life or want a Power Charge.
-- Bosses: keep hitting with Rend. From 22, open with Pounce (Predator's Mark) and Cross Slash when the boss can be stunned. Freezing Mark waits for the endgame setup (its bonus is cold damage).
+- Bosses: keep hitting with Rend. From 22, swap to the staff, open with Freezing Mark, swap back, and Cross Slash when the boss can be stunned.
 
 ### From 52, with Flame Breath
 
