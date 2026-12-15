@@ -27,7 +27,7 @@ Flame Breath turns you into a wyvern that breathes fire while you hold the key. 
 - **Channel length.** The first 4 seconds cost no Rage (up to 1 s more from gem quality). After that it costs 6 Rage per second, or 3 while Empowered. At the build's 42 max Rage that's about 19 seconds of breath per 25-second cycle (76% uptime).
 - **Empowered.** Flame Breath consumes a Power Charge if you have one, which halves its Rage drain and adds extra Lightning damage. In the finished build, Forced Outcome (2nd trial) makes every hit a crit and **Voll's Protector** (level 59) gives a 25% chance for a Power Charge on crit, so you almost always have one. Before you have both, get charges from Devour or Wing Blast before each breath.
 - **Damage.** Flame Breath converts all physical damage to fire, ignites hard, and hits 8 times as fast as your weapon's base attack speed. That's why the Talisman's damage and attack speed matter so much.
-- **Sigil of Power** comes from the Chiming Staff in weapon set 2. Cast it with the staff out, then swap back to the Talisman. Weapon set 2's passives are skill-duration nodes that make it last longer.
+- **Skip Sigil of Power.** The top player carries a Chiming Staff, but Sigil of Power only gives more *spell* damage, and Flame Breath, Rend, Oil Barrage and Cross Slash are all attacks. In PoB, 4 Sigil stages change Flame Breath's DPS by 0%. The weapon set 2 staff is still needed: Freezing Mark only works with a staff equipped.
 - **Herald of Ash** and **Eternal Rage** use Spirit. The Talisman's +30 Spirit rune pays for one of them.
 
 ## Leveling: Rend to level 52, then Flame Breath
@@ -43,7 +43,7 @@ You level as a Rend wyvern and switch your main button to Flame Breath at level 
 | ~14 | Passives: 2× Shapeshifted Damage, then **Bastion of the Forest** | +12% DPS after 3 points, +34% EHP after 5 |
 | Act 2, ~22 | Trial of the Sekhemas: first 2 Oracle points | See Ascendancy |
 | Level 22 | **Cross Slash** (Magnified Area II, Cooldown Recovery II), Ferocious Roar (Raging Cry) | Ferocious Roar gives instant Rage |
-| Level 31 | **Oil Barrage** (Burgeon I, Rapid Attacks I) | Your boss button until Flame Breath |
+| Level 31 | **Oil Barrage** (Rapid Attacks I, Concentrated Area, then Elemental Armament II) | Your boss button until Flame Breath |
 | Act 3 | Lingering Illusion | Kill Ignagduk for +30 Spirit to pay for it. Trial of Chaos around 36: next 2 Oracle points |
 | Act 4 | Rend: Rapid Attacks II, Close Combat I | The old guide warns Tivakai's grappling hook is bugged in wyvern form: swap the Talisman off for it (not re-checked) |
 | Level 52 | **Flame Breath** (Elemental Armament II, Burgeon II, Momentum, Rageforged II) | The switch. Rend becomes the Rage builder |
@@ -124,7 +124,7 @@ This is the order with the final gear. While leveling, Grisst's own review put *
 
 ## Gems: final setup
 
-Flame Breath carries the damage. Rend builds Rage between channels, and Sigil of Power comes from the weapon-swap staff. This is the top player's level 86 setup, unchanged.
+Flame Breath carries the damage. Rend builds Rage between channels, and the weapon-swap staff is there for Freezing Mark. This is the top player's level 86 setup, minus Sigil of Power (spell-only buff, no effect on this build).
 
 | Skill | Supports | Role |
 |---|---|---|
@@ -137,7 +137,6 @@ Flame Breath carries the damage. Rend builds Rage between channels, and Sigil of
 | **Voltaic Mark** | Prolonged Duration II, Mark for Death II, Eternal Mark | Second mark |
 | **Herald of Ash** | Magnified Area I | Spirit buff, fire spreads on kill |
 | **Eternal Rage** |  | Spirit buff, Rage |
-| **Sigil of Power** |  | From the Chiming Staff in weapon set 2 |
 | **Pounce** |  | Movement |
 
 Support tiers: Burgeon II 4, Momentum 2, Rageforged II 5, Elemental Armament II 2, Rapid Attacks II 4, Close Combat II 5, Blazing Critical 4, Retreat III 5, Ricochet II 4, Magnified Area II 3, Cooldown Recovery II 4, Heavy Swing 4, Concentrated Area 1, Impact Shockwave 1, Charged Mark 5, Eternal Mark 3, Prolonged Duration II 3, Mark for Death II 4.
@@ -151,7 +150,7 @@ Spend on the Talisman first. A mid-tier rare Talisman halves the build's damage,
 | Slot | Look for | Notes |
 |---|---|---|
 | Talisman (any you can wield; Maji needs level 79, 100 Str, 67 Int) | % increased Physical Damage, Adds Physical, **Adds Fire**, Attack Speed. Socket a **+30 Spirit** rune | The biggest upgrade in the build. Flame Breath and Rend need a Talisman |
-| Weapon swap | **Any Chiming Staff** | Sigil of Power is the staff's base implicit, so a plain white staff works |
+| Weapon swap | **Any staff** | Only for Freezing Mark, which needs a staff equipped. A plain white one works. Its Sigil of Power (Chiming Staff) does nothing for attacks |
 | Amulet | Life, all resistances, % Elemental Damage | Yoke of Suffering is +24% DPS when affordable |
 | Gloves | Life, Attack Speed, Adds Physical to Attacks, Critical Hit Chance | Second damage slot after the weapon |
 | Helmet | Life, Accuracy, Critical Hit Chance, a resistance |  |
@@ -192,11 +191,11 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 ## How to play
 
-Open with Sigil of Power, then channel Flame Breath until your Rage runs out. Fill the 6-second cooldown with Rend, Oil Barrage and Cross Slash, which also rebuilds Rage.
+Mark the boss, then channel Flame Breath until your Rage runs out. Fill the 6-second cooldown with Rend, Oil Barrage and Cross Slash, which also rebuilds Rage.
 
 **Bosses**
 
-1. Swap to the staff, cast **Sigil of Power** on the spot you'll fight from and **Freezing Mark** on the boss from the same Chiming Staff (it needs a staff equipped in game), swap back.
+1. Swap to the staff, cast **Freezing Mark** on the boss (it needs a staff equipped in game), swap back.
 2. Apply **Freezing Mark** and **Voltaic Mark**.
 3. Channel **Flame Breath** with full Rage. You can move while channelling. The first 4 s cost no Rage, then it drains (half as fast while Empowered by a Power Charge).
 4. During the cooldown: Cross Slash up close (both gouges on the marked boss activate the Mark; best when the boss is Primed for Stun), Rend to rebuild Rage, Wing Blast if adds crowd you.
