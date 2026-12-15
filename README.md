@@ -246,7 +246,9 @@ runs on issues the repo owner opens: `tools/refresh_gear.py` (code -> now-lvl.xm
 code's level -> steps 13's gearcheck / statweights / gearcard -> build.mjs, commit to main, then dispatches pages.yml,
 since a GITHUB_TOKEN push doesn't trigger it) or `tools/check_item.py` (`lua/itemtest.lua`: exact PoB swap of the pasted
 item, weapons included, verdict posted as a comment). Which skills are scored at which level: `buildbook/src/refresh.json`.
-The automatic profile's quest levels are typical values, not checked per character. Locally:
+Who may press them: the repo owner for every character, plus the GitHub logins in that character's `users` list in
+`refresh.json` (a friend gets only their own character; anyone else gets a "not on the list" reply). To add a friend,
+put their login in `users` and merge. The automatic profile's quest levels are typical values, not checked per character. Locally:
 ```
 python3 tools/refresh_gear.py --char grisst --code code.txt
 python3 tools/check_item.py --char grisst --item item.txt
