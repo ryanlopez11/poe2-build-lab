@@ -52,6 +52,9 @@ def main():
     if len(R['slots']) > 1:
         o = [s for s in R['slots'] if s is not best][0]
         notes.append(f"Against your {o['slot']} ({o.get('worn') or 'empty'}): {o['score']:+.1f}% overall.")
+    req = re.search(r'(?:Requires:? .*?Level:? |^Level: )(\d+)', text, re.M)
+    if req and lvl.isdigit() and int(req.group(1)) > int(lvl):
+        notes.append(f"**Needs level {req.group(1)}** (you're {lvl}): keep it for later.")
     if best.get('attr', 0) > B.get('attr', 0):
         notes.append(f"**You can't use it yet:** short {best['attr'] - B.get('attr', 0):.0f} attribute points for its requirements.")
     if sb < 0: notes.append('**Not enough Spirit** with this item: a buff or minion would switch off.')
