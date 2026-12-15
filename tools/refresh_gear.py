@@ -37,6 +37,7 @@ def main():
         sys.exit(f'Unknown character "{A.char}". Known: {", ".join(k for k in cfg if not k.startswith("_"))}')
     C = cfg[A.char]; d = os.path.join(ROOT, C['dir'])
     code = ''.join(open(A.code).read().split())
+    if not code: sys.exit('No PoB code arrived: the box on the GitHub page was empty when Create was pressed. Press Refresh numbers again in the app.')
     try: xml = decode(code)
     except Exception: sys.exit('That code could not be read. Copy it again from Path of Building (Import/Export Build > Generate > Copy).')
     m = re.search(r'<Build [^>]*\blevel="(\d+)"', xml)
