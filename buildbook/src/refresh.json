@@ -1,0 +1,6 @@
+{
+  "_doc": "One-button gear refresh (tools/refresh_gear.py, .github/workflows/refresh-gear.yml). Per Build Book character: build folder and which skills the gear numbers score, by level. First matching 'to' wins. Skills missing from the code are dropped; if none are left, the code's main skill is used.",
+  "grisst":       { "dir": "builds/grisst",               "skills": [ { "to": 51, "use": ["Rend"] }, { "to": 100, "use": ["Flame Breath"] } ] },
+  "friend":       { "dir": "builds/friend-gemling",       "skills": [ { "to": 51, "use": ["Explosive Grenade", "Incendiary Shot"] }, { "to": 100, "use": ["Flameblast"] } ] },
+  "spiritwalker": { "dir": "builds/spirit-walker-friend", "skills": [ { "to": 100, "use": ["Wild Protector"] } ] }
+}

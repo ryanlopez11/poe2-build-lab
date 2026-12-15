@@ -541,6 +541,35 @@ function wornFor(c, sl){
   if (gs) return { name: gs.item, rarity: gs.rarity, type, mods: gs.existing.map(e => e.mod), ar: 0, ev: 0, es: 0, weapon: /Weapon/.test(sl) };
   return null;
 }
+/* ---------- Build Book buttons: a prefilled GitHub issue runs Path of Building (.github/workflows/lab-button.yml) ---------- */
+const REPO = 'https://github.com/ryanlopez11/poe2-build-lab';
+const issueUrl = (title, body) => `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+function labButton(kind){
+  const c = C(), note = $('#labNote');
+  const say = h => { if (note) note.innerHTML = h; };
+  if (kind === 'refresh'){
+    const code = store.get('pobraw:' + c.id, '');
+    if (!code) return say('Paste your Path of Building code in the <b>Your character</b> card first, then press this again.');
+    const head = '<!-- Press Create (bottom right). Results are posted here in about 3 minutes. -->\n';
+    if (code.length < 6000){ window.open(issueUrl(`Refresh gear: ${c.id}`, head + code), '_blank'); return say('Press <b>Create</b> on the GitHub page that opened.'); }
+    const go = () => { window.open(issueUrl(`Refresh gear: ${c.id}`, head + '\n'), '_blank'); say('Your code is copied. On the GitHub page: click in the big box, press <b>Ctrl+V</b>, then <b>Create</b>.'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(go, () => say("Couldn't copy the code. Copy it from Path of Building, then try again."));
+    else say("Your browser blocked copying. Copy the code from Path of Building and paste it on the page that opens.");
+    return;
+  }
+  const text = ($('#cmpIn') ? $('#cmpIn').value : '').trim();
+  if (!/^Item Class:/m.test(text)) return say('Paste the item into the box above first (hover it in game, Ctrl+C).');
+  window.open(issueUrl(`Check item: ${c.id}`, '<!-- Press Create (bottom right). The answer is posted here in about 3 minutes. -->\n' + text), '_blank');
+  say('Press <b>Create</b> on the GitHub page that opened. The answer appears there in about 3 minutes.');
+}
+const LAB_HOWTO = c => { const g = c.gear, me = store.get('pob:' + c.id, null), lv = me && me.level;
+  const stale = lv && g && lv >= g.level + 8;
+  return `<details data-k="labhow" style="margin-top:6px"${stale ? ' open' : ''}><summary>Keep the numbers up to date${stale ? ` (they're from level ${g.level}, you're ${lv})` : ''}</summary>
+  <ol><li><b>Every gear change:</b> in Path of Building, re-import your character, then <b>Import/Export Build › Generate › Copy</b>. Paste it into the <b>Your character</b> card. The slot board shows your new items straight away.</li>
+  <li><b>After a new weapon, a new main skill, or about every 10 levels:</b> press <b>Refresh my numbers</b>, then <b>Create</b> on the GitHub page that opens. About 3 minutes later the app has fresh numbers (reopen it). Now: level ${g ? g.level : '?'}, ${g ? esc(g.date) : ''}.</li>
+  <li><b>A weapon, or an exact answer for any item:</b> paste the item above, press <b>Check in Path of Building</b>, then <b>Create</b>. The exact result is posted on that GitHub page in about 3 minutes.</li></ol>
+  <div class="links"><button class="btn" id="labRefresh">Refresh my numbers</button><button class="btn" id="labItem">Check in Path of Building</button></div>
+  <p class="meta" id="labNote">Runs on Ryan's GitHub account only (it needs to be signed in).</p></details>`; };
 function renderCmp(){
   const c = C(), el = $('#cmp'); if (!el) return;
   const g = c.gear; if (!g || !g.cmp){ el.style.display = 'none'; return; }
@@ -551,9 +580,11 @@ function renderCmp(){
       <div class="cWrap"><div><textarea id="cmpIn" placeholder="In game: hover the item, press Ctrl+C, then paste here (Ctrl+V)" aria-label="Item text from the game"></textarea>
         <div class="links" style="margin-top:8px"><button class="btn" id="cmpClr">Clear</button></div>
         <div class="doll" id="doll"></div></div><div id="cmpOut"></div></div>
-      <details data-k="cmpwpn" style="margin-top:8px"><summary>Weapons (and exact numbers): use Path of Building</summary>${PB_STEPS}</details>`;
+      <div id="labHow"></div>
+      <details data-k="cmpwpn" style="margin-top:6px"><summary>Weapons (and exact numbers): use Path of Building</summary><p class="meta">Quickest: paste it above and press <b>Check in Path of Building</b> (under "Keep the numbers up to date"). Or by hand:</p>${PB_STEPS}</details>`;
     $('#cmpIn').value = cmpLast.cid === c.id ? cmpLast.text : '';
   }
+  $('#labHow').innerHTML = LAB_HOWTO(c);
   drawCmp();
 }
 function drawCmp(){
@@ -615,7 +646,7 @@ function runCmp(){
   if (!text.trim()){ cmpRes = null; cmpLast = { cid: c.id, text: '', html: '' }; drawCmp(); return; }
   const it = parseGameItem(text);
   if (!it.cls) return msg(`<p class="err">That doesn't look like item text from the game. Hover the item in game, press <b>Ctrl+C</b>, then paste here.</p>`);
-  if (it.weapon) return msg(`<p class="meta"><b>Weapons aren't estimated here</b>: a weapon changes your skill's base damage, which a quick estimate gets wrong. Use Path of Building, it's exact:</p>${PB_STEPS}`);
+  if (it.weapon) return msg(`<p class="meta"><b>Weapons aren't estimated here</b>: a weapon changes your skill's base damage, which a quick estimate gets wrong. Get the exact answer from Path of Building:</p><div class="links"><button class="btn primary" id="labItem2">Check in Path of Building</button></div><p class="meta">Opens GitHub: press <b>Create</b>, and the result is posted there in about 3 minutes.</p>`);
   if (!it.slot) return msg(`<p class="err">This box compares armour and jewellery (${esc(it.cls)} isn't one). For anything else use Path of Building.</p>`);
   if (it.unid) return msg(`<p class="err">This item is unidentified. Identify it first (Scroll of Wisdom), then copy it again.</p>`);
   const slots = it.slot === 'Ring' ? ['Ring 1', 'Ring 2'] : [it.slot];
@@ -794,7 +825,7 @@ async function importPob(){
   try { me = await decodePob(txt); } catch (e) { err.textContent = e.message && !/atob|decod|invalid/i.test(e.message) ? e.message : 'That code could not be read. Copy it again from Path of Building (Import/Export Build › Generate › Copy).'; return; }
   const i = routeFor(me);
   if (i >= 0 && i !== ci){ ci = i; store.set('char', ci); }
-  store.set('pob:' + C().id, me);
+  store.set('pob:' + C().id, me); store.set('pobraw:' + C().id, txt.replace(/\s+/g, ''));
   const st = store.get('stats:' + C().id, {});
   for (const k of ['life', 'es', 'str', 'dex', 'int']) if (me[k] != null && !(k === 'es' && !me[k])) st[k] = me[k];
   st.at = new Date().toLocaleDateString(); store.set('stats:' + C().id, st);
@@ -911,6 +942,8 @@ document.addEventListener('click', e => {
   const ch = t.closest('.char'); if (ch){ ci = +ch.dataset.i; store.set('char', ci); renderPlay(); return; }
   const st = t.closest('#tl button'); if (st){ const s = C().stages[+st.dataset.s]; setLevel(s.from === 1 ? Math.min(C().startLevel, s.to) : s.from); return; }
   if (t.id === 'pobGo'){ importPob(); return; }
+  if (t.id === 'labRefresh'){ labButton('refresh'); return; }
+  if (t.id === 'labItem' || t.id === 'labItem2'){ labButton('item'); return; }
   if (t.id === 'cmpClr'){ $('#cmpIn').value = ''; cmpRes = null; cmpSel = null; cmpLast = { cid: C().id, text: '', html: '' }; drawCmp(); $('#cmpIn').focus(); return; }
   const dt = t.closest('.dTile');
   if (dt){ const sl = dt.dataset.slot;
