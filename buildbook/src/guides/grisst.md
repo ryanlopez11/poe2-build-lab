@@ -107,6 +107,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 |---|---|---|
 | **Now** | 14 | The five steps at the top. Devour onto your bar |
 | Act 2 | 15-22 | Passives through Bastion of the Forest. Keep fixing cold resistance |
+| **Act 2 boss** (Jamanra) | ~31 | He hits with lightning, fire and physical. Get **lightning resistance to 75%** first (at 55% your biggest lightning hit is 1,804; at 75% it is 3,401, PoB). Swap Fire Attunement for Concentrated Area on Rend for the fight (+20%, 734 to 883 DPS). Run past him when he throws the beacons |
 | **1st trial** (Trial of the Sekhemas) | ~22 | Choose **Oracle**. Take Critical Damage Bonus on You, then **The Lesser Harm** (enemy hits against you are Unlucky) |
 | Act 2-3 | 22 | Cut Cross Slash and Freezing Mark. Ferocious Roar on your bar. **Freezing Mark needs a staff equipped**: cast it from the Chiming Staff in weapon set 2 (the one you get at 25 for Sigil of Power): swap, Mark, swap back |
 | Act 3 | 25+ | Buy or keep any **Chiming Staff** for weapon set 2 (level 25 base). Plain white is fine: Sigil of Power is built into the staff |
@@ -178,7 +179,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 - Pounce into a pack, Rend until it's dead, Pounce to the next.
 - Wing Blast when you're surrounded.
 - Devour on a corpse when you need life or want a Power Charge.
-- Bosses: keep hitting with Rend. From 22, swap to the staff, open with Freezing Mark, swap back, then Cross Slash up close so both claw gouges hit the marked boss: that activates the Mark (extra shockwave + its cold buff). Use Cross Slash again whenever the boss is Primed for Stun.
+- Bosses: keep hitting with Rend. From 22, swap to the staff, open with Freezing Mark, swap back, then Cross Slash up close so both claw gouges hit the marked boss: that activates the Mark (extra shockwave + its cold buff). Use Cross Slash again whenever the boss is Primed for Stun. From 31, add Oil Barrage: after the Mark and Cross Slash, channel Oil Barrage in short bursts (it costs more mana per second than you regenerate) and Rend while your mana refills. Oil Barrage is added to the bar; it does not replace the Mark or Cross Slash.
 
 ### From 52, with Flame Breath
 
