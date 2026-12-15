@@ -550,15 +550,29 @@ function wornFor(c, sl){
 /* ---------- Build Book buttons: a prefilled GitHub issue runs Path of Building (.github/workflows/lab-button.yml) ---------- */
 const REPO = 'https://github.com/ryanlopez11/poe2-build-lab';
 const issueUrl = (title, body) => `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-function labButton(kind){
+// drop the parts of a PoB code the refresh doesn't use (computed stats, calcs, config, notes) so it fits in a link
+async function slimCode(raw){
+  const b = atob(raw.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/'));
+  const ds = new Blob([Uint8Array.from(b, ch => ch.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'));
+  let x = await new Response(ds).text();
+  x = x.replace(/\n\t<(Calcs|Config|Import|Notes|Party|TreeView)\b[^>]*?(?:\/>|>[\s\S]*?\n\t<\/\1>)/g, '').replace(/\s*<(PlayerStat|MinionStat) [^>]*\/>/g, '');
+  const cs = new Blob([new TextEncoder().encode(x)]).stream().pipeThrough(new CompressionStream('deflate'));
+  const out = new Uint8Array(await new Response(cs).arrayBuffer());
+  let bin = ''; for (let i = 0; i < out.length; i += 0x8000) bin += String.fromCharCode.apply(null, out.subarray(i, i + 0x8000));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function labButton(kind){
   const c = C(), note = kind === 'refresh' ? $('#gBarNote') : $('#labNote');
   const say = h => { if (note) note.innerHTML = h; };
   if (kind === 'refresh'){
-    const code = store.get('pobraw:' + c.id, '');
+    let code = store.get('pobraw:' + c.id, '');
+    const win = code ? window.open('', '_blank') : null;           // open now, while the click still counts (popup blockers)
+    if (code) try { code = await slimCode(code); } catch (e) {}   // fits in the link, so nothing needs pasting on GitHub
+    const open = u => { if (win && !win.closed) win.location.href = u; else window.open(u, '_blank'); };
     if (!code) return say('Press <b>Paste new PoB code</b> and paste your code first, then press this again.');
     const head = '<!-- Press Create (bottom right). Results are posted here in about 3 minutes. -->\n';
-    if (code.length < 6000){ window.open(issueUrl(`Refresh gear: ${c.id}`, head + code), '_blank'); labWatch('refresh', 'Refresh numbers'); return say('Press <b>Create</b> on the GitHub page that opened, then come back here.'); }
-    const go = () => { window.open(issueUrl(`Refresh gear: ${c.id}`, head + '\n'), '_blank'); labWatch('refresh', 'Refresh numbers'); say('Your code is copied. On the GitHub page: click in the big box, press <b>Ctrl+V</b>, then <b>Create</b>, then come back here.'); };
+    if (code.length < 7000){ open(issueUrl(`Refresh gear: ${c.id}`, head + code)); labWatch('refresh', 'Refresh numbers'); return say('Press <b>Create</b> on the GitHub page that opened, then come back here.'); }
+    const go = () => { open(issueUrl(`Refresh gear: ${c.id}`, head + '\n')); labWatch('refresh', 'Refresh numbers'); say('Your code is copied. On the GitHub page: click in the big box, press <b>Ctrl+V</b>, then <b>Create</b>, then come back here.'); };
     if (navigator.clipboard) navigator.clipboard.writeText(code).then(go, () => say("Couldn't copy the code. Copy it from Path of Building, then try again."));
     else say("Your browser blocked copying. Copy the code from Path of Building and paste it on the page that opens.");
     return;
