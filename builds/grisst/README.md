@@ -31,3 +31,6 @@ Burgeon II / Momentum / Rageforged II 0% (PoB does not model channel length or R
 (approx), Act 1-2 quests on, no res penalty. Rend 734 DPS, life 776, res f/c/l/ch 88/80/55/0 (uncapped).
 Concentrated Area instead of Fire Attunement on Rend: 883 DPS (+20.3%). Amulet with +40 life / +25% lightning res
 instead of the current one: lightning max hit 1,804 -> 3,401, Rend -1.5%.
+Oil Barrage (gem level 9, `act2/with-oil.xml`, Act 2 boss view): 1,758 DPS with Burgeon I + Rapid Attacks I.
+Removing Rapid Attacks I -12.1%; Burgeon I 0% (PoB does not model channel ramp). Replacing Burgeon I:
+Concentrated Area +31.4%, Elemental Armament II +15.1%, Living Lightning I +15.0%, Ambrosia I +14.9%, Elemental Armament I +12.0%.
