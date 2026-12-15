@@ -570,7 +570,10 @@ const LAB_HOWTO = c => { const g = c.gear, me = store.get('pob:' + c.id, null), 
   <ol><li><b>Every gear change:</b> in Path of Building, re-import your character, then <b>Import/Export Build › Generate › Copy</b>. Press <b>Paste new PoB code</b> at the top of this card and paste. The slot board shows your new items straight away.</li>
   <li><b>After a new weapon, a new main skill, or about every 10 levels:</b> press <b>Refresh numbers</b>, then <b>Create</b> on the GitHub page that opens. About 3 minutes later the app has fresh numbers (reopen it).</li>
   <li><b>A weapon, or an exact answer for any item:</b> paste the item, press <b>Exact check in PoB</b>, then <b>Create</b>. The result is posted on that GitHub page in about 3 minutes.</li></ol>
-  <p class="meta">The GitHub buttons run on Ryan's account only (signed in on GitHub).</p></details>`; };
+  <div class="sec" style="margin-top:8px">Pressing the GitHub buttons yourself</div>
+  <ol><li>Make a free GitHub account at <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> and stay signed in on this browser.</li>
+  <li>Send Ryan your GitHub username and which character is yours. He adds you once; you can then refresh and check items for that character only.</li>
+  <li>After that, <b>Refresh numbers</b> and <b>Exact check in PoB</b> work for you: press <b>Create</b> on the page that opens. The answer is posted on that page; GitHub also emails you.</li></ol></details>`; };
 function renderCmp(){
   const c = C(), el = $('#cmp'); if (!el) return;
   const g = c.gear; if (!g || !g.cmp){ el.style.display = 'none'; return; }
