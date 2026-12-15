@@ -76,7 +76,7 @@ jobs:
           git commit -m "Gear numbers refreshed for ${{ steps.req.outputs.char }} (issue #$NUM)"
           git pull --rebase -q origin main && git push origin HEAD:main
           gh workflow run pages.yml --ref main
-          { echo "Done. $(grep '^SUMMARY' /tmp/log | sed 's/^SUMMARY //')"; echo; echo "The Build Book updates in about a minute: close and reopen the app (or refresh the page)."; } > /tmp/reply.md
+          { echo "Done. $(grep '^SUMMARY' /tmp/log | sed 's/^SUMMARY //')"; echo; echo "The Build Book updates in about a minute: close and reopen the app (or refresh the page)."; echo; echo '<!--BB {"kind": "refresh", "ok": true} -->'; } > /tmp/reply.md
       - name: Check the item
         if: steps.req.outputs.allowed == 'true' && steps.req.outputs.kind == 'item'
         run: |
@@ -86,7 +86,7 @@ jobs:
         if: always()
         run: |
           if [ ! -s /tmp/reply.md ]; then
-            { echo "That didn't work:"; echo; echo '```'; tail -n 5 /tmp/log 2>/dev/null; echo '```'; echo "Run log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > /tmp/reply.md
+            { echo "That didn't work:"; echo; echo '```'; tail -n 5 /tmp/log 2>/dev/null; echo '```'; echo "Run log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; echo; echo '<!--BB {"kind": "error"} -->'; } > /tmp/reply.md
           fi
           gh issue comment "$NUM" --body-file /tmp/reply.md
           gh issue close "$NUM"
