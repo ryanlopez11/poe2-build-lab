@@ -90,10 +90,9 @@ The finished Rend uses Close Combat II, Rapid Attacks II, Elemental Armament II 
 |---|---|---|
 | Oil Barrage | Rapid Attacks II, Elemental Armament II, Burgeon II, Retreat III, Ricochet II | Ranged clear |
 | Cross Slash | Elemental Armament II, Magnified Area II, Cooldown Recovery II, Close Combat II, Heavy Swing | Stun and burst |
-| Freezing Mark / Voltaic Mark | Charged Mark, Eternal Mark, Prolonged Duration II / Mark for Death II | Mark the boss. Cast from the Chiming Staff in weapon set 2 (needs a staff equipped in game) |
+| Freezing Mark / Voltaic Mark | Charged Mark, Eternal Mark, Prolonged Duration II / Mark for Death II | Mark the boss. Cast from the staff in weapon set 2 (needs a staff equipped in game; any staff works) |
 | Herald of Ash | Magnified Area I | Spirit buff |
 | Eternal Rage | none | Spirit buff, more Rage |
-| Sigil of Power | none | Comes with any Chiming Staff in weapon set 2 (level 25 base) |
 | Wing Blast | Concentrated Area, Impact Shockwave | Knockback when swarmed |
 | Pounce | none | Movement |
 
@@ -109,8 +108,8 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | Act 2 | 15-22 | Passives through Bastion of the Forest. Keep fixing cold resistance |
 | **Act 2 boss** (Jamanra) | ~31 | He hits with lightning, fire and physical. Get **lightning resistance to 75%** first (at 55% your biggest lightning hit is 1,804; at 75% it is 3,401, PoB). Swap Fire Attunement for Concentrated Area on Rend for the fight (+20%, 734 to 883 DPS). Run past him when he throws the beacons |
 | **1st trial** (Trial of the Sekhemas) | ~22 | Choose **Oracle**. Take Critical Damage Bonus on You, then **The Lesser Harm** (enemy hits against you are Unlucky) |
-| Act 2-3 | 22 | Cut Cross Slash and Freezing Mark. Ferocious Roar on your bar. **Freezing Mark needs a staff equipped**: cast it from the Chiming Staff in weapon set 2 (the one you get at 25 for Sigil of Power): swap, Mark, swap back |
-| Act 3 | 25+ | Buy or keep any **Chiming Staff** for weapon set 2 (level 25 base). Plain white is fine: Sigil of Power is built into the staff |
+| Act 2-3 | 22 | Cut Cross Slash and Freezing Mark. Ferocious Roar on your bar. **Freezing Mark needs a staff equipped**: cast it from a staff in weapon set 2: swap, Mark, swap back |
+| Act 3 | 25+ | Keep **any staff** in weapon set 2 for Freezing Mark. Skip Sigil of Power: Sigil of Power only buffs spells; Rend, Oil Barrage, Cross Slash and Flame Breath are attacks, so it adds nothing (PoB) |
 | Act 3 | 31 | Cut **Oil Barrage**. Kill Ignagduk for +30 Spirit, then add Lingering Illusion |
 | **2nd trial** (Trial of Chaos) | ~36 | Critical Hit Chance, then **Forced Outcome** (every hit crits). The biggest damage node in the build |
 | Act 4 | 40-50 | The old guide warns Tivakai's grappling hook doesn't work in wyvern form. Unequip the Talisman for it (not re-checked) |
@@ -155,7 +154,7 @@ Your first 50 points from here are all unlocked, and they add about +58% damage 
 
 | When | Item | Notes |
 |---|---|---|
-| 25+ | Any Chiming Staff, weapon set 2 | For Sigil of Power |
+| 22+ | Any staff, weapon set 2 | For Freezing Mark (Sigil of Power does nothing for this build) |
 | 59 | Voll's Protector | Your Power Charge source. Kaom's Heart is the tankier alternative (+30% toughness, fewer charges) |
 | When affordable | Yoke of Suffering amulet | About +24% damage |
 | 79 | Maji Talisman base | The final weapon base. Any Talisman you can wield until then |
@@ -183,7 +182,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 ### From 52, with Flame Breath
 
-- Bosses: swap to the staff, cast Sigil of Power, swap back. Mark the boss. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. During its 6-second cooldown, Rend to rebuild Rage, and use Cross Slash when the boss is stunnable.
+- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. During its 6-second cooldown, Rend to rebuild Rage, and use Cross Slash when the boss is stunnable.
 - Maps: Oil Barrage and Rend for packs. Save Flame Breath for rares and bosses.
 
 ## Files
