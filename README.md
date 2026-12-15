@@ -248,7 +248,9 @@ since a GITHUB_TOKEN push doesn't trigger it) or `tools/check_item.py` (`lua/ite
 item, weapons included, verdict posted as a comment). Which skills are scored at which level: `buildbook/src/refresh.json`.
 Who may press them: the repo owner for every character, plus the GitHub logins in that character's `users` list in
 `refresh.json` (a friend gets only their own character; anyone else gets a "not on the list" reply). To add a friend,
-put their login in `users` and merge. The automatic profile's quest levels are typical values, not checked per character. Locally:
+put their login in `users` and merge. Results come back into the app: after a button press it polls the public
+issues API (no token, 20 s interval, stops after 12 min) for its issue and reads the bot reply's hidden
+`<!--BB {json} -->` block (`check_item.py` writes it), shown at the top of the Compare gear card. The automatic profile's quest levels are typical values, not checked per character. Locally:
 ```
 python3 tools/refresh_gear.py --char grisst --code code.txt
 python3 tools/check_item.py --char grisst --item item.txt
