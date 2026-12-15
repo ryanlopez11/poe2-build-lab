@@ -25,16 +25,16 @@ NUM = re.compile(r'[+-]?\d+(?:\.\d+)?')
 def pattern(mod):
     return NUM.sub('#', mod.strip().lower()).replace('+#', '#')
 def magnitude(mod):
-    n = [abs(float(x)) for x in NUM.findall(mod)]
+    n = [float(x) for x in NUM.findall(mod)]   # keep the sign: "-14% to Cold Resistance" (GOTCHAS #71)
     if not n: return 0
-    if re.match(r'(?i)adds [\d.]+ to [\d.]+', mod) and len(n) >= 2: return (n[0] + n[1]) / 2
+    if re.match(r'(?i)adds [\d.]+ to [\d.]+', mod) and len(n) >= 2: return (abs(n[0]) + abs(n[1])) / 2
     return n[0]
 
 weights, samples = {}, {}
 def learn(mod, dps, ehp):
     if ' / ' in mod: return                     # hybrid mods: can't split the value between parts
     m = magnitude(mod)
-    if m <= 0: return
+    if m == 0: return
     samples.setdefault(pattern(mod), []).append((dps / m, ehp / m))
 
 slots = []

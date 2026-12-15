@@ -233,6 +233,24 @@ friend's level-18 gear (2026-12-14). They drift after a new weapon or ~10 levels
 `statweights.lua` + `--weights` add the **Compare an item** box (Play view): the player pastes an item copied in game
 (Ctrl+C) and gets ~% damage / toughness and resistance changes vs the worn item, armour and jewellery only (weapons
 point to PoB's Items > Create custom). Checked with `lua/cmptest.lua` (exact PoB swaps): GOTCHAS #69.
+Since 2026-12-14 it is the full-width **Compare gear** card at the top of the Play view: a slot board of the worn
+items (tap one to see what each line is worth), auto-compare on paste, one verdict with an overall % (same weighting
+as the lab score: damage x toughness^0.25), damage / toughness / resistance tiles, and the worn and new item side by
+side. Rings are compared against both; a resistance drop below 75% (from the Your stats card) turns the verdict amber.
+
+### 13b. Build Book buttons (one-button refresh and exact item check)
+The Compare gear card has a folded "Keep the numbers up to date" box. **Refresh my numbers** opens a prefilled GitHub
+issue `Refresh gear: <character id>` with the stored PoB code (copied to the clipboard when it is too long for a URL);
+**Check in Path of Building** opens `Check item: <character id>` with the pasted item text. `.github/workflows/lab-button.yml`
+runs on issues the repo owner opens: `tools/refresh_gear.py` (code -> now-lvl.xml + a leveling profile made from the
+code's level -> steps 13's gearcheck / statweights / gearcard -> build.mjs, commit to main, then dispatches pages.yml,
+since a GITHUB_TOKEN push doesn't trigger it) or `tools/check_item.py` (`lua/itemtest.lua`: exact PoB swap of the pasted
+item, weapons included, verdict posted as a comment). Which skills are scored at which level: `buildbook/src/refresh.json`.
+The automatic profile's quest levels are typical values, not checked per character. Locally:
+```
+python3 tools/refresh_gear.py --char grisst --code code.txt
+python3 tools/check_item.py --char grisst --item item.txt
+```
 
 ## Updating Path of Building
 

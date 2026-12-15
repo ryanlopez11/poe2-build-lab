@@ -1,5 +1,5 @@
 {
- "name": "Grisst level 21 view (gear card)",
+ "name": "grisst level 31 view (gear card, made by tools/refresh_gear.py)",
  "skills": [
   "Rend"
  ],
@@ -8,42 +8,38 @@
   "weight": 0.5
  },
  "config": {
-  "questAct 2Spires of DesharSisters of Garukhan Shrine": {
-   "value": false,
-   "why": "level 21: quest not reached yet"
-  },
   "questAct 3Azak BogIgnagduk": {
    "value": false,
-   "why": "level 21: quest not reached yet"
+   "why": "level 31: quest usually done around level 38 (typical, not checked)"
   },
   "questAct 3Jiquani's MachinariumBlackjaw": {
    "value": false,
-   "why": "level 21: quest not reached yet"
+   "why": "level 31: quest usually done around level 40 (typical, not checked)"
   },
   "questAct 4Eye of HinekoraSilent Hall": {
    "value": false,
-   "why": "level 21: quest not reached yet"
+   "why": "level 31: quest usually done around level 50 (typical, not checked)"
   },
   "questInterlude 2Khari CrossingMolten Shrine": {
    "value": false,
-   "why": "level 21: quest not reached yet"
+   "why": "level 31: quest usually done around level 57 (typical, not checked)"
   },
   "questInterlude 3Kriar VillageLythara": {
    "value": false,
-   "why": "level 21: quest not reached yet"
+   "why": "level 31: quest usually done around level 60 (typical, not checked)"
   },
   "enemyIsBoss": {
    "value": "None",
-   "why": "leveling view: normal Act 2 monsters"
+   "why": "leveling view: normal monsters near the character's level"
   },
   "enemyLevel": {
-   "value": 23,
-   "why": "level 21 character in Act 2, monsters around area level 21-25"
+   "value": 33,
+   "why": "level 31 character, monsters around level 33"
   },
   "resistancePenalty": {
    "value": 0,
-   "why": "kept at 0 as in the level-14 view; a campaign resistance penalty, if any at this act, is not modelled (resistances are tracked on the Stats card instead)"
+   "why": "campaign: penalty not modelled; resistances are tracked on the Stats card"
   }
  },
- "notes": "Not a ranking config. Act 2 monsters, Act 1 quest rewards. Scores Rend (his only damage skill until 52)."
+ "notes": "Not a ranking config. Made automatically from the code's level for the Build Book gear numbers."
 }

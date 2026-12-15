@@ -138,6 +138,29 @@ input[type=range]{width:100%;accent-color:var(--ember);height:32px;margin:8px 0 
 
 
 /* import */
+.cmpCard{margin-bottom:18px}.cWrap{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.cWrap{grid-template-columns:minmax(0,1fr)}}
+.cmpCard textarea{min-height:70px}
+.doll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(64px,auto));gap:6px;margin-top:12px}
+.dTile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:1px;overflow:hidden;position:relative}
+.dTile:hover{border-color:var(--dim)}.dTile.sel{outline:2px solid var(--gold);outline-offset:1px}
+.dTile.up{border-color:#4f9a5a;background:#18251a}.dTile.dn{border-color:#b5483a;background:#2a1714}.dTile.eq{border-color:#8a7a5a}
+.dLab{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.dName{font-size:13px;font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dName.r{color:#e8d36a}.dName.m{color:#8fa8ff}.dName.u{color:#d88a3c}
+.dChip{margin-top:auto;font-weight:800;font-size:14px}.up .dChip{color:#7fd48a}.dn .dChip{color:#ff8a70}.eq .dChip{color:var(--dim)}
+.verdict{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:12px;padding:12px 16px;border:2px solid var(--line);background:var(--panel2)}
+.verdict b{display:block;font-size:clamp(20px,5vw,26px);line-height:1.1}.verdict small{color:var(--dim);font-size:13px}
+.verdict.up{border-color:#4f9a5a;background:#18251a}.verdict.up b,.verdict.up .vBig{color:#7fd48a}
+.verdict.warnv{border-color:#d6a23c;background:#2a2212}.verdict.warnv b,.verdict.warnv .vBig{color:#f3c66b}.verdict.dn{border-color:#b5483a;background:#2a1714}.verdict.dn b,.verdict.dn .vBig{color:#ff8a70}
+.vBig{font-size:clamp(24px,7vw,34px);white-space:nowrap;font-weight:800;text-align:right;line-height:1}.vBig small{display:block;font-size:12px;font-weight:400}
+.vSplit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}@media(max-width:600px){.vSplit{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rCell{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;display:flex;flex-direction:column}
+.rCell small{color:var(--dim);font-size:11.5px}.rCell b{font-size:16px}.rCell.up b{color:#7fd48a}.rCell.dn b{color:#ff8a70}.rCell.warn{border-color:var(--ember)}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}@media(max-width:600px){.sbs{grid-template-columns:1fr}}
+.sbsH{font-weight:700;color:var(--gold)}.sbsH small{display:block;color:var(--dim);font-weight:400;font-size:13px}.sbsH.new{color:#9fd8ff}
+.vList{list-style:none;margin:6px 0 0;padding:0}.vList li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+.vList li.z span{color:var(--dim)}.vChip{white-space:nowrap;color:#7fd48a}.vChip.z{color:var(--dim);font-weight:400}.vChip.q{color:var(--ember)}.vChip.neg{color:#ff8a70}
 .imp textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
 .imp details{margin-top:12px;font-size:15px}.imp summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--gold)}
 .imp ol{padding-left:22px;margin:8px 0}.imp li{margin:6px 0}
@@ -294,12 +317,12 @@ function play(){
         <input type="range" id="range" min="1" max="100" aria-label="Level">
         <h1 class="stageTitle" id="stageTitle"></h1><div class="meta" id="stageMeta"></div></div></div>
     <div class="card shop" id="shop"></div>
+    <div class="card imp cmpCard" id="cmp"></div>
     <div class="grid">
       <div class="side"><div class="card"><h3>Do this now</h3><ol class="do" id="do"></ol><dl class="rows" id="rows"></dl></div>
         <div class="card" id="tree"></div></div>
       <div class="side"><div class="card" id="gems"></div><div class="card next" id="next"></div>
         <div class="card imp" id="you"></div>
-        <div class="card imp" id="cmp"></div>
         <div class="card" id="gear"></div>
         <div class="card" id="stats"></div>
         <div class="card"><h3>Always</h3><ul class="always" id="always"></ul></div>
@@ -395,7 +418,8 @@ function zoomable(box, full){
 /* ---------- gear upgrades (tools/gearcard.py data + estimates for imported items) ---------- */
 const NUMRE = /[+-]?\d+(?:\.\d+)?/g;
 const gPat = m => m.trim().toLowerCase().replace(NUMRE, '#').replace(/\+#/g, '#');
-const gMag = m => { const n = (m.match(NUMRE) || []).map(v => Math.abs(+v)); return /^adds [\d.]+ to [\d.]+/i.test(m) && n.length > 1 ? (n[0] + n[1]) / 2 : (n[0] || 0); };
+// magnitude keeps the sign of a single value: "-14% to Cold Resistance" is a loss (GOTCHAS #71)
+const gMag = m => { const n = (m.match(NUMRE) || []).map(v => +v); return /^adds [\d.]+ to [\d.]+/i.test(m) && n.length > 1 ? (Math.abs(n[0]) + Math.abs(n[1])) / 2 : (n[0] || 0); };
 const pct = (d, t) => [d >= 0.05 ? `+${d.toFixed(1)}% damage` : '', t >= 0.05 ? `+${t.toFixed(1)}% toughness` : ''].filter(Boolean).join(', ') || 'no value for this build';
 function estMod(g, m){ const w = g.weights[gPat(m)]; if (!w) return null; const k = gMag(m); return { dmg: w[0] * k, tough: w[1] * k }; }
 function renderGear(){
@@ -495,62 +519,150 @@ function resOf(mods){
     RES.forEach(([k, re]) => { if (re.test(what)) r[k] += v; }); });
   return r;
 }
+/* overall change, same weighting as the lab score: damage x toughness^0.25 (defence weight 0.5 on sqrt(EHP x max hit)) */
+const overall = (d, t) => ((1 + d / 100) * Math.pow(Math.max(0.01, 1 + t / 100), 0.25) - 1) * 100;
+const sgn = (v, dp = 1) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(dp);
+const DOLL = [['Weapon 1', 'Weapon', '1/1/3/2'], ['Helmet', 'Helmet', '1/2/2/3'], ['Weapon 2', 'Off-hand', '1/3/3/4'],
+  ['Body Armour', 'Body', '2/2/4/3'], ['Ring 1', 'Ring', '3/1/4/2'], ['Amulet', 'Amulet', '3/3/4/4'],
+  ['Gloves', 'Gloves', '4/1/5/2'], ['Belt', 'Belt', '4/2/5/3'], ['Ring 2', 'Ring', '4/3/5/4'], ['Boots', 'Boots', '5/2/6/3']];
+const RCOL = { RARE: 'r', MAGIC: 'm', UNIQUE: 'u', NORMAL: 'n' };
+let cmpSel = null;           // slot the person tapped
+let cmpRes = null;           // { cid, it, nv, rows }
+function wornFor(c, sl){
+  const g = c.gear, me = store.get('pob:' + c.id, null), imp = me && me.items ? me.items[sl] : null;
+  const chk = g.cmp.worn[sl], gs = g.slots.find(x => x.slot === sl);
+  const type = sl.replace(/ \d$/, '');
+  if (imp && (!chk || !imp.name.includes(chk.name.split(',')[0]))){
+    const dfn = ARMT.has(type) ? importedDefences(imp) : { ar: 0, ev: 0, es: 0 };
+    return { name: imp.name, rarity: imp.rarity, type, mods: imp.mods, ar: dfn ? dfn.ar : 0, ev: dfn ? dfn.ev : 0, es: dfn ? dfn.es : 0,
+      note: dfn ? 'from your latest import' : `from your latest import; its Armour/Evasion/ES isn't known, so defences are left out of this comparison`, nodef: !dfn };
+  }
+  if (chk) return { ...chk, rarity: gs ? gs.rarity : '', type: chk.type || type };
+  if (gs) return { name: gs.item, rarity: gs.rarity, type, mods: gs.existing.map(e => e.mod), ar: 0, ev: 0, es: 0, weapon: /Weapon/.test(sl) };
+  return null;
+}
+/* ---------- Build Book buttons: a prefilled GitHub issue runs Path of Building (.github/workflows/lab-button.yml) ---------- */
+const REPO = 'https://github.com/ryanlopez11/poe2-build-lab';
+const issueUrl = (title, body) => `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+function labButton(kind){
+  const c = C(), note = $('#labNote');
+  const say = h => { if (note) note.innerHTML = h; };
+  if (kind === 'refresh'){
+    const code = store.get('pobraw:' + c.id, '');
+    if (!code) return say('Paste your Path of Building code in the <b>Your character</b> card first, then press this again.');
+    const head = '<!-- Press Create (bottom right). Results are posted here in about 3 minutes. -->\n';
+    if (code.length < 6000){ window.open(issueUrl(`Refresh gear: ${c.id}`, head + code), '_blank'); return say('Press <b>Create</b> on the GitHub page that opened.'); }
+    const go = () => { window.open(issueUrl(`Refresh gear: ${c.id}`, head + '\n'), '_blank'); say('Your code is copied. On the GitHub page: click in the big box, press <b>Ctrl+V</b>, then <b>Create</b>.'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(go, () => say("Couldn't copy the code. Copy it from Path of Building, then try again."));
+    else say("Your browser blocked copying. Copy the code from Path of Building and paste it on the page that opens.");
+    return;
+  }
+  const text = ($('#cmpIn') ? $('#cmpIn').value : '').trim();
+  if (!/^Item Class:/m.test(text)) return say('Paste the item into the box above first (hover it in game, Ctrl+C).');
+  window.open(issueUrl(`Check item: ${c.id}`, '<!-- Press Create (bottom right). The answer is posted here in about 3 minutes. -->\n' + text), '_blank');
+  say('Press <b>Create</b> on the GitHub page that opened. The answer appears there in about 3 minutes.');
+}
+const LAB_HOWTO = c => { const g = c.gear, me = store.get('pob:' + c.id, null), lv = me && me.level;
+  const stale = lv && g && lv >= g.level + 8;
+  return `<details data-k="labhow" style="margin-top:6px"${stale ? ' open' : ''}><summary>Keep the numbers up to date${stale ? ` (they're from level ${g.level}, you're ${lv})` : ''}</summary>
+  <ol><li><b>Every gear change:</b> in Path of Building, re-import your character, then <b>Import/Export Build › Generate › Copy</b>. Paste it into the <b>Your character</b> card. The slot board shows your new items straight away.</li>
+  <li><b>After a new weapon, a new main skill, or about every 10 levels:</b> press <b>Refresh my numbers</b>, then <b>Create</b> on the GitHub page that opens. About 3 minutes later the app has fresh numbers (reopen it). Now: level ${g ? g.level : '?'}, ${g ? esc(g.date) : ''}.</li>
+  <li><b>A weapon, or an exact answer for any item:</b> paste the item above, press <b>Check in Path of Building</b>, then <b>Create</b>. The exact result is posted on that GitHub page in about 3 minutes.</li></ol>
+  <div class="links"><button class="btn" id="labRefresh">Refresh my numbers</button><button class="btn" id="labItem">Check in Path of Building</button></div>
+  <p class="meta" id="labNote">Runs on Ryan's GitHub account only (it needs to be signed in).</p></details>`; };
 function renderCmp(){
   const c = C(), el = $('#cmp'); if (!el) return;
   const g = c.gear; if (!g || !g.cmp){ el.style.display = 'none'; return; }
   el.style.display = '';
-  if (el.dataset.cid === c.id) return;                                         // keep the pasted item across level changes
-  el.dataset.cid = c.id;
-  const keep = cmpLast.cid === c.id ? cmpLast : { text: '', html: '' };
-  el.innerHTML = `<h3>Compare an item <small>armour and jewellery · estimate</small></h3>
-    <textarea id="cmpIn" placeholder="In game: hover the item, press Ctrl+C, paste it here" aria-label="Item text from the game"></textarea>
-    <div class="links" style="margin-top:10px"><button class="btn primary" id="cmpGo">Compare</button><button class="btn" id="cmpClr">Clear</button></div>
-    <div id="cmpOut">${keep.html}</div>
-    <details data-k="cmpwpn" style="margin-top:8px"><summary>Weapons (and exact numbers): use Path of Building</summary>${PB_STEPS}</details>`;
-  $('#cmpIn').value = keep.text;
+  if (el.dataset.cid !== c.id){                                                 // shell once per character, so typing keeps focus
+    el.dataset.cid = c.id;
+    el.innerHTML = `<h3>Compare gear <small>paste an item · see if it's better</small></h3>
+      <div class="cWrap"><div><textarea id="cmpIn" placeholder="In game: hover the item, press Ctrl+C, then paste here (Ctrl+V)" aria-label="Item text from the game"></textarea>
+        <div class="links" style="margin-top:8px"><button class="btn" id="cmpClr">Clear</button></div>
+        <div class="doll" id="doll"></div></div><div id="cmpOut"></div></div>
+      <div id="labHow"></div>
+      <details data-k="cmpwpn" style="margin-top:6px"><summary>Weapons (and exact numbers): use Path of Building</summary><p class="meta">Quickest: paste it above and press <b>Check in Path of Building</b> (under "Keep the numbers up to date"). Or by hand:</p>${PB_STEPS}</details>`;
+    $('#cmpIn').value = cmpLast.cid === c.id ? cmpLast.text : '';
+  }
+  $('#labHow').innerHTML = LAB_HOWTO(c);
+  drawCmp();
+}
+function drawCmp(){
+  const c = C(), g = c.gear;
+  const r = cmpRes && cmpRes.cid === c.id ? cmpRes : null;
+  const hit = r ? Object.fromEntries(r.rows.map(x => [x.sl, x])) : {};
+  const best = r && r.rows.length ? (r.rows.find(x => x.sl === r.pick) || r.rows.reduce((a, b) => (b.o > a.o ? b : a))) : null;
+  const sel = r && best ? best.sl : cmpSel;
+  const tile = ([sl, lab, area]) => {
+    const w = wornFor(c, sl); if (!w && sl === 'Weapon 2') return '';
+    const h = hit[sl], cls = h ? (h.o >= 1 ? 'up' : h.o <= -1 ? 'dn' : 'eq') : '';
+    return `<button class="dTile ${cls}${sl === sel ? ' sel' : ''}" data-slot="${esc(sl)}" style="grid-area:${area}">
+      <span class="dLab">${esc(lab)}</span><span class="dName ${RCOL[(w && w.rarity || '').toUpperCase()] || ''}">${w ? esc(w.name.split(',')[0]) : 'empty'}</span>
+      ${h ? `<span class="dChip">${sgn(h.o, 0)}%</span>` : ''}</button>`;
+  };
+  const lineList = (mods, type, ar, ev, es) => {
+    const v = itemValue(g, type, mods, ar, ev, es);
+    const rows = v.used.map(x => ({ m: x.m, s: overall(x.d, x.t) }));
+    const defl = (ar || ev || es) ? [{ m: [ar && `${ar} Armour`, ev && `${ev} Evasion`, es && `${es} Energy Shield`].filter(Boolean).join(', '), s: overall(v.def.d, v.def.t) }] : [];
+    return [...defl, ...rows].sort((a, b) => b.s - a.s).map(x => `<li><span>${esc(x.m)}</span>${Math.abs(x.s) >= 0.05 ? `<b class="vChip${x.s < 0 ? ' neg' : ''}">${sgn(x.s)}%</b>` : '<b class="vChip z">0</b>'}</li>`).join('')
+      + v.skip.map(m => `<li class="z"><span>${esc(m)}</span><b class="vChip q" title="The estimate can't value this line">?</b></li>`).join('');
+  };
+  let body = '';
+  if (r){
+    const b = best, w = b.w, st = store.get('stats:' + c.id, {});
+    const resCells = [['Fire', 'fire'], ['Cold', 'cold'], ['Lightning', 'light'], ['Chaos', 'chaos']].map(([k, sk]) => {
+      const dv = Math.round(b.res[k]); const now = st[sk]; const after = now != null && now !== '' ? now + dv : null;
+      const warn = dv < 0 && after != null && k !== 'Chaos' && after < 75;
+      return `<div class="rCell${dv > 0 ? ' up' : dv < 0 ? ' dn' : ''}${warn ? ' warn' : ''}"><small>${k} res</small><b>${dv ? sgn(dv, 0) + '%' : '–'}</b>${after != null ? `<small>${now}% → ${after}%</small>` : ''}</div>`; }).join('');
+    const known = sk => st[sk] != null && st[sk] !== '';
+    const lowRes = [['Fire', 'fire'], ['Cold', 'cold'], ['Lightning', 'light']].filter(([k, sk]) => b.res[k] < 0 && (known(sk) ? st[sk] + b.res[k] < 75 : b.res[k] <= -10));
+    const unk = x => { const a = x.w && itemValue(g, x.w.type, x.w.mods, 0, 0, 0).skip.length ? `Your ${x.w.name.split(',')[0]}` : '';
+      const n = itemValue(g, r.type, r.it.mods, 0, 0, 0).skip.length ? 'The new item' : ''; return [a, n].filter(Boolean).join(' and '); };
+    const word = b.o >= 1 ? (lowRes.length ? ['warnv', `Upgrade, if you fix ${lowRes.map(([k]) => k).join(' and ')} res`] : ['up', 'Upgrade']) : b.o <= -1 ? ['dn', 'Downgrade'] : ['eq', 'About the same'];
+    const other = r.rows.length > 1 ? r.rows.find(x => x !== b) : null;
+    body = `<div class="verdict ${word[0]}"><div><small>${esc(r.it.name || r.it.cls)} vs ${b.empty ? `empty ${esc(b.sl)}` : `your ${esc(b.sl)}`}</small>
+        <b>${word[1]}</b></div><div class="vBig">${sgn(b.o)}%<small>overall</small></div></div>
+      <div class="vSplit"><div class="rCell${b.d >= 0.05 ? ' up' : b.d <= -0.05 ? ' dn' : ''}"><small>Damage</small><b>${sgn(b.d)}%</b></div>
+        <div class="rCell${b.t >= 0.05 ? ' up' : b.t <= -0.05 ? ' dn' : ''}"><small>Toughness</small><b>${sgn(b.t)}%</b></div>${resCells}</div>
+      ${lowRes.length ? `<p class="err">Careful: ${lowRes.map(([k, sk]) => known(sk) ? `${k} resistance drops to ${st[sk] + Math.round(b.res[k])}%` : `you lose ${Math.abs(Math.round(b.res[k]))}% ${k} resistance`).join(', ')}. Below 75% you take a lot more damage than this estimate shows, so only swap if another piece makes it up.${lowRes.some(([, sk]) => !known(sk)) ? ' Type your resistances in the Your stats card for an exact check.' : ''}</p>` : ''}
+      ${unk(b) ? `<p class="err">${esc(unk(b))} has lines marked ? that this estimate can't value (often a unique's special effect). If the build relies on them, check this swap in Path of Building.</p>` : ''}
+      ${other ? `<p class="meta">Against your other ring (${esc(other.w ? other.w.name.split(',')[0] : 'empty')}): ${sgn(other.o)}% overall. ${r.pick ? 'Tap the other ring to switch.' : `Replace the ${esc(b.sl)}.`}</p>` : ''}
+      <div class="sbs"><div><div class="sbsH">Wearing now <small>${b.empty ? 'empty slot' : esc(w.name)}</small></div><ul class="vList">${b.empty ? '' : lineList(w.mods, w.type, w.nodef ? 0 : w.ar, w.nodef ? 0 : w.ev, w.nodef ? 0 : w.es)}</ul>${w && w.note ? `<p class="meta">${esc(w.note)}</p>` : ''}</div>
+        <div><div class="sbsH new">New item <small>${esc(r.it.name || r.it.cls)}</small></div><ul class="vList">${lineList(r.it.mods, r.type, b.nodef ? 0 : r.it.ar, b.nodef ? 0 : r.it.ev, b.nodef ? 0 : r.it.es)}</ul></div></div>
+      <p class="meta">≈ estimate from Path of Building weights at level ${g.cmp.level} (${esc(g.date)}). Usually within ~1.5 points of Path of Building, up to ~6 near resistance caps. "0" = the line does nothing for this build, "?" = the estimate can't value it. Check level and attribute requirements yourself.</p>`;
+  } else if (cmpSel){
+    const w = wornFor(c, cmpSel);
+    body = !w ? `<p class="meta">Nothing worn in this slot.</p>` : w.weapon
+      ? `<div class="sbsH">Wearing now <small>${esc(w.name)}</small></div><p class="meta">Weapons aren't estimated here: a weapon changes your skill's base damage, which a quick estimate gets wrong. Use Path of Building:</p>${PB_STEPS}`
+      : `<div class="sbsH">Wearing now <small>${esc(w.name)}</small></div><ul class="vList">${lineList(w.mods, w.type, w.nodef ? 0 : w.ar, w.nodef ? 0 : w.ev, w.nodef ? 0 : w.es)}</ul>
+        <p class="meta">What each line is worth to you now (≈ % overall). Paste an item above to compare.</p>`;
+  } else body = `<p class="meta">Tap a slot to see what each line on it is worth, or paste an item to compare.</p>`;
+  $('#doll').innerHTML = DOLL.map(tile).join('');
+  $('#cmpOut').innerHTML = cmpLast.cid === c.id && cmpLast.html ? cmpLast.html : body;
 }
 function runCmp(){
-  const c = C(), g = c.gear, text = $('#cmpIn').value, out = $('#cmpOut');
-  const done = html => { out.innerHTML = html; cmpLast = { cid: c.id, text, html }; };
-  if (!text.trim()) return done('');
+  const c = C(), g = c.gear, text = $('#cmpIn').value;
+  const msg = html => { cmpRes = null; cmpLast = { cid: c.id, text, html }; drawCmp(); };
+  if (!text.trim()){ cmpRes = null; cmpLast = { cid: c.id, text: '', html: '' }; drawCmp(); return; }
   const it = parseGameItem(text);
-  if (!it.cls) return done(`<p class="err">That doesn't look like item text from the game. Hover the item in game, press <b>Ctrl+C</b>, then paste here.</p>`);
-  if (it.weapon) return done(`<p class="meta" style="margin-top:10px"><b>Weapons aren't estimated here</b>: a weapon changes your skill's base damage, which a quick estimate gets wrong. Use Path of Building, it's exact:</p>${PB_STEPS}`);
-  if (!it.slot) return done(`<p class="err">This box compares armour and jewellery (${esc(it.cls)} isn't one). For anything else use Path of Building.</p>`);
-  if (it.unid) return done(`<p class="err">This item is unidentified. Identify it first (Scroll of Wisdom), then copy it again.</p>`);
+  if (!it.cls) return msg(`<p class="err">That doesn't look like item text from the game. Hover the item in game, press <b>Ctrl+C</b>, then paste here.</p>`);
+  if (it.weapon) return msg(`<p class="meta"><b>Weapons aren't estimated here</b>: a weapon changes your skill's base damage, which a quick estimate gets wrong. Get the exact answer from Path of Building:</p><div class="links"><button class="btn primary" id="labItem2">Check in Path of Building</button></div><p class="meta">Opens GitHub: press <b>Create</b>, and the result is posted there in about 3 minutes.</p>`);
+  if (!it.slot) return msg(`<p class="err">This box compares armour and jewellery (${esc(it.cls)} isn't one). For anything else use Path of Building.</p>`);
+  if (it.unid) return msg(`<p class="err">This item is unidentified. Identify it first (Scroll of Wisdom), then copy it again.</p>`);
   const slots = it.slot === 'Ring' ? ['Ring 1', 'Ring 2'] : [it.slot];
-  const me = store.get('pob:' + c.id, null), mine = me && me.items ? me.items : null;
   const type = it.slot === 'Weapon 2' ? ({ shields: 'Shield', bucklers: 'Buckler', foci: 'Focus', quivers: 'Quiver' })[it.cls] : it.slot.replace(/ \d$/, '');
-  const nv = itemValue(g, type, it.mods, it.ar, it.ev, it.es), nres = resOf(it.mods);
+  const nres = resOf(it.mods);
   const rows = slots.map(sl => {
-    let w = g.cmp.worn[sl], note = '';
-    const imp = mine && mine[sl];
-    if (imp && (!w || !imp.name.includes(w.name.split(',')[0]))){
-      const dfn = ARMT.has(type) ? importedDefences(imp) : { ar: 0, ev: 0, es: 0 };
-      w = { name: imp.name, type, mods: imp.mods, ar: dfn ? dfn.ar : 0, ev: dfn ? dfn.ev : 0, es: dfn ? dfn.es : 0 };
-      note = dfn ? 'worn item from your latest import' : `worn item from your latest import; its Armour/Evasion/ES isn't known, so they're left out`;
-      if (!dfn){ w.ar = w.ev = w.es = 0; }
-    }
-    if (!w) return { sl, empty: true, d: nv.d, t: nv.t, res: nres };
-    const ov = itemValue(g, w.type || type, w.mods, w.ar, w.ev, w.es), ores = resOf(w.mods);
-    const usedNew = note.includes("isn't known") ? itemValue(g, type, it.mods, 0, 0, 0) : nv;
+    const w = wornFor(c, sl);
+    const nv = itemValue(g, type, it.mods, w && w.nodef ? 0 : it.ar, w && w.nodef ? 0 : it.ev, w && w.nodef ? 0 : it.es);
+    if (!w) return { sl, empty: true, w: null, d: nv.d, t: nv.t, o: overall(nv.d, nv.t), res: nres };
+    const ov = itemValue(g, w.type || type, w.mods, w.nodef ? 0 : w.ar, w.nodef ? 0 : w.ev, w.nodef ? 0 : w.es), ores = resOf(w.mods);
     const res = {}; for (const k in nres) res[k] = nres[k] - ores[k];
-    return { sl, w, note, d: usedNew.d - ov.d, t: usedNew.t - ov.t, res };
+    const d = nv.d - ov.d, t = nv.t - ov.t;
+    return { sl, w, nodef: !!w.nodef, d, t, o: overall(d, t), res };
   });
-  const verdict = r => { const s = r.d + r.t;
-    return r.d >= 0.5 && r.t >= -0.5 || r.t >= 0.5 && r.d >= -0.5 ? `<b class="cUp">Better</b> than` : r.d <= -0.5 && r.t <= 0.5 || r.t <= -0.5 && r.d <= 0.5 ? `<b class="cDn">Worse</b> than` : Math.abs(s) < 0.5 ? `<b>About the same</b> as` : `<b>Trade-off</b> vs`; };
-  const resTxt = r => { const x = Object.entries(r).filter(([, v]) => Math.abs(v) >= 1).map(([k, v]) => `${k} ${v > 0 ? '+' : '−'}${Math.abs(Math.round(v))}%`); return x.length ? `Resistances: ${x.join(', ')}` : 'Resistances: no change'; };
-  const block = r => `<div class="gBox"><div class="gHd">${verdict(r)} ${r.empty ? `an empty ${esc(r.sl)} slot` : `your ${esc(r.sl)} (${esc(r.w.name)})`}</div>
-    <ul class="gList"><li><span class="gMod">Change</span><b class="gPct">≈ ${(r.d >= 0 ? '+' : '−') + Math.abs(r.d).toFixed(1)}% damage, ${(r.t >= 0 ? '+' : '−') + Math.abs(r.t).toFixed(1)}% toughness</b></li>
-    <li class="gRest">${resTxt(r.res)}${r.note ? ` · ${esc(r.note)}` : ''}</li></ul></div>`;
-  const zero = nv.used.filter(v => Math.abs(v.d) < 0.05 && Math.abs(v.t) < 0.05).map(v => v.m);
-  const val = nv.used.filter(v => Math.abs(v.d) >= 0.05 || Math.abs(v.t) >= 0.05).sort((a, b) => Math.abs(b.d) + Math.abs(b.t) - Math.abs(a.d) - Math.abs(a.t));
-  const defLine = (it.ar || it.ev || it.es) ? `<li><span class="gMod">${[it.ar && `Armour ${it.ar}`, it.ev && `Evasion ${it.ev}`, it.es && `Energy Shield ${it.es}`].filter(Boolean).join(', ')}</span><b class="gPct">~${pct(nv.def.d, nv.def.t)}</b></li>` : '';
-  done(`<div class="sec" style="margin-top:12px">${esc(it.name || it.cls)}</div>${rows.map(block).join('')}
-    <details data-k="cmpmods" style="margin-top:6px"><summary>What each line is worth</summary><ul class="gList">${defLine}${val.map(v => `<li><span class="gMod">${esc(v.m)}</span><b class="gPct">~${pct(v.d, v.t)}</b></li>`).join('')}
-    ${zero.length ? `<li class="gRest">Worth nothing to this build: ${zero.map(esc).join('; ')}</li>` : ''}
-    ${nv.skip.length ? `<li class="gRest">Not counted (no value for this build, or a line the estimate doesn't know): ${nv.skip.map(esc).join('; ')}</li>` : ''}</ul></details>
-    <p class="meta">Estimate from Path of Building weights at level ${g.cmp.level} (checked on ${esc(g.date)}): on test items it was within ~1.5 points of Path of Building most of the time, up to ~6 points off near resistance caps. For a close call or an exact number, check it in Path of Building (steps below). Check the item's level and attribute requirements yourself.</p>`);
+  cmpRes = { cid: c.id, it, type, rows, pick: null }; cmpSel = null; cmpLast = { cid: c.id, text, html: '' };
+  drawCmp();
 }
 function renderShop(c, l){
   const el = $('#shop'); if (!c.shop){ el.style.display = 'none'; return; }
@@ -713,7 +825,7 @@ async function importPob(){
   try { me = await decodePob(txt); } catch (e) { err.textContent = e.message && !/atob|decod|invalid/i.test(e.message) ? e.message : 'That code could not be read. Copy it again from Path of Building (Import/Export Build › Generate › Copy).'; return; }
   const i = routeFor(me);
   if (i >= 0 && i !== ci){ ci = i; store.set('char', ci); }
-  store.set('pob:' + C().id, me);
+  store.set('pob:' + C().id, me); store.set('pobraw:' + C().id, txt.replace(/\s+/g, ''));
   const st = store.get('stats:' + C().id, {});
   for (const k of ['life', 'es', 'str', 'dex', 'int']) if (me[k] != null && !(k === 'es' && !me[k])) st[k] = me[k];
   st.at = new Date().toLocaleDateString(); store.set('stats:' + C().id, st);
@@ -752,6 +864,8 @@ function saveStat(inp){
   box.className = 'sbox ' + s.cls; box.title = s.why || ''; box.querySelector('small').textContent = s.note;
 }
 document.addEventListener('input', e => { if (e.target.matches('.sbox input')) saveStat(e.target); });
+let cmpT = 0;
+document.addEventListener('input', e => { if (e.target.id === 'cmpIn'){ clearTimeout(cmpT); cmpT = setTimeout(runCmp, 250); } });
 
 /* ---------- library ---------- */
 let filt = 'all';
@@ -828,8 +942,14 @@ document.addEventListener('click', e => {
   const ch = t.closest('.char'); if (ch){ ci = +ch.dataset.i; store.set('char', ci); renderPlay(); return; }
   const st = t.closest('#tl button'); if (st){ const s = C().stages[+st.dataset.s]; setLevel(s.from === 1 ? Math.min(C().startLevel, s.to) : s.from); return; }
   if (t.id === 'pobGo'){ importPob(); return; }
-  if (t.id === 'cmpGo'){ runCmp(); return; }
-  if (t.id === 'cmpClr'){ $('#cmpIn').value = ''; $('#cmpOut').innerHTML = ''; cmpLast = { cid: C().id, text: '', html: '' }; return; }
+  if (t.id === 'labRefresh'){ labButton('refresh'); return; }
+  if (t.id === 'labItem' || t.id === 'labItem2'){ labButton('item'); return; }
+  if (t.id === 'cmpClr'){ $('#cmpIn').value = ''; cmpRes = null; cmpSel = null; cmpLast = { cid: C().id, text: '', html: '' }; drawCmp(); $('#cmpIn').focus(); return; }
+  const dt = t.closest('.dTile');
+  if (dt){ const sl = dt.dataset.slot;
+    if (cmpRes && cmpRes.cid === C().id && cmpRes.rows.some(x => x.sl === sl)) cmpRes.pick = sl;     // switch which ring is compared
+    else { cmpSel = sl; cmpRes = null; $('#cmpIn').value = ''; cmpLast = { cid: C().id, text: '', html: '' }; }
+    drawCmp(); return; }
   if (t.id === 'pobNew'){ $('#you').dataset.edit = '1'; renderYou(); $('#pobIn').focus(); return; }
   if (t.id === 'pobCancel'){ $('#you').dataset.edit = ''; renderYou(); return; }
   if (t.id === 'pobDel'){ store.set('pob:' + C().id, null); renderYou(); return; }
