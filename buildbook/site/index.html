@@ -138,6 +138,10 @@ input[type=range]{width:100%;accent-color:var(--ember);height:32px;margin:8px 0 
 
 
 /* import */
+.labBox{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:-4px 0 14px;flex-wrap:wrap}
+.labBox small{display:block;color:var(--dim);font-size:13px}.labBox.done{display:block;position:relative}.labBox.done .verdict{margin-right:44px}.labX{position:absolute;right:10px;top:10px;min-width:36px;padding:4px 10px}.labBox:not(.done) .labX{position:static}
+.labT{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.labT th{color:var(--dim);font-weight:400;text-align:right}.labT td{border-top:1px solid var(--line);padding:5px 0;text-align:right}.labT td:first-child,.labT th:first-child{text-align:left}.labT td.up{color:#7fd48a}.labT td.dn{color:#ff8a70}
+.spin{display:inline-block;width:10px;height:10px;border:2px solid var(--gold);border-right-color:transparent;border-radius:50%;margin-right:6px;animation:sp 1s linear infinite;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}
 .gBar{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
 .gBarRow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gBarRow small{display:block;color:var(--dim);font-size:13px}.gBarRow .links{margin:0}
 .warnTxt{color:var(--ember)}#gBar textarea{margin-top:10px}.gearIn{margin-top:10px}.gearIn details summary,#labHow summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--gold)}
@@ -553,8 +557,8 @@ function labButton(kind){
     const code = store.get('pobraw:' + c.id, '');
     if (!code) return say('Press <b>Paste new PoB code</b> and paste your code first, then press this again.');
     const head = '<!-- Press Create (bottom right). Results are posted here in about 3 minutes. -->\n';
-    if (code.length < 6000){ window.open(issueUrl(`Refresh gear: ${c.id}`, head + code), '_blank'); return say('Press <b>Create</b> on the GitHub page that opened.'); }
-    const go = () => { window.open(issueUrl(`Refresh gear: ${c.id}`, head + '\n'), '_blank'); say('Your code is copied. On the GitHub page: click in the big box, press <b>Ctrl+V</b>, then <b>Create</b>.'); };
+    if (code.length < 6000){ window.open(issueUrl(`Refresh gear: ${c.id}`, head + code), '_blank'); labWatch('refresh', 'Refresh numbers'); return say('Press <b>Create</b> on the GitHub page that opened, then come back here.'); }
+    const go = () => { window.open(issueUrl(`Refresh gear: ${c.id}`, head + '\n'), '_blank'); labWatch('refresh', 'Refresh numbers'); say('Your code is copied. On the GitHub page: click in the big box, press <b>Ctrl+V</b>, then <b>Create</b>, then come back here.'); };
     if (navigator.clipboard) navigator.clipboard.writeText(code).then(go, () => say("Couldn't copy the code. Copy it from Path of Building, then try again."));
     else say("Your browser blocked copying. Copy the code from Path of Building and paste it on the page that opens.");
     return;
@@ -562,18 +566,64 @@ function labButton(kind){
   const text = ($('#cmpIn') ? $('#cmpIn').value : '').trim();
   if (!/^Item Class:/m.test(text)) return say('Paste the item into the box above first (hover it in game, Ctrl+C).');
   window.open(issueUrl(`Check item: ${c.id}`, '<!-- Press Create (bottom right). The answer is posted here in about 3 minutes. -->\n' + text), '_blank');
-  say('Press <b>Create</b> on the GitHub page that opened. The answer appears there in about 3 minutes.');
+  labWatch('item', parseGameItem(text).name || 'this item');
+  say('Press <b>Create</b> on the GitHub page that opened, then come back here: the answer shows up in this card.');
 }
+/* results come back here: poll the public repo's issues (no token; 60 calls/hour per IP, ~30 per job at most) */
+const API = 'https://api.github.com/repos/ryanlopez11/poe2-build-lab';
+let labT = 0;
+function labWatch(kind, label){ store.set('labjob:' + C().id, { kind, label, t: Date.now(), status: 'Waiting for you to press Create on GitHub…' }); clearTimeout(labT); drawLab(); labT = setTimeout(pollLab, 15000); }
+async function pollLab(){
+  const c = C(), job = store.get('labjob:' + c.id, null); clearTimeout(labT);
+  if (!job || job.done) return;
+  const save = () => { store.set('labjob:' + c.id, job); if (C().id === c.id) drawLab(); };
+  if (Date.now() - job.t > 12 * 60e3){ job.done = { kind: 'error', text: "No answer after 12 minutes. Open the GitHub page to see what happened." }; return save(); }
+  try {
+    const want = (job.kind === 'refresh' ? 'Refresh gear: ' : 'Check item: ') + c.id;
+    const list = await (await fetch(`${API}/issues?state=all&sort=created&direction=desc&per_page=10`, { cache: "no-store" })).json();
+    const iss = Array.isArray(list) && list.find(i => i.title === want && Date.parse(i.created_at) >= job.t - 120e3);
+    if (iss){ job.url = iss.html_url; job.status = 'Running in Path of Building… about 3 minutes'; }
+    if (iss && iss.comments > 0){
+      const cm = await (await fetch(iss.comments_url, { cache: "no-store" })).json();
+      const last = [...cm].reverse().find(x => /\[bot\]$/.test(x.user.login)) || cm[cm.length - 1];
+      const m = last.body.match(/<!--BB (\{[\s\S]*?\}) -->/);
+      let r = null; try { r = m ? JSON.parse(m[1]) : null; } catch (e) {}
+      job.done = r ? { ...r, text: last.body.replace(/<!--[\s\S]*?-->/g, '').trim() } : { kind: 'error', text: last.body.replace(/<!--[\s\S]*?-->/g, '').trim() };
+      job.at = new Date().toLocaleTimeString();
+    }
+  } catch (e) { job.status = "Can't reach GitHub right now; still trying…"; }
+  save();
+  if (!job.done) labT = setTimeout(pollLab, 20000);
+}
+const mdLite = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+function drawLab(){
+  const el = $('#labRes'); if (!el) return;
+  const c = C(), job = store.get('labjob:' + c.id, null);
+  if (!job){ el.innerHTML = ''; return; }
+  const link = job.url ? ` · <a href="${esc(job.url)}" target="_blank" rel="noopener">open on GitHub</a>` : '';
+  const x = `<button class="btn labX" id="labX" aria-label="Close">×</button>`;
+  if (!job.done){ el.innerHTML = `<div class="labBox"><div><b>${esc(job.label)}</b><small><span class="spin"></span>${esc(job.status || '')}${link}</small></div>${x}</div>`; return; }
+  const d = job.done;
+  if (d.kind === 'item'){
+    const cls = d.score >= 1 ? 'up' : d.score <= -1 ? 'dn' : 'eq';
+    el.innerHTML = `<div class="labBox done">${x}<div class="verdict ${cls}"><div><small>Exact check · ${esc(d.name)} vs your ${esc(d.slot)} (${esc(d.worn || 'empty')})</small><b>${esc(d.word)}</b></div><div class="vBig">${d.score >= 0 ? '+' : '−'}${Math.abs(d.score).toFixed(1)}%<small>overall</small></div></div>
+      <table class="labT"><tr><th></th><th>Now</th><th>With it</th><th>Change</th></tr>${d.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="${r[4] > 0 ? 'up' : r[4] < 0 ? 'dn' : ''}">${esc(r[3])}</td></tr>`).join('')}</table>
+      ${d.notes.map(n => `<p class="meta">${mdLite(n)}</p>`).join('')}<p class="meta">Path of Building, level ${esc(d.level)} code · ${esc(job.at || '')}${link}</p></div>`;
+  } else if (d.kind === 'refresh'){
+    el.innerHTML = `<div class="labBox done">${x}<div><b>New numbers are ready</b><small>${mdLite(d.text.split('\n')[0])}${link}</small></div><div class="links"><button class="btn primary" id="labReload">Reload the app</button></div></div>`;
+  } else el.innerHTML = `<div class="labBox done">${x}<div><b>${esc(job.label)}: that didn't work</b><small>${mdLite(d.text.split('\n').filter(l => l && !/^```/.test(l)).slice(0, 3).join(' · '))}${link}</small></div></div>`;
+}
+
 const LAB_HOWTO = c => { const g = c.gear, me = store.get('pob:' + c.id, null), lv = me && me.level;
   const stale = lv && g && lv >= g.level + 8;
   return `<details data-k="labhow" style="margin-top:6px"><summary>How updating works</summary>
   <ol><li><b>Every gear change:</b> in Path of Building, re-import your character, then <b>Import/Export Build › Generate › Copy</b>. Press <b>Paste new PoB code</b> at the top of this card and paste. The slot board shows your new items straight away.</li>
   <li><b>After a new weapon, a new main skill, or about every 10 levels:</b> press <b>Refresh numbers</b>, then <b>Create</b> on the GitHub page that opens. About 3 minutes later the app has fresh numbers (reopen it).</li>
-  <li><b>A weapon, or an exact answer for any item:</b> paste the item, press <b>Exact check in PoB</b>, then <b>Create</b>. The result is posted on that GitHub page in about 3 minutes.</li></ol>
+  <li><b>A weapon, or an exact answer for any item:</b> paste the item, press <b>Exact check in PoB</b>, then <b>Create</b>, and come back. The result shows up at the top of this card in about 3 minutes (it is also on the GitHub page).</li></ol>
   <div class="sec" style="margin-top:8px">Pressing the GitHub buttons yourself</div>
   <ol><li>Make a free GitHub account at <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> and stay signed in on this browser.</li>
   <li>Send Ryan your GitHub username and which character is yours. He adds you once; you can then refresh and check items for that character only.</li>
-  <li>After that, <b>Refresh numbers</b> and <b>Exact check in PoB</b> work for you: press <b>Create</b> on the page that opens. The answer is posted on that page; GitHub also emails you.</li></ol></details>`; };
+  <li>After that, <b>Refresh numbers</b> and <b>Exact check in PoB</b> work for you: press <b>Create</b> on the page that opens and come back here. The answer shows up at the top of this card.</li></ol></details>`; };
 function renderCmp(){
   const c = C(), el = $('#cmp'); if (!el) return;
   const g = c.gear; if (!g || !g.cmp){ el.style.display = 'none'; return; }
@@ -581,7 +631,7 @@ function renderCmp(){
   if (el.dataset.cid !== c.id){                                                 // shell once per character, so typing keeps focus
     el.dataset.cid = c.id;
     el.innerHTML = `<h3>Compare gear <small>paste an item · see if it's better</small></h3>
-      <div class="gBar" id="gBar"></div>
+      <div class="gBar" id="gBar"></div><div id="labRes"></div>
       <div class="cWrap"><div><textarea id="cmpIn" placeholder="In game: hover the item, press Ctrl+C, then paste here (Ctrl+V)" aria-label="Item text from the game"></textarea>
         <div class="links" style="margin-top:8px"><button class="btn" id="cmpClr">Clear</button><button class="btn" id="labItem" title="Exact Path of Building check on GitHub, about 3 minutes. Works for weapons.">Exact check in PoB</button></div>
         <p class="meta" id="labNote" style="margin:4px 0 0"></p>
@@ -593,6 +643,7 @@ function renderCmp(){
   }
   $('#labHow').innerHTML = LAB_HOWTO(c);
   renderGBar(c);
+  drawLab(); const jb = store.get('labjob:' + c.id, null); if (jb && !jb.done && !labT) labT = setTimeout(pollLab, 1000);
   drawCmp();
 }
 function renderGBar(c){
@@ -664,7 +715,7 @@ function runCmp(){
   if (!text.trim()){ cmpRes = null; cmpLast = { cid: c.id, text: '', html: '' }; drawCmp(); return; }
   const it = parseGameItem(text);
   if (!it.cls) return msg(`<p class="err">That doesn't look like item text from the game. Hover the item in game, press <b>Ctrl+C</b>, then paste here.</p>`);
-  if (it.weapon) return msg(`<p class="meta"><b>Weapons aren't estimated here</b>: a weapon changes your skill's base damage, which a quick estimate gets wrong. Get the exact answer from Path of Building:</p><div class="links"><button class="btn primary" id="labItem2">Check in Path of Building</button></div><p class="meta">Opens GitHub: press <b>Create</b>, and the result is posted there in about 3 minutes.</p>`);
+  if (it.weapon) return msg(`<p class="meta"><b>Weapons aren't estimated here</b>: a weapon changes your skill's base damage, which a quick estimate gets wrong. Get the exact answer from Path of Building:</p><div class="links"><button class="btn primary" id="labItem2">Check in Path of Building</button></div><p class="meta">Opens GitHub: press <b>Create</b>, then come back. The result shows up at the top of this card in about 3 minutes.</p>`);
   if (!it.slot) return msg(`<p class="err">This box compares armour and jewellery (${esc(it.cls)} isn't one). For anything else use Path of Building.</p>`);
   if (it.unid) return msg(`<p class="err">This item is unidentified. Identify it first (Scroll of Wisdom), then copy it again.</p>`);
   const slots = it.slot === 'Ring' ? ['Ring 1', 'Ring 2'] : [it.slot];
@@ -963,6 +1014,8 @@ document.addEventListener('click', e => {
   const st = t.closest('#tl button'); if (st){ const s = C().stages[+st.dataset.s]; setLevel(s.from === 1 ? Math.min(C().startLevel, s.to) : s.from); return; }
   if (t.id === 'pobGo'){ importPob(); return; }
   if (t.id === 'labRefresh'){ labButton('refresh'); return; }
+  if (t.id === 'labX'){ clearTimeout(labT); labT = 0; store.set('labjob:' + C().id, null); drawLab(); return; }
+  if (t.id === 'labReload'){ store.set('labjob:' + C().id, null); location.reload(); return; }
   if (t.id === 'gCode'){ const b = $('#gBar'); b.dataset.open = b.dataset.open === '1' ? '' : '1'; renderGBar(C()); return; }
   if (t.id === 'labItem' || t.id === 'labItem2'){ labButton('item'); return; }
   if (t.id === 'cmpClr'){ $('#cmpIn').value = ''; cmpRes = null; cmpSel = null; cmpLast = { cid: C().id, text: '', html: '' }; drawCmp(); $('#cmpIn').focus(); return; }

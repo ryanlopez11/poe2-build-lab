@@ -39,28 +39,33 @@ def main():
     lvl = (re.search(r'<Build [^>]*\blevel="(\d+)"', open(os.path.join(ROOT, d, 'now-lvl.xml')).read()) or [0, '?'])[1]
     best = max(R['slots'], key=lambda s: s['score'])
     word = 'Upgrade' if best['score'] >= 1 else 'Downgrade' if best['score'] <= -1 else 'About the same'
+    sk = ', '.join(json.load(open(os.path.join(ROOT, d, 'profile-now.json')))['skills'])
+    rows = [[f'Damage ({sk})', f"{B['dps']:,.0f}", f"{B['dps'] * (1 + best['dmg'] / 100):,.0f}", f"{best['dmg']:+.1f}%", best['dmg']],
+            ['Toughness (EHP)', f"{B['ehp']:,.0f}", f"{B['ehp'] * (1 + best['tough'] / 100):,.0f}", f"{best['tough']:+.1f}%", best['tough']],
+            ['Life', f"{B['life']:,.0f}", f"{best['life']:,.0f}", f"{best['life'] - B['life']:+,.0f}", best['life'] - B['life']]]
+    for k, n in RES:
+        a, b = B['res'].get(k) or 0, best['res'].get(k) or 0
+        if a != b: rows.append([f'{n} resistance', f'{a:.0f}%', f'{b:.0f}%', f'{b - a:+.0f}', b - a])
+    sa, sb = B.get('spirit') or 0, best.get('spirit') or 0
+    if sa != sb: rows.append(['Spirit left', f'{sa:.0f}', f'{sb:.0f}', f'{sb - sa:+.0f}', sb - sa])
+    notes = []
+    if len(R['slots']) > 1:
+        o = [s for s in R['slots'] if s is not best][0]
+        notes.append(f"Against your {o['slot']} ({o.get('worn') or 'empty'}): {o['score']:+.1f}% overall.")
+    if best.get('attr', 0) > B.get('attr', 0):
+        notes.append(f"**You can't use it yet:** short {best['attr'] - B.get('attr', 0):.0f} attribute points for its requirements.")
+    if sb < 0: notes.append('**Not enough Spirit** with this item: a buff or minion would switch off.')
+    if any((best['res'].get(k) or 0) < 75 <= (B['res'].get(k) or 0) for k, _ in RES[:3]):
+        notes.append('**Careful:** a resistance drops below 75%.')
     L = [f"## {word}: {best['score']:+.1f}% overall", '',
          f"**{R['name']}** in place of your **{best['slot']}** ({best.get('worn') or 'empty'}). "
          f"Exact Path of Building numbers on your level {lvl} code.", '',
-         '| | Now | With this item | Change |', '|---|---|---|---|',
-         f"| Damage ({', '.join(json.load(open(os.path.join(ROOT, d, 'profile-now.json')))['skills'])}) | {B['dps']:,.0f} | {B['dps'] * (1 + best['dmg'] / 100):,.0f} | {best['dmg']:+.1f}% |",
-         f"| Toughness (EHP) | {B['ehp']:,.0f} | {B['ehp'] * (1 + best['tough'] / 100):,.0f} | {best['tough']:+.1f}% |",
-         f"| Life | {B['life']:,.0f} | {best['life']:,.0f} | {best['life'] - B['life']:+,.0f} |"]
-    for k, n in RES:
-        a, b = B['res'].get(k) or 0, best['res'].get(k) or 0
-        if a != b: L.append(f"| {n} resistance | {a:.0f}% | {b:.0f}% | {b - a:+.0f} |")
-    if (best.get('spirit') or 0) != (B.get('spirit') or 0):
-        L.append(f"| Spirit left | {B.get('spirit') or 0:.0f} | {best.get('spirit') or 0:.0f} | {(best.get('spirit') or 0) - (B.get('spirit') or 0):+.0f} |")
-    L.append('')
-    if len(R['slots']) > 1:
-        o = [s for s in R['slots'] if s is not best][0]
-        L.append(f"Against your {o['slot']} ({o.get('worn') or 'empty'}): {o['score']:+.1f}% overall.")
-    if best.get('attr', 0) > B.get('attr', 0):
-        L.append(f"**You can't use it yet:** short {best['attr'] - B.get('attr', 0):.0f} attribute points for its requirements.")
-    if (best.get('spirit') or 0) < 0: L.append('**Not enough Spirit** with this item: a buff or minion would switch off.')
-    if any((best['res'].get(k) or 0) < 75 <= (B['res'].get(k) or 0) for k, _ in RES[:3]):
-        L.append('**Careful:** a resistance drops below 75%.')
+         '| | Now | With this item | Change |', '|---|---|---|---|'] + [f'| {r[0]} | {r[1]} | {r[2]} | {r[3]} |' for r in rows] + [''] + notes
     L.append('Overall = damage x toughness^0.25, the same weighting as the Build Book. Item level and level requirement: check in game.')
+    # machine-readable copy for the Build Book (hidden in the GitHub comment)
+    BB = dict(kind='item', word=word, score=round(best['score'], 1), name=R['name'], slot=best['slot'], worn=best.get('worn'),
+              level=lvl, rows=[[r[0], r[1], r[2], r[3], round(r[4], 1)] for r in rows], notes=notes)
+    L.append('\n<!--BB ' + json.dumps(BB).replace('--', '- -') + ' -->')
     md = '\n'.join(L)
     if A.md: open(A.md, 'w').write(md)
     print(md)
