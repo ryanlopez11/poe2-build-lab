@@ -1,8 +1,9 @@
 # Build Book buttons: "Refresh my numbers" and "Check this item in PoB" open a prefilled issue; this runs it.
 # Title "Refresh gear: <character id>"  body = PoB code      -> new gear numbers, committed to main, site redeployed.
 # Title "Check item: <character id>"    body = item text      -> exact Path of Building verdict posted as a comment.
-# Only the repository owner's issues run (the repo is public). Issue text is passed through files/env, never
-# pasted into shell code.
+# Who may run it: the repository owner for every character, plus the GitHub logins listed under "users" for a
+# character in buildbook/src/refresh.json (a friend can only refresh / check their own character). Anyone else
+# gets a short reply and the issue is closed. Issue text is passed through files/env, never pasted into shell code.
 name: Build Book buttons
 on:
   issues:
@@ -16,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   run:
-    if: github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, 'Refresh gear:') || startsWith(github.event.issue.title, 'Check item:'))
+    if: startsWith(github.event.issue.title, 'Refresh gear:') || startsWith(github.event.issue.title, 'Check item:')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -24,6 +25,8 @@ jobs:
       TITLE: ${{ github.event.issue.title }}
       BODY: ${{ github.event.issue.body }}
       NUM: ${{ github.event.issue.number }}
+      WHO: ${{ github.event.issue.user.login }}
+      OWNER: ${{ github.repository_owner }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,23 +50,35 @@ jobs:
           else:
               i = b.find('Item Class:')
               open('/tmp/payload', 'w').write(b[i:] if i >= 0 else '')
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'kind={kind}\nchar={char}\n')
+          import json
+          cfg = json.load(open('buildbook/src/refresh.json'))
+          who, owner = os.environ['WHO'].lower(), os.environ['OWNER'].lower()
+          users = [u.lower() for u in (cfg.get(char) or {}).get('users', [])] if not char.startswith('_') else []
+          ok = char in cfg and not char.startswith('_') and (who == owner or who in users)
+          if not ok:
+              mine = [k for k, v in cfg.items() if not k.startswith('_') and who in [u.lower() for u in v.get('users', [])]]
+              msg = (f"@{os.environ['WHO']} isn't on the list for **{char or '?'}**, so nothing ran."
+                     + (f" You're set up for: {', '.join(mine)}." if mine else
+                        " Send Ryan your GitHub username and which character is yours; he adds you once."))
+              open('/tmp/reply.md', 'w').write(msg + '\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'kind={kind}\nchar={char}\nallowed={"true" if ok else "false"}\n')
           PY
       - name: Set up Path of Building
+        if: steps.req.outputs.allowed == 'true'
         run: ./setup.sh
       - name: Refresh gear numbers
-        if: steps.req.outputs.kind == 'refresh'
+        if: steps.req.outputs.allowed == 'true' && steps.req.outputs.kind == 'refresh'
         run: |
           set -o pipefail
           python3 tools/refresh_gear.py --char "${{ steps.req.outputs.char }}" --code /tmp/payload 2>&1 | tee /tmp/log
           git config user.name "build-book-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add buildbook builds
           git commit -m "Gear numbers refreshed for ${{ steps.req.outputs.char }} (issue #$NUM)"
-          git push origin HEAD:main
+          git pull --rebase -q origin main && git push origin HEAD:main
           gh workflow run pages.yml --ref main
           { echo "Done. $(grep '^SUMMARY' /tmp/log | sed 's/^SUMMARY //')"; echo; echo "The Build Book updates in about a minute: close and reopen the app (or refresh the page)."; } > /tmp/reply.md
       - name: Check the item
-        if: steps.req.outputs.kind == 'item'
+        if: steps.req.outputs.allowed == 'true' && steps.req.outputs.kind == 'item'
         run: |
           set -o pipefail
           python3 tools/check_item.py --char "${{ steps.req.outputs.char }}" --item /tmp/payload --md /tmp/reply.md 2>&1 | tee /tmp/log
