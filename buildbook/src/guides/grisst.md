@@ -59,7 +59,7 @@ Skill gems unlock by tier. A tier-N gem needs a level-N uncut skill gem, so the 
 |---|---|---|---|
 | **14-21 (now)** | Rend | Rapid Attacks I, Fire Attunement | Devour, Herald of Ash, Wing Blast, Pounce |
 | 22-30 | Rend | Same, plus a 3rd support when you get the socket (see below) | **Cross Slash** (tier 7) for stuns and bosses, Ferocious Roar for instant Rage, Freezing Mark |
-| 31-51 | Rend for packs, **Oil Barrage** (tier 9) for bosses and range | Oil Barrage: Rapid Attacks I, Concentrated Area (move it from Rend: Oil Barrage is now your boss skill), then Elemental Armament II | Lingering Illusion once Ignagduk's +30 Spirit is in (Act 3) |
+| 31-51 | Rend for packs, **Oil Barrage** (tier 9) for bosses and range | Oil Barrage: Rapid Attacks I, Concentrated Area (move it from Rend, +31% in PoB) or Burgeon I for long channels (PoB can't measure it; try both), then Elemental Armament II | Lingering Illusion once Ignagduk's +30 Spirit is in (Act 3) |
 | **52+** | **Flame Breath** (tier 13) | See the Flame Breath table | Rend stays, as your Rage builder |
 | 58+ | Flame Breath |  | **Eternal Rage** (tier 14, uses Spirit) |
 

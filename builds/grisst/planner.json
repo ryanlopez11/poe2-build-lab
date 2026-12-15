@@ -16,7 +16,7 @@
     { "gem": "Freezing Mark", "levels": [22, 100], "text": "Mark the boss.", "finalSupportsFrom": 52 },
     { "gem": "Ferocious Roar", "levels": [22, 51], "text": "Instant Rage while leveling." },
     { "gem": "Oil Barrage", "levels": [31, 100], "text": "Ranged clear and early bosses.",
-      "supports": [ { "gem": "Burgeon I", "levels": [31, 51] }, { "gem": "Rapid Attacks I", "levels": [31, 51] } ],
+      "supports": [ { "gem": "Rapid Attacks I", "levels": [31, 51] }, { "gem": "Concentrated Area", "levels": [31, 51], "text": "Move it from Rend: Oil Barrage is your boss skill now (+31% in PoB)" }, { "gem": "Elemental Armament II", "levels": [31, 51], "text": "3rd socket (+15% in PoB)" } ],
       "finalSupportsFrom": 52 },
     { "gem": "Lingering Illusion", "levels": [31, 57], "text": "Uses the +30 Spirit from Ignagduk (Act 3). Swap for Eternal Rage at 58." },
     { "gem": "Flame Breath", "levels": [52, 100], "text": "The build. Channel on rares and bosses. Add supports in the order listed.",
@@ -32,7 +32,7 @@
   "skipSkills": ["Sigil of Power"],
   "items": [
     { "slot": "Weapon 1", "levels": [1, 78], "text": "Any Talisman you can wield. Look for % increased Physical Damage, Adds Physical or Fire Damage, Attack Speed. Check vendors every town: the Talisman is most of your damage." },
-    { "slot": "Weapon 1 Swap", "levels": [25, 100], "text": "Any Chiming Staff (level 25 base) in weapon set 2. A plain white one is fine: Sigil of Power is built into the staff. Cast it on bosses, swap back." },
+    { "slot": "Weapon 1 Swap", "levels": [25, 100], "text": "Any staff in weapon set 2, for Freezing Mark (it needs a staff equipped). Skip Sigil of Power: it only buffs spells, and your damage skills are all attacks." },
     { "slot": "Body Armour", "levels": [1, 58], "text": "Life and cold resistance. Cold resistance is your weak spot." },
     { "slot": "Helmet", "levels": [1, 64], "text": "Life, cold resistance, % of Armour also applies to Elemental Damage." },
     { "slot": "Boots", "levels": [1, 64], "text": "Life, movement speed, resistances." },

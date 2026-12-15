@@ -43,7 +43,7 @@ You level as a Rend wyvern and switch your main button to Flame Breath at level 
 | ~14 | Passives: 2× Shapeshifted Damage, then **Bastion of the Forest** | +12% DPS after 3 points, +34% EHP after 5 |
 | Act 2, ~22 | Trial of the Sekhemas: first 2 Oracle points | See Ascendancy |
 | Level 22 | **Cross Slash** (Magnified Area II, Cooldown Recovery II), Ferocious Roar (Raging Cry) | Ferocious Roar gives instant Rage |
-| Level 31 | **Oil Barrage** (Burgeon I, Rapid Attacks I) | Your boss button until Flame Breath |
+| Level 31 | **Oil Barrage** (Rapid Attacks I, Concentrated Area, then Elemental Armament II) | Your boss button until Flame Breath |
 | Act 3 | Lingering Illusion | Kill Ignagduk for +30 Spirit to pay for it. Trial of Chaos around 36: next 2 Oracle points |
 | Act 4 | Rend: Rapid Attacks II, Close Combat I | The old guide warns Tivakai's grappling hook is bugged in wyvern form: swap the Talisman off for it (not re-checked) |
 | Level 52 | **Flame Breath** (Elemental Armament II, Burgeon II, Momentum, Rageforged II) | The switch. Rend becomes the Rage builder |
