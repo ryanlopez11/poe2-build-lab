@@ -151,10 +151,10 @@ window.LIBRARY = {
           passives: "Take the 3 Channelling Damage nodes before 52.",
           gear: "Talisman upgrades, resistances." },
         { from: 52, to: 57, title: "Switch to Flame Breath", do: [
-            "Cut Flame Breath (tier 13). Add supports in this order: Elemental Armament II, Rapid Attacks II, Rageforged II, Burgeon II, Momentum.",
+            "Cut Flame Breath (tier 13). Supports in this order: Concentrated Area, Elemental Armament II, Burgeon II, Rageforged I (II at tier 5), Deliberation. Ranked in PoB on Grisst's level 53 code (Burgeon by game-data maths, PoB can't model it).",
             "Rend stays on the bar for packs, with Rage I: it refills Rage between breaths. Ferocious Roar (Raging Cry) for a burst until Eternal Rage at 58.",
             "Level Flame Breath first, then Rend, then Oil Barrage."],
-          press: "Flame Breath", supports: "Elemental Armament II, Rapid Attacks II, Rageforged II, Burgeon II, Momentum",
+          press: "Flame Breath", supports: "Concentrated Area, Elemental Armament II, Burgeon II, Rageforged I, Deliberation",
           bar: "Ferocious Roar (Rage), Rend, Oil Barrage, Cross Slash, Freezing Mark, Devour or Wing Blast (Power Charges)",
           passives: "Follow the Build Planner.",
           gear: "Talisman. Any staff in weapon set 2 (for Freezing Mark).",

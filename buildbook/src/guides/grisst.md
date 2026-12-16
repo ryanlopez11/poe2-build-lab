@@ -77,15 +77,19 @@ Every support you can cut (tiers 1-4) was tried in each slot, then every 3-suppo
 
 Rage II scores the same as Rage I in PoB at 30 Rage: it gives 5 Rage per hit instead of 3, which only refills Rage faster (not measured). A skill can hold only one Rage support. Use a spare tier IV on Rage II only after Rapid Attacks II on Rend and Oil Barrage. Not ranked because PoB can't judge them fairly: **Hit and Run** (Rend only usable after you move), **Ambrosia** (spends your mana flask) and **Living Lightning** (triggered bolts). **Bleed supports don't work for you**: the 1.0 gemcutting list has no support that makes Rend bleed by itself.
 
-### Your Flame Breath setup at 52 (add supports in this order)
+### Your Flame Breath setup at 52 (ranked in PoB on your level 53 code, boss)
 
-| Order | Support | Tier | Damage it adds | Notes |
+Every tier 1-4 support, then every 3- and 4-support set, scored on damage × channel time (so a support that shortens the breath pays for it). Your code had Rapid Attacks II, Elemental Armament II, Rageforged I: 19,203 (model; absolute numbers assume Empowered, use them to compare).
+
+| Order | Support | Tier | How it's backed | Notes |
 |---|---|---|---|---|
-| 1 | Elemental Armament II | 2 | 20% | Biggest one in PoB |
-| 2 | Rapid Attacks II | 4 | 11% |  |
-| 3 | Rageforged II | 5 | not measurable | PoB doesn't model channel length or Rage spent, so these show 0. The top player runs all three. Add them in this order |
-| 4 | Burgeon II | 4 | not measurable |  |
-| 5 | Momentum | 2 | not measurable |  |
+| 1 | **Concentrated Area** | 1 | PoB: best single (+30%) | Smaller breath, more damage. Swap Rapid Attacks II for it: 21,881 (+14%) |
+| 2 | **Elemental Armament II** | 2 | PoB: +25% alone | You have it |
+| 3 | **Burgeon II** | 4 | Game-data maths, not PoB | +20% more damage per second channelled, capped at +40%: about +34% averaged over a 7 s breath, +37% over 11 s. PoB can't model the ramp. Burgeon I felt bad on Oil Barrage, which you channel in short bursts; test it on a full breath |
+| 4 | Rageforged I (II at tier 5) | 4 | PoB with the channel model: +18% alone | Spends 10 Rage at the start, so the breath is 2 s shorter (3.3 s Empowered). Already counted |
+| 5 | Deliberation | 3 | PoB: +20% alone | You move slower while breathing. Clashes with Momentum |
+
+Not picked: **Elemental Focus** (PoB +25%, but Flame Breath can no longer ignite; ignite is a big part of the finished build), **Immolate** (stops your own ignite), **Rapid Attacks II** (+14% alone, last of the useful ones here), **Momentum** (needs you to move while channelling; not measured).
 
 ### Other skills in the finished build
 
@@ -208,7 +212,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 | Support picks for Rend and Oil Barrage | Ranked in PoB on your level 48 code (every tier 1-4 support, then every 3-support set). Rage I assumes 15 to 30 Rage held; how much Rage you really hold depends on how often Rend hits |
 | Hit and Run, Ambrosia, Living Lightning | Not ranked: PoB can't judge them fairly |
 | Ferocious Roar's Rage | PoB doesn't model it without Raging Cry. Not measured |
-| Flame Breath endgame damage (816k) | A model of the channel. Matches poe2db's data. Timed in game at ~52: about 7 s, 11 s Empowered (Ryan, 16 Dec). Fits the game data if you started at ~20 Rage; the starting Rage wasn't read, so not confirmed |
+| Flame Breath endgame damage (790k) | A model of the channel, matching poe2db's data. Timed in game at ~52 with Rageforged I: about 7 s, 11 s Empowered = 4 s + 20 Rage at 6/s or 3/s (Rageforged spends 10 of your 30 at the start). The model now counts that |
 
 
 ## Passive tree picture

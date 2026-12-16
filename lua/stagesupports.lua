@@ -23,6 +23,7 @@ for i, sg in ipairs(build.skillsTab.socketGroupList) do
 end
 assert(g, "no socket group whose first gem is " .. tostring(A.skill))
 local orig = {} for k, gem in ipairs(g.gemList) do orig[k] = gem end
+local main = A.skill
 local function setRage(n)
 	build.configTab.input.multiplierRage = n build.configTab:BuildModList()
 end
@@ -34,13 +35,22 @@ local function setSupports(list)
 			enabled = true, enableGlobal1 = true, enableGlobal2 = true, count = 1, qualityId = "Default" }
 		if c.gd.name:match("^Rage I") then rage = true end
 	end
-	setRage(rage and rageOn or rageOff)
 	build.skillsTab:ProcessSocketGroup(g) build.buildFlag = true lab.frames(1)
-	return ev()
+	if profile.mechanics.rage == "channel" then
+		-- channelled Rage skill: Rage comes from the channel model (minus any Rageforged spend), not --rage
+		local R = build.calcsTab.mainOutput.MaximumRage or 30
+		setRage(math.floor(lab.rageModel(R, lab.rageSpend()) + 0.5))
+	else
+		setRage(rage and rageOn or rageOff)
+	end
+	build.buildFlag = true lab.frames(1)
+	local r = ev()
+	-- rank by damage over the whole cycle: channel uptime counts (Rageforged shortens the channel)
+	for k, v in pairs(r.skills) do r.skills[k] = v * (k == main and r.uptime or 1) end
+	return r
 end
 -- the active skill, for PoB's own compatibility check
-setSupports({})
-local base = ev()
+local base = setSupports({})
 local active
 for _, s in ipairs(build.calcsTab.mainEnv and build.calcsTab.mainEnv.player.activeSkillList or {}) do
 	if s.socketGroup == g and not s.activeEffect.grantedEffect.support then active = active or s end
@@ -59,7 +69,6 @@ local function line(r)
 	for _, n in ipairs(profile.skills) do t[#t + 1] = string.format("%s %.0f", n, r.skills[n] or 0) end
 	return table.concat(t, ", ")
 end
-local main = A.skill
 local function pct(r) return ((r.skills[main] or 0) / math.max(base.skills[main] or 1, 1) - 1) * 100 end
 lab.say("%s, no supports: %s (Rage %d)", main, line(base), rageOff)
 local cur = {}
