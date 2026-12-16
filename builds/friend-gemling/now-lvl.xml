@@ -6,6 +6,16 @@
 	</Build>
 	<Items activeItemSet="1" showStatDifferences="true" weaponSet="1">
 		<Item id="1">
+			Rarity: NORMAL
+Ruby Charm
+Unique ID: 01c88d86befdb4f32fc2df1ff62c776d62543b778c1f128f0f3aea11c8bd604c
+Item Level: 12
+Quality: 0
+LevelReq: 5
+Implicits: 1
+Used when you take Fire damage from a Hit
+		</Item>
+		<Item id="2">
 			Rarity: MAGIC
 Ruby Charm of the Apprentice
 Unique ID: 47c5eb32bf94f6c7cb9010eaef6007d1faa5a0cf5a7f22712d3556cd6230544a
@@ -17,7 +27,7 @@ Used when you take Fire damage from a Hit
 17% reduced Charges per use
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="2">
+		<Item id="3">
 			Rarity: RARE
 Honour Skin
 Pathfinder Coat
@@ -37,30 +47,6 @@ Implicits: 0
 			<ModRange id="3" range="0.5"/>
 			<ModRange id="4" range="0.5"/>
 			<ModRange id="5" range="0.5"/>
-		</Item>
-		<Item id="3">
-			Rarity: UNIQUE
-Gravebind
-Rope Cuffs
-Armour: 21
-Energy Shield: 10
-Unique ID: e9b9a14ee14173da5ca2679c3a1ba16d25dc2e933fa450978aac30fab2546781
-Item Level: 13
-Quality: 0
-LevelReq: 5
-Implicits: 0
-59% increased Armour and Energy Shield
-20% increased Rarity of Items found
-Your other Modifiers to Rarity of Items found do not apply
-+10% to Cold Resistance
-Gain 8 Life per enemy killed
-Gain 5 Mana per enemy killed
-Enemies in your Presence killed by anyone count as being killed by you instead
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="4" range="0.5"/>
-			<ModRange id="5" range="0.5"/>
-			<ModRange id="6" range="0.5"/>
 		</Item>
 		<Item id="4">
 			Rarity: RARE
@@ -237,6 +223,32 @@ Gains 0.20 Charges per Second
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 		</Item>
+		<Item id="14">
+			Rarity: RARE
+Hypnotic Hold
+Bolstered Mitts
+Armour: 75
+Unique ID: d075592483b5d86eb9052acb21c5e4c769657b7f35690690bf2d9b804c1ee6a5
+Item Level: 35
+Quality: 0
+Sockets: S
+Rune: Lesser Glacial Rune
+LevelReq: 27
+Implicits: 3
+{enchant}{rune}Bonded: +20 to maximum Life
+{enchant}{rune}Bonded: +20 to maximum Mana
+{enchant}{rune}+10% to Cold Resistance
+{fractured}Adds 12 to 20 Fire damage to Attacks
++60 to maximum Life
++17 to Dexterity
++9% to Fire Resistance
+Gain 18 Life per enemy killed
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+			<ModRange id="8" range="0.5"/>
+		</Item>
 		<ItemSet id="1" title="Default" weaponSet="1">
 			<Slot itemId="4" itemPbURL="" name="Weapon 1"/>
 			<Slot itemId="12" itemPbURL="" name="Weapon 1 Swap"/>
@@ -245,16 +257,16 @@ Gains 0.20 Charges per Second
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
 			<Slot itemId="5" itemPbURL="" name="Helmet"/>
-			<Slot itemId="2" itemPbURL="" name="Body Armour"/>
-			<Slot itemId="3" itemPbURL="" name="Gloves"/>
+			<Slot itemId="3" itemPbURL="" name="Body Armour"/>
+			<Slot itemId="14" itemPbURL="" name="Gloves"/>
 			<Slot itemId="8" itemPbURL="" name="Boots"/>
 			<Slot itemId="6" itemPbURL="" name="Amulet"/>
 			<Slot itemId="9" itemPbURL="" name="Ring 1"/>
 			<Slot itemId="7" itemPbURL="" name="Ring 2"/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
 			<Slot itemId="10" itemPbURL="" name="Belt"/>
-			<Slot itemId="1" itemPbURL="" name="Charm 1"/>
-			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="2" itemPbURL="" name="Charm 1"/>
+			<Slot itemId="1" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
 			<Slot itemId="11" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="13" itemPbURL="" name="Flask 2"/>
