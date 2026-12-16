@@ -146,7 +146,7 @@ window.LIBRARY = {
         { from: 36, to: 51, title: "2nd trial: Forced Outcome", do: [
             "Trial of Chaos (~36): Critical Hit Chance, then Forced Outcome (every hit crits). The biggest damage node in the build.",
             "Act 4: Tivakai's grappling hook may not work in wyvern form. Unequip the Talisman for it (from the old guide, not re-checked)."],
-          press: "Rend for packs, Oil Barrage for bosses and range", supports: "Rend: Rage I, Concentrated Area, Rapid Attacks II (tier 4). Oil Barrage: Concentrated Area, Cold Attunement, Rapid Attacks II. Ranked in PoB at 48",
+          press: "Rend for packs, Oil Barrage for bosses and range", supports: "Rend (5 sockets): Rage I, Concentrated Area, Cold Attunement, Elemental Armament II, Rapid Attacks II. Oil Barrage: Concentrated Area, Cold Attunement, Rapid Attacks II. Ranked in PoB at 48",
           bar: "Unchanged",
           passives: "Take the 3 Channelling Damage nodes before 52.",
           gear: "Talisman upgrades, resistances." },

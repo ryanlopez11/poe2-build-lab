@@ -1207,17 +1207,25 @@
           "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
           "level_interval": [
             22,
-            35
+            51
           ],
           "additional_text": "3rd socket"
         },
         {
+          "id": "Metadata/Items/Gems/SupportGemColdInfusion",
+          "level_interval": [
+            40,
+            51
+          ],
+          "additional_text": "4th socket, with a cold-adds Talisman like Glyph Howl"
+        },
+        {
           "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
           "level_interval": [
-            36,
+            40,
             100
           ],
-          "additional_text": "Tier 4: beats Elemental Armament II on Glyph Howl (+16% vs +13%)"
+          "additional_text": "5th socket (tier IV). Elemental Focus if you have no IV"
         },
         {
           "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
