@@ -70,6 +70,6 @@ Game data check (poe2db, 2026-12-13, https://poe2db.tw/us/Flame_Breath): Rage co
 from quality), then 6 Rage/s, 50% less while Empowered (consumes a Power Charge), cooldown 6 s, minimum channel 3 s.
 At 42 max Rage: Empowered + 20% quality = 4+1+42/3 = 19 s = `lab.rageModel` exactly; not Empowered = 11-12 s (-12 to -15%).
 
-**In game (Ryan, Grisst level ~52, 2026-12-16, quality 5%, Rageforged I on Flame Breath):** about **7 s** without a Power Charge and **11 s** Empowered. Explained by Rageforged I spending 10 of his 30 Rage at the start: 4 + 20/6 = 7.3 s, 4 + 20/3 = 10.7 s. Game data confirmed; `lab.rageModel` now subtracts the Rageforged spend (`lab.rageSpend`: I = 10, II = 7 average). Endgame DPS 815,602 -> 789,940 (-3.1%), optimised 772,313 -> 747,923 (-3.2%), uptime 0.760 -> 0.735 (GOTCHAS #78).
+**In game (Ryan, Grisst level ~52, 2026-12-16, quality 5%, Rageforged I on Flame Breath):** about **7 s** without a Power Charge and **11 s** Empowered. Explained by Rageforged I spending 10 of his 30 Rage at the start: 4 + 20/6 = 7.3 s, 4 + 20/3 = 10.7 s. Game data confirmed; `lab.rageModel` now subtracts the Rageforged spend (`lab.rageSpend`: I = 10, II = 7 average). Endgame DPS 815,602 -> 789,940 (-3.1%), optimised 772,313 -> 747,923 (-3.2%), uptime 0.760 -> 0.735 (GOTCHAS #82).
 The build gets Power Charges from "25% chance to gain a Power Charge on Critical Hit" + Forced Outcome (all hits crit).
 Updated guide (Claude Doc): https://claude.ai/artifact/RkvE28pTVdgW4hGFDmVHKL

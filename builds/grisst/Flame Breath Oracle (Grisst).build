@@ -1193,63 +1193,34 @@
             1,
             100
           ],
-          "additional_text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it after 52: it refills Rage between Flame Breath channels"
+          "additional_text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it after 52: until Eternal Rage (58) it is what refills Rage between Flame Breath channels. Rage II if you have it"
         },
         {
           "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
           "level_interval": [
             1,
-            51
+            100
           ],
           "additional_text": "+31% Rend in PoB"
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
-          "level_interval": [
-            22,
-            51
-          ],
-          "additional_text": "3rd socket"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemColdInfusion",
-          "level_interval": [
-            40,
-            51
-          ],
-          "additional_text": "4th socket, with a cold-adds Talisman like Glyph Howl"
-        },
-        {
           "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
           "level_interval": [
-            40,
+            36,
             100
           ],
-          "additional_text": "5th socket (tier IV). Elemental Focus if you have no IV"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
-          "level_interval": [
-            52,
-            100
-          ]
+          "additional_text": "3rd socket (tier IV), +16% in PoB. Elemental Armament II (+15%) if you have no IV. Rend comes from the Talisman: it has 3 sockets until item or character level 64 (source, not checked in game)"
         },
         {
           "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
           "level_interval": [
-            52,
+            64,
             100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemBlazingCritical",
-          "level_interval": [
-            52,
-            100
-          ]
+          ],
+          "additional_text": "4th socket, once the game gives it (level 64, not checked)"
         }
       ],
-      "additional_text": "Main skill until 52, then pack clear. Rage I makes it give 3 Rage per hit: 1% more damage for all your attacks per Rage, up to 30. Supports ranked in PoB at levels 14, 31 and 48."
+      "additional_text": "Main skill until 52, then pack clear. Rage I makes it give 3 Rage per hit: 1% more damage for all your attacks per Rage, up to 30. Supports ranked in PoB at levels 14, 31, 48 and 53 (3 sockets)."
     },
     {
       "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
