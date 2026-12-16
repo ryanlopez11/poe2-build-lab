@@ -209,16 +209,17 @@ window.LIBRARY = {
       stages: [
         { from: 1, to: 13, title: "Now: clean up and spend points", do: [
             "Skill bar: keep Incendiary Shot, Explosive Grenade, Frost Bomb. Remove Flash Grenade, Permafrost Bolts, Fragmentation Rounds.",
-            "Move supports: Elemental Armament I into Incendiary Shot. Concentrated Area and the other Elemental Armament I into Explosive Grenade. Cut a second Fire Attunement for Explosive Grenade.",
+            "Supports (each skill needs its own copy; the same support can go in several skills): Explosive Grenade = Concentrated Area, Fire Attunement. Incendiary Shot = Fire Attunement, Elemental Armament I.",
             "Spend 4 weapon set points (planner points 12-15): Fire Damage, Smoke Inhalation, Flammability Magnitude, Incendiary.",
             "Fix resistances. Swap the gloves first (+1 Melee Skills does nothing)."],
           press: "Incendiary Shot (single target), Explosive Grenade (packs)",
-          supports: "Explosive Grenade: Concentrated Area, Fire Attunement, Elemental Armament I, Cooldown Recovery I. Incendiary Shot: Fire Attunement, Elemental Armament I, Rapid Attacks I, Streamlined Rounds",
+          supports: "Explosive Grenade: Concentrated Area, Fire Attunement, then Cooldown Recovery I (tier 3; Elemental Armament I until you find one). Incendiary Shot: Fire Attunement, Elemental Armament I, then Streamlined Rounds (tier 3). Ranked in PoB at 13 and 22",
           bar: "Frost Bomb on bosses and rares (+25% fire damage on anything in it)",
           passives: "Point 11: Strength. Points 12-15 with weapon set points.",
           gear: "Crossbow: keep it until one has more physical or adds fire. Gloves, rings, armour: resistances and life." },
         { from: 14, to: 21, title: "Gas Grenade combo", do: [
             "Cut Gas Grenade (tier 5). Supports: Fire Attunement, Concentrated Area, Cooldown Recovery I.",
+            "When you find tier-3 supports: Cooldown Recovery I in Explosive Grenade (3rd), Streamlined Rounds in Incendiary Shot (3rd).",
             "Combo for big packs, rares and bosses: throw Gas Grenade, then Explosive Grenade straight away on the same spot (its fuse gives the cloud time). Weak packs: skip the combo, use Incendiary Shot or Explosive Grenade alone.",
             "Fire resistance first in the Act 2 desert."],
           press: "Trash: Incendiary Shot or Explosive Grenade alone. Big packs/rares/bosses: Gas Grenade, then Explosive Grenade at once",
@@ -228,10 +229,10 @@ window.LIBRARY = {
           gear: "Resistances and life on every slot." },
         { from: 22, to: 30, title: "1st trial: become a Gemling", do: [
             "Trial of the Sekhemas (~22): choose Gemling Legionnaire. Skill Gem Quality, then Essence of Virtue (Virtuous Barrier).",
-            "Socket Withering Presence when you have 30 spare Spirit. No rush: it does nothing until Blackflame.",
+            "Socket Withering Presence when you have 30 spare Spirit. No rush: it helps chaos damage, and yours is fire until Blackflame.",
             "From about 30: Intelligence on every attribute node."],
           press: "Gas + Explosive Grenade (packs), Incendiary Shot (single target)",
-          supports: "Unchanged",
+          supports: "Explosive Grenade: Concentrated Area, Fire Attunement, Cooldown Recovery II (tier 4), Elemental Armament II. Incendiary Shot: Fire Attunement, Elemental Armament II, Streamlined Rounds, Rapid Attacks II. Gas Grenade: Fire Attunement, Concentrated Area, Cooldown Recovery II. Ranked in PoB at 22",
           bar: "Frost Bomb, Withering Presence",
           passives: "Points 30-38: attributes, then Wasting (levels ~27-31).",
           gear: "Resistances. Lightning is usually the lowest." },
@@ -249,7 +250,7 @@ window.LIBRARY = {
             "Keep taking Intelligence. About 92 needed at 52.",
             "Look for a Chiming Staff with +Fire or +Spell skill levels for 52."],
           press: "Oil Grenade, Incendiary Shot, Gas + Explosive Grenade",
-          supports: "Unchanged",
+          supports: "Incendiary Shot: swap Streamlined Rounds for Double Barrel III when you find one (tier 5). Rest unchanged",
           bar: "Withering Presence, Frost Bomb",
           passives: "Exploit (~38), Arsonist with weapon set points (~47), Jack of all Trades (~49).",
           gear: "Chiming Staff for 52 (level 25 base, 46 Int)." },
@@ -276,7 +277,7 @@ window.LIBRARY = {
             "Upgrades when rich: staff with more +Fire levels, then an amulet with +3 to Level of all Spell Skills.",
             "Switch the loot filter to Flameblast Gemling 2-EarlyMaps, then 3-Endgame."],
           press: "Flameblast", supports: "Searing Flame II, Considered Casting, Concentrated Area, Controlled Destruction, Burgeon II",
-          bar: "Oil Grenade (Short Fuse II, Magnified Area II, Encroaching Ground), Sigil of Power, Withering Presence, Cast on Dodge",
+          bar: "Oil Grenade (Short Fuse II, Magnified Area II, Encroaching Ground: the top player's picks for oil coverage, not ranked in PoB), Sigil of Power, Withering Presence, Cast on Dodge",
           passives: "Finish the Build Planner tree.",
           gear: "Full list in the complete guide." }
       ] }

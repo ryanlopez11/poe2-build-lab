@@ -1,0 +1,54 @@
+Loading main script...
+Unicode support detected
+Loading passive tree data for version '1_0'...
+Loading passive tree assets...
+Processing tree...
+Startup time: 0 ms
+Uniques loaded
+Rares loaded
+pellet model: Incendiary Shot, 3 pellets hit per shot
+pellet model: Permafrost Bolts, 3 pellets hit per shot
+pellet model: Fragmentation Rounds, 3 pellets hit per shot
+Oil Grenade, no supports: Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12 (Rage 0)
+CURRENT : Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+194 candidate supports (tier 1-5, compatible with Oil Grenade)
+
+SINGLE SUPPORT (alone in the skill)
+ 1. Fire Attunement            tier 1  Oil Grenade  +59.0%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 20
+ 2. Cooldown Recovery II       tier 4  Oil Grenade  +40.3%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 17
+ 3. Concentrated Area          tier 1  Oil Grenade  +39.6%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 17
+ 4. Cooldown Recovery I        tier 3  Oil Grenade  +30.2%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 16
+ 5. Deliberation               tier 3  Oil Grenade  +26.8%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 16
+ 6. Close Combat II            tier 5  Oil Grenade  +23.6%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 15
+ 7. Chaos Attunement           tier 3  Oil Grenade  +23.5%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 15
+ 8. Close Combat I             tier 3  Oil Grenade  +16.4%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 14
+ 9. Cold Attunement            tier 1  Oil Grenade  +14.9%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 14
+10. Lightning Attunement       tier 1  Oil Grenade  +14.9%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 14
+11. Heft                       tier 5  Oil Grenade  +14.5%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 14
+12. Elemental Armament II      tier 2  Oil Grenade  +14.3%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 14
+13. Elemental Focus            tier 3  Oil Grenade  +13.4%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 14
+14. Fire Mastery               tier 5  Oil Grenade  +12.4%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 14
+15. Elemental Armament I       tier 1  Oil Grenade  +11.4%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 14
+16. Potent Exposure            tier 2  Oil Grenade   +3.5%   Explosive Grenade 103, Incendiary Shot 56, Gas Grenade 18, Oil Grenade 13
+17. Supercritical              tier 3  Oil Grenade   +3.4%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 13
+18. Eternal Flame II           tier 3  Oil Grenade   +0.5%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+19. Eternal Flame I            tier 1  Oil Grenade   +0.4%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+20. Ignite III                 tier 5  Oil Grenade   +0.3%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+21. Ignite II                  tier 3  Oil Grenade   +0.2%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+22. Ignite I                   tier 1  Oil Grenade   +0.2%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+23. Combustion                 tier 3  Oil Grenade   +0.0%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+24. Innervate                  tier 1  Oil Grenade   +0.0%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+25. Bursting Plague            tier 2  Oil Grenade   +0.0%   Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+
+BEST 3-SUPPORT SETS (from the top 9 singles)
+ 1. Fire Attunement + Cooldown Recovery II + Concentrated Area             Oil Grenade +203.6%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 38
+ 2. Fire Attunement + Concentrated Area + Cooldown Recovery I              Oil Grenade +181.3%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 35
+ 3. Fire Attunement + Cooldown Recovery II + Deliberation                  Oil Grenade +178.9%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 35
+ 4. Fire Attunement + Cooldown Recovery II + Close Combat II               Oil Grenade +172.3%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 34
+ 5. Fire Attunement + Concentrated Area + Deliberation                     Oil Grenade +167.3%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 33
+ 6. Fire Attunement + Concentrated Area + Close Combat II                  Oil Grenade +160.0%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 32
+ 7. Fire Attunement + Cooldown Recovery I + Deliberation                   Oil Grenade +158.5%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 32
+ 8. Fire Attunement + Cooldown Recovery II + Chaos Attunement              Oil Grenade +157.0%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 32
+ 9. Fire Attunement + Cooldown Recovery II + Close Combat I                Oil Grenade +155.8%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 32
+10. Fire Attunement + Cooldown Recovery I + Close Combat II                Oil Grenade +152.4%  Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 31
+CURRENT set vs best: Oil Grenade 12 vs 38 (-67.1%)

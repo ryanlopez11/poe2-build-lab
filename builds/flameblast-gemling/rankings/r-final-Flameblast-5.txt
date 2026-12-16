@@ -1,0 +1,55 @@
+Loading main script...
+Unicode support detected
+Loading passive tree data for version '1_0'...
+Loading passive tree assets...
+Processing tree...
+Startup time: 0 ms
+Uniques loaded
+Rares loaded
+release model: Flameblast at 10 stages (+0.60s end animation)
+release model: channelling time 1.86s
+missing asset with name Ruby
+missing asset with name Diamond
+Flameblast, no supports: Flameblast 2202104 (Rage 0)
+CURRENT Considered Casting + Searing Flame II + Concentrated Area + Burgeon II + Controlled Destruction: Flameblast 7583151
+136 candidate supports (tier 1-5, compatible with Flameblast)
+
+SINGLE SUPPORT (alone in the skill)
+ 1. Searing Flame II           tier 3  Flameblast  +36.4%   Flameblast 3003110
+ 2. Considered Casting         tier 2  Flameblast  +34.1%   Flameblast 2953574
+ 3. Searing Flame I            tier 2  Flameblast  +32.2%   Flameblast 2912150
+ 4. Hourglass                  tier 1  Flameblast  +30.1%   Flameblast 2863925
+ 5. Concentrated Area          tier 1  Flameblast  +30.1%   Flameblast 2863925
+ 6. Controlled Destruction     tier 1  Flameblast  +20.4%   Flameblast 2651782
+ 7. Burgeon II                 tier 4  Flameblast  +20.0%   Flameblast 2642523
+ 8. Deliberation               tier 3  Flameblast  +20.0%   Flameblast 2642523
+ 9. Fire Attunement            tier 1  Flameblast  +16.1%   Flameblast 2557282
+10. Fire Mastery               tier 5  Flameblast  +15.5%   Flameblast 2542649
+11. Ignite III                 tier 5  Flameblast  +13.7%   Flameblast 2503834
+12. Ignite II                  tier 3  Flameblast  +11.4%   Flameblast 2453546
+13. Burgeon I                  tier 1  Flameblast  +10.1%   Flameblast 2423506
+14. Ignite I                   tier 1  Flameblast   +9.1%   Flameblast 2403257
+15. Supercritical              tier 3  Flameblast   +3.0%   Flameblast 2267352
+16. Extraction                 tier 3  Flameblast   +1.1%   Flameblast 2226050
+17. Elemental Penetration      tier 2  Flameblast   +1.0%   Flameblast 2225085
+18. Chaos Attunement           tier 3  Flameblast   +0.6%   Flameblast 2215787
+19. Rapid Casting II           tier 4  Flameblast   +0.6%   Flameblast 2215150
+20. Rapid Casting I            tier 1  Flameblast   +0.5%   Flameblast 2212110
+21. Momentum                   tier 2  Flameblast   +0.0%   Flameblast 2202104
+22. Charge Inhibitor           tier 2  Flameblast   +0.0%   Flameblast 2202104
+23. Arcane Surge               tier 1  Flameblast   +0.0%   Flameblast 2202104
+24. Reprieve                   tier 3  Flameblast   +0.0%   Flameblast 2202104
+25. Brutality II               tier 2  Flameblast   +0.0%   Flameblast 2202104
+
+BEST 5-SUPPORT SETS (from the top 10 singles)
+ 1. Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Controlled Destruction Flameblast +273.1%  Flameblast 8215703
+ 2. Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Burgeon II Flameblast +271.9%  Flameblast 8189803
+ 3. Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Deliberation Flameblast +271.9%  Flameblast 8189803
+ 4. Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Controlled Destruction Flameblast +261.3%  Flameblast 7955845
+ 5. Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Burgeon II Flameblast +260.2%  Flameblast 7931101
+ 6. Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Deliberation Flameblast +260.2%  Flameblast 7931101
+ 7. Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Fire Attunement Flameblast +259.8%  Flameblast 7924051
+ 8. Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Fire Mastery Flameblast +257.8%  Flameblast 7878707
+ 9. Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Fire Attunement Flameblast +248.5%  Flameblast 7674584
+10. Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Fire Mastery Flameblast +246.5%  Flameblast 7630670
+CURRENT set vs best: Flameblast 7583151 vs 8215703 (-7.7%)

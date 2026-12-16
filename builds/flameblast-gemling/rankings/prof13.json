@@ -1,0 +1,59 @@
+{
+ "name": "audit out/friend-audit/prof13.json",
+ "skills": [
+  "Explosive Grenade",
+  "Incendiary Shot",
+  "Gas Grenade"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "questAct 2Spires of DesharSisters of Garukhan Shrine": {
+   "value": false,
+   "why": "level 13: quest not reached yet"
+  },
+  "questAct 3Azak BogIgnagduk": {
+   "value": false,
+   "why": "level 13: quest not reached yet"
+  },
+  "questAct 3Jiquani's MachinariumBlackjaw": {
+   "value": false,
+   "why": "level 13: quest not reached yet"
+  },
+  "questAct 4Eye of HinekoraSilent Hall": {
+   "value": false,
+   "why": "level 13: quest not reached yet"
+  },
+  "questInterlude 2Khari CrossingMolten Shrine": {
+   "value": false,
+   "why": "level 13: quest not reached yet"
+  },
+  "questInterlude 3Kriar VillageLythara": {
+   "value": false,
+   "why": "level 13: quest not reached yet"
+  },
+  "enemyIsBoss": {
+   "value": "None",
+   "why": "leveling view: normal Act 1-2 monsters"
+  },
+  "enemyLevel": {
+   "value": 15,
+   "why": "leveling view: level 13 character, monsters around area level 13-17"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "leveling view: Act 1 has no resistance penalty"
+  }
+ },
+ "notes": "Not a ranking config. Act 1-2 monsters, Act 1 quest rewards only.",
+ "mechanics": {
+  "pellets": {
+   "Incendiary Shot": 3,
+   "Fragmentation Rounds": 3,
+   "Permafrost Bolts": 3
+  },
+  "pelletsWhy": "10-pellet crossbow shotgun skills; 3 pellets hit one target at mid range is a guess (point blank ~7). Not measured in game yet (GOTCHAS #63)."
+ }
+}

@@ -1,0 +1,54 @@
+Loading main script...
+Unicode support detected
+Loading passive tree data for version '1_0'...
+Loading passive tree assets...
+Processing tree...
+Uniques loaded
+Rares loaded
+Startup time: 0 ms
+pellet model: Incendiary Shot, 3 pellets hit per shot
+pellet model: Fragmentation Rounds, 3 pellets hit per shot
+pellet model: Permafrost Bolts, 3 pellets hit per shot
+Gas Grenade, no supports: Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10 (Rage 0)
+CURRENT Fire Attunement + Concentrated Area: Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 20
+170 candidate supports (tier 1-4, compatible with Gas Grenade)
+
+SINGLE SUPPORT (alone in the skill)
+ 1. Fire Attunement            tier 1  Gas Grenade  +51.5%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 15
+ 2. Cooldown Recovery II       tier 4  Gas Grenade  +40.7%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 14
+ 3. Concentrated Area          tier 1  Gas Grenade  +38.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 13
+ 4. Cooldown Recovery I        tier 3  Gas Grenade  +30.5%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 13
+ 5. Deliberation               tier 3  Gas Grenade  +22.2%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 12
+ 6. Chaos Attunement           tier 3  Gas Grenade  +20.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 12
+ 7. Close Combat I             tier 3  Gas Grenade  +14.7%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 11
+ 8. Elemental Armament II      tier 2  Gas Grenade  +12.6%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 11
+ 9. Elemental Focus            tier 3  Gas Grenade  +10.5%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 11
+10. Lightning Attunement       tier 1  Gas Grenade   +8.4%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 11
+11. Cold Attunement            tier 1  Gas Grenade   +8.4%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 11
+12. Elemental Armament I       tier 1  Gas Grenade   +7.5%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+13. Supercritical              tier 3  Gas Grenade   +3.1%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+14. Eternal Flame II           tier 3  Gas Grenade   +1.1%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+15. Eternal Flame I            tier 1  Gas Grenade   +0.9%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+16. Ignite II                  tier 3  Gas Grenade   +0.5%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+17. Ignite I                   tier 1  Gas Grenade   +0.4%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+18. Retreat II                 tier 3  Gas Grenade   +0.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+19. Breaking Pin               tier 1  Gas Grenade   +0.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+20. Deep Freeze                tier 1  Gas Grenade   +0.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+21. Sitting Duck               tier 3  Gas Grenade   +0.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+22. Dismember II               tier 3  Gas Grenade   +0.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+23. Amplification              tier 2  Gas Grenade   +0.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+24. Defy I                     tier 2  Gas Grenade   +0.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+25. Haemocrystals              tier 2  Gas Grenade   +0.0%   Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 10
+
+BEST 3-SUPPORT SETS (from the top 9 singles)
+ 1. Fire Attunement + Cooldown Recovery II + Concentrated Area             Gas Grenade +198.5%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 29
+ 2. Fire Attunement + Concentrated Area + Cooldown Recovery I              Gas Grenade +175.9%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 27
+ 3. Fire Attunement + Cooldown Recovery II + Deliberation                  Gas Grenade +166.8%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 26
+ 4. Fire Attunement + Concentrated Area + Deliberation                     Gas Grenade +158.5%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 25
+ 5. Fire Attunement + Cooldown Recovery II + Elemental Armament II         Gas Grenade +158.3%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 25
+ 6. Fire Attunement + Cooldown Recovery II + Close Combat I                Gas Grenade +148.1%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 24
+ 7. Fire Attunement + Cooldown Recovery I + Deliberation                   Gas Grenade +146.8%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 24
+ 8. Fire Attunement + Cooldown Recovery II + Chaos Attunement              Gas Grenade +143.0%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 24
+ 9. Fire Attunement + Concentrated Area + Elemental Armament II            Gas Grenade +142.8%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 24
+10. Fire Attunement + Cooldown Recovery II + Elemental Focus               Gas Grenade +140.7%  Explosive Grenade 132, Incendiary Shot 54, Gas Grenade 23
+CURRENT set vs best: Gas Grenade 20 vs 29 (-29.9%)
