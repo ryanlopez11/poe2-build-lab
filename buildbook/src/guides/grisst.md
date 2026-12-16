@@ -73,8 +73,9 @@ Every support you can cut (tiers 1-4) was tried in each slot, then every 3-suppo
 | **1** | **Rage I, Concentrated Area, Rapid Attacks II** | **5,368** (+31%) | **17,804** (+31%) | At 30 Rage. Rage is more damage for all attacks, so Oil Barrage gains too |
 | 1 at 15 Rage | Rage I, Concentrated Area, Rapid Attacks II | 4,732 (+15%) | 15,695 (+15%) | Still the best pick for your total damage |
 | No Rapid Attacks II yet | Rage I, Concentrated Area, Cold Attunement | 5,342 (+30%) | 17,804 | Cold Attunement is tier 1 |
+| **5 sockets (yours at 48)** | **Rage I, Concentrated Area, Cold Attunement, Elemental Armament II, Rapid Attacks II** | **7,085** (+73%) | 17,804 | Without tier IV gems: Elemental Focus in place of Rapid Attacks II, 6,991 |
 
-Rage II scores the same as Rage I in PoB, so cut the cheaper Rage I. Not ranked because PoB can't judge them fairly: **Hit and Run** (Rend only usable after you move), **Ambrosia** (spends your mana flask) and **Living Lightning** (triggered bolts). **Bleed supports don't work for you**: the 1.0 gemcutting list has no support that makes Rend bleed by itself.
+Rage II scores the same as Rage I in PoB at 30 Rage: it gives 5 Rage per hit instead of 3, which only refills Rage faster (not measured). A skill can hold only one Rage support. Use a spare tier IV on Rage II only after Rapid Attacks II on Rend and Oil Barrage. Not ranked because PoB can't judge them fairly: **Hit and Run** (Rend only usable after you move), **Ambrosia** (spends your mana flask) and **Living Lightning** (triggered bolts). **Bleed supports don't work for you**: the 1.0 gemcutting list has no support that makes Rend bleed by itself.
 
 ### Your Flame Breath setup at 52 (add supports in this order)
 
@@ -115,7 +116,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | Act 3 | 31 | Cut **Oil Barrage**. Kill Ignagduk for +30 Spirit, then add Lingering Illusion |
 | **2nd trial** (Trial of Chaos) | ~36 | Critical Hit Chance, then **Forced Outcome** (every hit crits). The biggest damage node in the build |
 | Act 4 | 40-50 | The old guide warns Tivakai's grappling hook doesn't work in wyvern form. Unequip the Talisman for it (not re-checked) |
-| **You, now** | 48 | On Rend, replace Fire Attunement with **Rage I** (tier 1): Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage). Then Rapid Attacks I with Rapid Attacks II when you cut one. On Oil Barrage, Cold Attunement or Rapid Attacks II in place of Rapid Attacks I (+3% to +7%) |
+| **You, now** | 48 | Rend has 5 support sockets: **Rage I, Concentrated Area, Cold Attunement, Elemental Armament II, Rapid Attacks II** (7,085 DPS vs 4,099, PoB; Oil Barrage +31% from the Rage). Oil Barrage: Concentrated Area, Cold Attunement, Rapid Attacks II. Spare tier IV gems: Rapid Attacks II on both skills first (+1-2% each), then Rage II in place of Rage I (faster Rage refill, not measured) |
 | **Switch** | 52 | Cut **Flame Breath**. Supports in the order above. Rend stays for packs with Rage I, which refills Rage between breaths. Ferocious Roar for a burst until Eternal Rage at 58 |
 |  | 58 | Cut **Eternal Rage** |
 |  | 59 | **Voll's Protector** (body armour). Power Charges on crit from now on |
