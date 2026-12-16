@@ -46,7 +46,7 @@ You turn into a wyvern and channel a jet of fire (Flame Breath). Until Flame Bre
 
 - **Talisman:** every wyvern skill needs one. It is the single biggest damage item, before and after 52.
 - **Rage:** Rend makes no Rage on its own (PoB game data; Ryan saw it in game). Put the **Rage I** support on Rend and every Rend hit gives 3 Rage (PoB). Each Rage is 1% more damage for **all** your attacks, up to 30, so it also raises Oil Barrage, Cross Slash and later Flame Breath. Rage drains (PoB: 10 per second after 2 seconds without gaining any), so keep hitting. Ferocious Roar (support: Raging Cry) gives a burst, and Eternal Rage (58+) regenerates it. Flame Breath spends it to channel longer.
-- **Power Charges:** Flame Breath eats one to become *Empowered* (half the Rage cost, extra lightning damage). Before level 59 you get them from Devour, or from Wing Blast when it stuns (a chance, PoB). After 59, Voll's Protector body armour gives them on crit.
+- **Power Charges:** Flame Breath eats one to become *Empowered* (half the Rage cost, extra lightning damage). Before level 59 you get them from **Devour** (one per corpse), **Lingering Illusion** (each dodge roll leaves a copy; if enemies destroy it, it drops a Remnant, and picking it up gives a Power Charge) or **Wing Blast** (a chance, on enemies Primed for Heavy Stun). All PoB game data. Rend and Oil Barrage also spend charges: Rend for a bigger, slower lightning slash, Oil Barrage for its electrified channel. After 59, Voll's Protector body armour gives them on crit.
 - **Oracle ascendancy:** Forced Outcome (2nd trial) makes every hit a crit. The Unseen Path (3rd trial) unlocks 16 passive nodes that Druids can't otherwise take.
 
 ## Gem plan by level
@@ -113,7 +113,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | Act 2-3 | 22 | Cut Cross Slash and Freezing Mark. Ferocious Roar on your bar. **Freezing Mark needs a staff equipped**: cast it from a staff in weapon set 2: swap, Mark, swap back |
 | **Act 2 boss** (Jamanra) | ~31 | He hits with lightning, fire and physical. Get **lightning resistance to 75%** first (at 55% your biggest lightning hit is 1,804; at 75% it is 3,401, PoB). Concentrated Area on Rend (+20%, 734 to 883 DPS; Rage I as well: about +32% more at 30 Rage, measured later in PoB). Run past him when he throws the beacons |
 | Act 3 | 25+ | Keep **any staff** in weapon set 2 for Freezing Mark. Skip Sigil of Power: Sigil of Power only buffs spells; Rend, Oil Barrage, Cross Slash and Flame Breath are attacks, so it adds nothing (PoB) |
-| Act 3 | 31 | Cut **Oil Barrage**. Kill Ignagduk for +30 Spirit, then add Lingering Illusion |
+| Act 3 | 31 | Cut **Oil Barrage**. Kill Ignagduk for +30 Spirit, then add Lingering Illusion (a Power Charge source: dodge roll, let enemies break the copy, pick up the Remnant) |
 | **2nd trial** (Trial of Chaos) | ~36 | Critical Hit Chance, then **Forced Outcome** (every hit crits). The biggest damage node in the build |
 | Act 4 | 40-50 | The old guide warns Tivakai's grappling hook doesn't work in wyvern form. Unequip the Talisman for it (not re-checked) |
 | **You, now** | 48 | Rend has 5 support sockets: **Rage I, Concentrated Area, Cold Attunement, Elemental Armament II, Rapid Attacks II** (7,085 DPS vs 4,099, PoB; Oil Barrage +31% from the Rage). Oil Barrage: Concentrated Area, Cold Attunement, Rapid Attacks II. Spare tier IV gems: Rapid Attacks II on both skills first (+1-2% each), then Rage II in place of Rage I (faster Rage refill, not measured) |
@@ -182,6 +182,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 - Pounce into a pack, Rend until it's dead, Pounce to the next.
 - Wing Blast when you're surrounded.
 - Devour on a corpse when you need life or want a Power Charge.
+- Dodge roll near enemies: if they break your Lingering Illusion copy, pick up the Remnant it drops for a Power Charge.
 - Bosses: keep hitting with Rend. From 22, swap to the staff, open with Freezing Mark, swap back, then Cross Slash up close so both claw gouges hit the marked boss: that activates the Mark (extra shockwave + its cold buff). Use Cross Slash again whenever the boss is Primed for Stun. From 31, add Oil Barrage: after the Mark and Cross Slash, channel Oil Barrage in short bursts (it costs more mana per second than you regenerate) and Rend while your mana refills. Oil Barrage is added to the bar; it does not replace the Mark or Cross Slash.
 
 ### From 52, with Flame Breath
