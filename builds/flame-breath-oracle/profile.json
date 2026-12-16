@@ -1,14 +1,36 @@
 {
   "name": "Flame Breath Oracle",
-  "skills": ["Flame Breath"],
+  "skills": [
+    "Flame Breath"
+  ],
   "mechanics": {
     "noCooldownCap": true,
     "rage": "channel"
   },
-  "defense": { "metric": "blend", "weight": 0.5 },
-  "config": {
-    "conditionEnemyIgnited": { "value": true, "why": "Flame Breath ignites on hit; ignite is up during any boss channel" },
-    "conditionCritRecently": { "value": true, "why": "Flame Breath crits several times a second while channelling" }
+  "defense": {
+    "metric": "blend",
+    "weight": 0.5
   },
-  "notes": "Rage is set by the channel-cycle model (lab.rageModel), not the exporter's 27. Chill is NOT assumed: nothing in the build applies it reliably to bosses (sweep shows +16% if it did)."
+  "config": {
+    "conditionEnemyIgnited": {
+      "value": true,
+      "why": "Flame Breath ignites on hit; ignite is up during any boss channel"
+    },
+    "conditionCritRecently": {
+      "value": true,
+      "why": "Flame Breath crits several times a second while channelling"
+    }
+  },
+  "notes": "Rage and channel uptime come from the fight simulator (lua/fight.lua, profile.fight). Chill is NOT assumed: nothing in the build applies it reliably to bosses (sweep shows +16% if it did).",
+  "fight": {
+    "skills": [
+      "Flame Breath",
+      "Rend",
+      "Oil Barrage",
+      "Ferocious Roar"
+    ],
+    "channel": "Flame Breath",
+    "seconds": 60,
+    "why": "Boss fight bar for lua/fight.lua: the channel plus every skill that gives Rage or fills time between breaths. Skills the build lacks are skipped."
+  }
 }

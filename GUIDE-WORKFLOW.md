@@ -37,6 +37,7 @@ Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the
 | 5 | Optimise tree | README 5, `--budget 540`, re-run until summary | Guard violation 0 |
 | 6 | Gear + budget path | README 6. Price key items on the trade site / poe.ninja in the browser pane (date them). Run a "remove the expensive mods" table. | Budget DPS and full DPS both known |
 | 7 | Gems + supports | `stagesupports.lua` (README 14) for **every damage skill at every stage** (gem tier allowed at that level, the stage's PoB code or profile): every support it could take, then every full set. Rage supports at two Rage levels (held and mixed). Save each `--json` to `out/<slug>/rank-<skill>-<level>.json`. Also `groups.lua` for the rest of the bar (GOTCHAS #64, #75) | The guide's pick per skill per stage is the top set, or the guide says why not (game-tested, PoB can't model it) |
+| 7b | Fight simulation | README 14b: `fightsim.lua` for the boss bar at each stage where timing matters (cooldowns, channels, Rage, warcries, charges). Put every skill that gives a resource or fills time in `profile.fight.skills` | The guide's boss rotation is the simulator's best rotation, and every open assumption it prints is in "What's checked" with its in-game test |
 | 8 | Lock check | GOTCHAS #44-48, #53: trial order, ascendancy-only nodes (`unlockConstraint`), attribute needs of off-class gems, gem tiers vs level, item level and base requirements, weapon-implicit skills, which weapon set each skill is used from (#70: in-game weapon rules can be missing from PoB/poe2db) | Every locked thing has a "Locked until" note |
 | 9 | Point order + Build Planner file | README 7 and 9 (`pointorder.lua --unlock-at`, `buildplanner.lua`, `check_build.py`) | `.build` passes the checker |
 | 10 | Numbered tree picture | README 10 (`treedump.lua`, `treeimage.py`, `svg2png.js`) from the `.build` file | PNG + `web-tree.webp`, numbers match the planner |
@@ -67,7 +68,7 @@ Copy the shape of `buildbook/src/guides/gemling.md`. Required sections, in this 
 6. **Gear: budget path and the full version**: budget path first; "how damage grows with gear" table; upgrade order;
    the top player's items for reference. Prices dated.
 7. **Shop search (vendor windows)**: the 3 lines with what each finds; say they are untested in game.
-8. **How to play**: on a boss, in maps, staying alive.
+8. **How to play**: on a boss (a "Boss rotation (fight simulator)" part: the order the simulator found, with its uptime), in maps, staying alive.
 9. **Loot filters and PoB codes**: which file is which, where Ryan puts them (he places them himself).
 10. **Verified numbers and what is uncertain**: what was tested in PoB, what wasn't, what the lab models
     beyond stock PoB, the snapshot date and PoB version.

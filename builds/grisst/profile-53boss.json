@@ -43,9 +43,20 @@
    "why": "Forced Outcome: every hit crits, several hits a second"
   }
  },
- "notes": "Rage set by lab.rageModel (channel cycle, minus Rageforged spend). Model assumes Empowered and +1 s free from quality; Grisst has quality 0 and is not always Empowered, so absolute FB DPS is high; use for ranking.",
+ "notes": "Rage and uptime from the fight simulator (lua/fight.lua). Model assumes Empowered and +1 s free from quality; Grisst has quality 0 and is not always Empowered, so absolute FB DPS is high; use for ranking.",
  "mechanics": {
   "noCooldownCap": true,
   "rage": "channel"
+ },
+ "fight": {
+  "skills": [
+   "Flame Breath",
+   "Rend",
+   "Oil Barrage",
+   "Ferocious Roar"
+  ],
+  "channel": "Flame Breath",
+  "seconds": 60,
+  "why": "Boss fight bar for lua/fight.lua: the channel plus every skill that gives Rage or fills time between breaths. Skills the build lacks are skipped."
  }
 }

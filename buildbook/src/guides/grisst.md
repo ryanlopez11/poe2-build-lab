@@ -193,7 +193,20 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 ### From 52, with Flame Breath
 
-- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. Press Ferocious Roar before the channel for Rage (Eternal Rage regenerates it from 58). Then Ferocious Roar (Raging Cry) for full Rage and breathe again (Ryan, in game): Roar's 8 s cooldown and Flame Breath's 6 s both start on use, so both are ready after an 11 s breath (PoB data). Rend with Rage II is the refill when Roar has no enemies near (it needs them). Cross Slash when the boss is stunnable.
+### Boss rotation (fight simulator)
+
+From `lua/fightsim.lua` on your level 56 code (60 s boss fight, every skill's numbers from PoB). It found the same order you did:
+
+1. **Ferocious Roar** (Raging Cry): a boss counts as 20 enemy Power, so you get 56 Rage, capped at your 30.
+2. **Flame Breath** until Rage runs out: **11.0 s** Empowered, 7.6 s without a Power Charge (you timed about 11 and 7).
+3. Roar, breathe again. Both cooldowns ran out during the breath.
+
+| Bar | Flame Breath uptime |
+|---|---|
+| **Roar + Flame Breath** | **93%** |
+| Rend with Rage II as the refill, no Roar | 73% |
+
+- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Then the boss rotation above: Roar, breathe, Roar, breathe. Rend with Rage II is the refill when Roar has no enemies near (it needs them). Cross Slash when the boss is stunnable.
 - Maps: Oil Barrage and Rend for packs. Save Flame Breath for rares and bosses.
 
 ## Files
@@ -213,8 +226,9 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 | The Tivakai hook bug | From the old guide, not re-checked |
 | Support picks for Rend and Oil Barrage | Ranked in PoB on your level 48 code (every tier 1-4 support, then every 3-support set). Rage I assumes 15 to 30 Rage held; how much Rage you really hold depends on how often Rend hits |
 | Hit and Run, Ambrosia, Living Lightning | Not ranked: PoB can't judge them fairly |
-| Ferocious Roar's Rage | PoB doesn't model it without Raging Cry. Not measured |
-| Flame Breath endgame damage (790k) | A model of the channel, matching poe2db's data. Timed in game at ~52 with Rageforged I: about 7 s, 11 s Empowered = 4 s + 20 Rage at 6/s or 3/s (Rageforged spends 10 of your 30 at the start). The model now counts that. The cooldown starts when the breath starts (you, in game), so refilling Rage is the limit: 86% uptime with Rage II on Rend, 66% without (model) |
+| Ferocious Roar's Rage | Game data: 2 Rage per enemy Power plus Raging Cry's 4 per 5 Power; a boss is 20 Power = 56 Rage (fight simulator). You saw it fill Rage in game |
+| Flame Breath endgame damage (790k) | A model of the channel, matching poe2db's data. Timed in game at ~52 with Rageforged I: about 7 s, 11 s Empowered = 4 s + 20 Rage at 6/s or 3/s (Rageforged spends 10 of your 30 at the start). The model now counts that. The cooldown starts when the breath starts (you, in game), so refilling Rage is the limit. Fight simulator: 93% uptime with Roar first at 56 |
+| Fight simulator assumptions you haven't tested | You can't use other skills while channelling. Every breath is Empowered. Every Rend hits. No inherent Rage loss during a breath. Tell me if any is wrong |
 
 
 ## Passive tree picture
