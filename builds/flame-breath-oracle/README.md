@@ -69,5 +69,7 @@ PoB lists Rage cost 360/min (6/s); if the channel is extended at R/6 s instead, 
 Game data check (poe2db, 2026-12-13, https://poe2db.tw/us/Flame_Breath): Rage cost ignored for the first 4 s (+0-1 s
 from quality), then 6 Rage/s, 50% less while Empowered (consumes a Power Charge), cooldown 6 s, minimum channel 3 s.
 At 42 max Rage: Empowered + 20% quality = 4+1+42/3 = 19 s = `lab.rageModel` exactly; not Empowered = 11-12 s (-12 to -15%).
+
+**In game (Ryan, Grisst level ~52, 2026-12-16):** one channel at full Rage (30), no Power Charge, quality 0 = **about 9 s**. Model: 4 s free + 30/6 = 9 s. Matches. Empowered timing (model: 4 + 30/3 = 14 s) not timed yet.
 The build gets Power Charges from "25% chance to gain a Power Charge on Critical Hit" + Forced Outcome (all hits crit).
 Updated guide (Claude Doc): https://claude.ai/artifact/RkvE28pTVdgW4hGFDmVHKL
