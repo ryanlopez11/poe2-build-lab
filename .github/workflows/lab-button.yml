@@ -78,8 +78,10 @@ jobs:
           python3 tools/refresh_gear.py --char "${{ steps.req.outputs.char }}" --code /tmp/payload 2>&1 | tee /tmp/log
           git config user.name "build-book-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add buildbook builds
-          git commit -m "Gear numbers refreshed for ${{ steps.req.outputs.char }} (issue #$NUM)"
-          git pull --rebase -q origin main && git push origin HEAD:main
+          if git diff --cached --quiet; then echo "Numbers unchanged (same code as last time)" >> /tmp/log; else
+            git commit -m "Gear numbers refreshed for ${{ steps.req.outputs.char }} (issue #$NUM)"
+            git pull --rebase -q origin main && git push origin HEAD:main
+          fi
           echo "deploy=true" >> "$GITHUB_OUTPUT"
           { echo "Done. $(grep '^SUMMARY' /tmp/log | sed 's/^SUMMARY //')"; echo; echo "The Build Book updates in about a minute: close and reopen the app (or refresh the page)."; echo; echo '<!--BB {"kind": "refresh", "ok": true} -->'; } > /tmp/reply.md
       - name: Check the item
@@ -112,8 +114,20 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with:
           path: buildbook/site
+      # Deploy through the Pages REST API with the artifact id from the upload. actions/deploy-pages fails
+      # here at "Fetching artifact metadata" whenever the run's actor isn't the repo owner (GOTCHAS #74, #75).
       - id: deployment
-        uses: actions/deploy-pages@v4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -r .value)
+          jq -n --argjson a "$ART" --arg v "$GITHUB_SHA" --arg o "$OIDC" '{artifact_id:$a, pages_build_version:$v, oidc_token:$o, environment:"github-pages"}' > /tmp/dep.json
+          curl -sS --fail-with-body -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/deployments" --data @/tmp/dep.json | tee /tmp/dep-out.json
+          echo "page_url=$(jq -r .page_url /tmp/dep-out.json)" >> "$GITHUB_OUTPUT"
