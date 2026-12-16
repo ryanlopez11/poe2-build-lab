@@ -61,7 +61,7 @@ Skill gems unlock by tier. A tier-N gem needs a level-N uncut skill gem, so the 
 | 22-30 | Rend | Rage I, Concentrated Area, Elemental Armament II when you get the 3rd socket | **Cross Slash** (tier 7) for stuns and bosses, Ferocious Roar for instant Rage, Freezing Mark |
 | 31-51 | Rend for packs, **Oil Barrage** (tier 9) for bosses and range | Rend: Rage I, Concentrated Area, then Rapid Attacks II (tier 4). Oil Barrage: Concentrated Area, then Cold Attunement and Rapid Attacks II (on Glyph Howl). Burgeon I measured badly in game | Lingering Illusion once Ignagduk's +30 Spirit is in (Act 3) |
 | **52+** | **Flame Breath** (tier 13) | See the Flame Breath table | Rend stays for packs and keeps Rage I: it refills Rage between breaths. Ferocious Roar for a burst, Eternal Rage regenerates it from 58 |
-| 58+ | Flame Breath |  | **Eternal Rage** (tier 14, uses Spirit) |
+| 58+ | Flame Breath |  | **Eternal Rage** (tier 14) once you have 100 Spirit free (PoB; 130 with Herald of Ash). Rend with Rage II refills Rage faster until then |
 
 ### Your Rend setup (ranked in PoB on your level 48 code, boss)
 
