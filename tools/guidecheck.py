@@ -17,6 +17,9 @@ Checks (GUIDE-WORKFLOW step "Fact check", GOTCHAS #72-#74):
   ITEM     "<base or unique> level N" / "N Str, M Int" matches PoB requirements
   RANK     with --ranking (from lua/stagesupports.lua --json): a support the guide picks that adds
            nothing in PoB, or isn't in PoB's top 25 for that stage, must say why
+  SOCKETS  planner skills with "granted": "item" / "ascendancy" (Talisman Rend, ...) can't take
+           Jeweller's Orbs: no level may list more supports than the game gives (2, 3 at 36,
+           4 at 64, 5 at 90; GRANTED_SOCKETS, GOTCHAS #83)
   NOTE     claims marked as not checked ("old guide", "not re-checked", "guess", ...) are listed,
            and the guide must have a "What's checked" section so readers see them
 Exit code 1 if any ERROR (or any WARN with --strict).
@@ -25,6 +28,13 @@ import json, re, sys, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "out", "gamedata.json")
+# Support sockets on item- and ascendancy-granted skills by level (1.0). Source: guides-factory
+# 1.0 skill gem guide; fits Grisst's Talisman Rend (3 sockets at 53, Ryan in game). Not read from
+# game data (PoB doesn't export GrantedSkillSocketNumbers); item level vs player level not checked.
+GRANTED_SOCKETS = [(90, 5), (64, 4), (36, 3), (1, 2)]
+
+def granted_sockets(level):
+    return next(n for lv, n in GRANTED_SOCKETS if level >= lv)
 
 def load():
     if not os.path.exists(DATA):
@@ -297,6 +307,17 @@ class Checker:
                     self.report("ERROR", "GEM", where, f"support '{x}' is not a gem in PoB data")
             self.check_supports(where, n, [x for x in sups if x in self.supports])
             self.check_source(where, s.get("text", ""))
+            if s.get("granted") and s.get("finalSupportsFrom"):
+                self.report("ERROR", "SOCKETS", where, "finalSupportsFrom adds the final build's supports on top: list a granted skill's supports by hand")
+            if s.get("granted"):
+                seen = set()
+                for L in range(1, 101):
+                    on = [x["gem"] for x in s.get("supports", []) if isinstance(x, dict)
+                          and x.get("levels", [1, 100])[0] <= L <= x.get("levels", [1, 100])[-1]]
+                    cap = granted_sockets(L)
+                    if len(on) > cap and (cap, len(on)) not in seen:
+                        seen.add((cap, len(on)))
+                        self.report("ERROR", "SOCKETS", where, f"level {L}: {len(on)} supports ({', '.join(on)}) but a {s['granted']}-granted skill has {cap} sockets then")
 
     def check_ranking(self, path):
         """Compare the guide's support picks with a lua/stagesupports.lua --json ranking."""

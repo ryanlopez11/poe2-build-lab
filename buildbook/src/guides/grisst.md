@@ -73,7 +73,9 @@ Every support you can cut (tiers 1-4) was tried in each slot, then every 3-suppo
 | **1** | **Rage I, Concentrated Area, Rapid Attacks II** | **5,368** (+31%) | **17,804** (+31%) | At 30 Rage. Rage is more damage for all attacks, so Oil Barrage gains too |
 | 1 at 15 Rage | Rage I, Concentrated Area, Rapid Attacks II | 4,732 (+15%) | 15,695 (+15%) | Still the best pick for your total damage |
 | No Rapid Attacks II yet | Rage I, Concentrated Area, Cold Attunement | 5,342 (+30%) | 17,804 | Cold Attunement is tier 1 |
-| **5 sockets (yours at 48)** | **Rage I, Concentrated Area, Cold Attunement, Elemental Armament II, Rapid Attacks II** | **7,085** (+73%) | 17,804 | Without tier IV gems: Elemental Focus in place of Rapid Attacks II, 6,991 |
+| Later, 5 sockets (level 64 and 90, source, not checked) | Rage I, Concentrated Area, Cold Attunement, Elemental Armament II, Rapid Attacks II | 7,085 (+73%) | 17,804 | Only once the game gives Rend more sockets |
+
+**Sockets:** Rend comes from your Talisman, so Jeweller's Orbs don't work on it (in game: "Item and Ascendancy Skill socket number only increases with item or player level"). Third socket at level 36, fourth at 64, fifth at 90 (source: guides-factory 1.0 guide; whether item level or your level counts is not checked). Plan on 3 until then.
 
 Rage II scores the same as Rage I in PoB at 30 Rage: it gives 5 Rage per hit instead of 3, which only refills Rage faster (not measured). A skill can hold only one Rage support. Use a spare tier IV on Rage II only after Rapid Attacks II on Rend and Oil Barrage. Not ranked because PoB can't judge them fairly: **Hit and Run** (Rend only usable after you move), **Ambrosia** (spends your mana flask) and **Living Lightning** (triggered bolts). **Bleed supports don't work for you**: the 1.0 gemcutting list has no support that makes Rend bleed by itself.
 
@@ -120,7 +122,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | Act 3 | 31 | Cut **Oil Barrage**. Kill Ignagduk for +30 Spirit, then add Lingering Illusion (a Power Charge source: dodge roll, let enemies break the copy, pick up the Remnant) |
 | **2nd trial** (Trial of Chaos) | ~36 | Critical Hit Chance, then **Forced Outcome** (every hit crits). The biggest damage node in the build |
 | Act 4 | 40-50 | The old guide warns Tivakai's grappling hook doesn't work in wyvern form. Unequip the Talisman for it (not re-checked) |
-| **You, now** | 48 | Rend has 5 support sockets: **Rage I, Concentrated Area, Cold Attunement, Elemental Armament II, Rapid Attacks II** (7,085 DPS vs 4,099, PoB; Oil Barrage +31% from the Rage). Oil Barrage: Concentrated Area, Cold Attunement, Rapid Attacks II. Spare tier IV gems: Rapid Attacks II on both skills first (+1-2% each), then Rage II in place of Rage I (faster Rage refill, not measured) |
+| **You, now** | 48 | Rend has **3 usable support sockets** (Talisman skill; Ryan in game at 53): **Rage I or II, Concentrated Area, Rapid Attacks II** (PoB; Oil Barrage +31% from the Rage). Oil Barrage: Concentrated Area, Cold Attunement, Rapid Attacks II. Spare tier IV gems: Rapid Attacks II on both skills first (+1-2% each), then Rage II in place of Rage I (faster Rage refill, not measured) |
 | **Switch** | 52 | Cut **Flame Breath**. Supports in the order above. Rend stays for packs with Rage I, which refills Rage between breaths. Ferocious Roar for a burst until Eternal Rage at 58 |
 |  | 58 | Cut **Eternal Rage** |
 |  | 59 | **Voll's Protector** (body armour). Power Charges on crit from now on |

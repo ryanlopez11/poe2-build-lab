@@ -1,0 +1,4 @@
+{ "description": "Regression: Grisst's level 48 plan put 5 supports on his Talisman Rend; it has 3 sockets (Ryan, 2026-12-16).",
+  "skills": [ { "gem": "Rend", "granted": "item", "levels": [1, 100],
+    "supports": [ { "gem": "Rage I", "levels": [1, 100] }, { "gem": "Concentrated Area", "levels": [1, 100] },
+      { "gem": "Elemental Armament II", "levels": [22, 51] }, { "gem": "Cold Attunement", "levels": [40, 51] }, { "gem": "Rapid Attacks II", "levels": [40, 100] } ] } ] }

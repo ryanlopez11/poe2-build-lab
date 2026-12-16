@@ -234,7 +234,7 @@ end
 -- Rage drained while channelling: average Rage over a cycle and the share of time spent channelling.
 -- Cycle: channel for T = 5 + R/3 s while Rage falls from R to 0 (poe2db: 4 s free + 1 s from 20% quality, then 3 Rage/s while Empowered).
 -- Rageforged spends Rage when the channel starts (I: 10; II: 10 with a 30% skip, so 7 on average), so the channel runs on
--- R - spend (GOTCHAS #78; Ryan timed 7 s / 11 s Empowered at 30 Rage with Rageforged I = 4 + 20/6, 4 + 20/3).
+-- R - spend (GOTCHAS #82; Ryan timed 7 s / 11 s Empowered at 30 Rage with Rageforged I = 4 + 20/6, 4 + 20/3).
 -- These constants came from the Flame Breath Oracle work; check them for any new build that uses it.
 function lab.rageModel(R, spend)
 	R = math.max(0, R - (spend or 0))
