@@ -1,0 +1,47 @@
+{
+ "name": "Spirit Walker friend, level 35-39 boss view (tamed Mighty Silverfist)",
+ "skills": [
+  "Companion: Mighty Silverfist",
+  "Wild Protector",
+  "Skeletal Sniper"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "questAct 3Azak BogIgnagduk": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "questAct 3Jiquani's MachinariumBlackjaw": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "questAct 4Eye of HinekoraSilent Hall": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "questInterlude 2Khari CrossingMolten Shrine": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "questInterlude 3Kriar VillageLythara": {
+   "value": false,
+   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  },
+  "enemyIsBoss": {
+   "value": "Boss",
+   "why": "boss fight: single target, where support choice is measurable (pack clear like Minion Splash is not)"
+  },
+  "enemyLevel": {
+   "value": 38,
+   "why": "Act 3-4 bosses around level 36-40 (approx)"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "leveling view: PoE2 1.0 applies no resistance penalty before Act 4 (assumption, same as the Gemling friend)"
+  }
+ },
+ "notes": "Support ranking only. Score = geometric mean of the three minion DPS x toughness; read per-skill numbers too."
+}
