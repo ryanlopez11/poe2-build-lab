@@ -35,3 +35,21 @@ Oil Barrage (gem level 9, `act2/with-oil.xml`, Act 2 boss view): 1,758 DPS with 
 Removing Rapid Attacks I -12.1%; Burgeon I 0% (PoB does not model channel ramp). Replacing Burgeon I:
 Concentrated Area +31.4%, Elemental Armament II +15.1%, Living Lightning I +15.0%, Ambrosia I +14.9%, Elemental Armament I +12.0%.
 2026-12-15: Ryan tested Burgeon I on Oil Barrage in game: "real bad". Concentrated Area is the only pick.
+
+## Support ranking per stage (2026-12-16, `lua/stagesupports.lua`)
+
+Every compatible support of the allowed tiers, then every 3-support set from the best 8-9. Hit and Run, Ambrosia
+and Living Lightning excluded (PoB can't judge them fairly). Rage I scored at the Rage held (`--rage`).
+
+| Code | Skill | Tiers | Rage held | Best set | vs guide's set |
+|---|---|---|---|---|---|
+| grisst.xml (lvl 14, leveling profile) | Rend, 2 slots | 1 | 30 | Rage I + Concentrated Area: 514 | Rapid Attacks I + Fire Attunement 426 (-17%) |
+| act2/with-oil.xml (lvl 31, Act 2 boss) | Rend | 1-2 | 30 / 15 | Rage I + Concentrated Area + Elemental Armament II: 1,315 / 1,158 | Rapid Attacks I + Fire Attunement 828 |
+| act2/with-oil.xml | Oil Barrage | 1-2 | - | Concentrated Area + Elemental Armament II + Rapid Attacks I: 2,655 | Burgeon I + Rapid Attacks I 1,758 (-34%) |
+| now-lvl.xml (lvl 48, profile-48boss) | Rend | 1-4 | 30 | Rage I + Concentrated Area + Rapid Attacks II: 5,368 (Oil Barrage 17,804) | current 4,099 (Oil Barrage 13,599) |
+| now-lvl.xml | Rend | 1-4 | 15 | Concentrated Area + Rapid Attacks II + Cold Attunement 4,746; with Rage I 4,732 but Oil Barrage 15,695 | |
+| now-lvl.xml | Oil Barrage | 1-4 | - | Concentrated Area + Cold Attunement + Rapid Attacks II: 14,578 | current 13,599 (-6.7%) |
+
+Fire Attunement is only +4% on Rend with Glyph Howl (cold and physical added damage). PoB doesn't count Ferocious
+Roar's Rage without Raging Cry, so the "no Rage support" rows assume 0 Rage. Flame Breath (52+) not ranked yet: no
+code with it; Rageforged, Burgeon and Momentum can't be measured in PoB.

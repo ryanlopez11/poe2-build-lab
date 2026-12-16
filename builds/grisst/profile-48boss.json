@@ -1,0 +1,38 @@
+{
+ "name": "Grisst level 48 boss view",
+ "skills": [
+  "Rend",
+  "Oil Barrage"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "questAct 4Eye of HinekoraSilent Hall": {
+   "value": false,
+   "why": "level 48: quest usually done around level 50 (typical, not checked)"
+  },
+  "questInterlude 2Khari CrossingMolten Shrine": {
+   "value": false,
+   "why": "level 48: quest usually done around level 57 (typical, not checked)"
+  },
+  "questInterlude 3Kriar VillageLythara": {
+   "value": false,
+   "why": "level 48: quest usually done around level 60 (typical, not checked)"
+  },
+  "enemyIsBoss": {
+   "value": "Boss",
+   "why": "boss fight: where support choice matters most"
+  },
+  "enemyLevel": {
+   "value": 50,
+   "why": "Act 4 / Interlude bosses around level 48-50 (approx)"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "campaign: penalty not modelled; resistances are tracked on the Stats card"
+  }
+ },
+ "notes": "Not a ranking config. Made automatically from the code's level for the Build Book gear numbers."
+}
