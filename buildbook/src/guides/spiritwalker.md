@@ -1,6 +1,6 @@
 # Minion Army Spirit Walker road map (from level 33)
 
-2026-12-14 ·
+2026-12-14 · supports re-checked 2026-12-16 ·
 
 This road map follows Maxroll's [Minion Army Spirit Walker guide](https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide) by Helm Breaker (updated 14 Dec 2026), checked against your PoB code from 14 Dec. The guide is the plan. This page tells you where you are on it and what to do next, in order. Gem lists, tree order and gear come from the guide's own build planner.
 
@@ -25,9 +25,9 @@ You are on track. Your 42 passive points are exactly the guide's first 42 (40 tr
 
 | # | Do this | Why |
 |---|---|---|
-| 1 | Put **Feeding Frenzy I** in Wild Protector (3rd support). No free socket yet? Put it in place of Minion Splash I for bosses | Path of Building: +31% damage. The guide adds it at level 30 |
+| 1 | Wild Protector supports for bosses: **Feeding Frenzy II, Hulking Minions, Chaos Attunement**. Only 2 sockets: Feeding Frenzy II + Hulking Minions. No Feeding Frenzy II yet? Feeding Frenzy I is 4% behind | PoB: +71% bear damage over your Minion Splash I + Lightning Attunement (2,918 → 4,981 on a level 35 boss). Minion Splash only adds area for packs; PoB can't measure that |
 | 2 | Summon more Skeletal Snipers with your free Spirit | More bodies for Pain Offering and blocking |
-| 3 | Fix supports to match the guide: Ravenous Swarm gets Feeding Frenzy I and Overabundance I next to Brutality II (Rapid Attacks I comes out). Freezing Mark gets **Mark for Death I** | Ravenous Swarm and Wild Protector break armour; Mark for Death uses that |
+| 3 | Ravenous Swarm: Brutality II, Feeding Frenzy I, Overabundance I. Freezing Mark: **Mark for Death I** | Source: Maxroll. They are for armour break and marks, which PoB can't score (see Gems) |
 | 4 | Fire and lightning resistance on your next gear. Swap anything with no resistance first | 19% fire and 28% lightning hurt from Act 4 on |
 | 5 | 2nd trial (about 35): Companion Life and Area, then **The Natural Order**. Then go to **Jungle Ruins (Act 3)** and use Tame Beast on **Mighty Silverfist** | The monkey becomes your strongest minion. Read the box below first |
 
@@ -39,10 +39,10 @@ You are on track. Your 42 passive points are exactly the guide's first 42 (40 tr
 
 | Levels | Do this | Press | Passives |
 |---|---|---|---|
-| 33-34 (now) | Steps 1-4 above | Pain Offering, Despair, Freezing Mark on rares; Ravenous Swarm. Wild Protector fights by itself | Points 41-42: Inspiring Ally, Companion Reservation |
-| 35-39 | 2nd trial: The Natural Order. Tame Mighty Silverfist. Add **Wolf Pack** as 2nd companion (Loyalty, Deathmarch, Last Gasp). Despair gets Cursed Ground + Efficiency I | Same, plus Silverfist | Points 43-46: Easy Going, Unspoken Bond, area nodes |
-| 40-49 | Act 4: Hulking Minions on Wild Protector and the monkey. Rapid Attacks II on the monkey and Ravenous Swarm. Deathmarch on Skeletal Warrior. Chain II on Skeletal Sniper. Upgrade Meat Shield, Prolonged Duration, Mark for Death and Efficiency to II | Same | Points 47-60: Long Distance Relationship, **Trusted Kinship** (two companions), Sturdy Ally, Captivating Companionship, Emergency Aid |
-| 50-59 | Act 5-6: **Sniper's Mark** replaces Freezing Mark (Mark for Death, Eternal Mark, Charged Mark, Second Wind II). Rage III on Wild Protector, monkey, Wolf Pack and Ravenous Swarm. Elemental Army on Pain Offering. Heightened Curse on Despair. **Skeletal Cleric** at 52 | Sniper's Mark on bosses | Points 61-75: Sic 'Em, then evasion: Enhanced Reflexes, Beastial Skin, Escape Strategy |
+| 33-34 (now) | Steps 1-4 above. Bear: Feeding Frenzy II, Hulking Minions, Chaos Attunement | Pain Offering, Despair, Freezing Mark on rares; Ravenous Swarm. Wild Protector fights by itself | Points 41-42: Inspiring Ally, Companion Reservation |
+| 35-39 | 2nd trial: The Natural Order. Tame Mighty Silverfist. Add **Wolf Pack** as 2nd companion (Loyalty, Deathmarch, Last Gasp) if Spirit allows. Despair gets Cursed Ground + Efficiency I. Bear 4th support: Rapid Attacks II. Monkey: Feeding Frenzy II, Hulking Minions, Chaos Attunement, Fire Attunement | Same, plus Silverfist | Points 43-46: Easy Going, Unspoken Bond, area nodes |
+| 40-49 | Act 4: supports as at 35 (already the best PoB found). Rapid Attacks II on Ravenous Swarm. Deathmarch on Skeletal Warrior. Chain II on Skeletal Sniper. Upgrade Meat Shield, Prolonged Duration, Mark for Death and Efficiency to II | Same | Points 47-60: Long Distance Relationship, **Trusted Kinship** (two companions), Sturdy Ally, Captivating Companionship, Emergency Aid |
+| 50-59 | Act 5-6: **Sniper's Mark** replaces Freezing Mark (Mark for Death, Eternal Mark, Charged Mark, Second Wind II). The guide adds Rage III to the bear, monkey, Wolf Pack and Ravenous Swarm; PoB has it at +7% alone (14th), so keep the 35 sets. Elemental Army on Pain Offering. Heightened Curse on Despair. **Skeletal Cleric** at 52 | Sniper's Mark on bosses | Points 61-75: Sic 'Em, then evasion: Enhanced Reflexes, Beastial Skin, Escape Strategy |
 | 60-74 | Early maps. Skeletal Sniper out, **Ghost Dance** in. **Wind Dancer** (Surprise Attack, Maim, Magnified Area II). Wolf Pack out: tame a second beast with the **Haste Aura** modifier (Infested Barrens, "Troubled Camp" checkpoint). 3rd trial (~60): Shared Companion Damage, then the main-hand damage node | Same | Points 76-97: Careful Consideration, Spectral Ward, First Principle of the Hollow, First Teachings of the Keeper, The Hollowkeeper |
 | 75-89 | Tyranny's Grip (runemastered) in the main hand. Replace the monkey with **Zekoa, the Headcrusher** with extra rare modifiers (Enraged, Extra Crits first). 4th trial: Spirit first, then Idolatry only if you can cover its -4% resistances | Same | Points 98-112: jewel socket, Escape Velocity, The Wild Cat, The Soul Meridian |
 | 90-100 | **Chaos Inoculation** respec (life becomes 1, immune to chaos). Convalescence for energy shield | Same | Points 113-125: Chaos Inoculation, Abasement, Shimmering Mirage, last companion nodes |
@@ -51,18 +51,27 @@ The guide's level 30-35 tree also takes **Nourishing Ally** and **Bond of the Ow
 
 ## Gems: supports in the order to add them
 
-| Skill | Now (33) | Add next | From maps (60+) |
-|---|---|---|---|
-| Wild Protector | Minion Splash I, Lightning Attunement | Feeding Frenzy I (now), Brutality II (35), Hulking Minions (40), Rage III (50) | Feeding Frenzy, Loyalty, Hulking Minions, Rage III, Rapid Attacks II |
-| Tamed monkey (from 35) | - | Feeding Frenzy I, Lightning Attunement, Rapid Attacks I, Chaos Attunement; then Rapid Attacks II + Hulking Minions (40), Rage III (50) | Feeding Frenzy, Rage III, Rapid Attacks II, Hulking Minions, Chaos Attunement |
-| Skeletal Warrior | Last Gasp, Meat Shield I | Deathmarch (40), Meat Shield II | Last Gasp, Deathmarch, Meat Shield II |
-| Skeletal Sniper | Last Gasp, Maim | Chain II (40) | Removed (Ghost Dance takes the Spirit) |
-| Pain Offering | Meat Shield I, Danse Macabre, Prolonged Duration I | Prolonged Duration II, Meat Shield II (40), Elemental Army (50) | Elemental Army, Meat Shield II, Danse Macabre, Prolonged Duration II |
-| Ravenous Swarm | Brutality II, Rapid Attacks I | Swap to Brutality II, Feeding Frenzy I, Overabundance I | Feeding Frenzy II, Rage III, Brutality II, Rapid Attacks II |
-| Freezing Mark (until 50) | none | Mark for Death I | Replaced by Sniper's Mark |
-| Despair | none | Cursed Ground, Efficiency I (35), Heightened Curse (50) | Heightened Curse, Cursed Ground, Efficiency II, Prolonged Duration II |
+Damage supports were ranked in Path of Building for each stage (boss, level 35-38 monsters, every support gem your level allows, then every 2-4 gem set). Tags: **PoB** = measured, **Source** = Maxroll's pick, not measured here, **Not checked** = nobody has tested it.
 
-Wild Protector: swap Minion Splash I for Rage I on bosses (Splash only helps against packs). Support numbers in this table are from the guide; only Feeding Frenzy I was measured here (+31% in Path of Building).
+| Skill | Supports | From | Tag |
+|---|---|---|---|
+| Wild Protector, 3 sockets (33) | Feeding Frenzy II, Hulking Minions, Chaos Attunement | now | PoB: 4,981 vs 2,918 for your current Splash + Lightning Attunement (+71%) |
+| Wild Protector, 4 sockets (35+) | + Rapid Attacks II | 35 | PoB: 5,681. The guide's Splash + Feeding Frenzy I + Brutality II (+ Hulking at 40) is 3,341 / 4,026 (29-41% less). Brutality II scores 0% here |
+| Tamed monkey (from 35) | Feeding Frenzy II, Hulking Minions, Chaos Attunement, Fire Attunement | 35 | PoB: 3,289. Guide's set 2,833 at 35, 3,028 at 40 (8-14% less). Hulking costs the monkey 22 more Spirit (PoB); short on Spirit? Rapid Attacks II instead (3,123, 5% less) |
+| Rage III (guide, 50+) | not picked | - | PoB: +7% alone, ranks 14th. Minion Rage may be modelled only partly: not checked in game |
+| Minion Splash I / II (guide) | packs only | - | Not measurable: it adds area, PoB scores single target. Swap it in for Chaos Attunement if clearing feels slow (PoB: -16% on bosses, 4,981 → 4,198) |
+| Skeletal Warrior | Last Gasp, Meat Shield I; Deathmarch (40), Meat Shield II | now | Source. Skeletons are 2-3% of your damage in PoB, so the guide picks survival supports; damage picks would add little |
+| Skeletal Sniper | Last Gasp, Maim; Chain II (40) | now | Source (same reason). Removed in maps for Ghost Dance |
+| Pain Offering | Meat Shield I, Danse Macabre, Prolonged Duration I; Prolonged Duration II, Meat Shield II (40), Elemental Army (50) | now | Source. PoB: Pain Offering itself is +58% bear damage; its supports change duration and the skeleton, which PoB doesn't score |
+| Ravenous Swarm | Brutality II, Feeding Frenzy I, Overabundance I | now | Source. It is ~5% of your damage. PoB's damage-only best is Feeding Frenzy II + Concentrated Area + Chaos Attunement (2.3x Swarm damage), but the guide uses it for armour break (broken armour = +33% bear damage in PoB, uptime not measured), which Brutality's physical damage helps |
+| Freezing Mark (until 50) | Mark for Death I | now | Source. PoB: Freezing Mark itself 0% (freeze and armour break aren't applied automatically) |
+| Despair | Cursed Ground, Efficiency I (35), Heightened Curse (50) | 35 | Source. PoB: Despair itself +4% bear damage |
+| Maps (60+), both beasts and the bear | Guide: Feeding Frenzy, Rage III, Rapid Attacks II, Hulking Minions, Chaos Attunement (bear: Loyalty instead of Chaos Attunement) | 60 | Source. Not re-ranked: needs a maps-level PoB code. Send one when he gets there |
+| Wolf Pack, Sniper's Mark, Skeletal Cleric, Ghost Dance, Wind Dancer, Convalescence | as in the road map | 35-90 | Source, not ranked here |
+
+Feeding Frenzy II needs a tier-4 uncut support gem (level 10+ drops), so you can use it now. You can't put Feeding Frenzy I and II on the same skill.
+
+> **Supports for the monkey go in the Tame Beast gem.** Capturing Silverfist turns that gem into the monkey's Companion gem. Feeding Frenzy and the others can't support Tame Beast itself (PoB), so socket them after the capture. Not checked in game.
 
 ## Gear
 
@@ -99,9 +108,10 @@ Filters go in `Documents\My Games\Path of Exile 2\`, then pick them in Options >
 
 ## What's checked and what isn't
 
-- Your PoB code was loaded in Path of Building (headless, v0.25.0, tree 1.0) with Act 1-2 quest rewards on and Act 3 monsters. Wild Protector: about 3,200 damage per second in that view.
+- Your PoB code was loaded in Path of Building (headless, v0.25.0, tree 1.0) with Act 1-2 quest rewards on and Act 3 monsters. Wild Protector: about 3,200 damage per second in that view (2,918 against a level 35 boss).
 - Your tree was compared node by node with the guide's planner: the first 42 points match exactly.
-- Feeding Frenzy I (+31%) and the sceptre's + minion levels value come from Path of Building. Everything else in the gem and gear tables is the guide's advice, not re-measured.
+- 2026-12-16: every damage support re-ranked in Path of Building per stage (level 33 code, and a level 35 copy with the monkey tamed at gem level 9, boss, monsters level 35-38). Each Gems row says PoB, Source or Not checked. The sceptre's + minion levels value is PoB too. Gear advice is the guide's, not re-measured.
+- Not checked in game: armour-break uptime, Minion Splash's clear, minion Rage, Spirit left after Wolf Pack and more Snipers (PoB counts 6-28 free with the monkey), socketing the monkey's supports after capture.
 - Gem tiers checked: Skeletal Cleric is tier 13 (level 52), so it starts at 52, not 50 as in the guide.
 - Path of Building calls the 3rd-trial notable "The Mórrigan's Balance"; Maxroll calls it "The Catha's Balance". Same node: 60% of your main-hand weapon's damage added to companions.
 - Levels on the planner are Path of Building estimates. The guide marks its tree as based on 1.0 patch notes; it may change.

@@ -18,7 +18,7 @@ profile `cm547b06` in the desktop browser pane. No ranking: the friend follows t
 | Tree vs guide | His 42 points = the guide's first 42, in order. Extra: none |
 | Weapon-set points | None spent; the guide doesn't plan them |
 | Leveling view (Act 3 monsters, Act 1-2 quests) | Wild Protector 3,228 DPS; life 607, ES 86; res f/c/l/ch 19/58/28/0; Spirit 71 free in the export (101 with quest choices) |
-| Supports | Feeding Frenzy I in place of Minion Splash I: +30.6% single target (`supportcheck.lua`, tier 3). Splash is worth 0 in PoB (single target only) |
+| Supports (2026-12-16 audit) | `stagesupports.lua` per stage, boss view: `profile-boss-33.json` on `now.xml` (tier 9, 2-3 slots); `profile-boss-35*.json` on `stage35.xml` (level 35, 4 trial-2 nodes, Silverfist gem level 9, tier 9/13, 4 slots). Bear best: FF II + Hulking + Chaos Att (+RA II) = 4,981 / 5,681 vs current 2,918 and guide 3,341-4,026. Monkey best: FF II + Hulking + Chaos + Fire Att 3,289 vs guide 2,833-3,028. Swarm 185 DPS; armour break not scored. Brutality II 0%, Rage III +7%. `grouptoggle.lua`: Pain Offering +58% bear, Despair +4%, Freezing Mark / Swarm armour break 0% unless armour-broken config (+33.5%) |
 | Gear check (standard config) | Sceptre + minion levels top addition (+73% top tier, +47% next tier on score); Enfolding Dawn / Soul Mantle valued on EHP only (PoB doesn't count extra minions from Spirit) |
 | Gem tiers | Skeletal Cleric tier 13 = level 52 (guide lists it at 50) |
 | Name mismatch | 3rd-trial notable: PoB "The Mórrigan's Balance", Maxroll "The Catha's Balance" |
