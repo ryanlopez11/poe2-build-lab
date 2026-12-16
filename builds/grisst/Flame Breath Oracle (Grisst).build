@@ -1193,7 +1193,7 @@
             1,
             100
           ],
-          "additional_text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it after 52: until Eternal Rage (58) it is what refills Rage between Flame Breath channels. Rage II if you have it"
+          "additional_text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it for good, Rage II if you have it: it refills Rage between Flame Breath channels (endgame model: 66% -> 86% uptime with Eternal Rage)"
         },
         {
           "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",

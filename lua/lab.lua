@@ -232,15 +232,48 @@ function lab.applyMechanics(profile)
 end
 
 -- Rage drained while channelling: average Rage over a cycle and the share of time spent channelling.
--- Cycle: channel for T = 5 + R/3 s while Rage falls from R to 0 (poe2db: 4 s free + 1 s from 20% quality, then 3 Rage/s while Empowered).
--- Rageforged spends Rage when the channel starts (I: 10; II: 10 with a 30% skip, so 7 on average), so the channel runs on
--- R - spend (GOTCHAS #82; Ryan timed 7 s / 11 s Empowered at 30 Rage with Rageforged I = 4 + 20/6, 4 + 20/3).
+-- Channel: T = 5 + (r - spend)/3 s from a start of r Rage (poe2db: 4 s free + 1 s from 20% quality, then 3 Rage/s while
+-- Empowered; the skill cannot gain Rage while channelling). Rageforged spends Rage when the channel starts (I: 10; II: 10
+-- with a 30% skip, so 7 on average) (GOTCHAS #82; Ryan timed 7 s / 11 s Empowered at 30 Rage with Rageforged I).
+-- The 6 s cooldown starts when the channel STARTS (Ryan in game, 2026-12-16; GOTCHAS #84), so after a channel of 6 s or
+-- more Flame Breath is ready at once and the limit is refilling Rage: D = max(6 - T, r / gain) seconds between channels,
+-- gain = Rage per second outside the channel (lab.rageGain). The start Rage r (spend..R) that gives the most damage
+-- (uptime x (1 + avg Rage %)) is used: with slow gain it can pay to breathe again before Rage is full.
 -- These constants came from the Flame Breath Oracle work; check them for any new build that uses it.
-function lab.rageModel(R, spend)
-	R = math.max(0, R - (spend or 0))
-	local T = 5 + R / 3
-	local avg = (5 * R + (R / 3) * (R / 2)) / T
-	return avg, T / (T + 6)
+function lab.rageModel(R, spend, gain)
+	spend = spend or 0
+	gain = gain or 5
+	local best
+	for r = math.min(spend, R), R do
+		local x = math.max(0, r - spend)
+		local T = 5 + x / 3
+		local avg = (5 * x + (x / 3) * (x / 2)) / T
+		local D = math.max(6 - T, gain > 0 and r / gain or (r > 0 and math.huge or 0))
+		local up = T / (T + D)
+		local v = up * (1 + avg / 100)
+		if not best or v > best.v then best = { v = v, avg = avg, up = up, r = r, T = T, D = D } end
+	end
+	return best.avg, best.up, best
+end
+
+-- Rage per second outside the channel: Rage regeneration (Eternal Rage) plus the fastest melee skill carrying a
+-- Rage support (Rage I: 3 per hit, Rage II/III: 5 per hit) times its attack rate (every attack assumed to hit).
+function lab.rageGain()
+	local o = build.calcsTab.mainOutput
+	local gain = o.RageRegenRecovery or 0
+	local per = { ["Rage I"] = 3, ["Rage II"] = 5, ["Rage III"] = 5 }
+	local best = 0
+	for i, g in ipairs(build.skillsTab.socketGroupList) do
+		if g.enabled ~= false and g.gemList[1] then
+			local n = 0
+			for _, gem in ipairs(g.gemList) do if gem.enabled ~= false and per[gem.nameSpec] then n = per[gem.nameSpec] end end
+			if n > 0 then
+				local out = build.calcsTab:GetMiscCalculator()({ mainSocketGroup = i }, false, nil, false)
+				best = math.max(best, n * (out.Speed or 0))
+			end
+		end
+	end
+	return gain + best
 end
 
 -- Rage a channelled Flame Breath group spends up front from Rageforged (0 if none).
@@ -349,7 +382,7 @@ function lab.evaluator(profile)
 		local dps = math.exp(logsum / #groups)
 		local uptime = profile.uptime or 1
 		if profile.mechanics.rage == "channel" then
-			local _, up = lab.rageModel(first.MaximumRage or 30, lab.rageSpend())
+			local _, up = lab.rageModel(first.MaximumRage or 30, lab.rageSpend(), lab.rageGain())
 			uptime = uptime * up
 		end
 		local D = lab.defenseValue(d, metric)
@@ -365,7 +398,7 @@ end
 function lab.applyRage(profile)
 	if profile.mechanics.rage ~= "channel" then return end
 	local R = build.calcsTab.mainOutput.MaximumRage or 30
-	build.configTab.input.multiplierRage = math.floor(lab.rageModel(R, lab.rageSpend()) + 0.5)
+	build.configTab.input.multiplierRage = math.floor(lab.rageModel(R, lab.rageSpend(), lab.rageGain()) + 0.5)
 	build.configTab:BuildModList() lab.frames(2)
 end
 

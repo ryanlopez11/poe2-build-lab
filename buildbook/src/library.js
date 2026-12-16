@@ -158,7 +158,7 @@ window.LIBRARY = {
           bar: "Ferocious Roar (Rage), Rend, Oil Barrage, Cross Slash, Freezing Mark, Devour or Wing Blast (Power Charges)",
           passives: "Follow the Build Planner.",
           gear: "Talisman. Any staff in weapon set 2 (for Freezing Mark).",
-          play: "Bosses: swap to the staff, Mark, swap back. Get a Power Charge. Channel Flame Breath until Rage runs out, then Rend to rebuild during the 6 s cooldown. Maps: Oil Barrage and Rend for packs, Flame Breath for rares and bosses." },
+          play: "Bosses: swap to the staff, Mark, swap back. Get a Power Charge. Channel Flame Breath until Rage runs out, Rend (Rage II) until Rage is full (about 3.5 s, 6 hits), then breathe again: the cooldown starts when the breath starts, so it is already over. Maps: Oil Barrage and Rend for packs, Flame Breath for rares and bosses." },
         { from: 58, to: 59, title: "Eternal Rage and Voll's Protector", do: [
             "58: cut Eternal Rage (Spirit buff, more Rage).",
             "59: wear Voll's Protector. Power Charges on crit from now on.",

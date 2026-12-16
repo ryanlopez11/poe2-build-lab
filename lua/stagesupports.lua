@@ -39,7 +39,7 @@ local function setSupports(list)
 	if profile.mechanics.rage == "channel" then
 		-- channelled Rage skill: Rage comes from the channel model (minus any Rageforged spend), not --rage
 		local R = build.calcsTab.mainOutput.MaximumRage or 30
-		setRage(math.floor(lab.rageModel(R, lab.rageSpend()) + 0.5))
+		setRage(math.floor(lab.rageModel(R, lab.rageSpend(), lab.rageGain()) + 0.5))
 	else
 		setRage(rage and rageOn or rageOff)
 	end

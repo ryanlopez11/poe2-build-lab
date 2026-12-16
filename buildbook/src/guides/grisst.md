@@ -193,7 +193,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 ### From 52, with Flame Breath
 
-- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. Press Ferocious Roar before the channel for Rage (Eternal Rage regenerates it from 58). During the 6-second cooldown, Rend and Cross Slash when the boss is stunnable.
+- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. Press Ferocious Roar before the channel for Rage (Eternal Rage regenerates it from 58). Then Rend (Rage II, about 6 hits, 3.5 s) until Rage is full and breathe again: the 6-second cooldown starts when the breath starts, so it is already over (Ryan, in game). Cross Slash when the boss is stunnable.
 - Maps: Oil Barrage and Rend for packs. Save Flame Breath for rares and bosses.
 
 ## Files
@@ -214,7 +214,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 | Support picks for Rend and Oil Barrage | Ranked in PoB on your level 48 code (every tier 1-4 support, then every 3-support set). Rage I assumes 15 to 30 Rage held; how much Rage you really hold depends on how often Rend hits |
 | Hit and Run, Ambrosia, Living Lightning | Not ranked: PoB can't judge them fairly |
 | Ferocious Roar's Rage | PoB doesn't model it without Raging Cry. Not measured |
-| Flame Breath endgame damage (790k) | A model of the channel, matching poe2db's data. Timed in game at ~52 with Rageforged I: about 7 s, 11 s Empowered = 4 s + 20 Rage at 6/s or 3/s (Rageforged spends 10 of your 30 at the start). The model now counts that |
+| Flame Breath endgame damage (790k) | A model of the channel, matching poe2db's data. Timed in game at ~52 with Rageforged I: about 7 s, 11 s Empowered = 4 s + 20 Rage at 6/s or 3/s (Rageforged spends 10 of your 30 at the start). The model now counts that. The cooldown starts when the breath starts (you, in game), so refilling Rage is the limit: 86% uptime with Rage II on Rend, 66% without (model) |
 
 
 ## Passive tree picture

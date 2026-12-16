@@ -63,7 +63,7 @@ Budget kit (talisman, amulet, body, helmet, gloves all mid-tier rares, cumulativ
 Items were written by hand as "mid-tier" guesses; prices were not checked.
 
 Model dependence: stock PoB caps Flame Breath by its 6 s cooldown → **6,198 DPS** standard. The lab number assumes
-the channel is not capped (patch 0001) and uses `lab.rageModel` (channel 5 s + (R − Rageforged spend)/3 s, then 6 s cooldown; uptime 0.76 before 2026-12-16, 0.735 now that Rageforged II's average 7 Rage is subtracted).
+the channel is not capped (patch 0001) and uses `lab.rageModel` (channel 5 s + (R − Rageforged spend)/3 s, then refill Rage; the 6 s cooldown starts at channel start, Ryan in game 2026-12-16, GOTCHAS #84). Uptime: 0.656 on Eternal Rage alone (4.8 Rage/s, PoB), **0.863 with Rage II on Rend** in place of Close Combat II (+5 Rage per hit). Before 2026-12-16 the model put the cooldown after the channel (0.735).
 PoB lists Rage cost 360/min (6/s); if the channel is extended at R/6 s instead, uptime drops ~10-12%. Not verified in game.
 
 Game data check (poe2db, 2026-12-13, https://poe2db.tw/us/Flame_Breath): Rage cost ignored for the first 4 s (+0-1 s
