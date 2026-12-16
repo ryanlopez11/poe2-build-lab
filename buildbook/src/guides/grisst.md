@@ -45,7 +45,7 @@ Each node in the file is tagged with the level you should take it at (hover it t
 You turn into a wyvern and channel a jet of fire (Flame Breath). Until Flame Breath unlocks at level 52, you level with **Rend**, a wyvern claw attack that uses the same Talisman, Rage and Power Charges. So nothing you build now is wasted.
 
 - **Talisman:** every wyvern skill needs one. It is the single biggest damage item, before and after 52.
-- **Rage:** Rend builds it. Flame Breath spends it to channel longer.
+- **Rage:** Rend does **not** make Rage (PoB game data; Ryan saw it in game). Ferocious Roar (support: Raging Cry) gives it instantly while leveling, and Eternal Rage (58+) regenerates it. Each Rage is 1% more attack damage. Flame Breath spends it to channel longer.
 - **Power Charges:** Flame Breath eats one to become *Empowered* (half the Rage cost, extra lightning damage). Before level 59 you get them from Devour or Wing Blast. After 59, Voll's Protector body armour gives them on crit.
 - **Oracle ascendancy:** Forced Outcome (2nd trial) makes every hit a crit. The Unseen Path (3rd trial) unlocks 16 passive nodes that Druids can't otherwise take.
 
@@ -60,7 +60,7 @@ Skill gems unlock by tier. A tier-N gem needs a level-N uncut skill gem, so the 
 | **14-21 (now)** | Rend | Rapid Attacks I, Fire Attunement | Devour, Herald of Ash, Wing Blast, Pounce |
 | 22-30 | Rend | Same, plus a 3rd support when you get the socket (see below) | **Cross Slash** (tier 7) for stuns and bosses, Ferocious Roar for instant Rage, Freezing Mark |
 | 31-51 | Rend for packs, **Oil Barrage** (tier 9) for bosses and range | Oil Barrage: Rapid Attacks I, Concentrated Area (move it from Rend, +31% in PoB), then Elemental Armament II. Not Burgeon I (you tested it in game: much worse) | Lingering Illusion once Ignagduk's +30 Spirit is in (Act 3) |
-| **52+** | **Flame Breath** (tier 13) | See the Flame Breath table | Rend stays, as your Rage builder |
+| **52+** | **Flame Breath** (tier 13) | See the Flame Breath table | Rend stays for packs. Rage comes from Ferocious Roar, then Eternal Rage at 58 (Rend makes no Rage) |
 | 58+ | Flame Breath |  | **Eternal Rage** (tier 14, uses Spirit) |
 
 ### Your Rend setup now (add supports in this order)
@@ -113,7 +113,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | Act 3 | 31 | Cut **Oil Barrage**. Kill Ignagduk for +30 Spirit, then add Lingering Illusion |
 | **2nd trial** (Trial of Chaos) | ~36 | Critical Hit Chance, then **Forced Outcome** (every hit crits). The biggest damage node in the build |
 | Act 4 | 40-50 | The old guide warns Tivakai's grappling hook doesn't work in wyvern form. Unequip the Talisman for it (not re-checked) |
-| **Switch** | 52 | Cut **Flame Breath**. Supports in the order above. Rend stays as the Rage builder |
+| **Switch** | 52 | Cut **Flame Breath**. Supports in the order above. Rend stays for packs. Keep Ferocious Roar for Rage until Eternal Rage at 58 |
 |  | 58 | Cut **Eternal Rage** |
 |  | 59 | **Voll's Protector** (body armour). Power Charges on crit from now on |
 | **3rd trial** | Interludes, ~50-60 | Passive Point, then **The Unseen Path**. Now go back and take the locked nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom |
@@ -182,7 +182,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 ### From 52, with Flame Breath
 
-- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. During its 6-second cooldown, Rend to rebuild Rage, and use Cross Slash when the boss is stunnable.
+- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. Press Ferocious Roar before the channel for Rage (Eternal Rage regenerates it from 58). During the 6-second cooldown, Rend and Cross Slash when the boss is stunnable.
 - Maps: Oil Barrage and Rend for packs. Save Flame Breath for rares and bosses.
 
 ## Files

@@ -1230,7 +1230,7 @@
           ]
         }
       ],
-      "additional_text": "Main skill until 52. After that it builds Rage for Flame Breath."
+      "additional_text": "Main skill until 52, then pack clear. It makes no Rage: Ferocious Roar and later Eternal Rage do."
     },
     {
       "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
@@ -1368,9 +1368,18 @@
       "id": "Metadata/Items/Gems/SkillGemFerociousRoar",
       "level_interval": [
         22,
-        51
+        57
       ],
-      "additional_text": "Instant Rage while leveling."
+      "additional_text": "Your Rage source (Rend makes none). Press before packs and bosses. Eternal Rage replaces it at 58.",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemRagingCry",
+          "level_interval": [
+            22,
+            57
+          ]
+        }
+      ]
     },
     {
       "id": "Metadata/Items/Gem/SkillGemOilBarrage",
