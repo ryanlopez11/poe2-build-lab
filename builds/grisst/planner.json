@@ -6,7 +6,7 @@
   "currentLevel": 14,
   "skills": [
     { "gem": "Rend", "levels": [1, 100], "text": "Main skill until 52, then pack clear. Rage I makes it give 3 Rage per hit: 1% more damage for all your attacks per Rage, up to 30. Supports ranked in PoB at levels 14, 31 and 48.",
-      "supports": [ { "gem": "Rage I", "levels": [1, 100], "text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it after 52: it refills Rage between Flame Breath channels" }, { "gem": "Concentrated Area", "levels": [1, 51], "text": "+31% Rend in PoB" }, { "gem": "Elemental Armament II", "levels": [22, 35], "text": "3rd socket" }, { "gem": "Rapid Attacks II", "levels": [36, 51], "text": "Tier 4: beats Elemental Armament II on Glyph Howl (+16% vs +13%)" } ],
+      "supports": [ { "gem": "Rage I", "levels": [1, 100], "text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it after 52: it refills Rage between Flame Breath channels" }, { "gem": "Concentrated Area", "levels": [1, 51], "text": "+31% Rend in PoB" }, { "gem": "Elemental Armament II", "levels": [22, 51], "text": "3rd socket" }, { "gem": "Cold Attunement", "levels": [40, 51], "text": "4th socket, with a cold-adds Talisman like Glyph Howl" }, { "gem": "Rapid Attacks II", "levels": [40, 51], "text": "5th socket (tier IV). Elemental Focus if you have no IV" } ],
       "finalSupportsFrom": 52 },
     { "gem": "Herald of Ash", "levels": [10, 100], "supports": ["Magnified Area I"] },
     { "gem": "Wing Blast", "levels": [6, 100], "text": "Knockback when you are surrounded. Also a Power Charge source until 59.", "finalSupportsFrom": 14 },

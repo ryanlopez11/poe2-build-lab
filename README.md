@@ -310,7 +310,7 @@ the `--top` best and tries every `--slots`-sized set. It prints every profile sk
 effects) raise all attacks. Tier-0 gems are skipped (GOTCHAS #51). `--exclude` is for supports PoB can't judge fairly
 (usage conditions, flask charges, triggered bolts): name them in the guide as not measured.
 
-Skills that do no damage themselves (buffs, curses, marks, Pain Offering) score -100% there (GOTCHAS #78). Measure the
+Skills that do no damage themselves (buffs, curses, marks, Pain Offering) score -100% there (GOTCHAS #79). Measure the
 skill itself with `bin/lab lua/grouptoggle.lua --build=B --profile=P` (disables each group alone, prints score and
 per-skill change), and put every damage group from `groupsprofile.lua` in the profile first.
 
