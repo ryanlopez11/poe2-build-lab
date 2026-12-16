@@ -31,15 +31,7 @@
             1,
             51
           ],
-          "text": "2nd"
-        },
-        {
-          "gem": "Elemental Armament I",
-          "levels": [
-            1,
-            51
-          ],
-          "text": "3rd (Elemental Armament II when you find it)"
+          "text": "2nd (its own copy)"
         },
         {
           "gem": "Cooldown Recovery I",
@@ -47,7 +39,15 @@
             14,
             51
           ],
-          "text": "4th, tier 3 (Cooldown Recovery II at tier 4)"
+          "text": "3rd, tier 3 (Cooldown Recovery II at tier 4). Until you find one: Elemental Armament I"
+        },
+        {
+          "gem": "Elemental Armament II",
+          "levels": [
+            14,
+            51
+          ],
+          "text": "4th, tier 2"
         }
       ]
     },
@@ -84,20 +84,20 @@
           "text": "2nd (Elemental Armament II when you find it)"
         },
         {
-          "gem": "Rapid Attacks I",
-          "levels": [
-            6,
-            51
-          ],
-          "text": "3rd (Rapid Attacks II at tier 4)"
-        },
-        {
           "gem": "Streamlined Rounds",
           "levels": [
             14,
             51
           ],
-          "text": "4th, tier 3"
+          "text": "3rd, tier 3 (swap for Double Barrel III at tier 5)"
+        },
+        {
+          "gem": "Rapid Attacks II",
+          "levels": [
+            22,
+            51
+          ],
+          "text": "4th, tier 4"
         }
       ]
     },
@@ -131,7 +131,7 @@
             14,
             51
           ],
-          "text": "3rd, tier 3"
+          "text": "3rd, tier 3 (Cooldown Recovery II at tier 4)"
         }
       ]
     },

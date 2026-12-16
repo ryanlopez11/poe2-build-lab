@@ -1,0 +1,189 @@
+{
+  "baserage":0,
+  "rage":0,
+  "sets":[{
+      "names":"Fire Attunement + Concentrated Area + Cooldown Recovery I",
+      "pct":139.88118093221,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":16.554704319204,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Lightning Attunement + Concentrated Area + Cooldown Recovery I",
+      "pct":137.13200507155,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":16.364977916667,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Cold Attunement + Concentrated Area + Cooldown Recovery I",
+      "pct":137.13200507155,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":16.364977916667,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Fire Attunement + Concentrated Area + Deliberation",
+      "pct":129.79046191625,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":15.858322597936,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Cold Attunement + Concentrated Area + Deliberation",
+      "pct":127.52311848468,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":15.701848463726,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Lightning Attunement + Concentrated Area + Deliberation",
+      "pct":127.52311848468,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":15.701848463726,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Fire Attunement + Concentrated Area + Chaos Attunement",
+      "pct":122.28864343698,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":15.340606342338,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Lightning Attunement + Concentrated Area + Chaos Attunement",
+      "pct":120.55270862219,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":15.220805833333,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Cold Attunement + Concentrated Area + Chaos Attunement",
+      "pct":120.55270862219,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":15.220805833333,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Fire Attunement + Cooldown Recovery I + Deliberation",
+      "pct":114.98265148704,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":14.836404486987,
+        "Incendiary Shot":21.363926704101
+      }
+    }],
+  "singles":[{
+      "name":"Fire Attunement",
+      "pct":43.29892105821,
+      "tier":1
+    },{
+      "name":"Lightning Attunement",
+      "pct":42.227247014381,
+      "tier":1
+    },{
+      "name":"Cold Attunement",
+      "pct":42.227247014381,
+      "tier":1
+    },{
+      "name":"Concentrated Area",
+      "pct":34.326441991424,
+      "tier":1
+    },{
+      "name":"Cooldown Recovery I",
+      "pct":26.086956521739,
+      "tier":3
+    },{
+      "name":"Chaos Attunement",
+      "pct":23.62363469336,
+      "tier":3
+    },{
+      "name":"Deliberation",
+      "pct":22.835482096905,
+      "tier":3
+    },{
+      "name":"Close Combat I",
+      "pct":14.246513008855,
+      "tier":3
+    },{
+      "name":"Supercritical",
+      "pct":2.9717053957317,
+      "tier":3
+    },{
+      "name":"Life Leech II",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Life Leech I",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Heightened Accuracy II",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Prolonged Duration I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Prolonged Duration II",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Efficiency I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Magnified Area I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Knockback",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Heightened Accuracy I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Magnified Area II",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Nova Projectiles",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Mana Leech",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Excision",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Shock Conduction I",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Sitting Duck",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Armour Demolisher II",
+      "pct":0,
+      "tier":3
+    }],
+  "skill":"Gas Grenade",
+  "slots":3,
+  "tier":3
+}

@@ -1,0 +1,54 @@
+Loading main script...
+Unicode support detected
+Loading passive tree data for version '1_0'...
+Loading passive tree assets...
+Processing tree...
+Startup time: 0 ms
+Uniques loaded
+Rares loaded
+pellet model: Permafrost Bolts, 3 pellets hit per shot
+pellet model: Incendiary Shot, 3 pellets hit per shot
+pellet model: Fragmentation Rounds, 3 pellets hit per shot
+Gas Grenade, no supports: Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7 (Rage 0)
+CURRENT : Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+143 candidate supports (tier 1-3, compatible with Gas Grenade)
+
+SINGLE SUPPORT (alone in the skill)
+ 1. Fire Attunement            tier 1  Gas Grenade  +43.3%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 10
+ 2. Lightning Attunement       tier 1  Gas Grenade  +42.2%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 10
+ 3. Cold Attunement            tier 1  Gas Grenade  +42.2%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 10
+ 4. Concentrated Area          tier 1  Gas Grenade  +34.3%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 9
+ 5. Cooldown Recovery I        tier 3  Gas Grenade  +26.1%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 9
+ 6. Chaos Attunement           tier 3  Gas Grenade  +23.6%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 9
+ 7. Deliberation               tier 3  Gas Grenade  +22.8%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 8
+ 8. Close Combat I             tier 3  Gas Grenade  +14.2%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 8
+ 9. Supercritical              tier 3  Gas Grenade   +3.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+10. Open Wound                 tier 1  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+11. Cloud Of Vipers            tier 3  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+12. Heightened Accuracy II     tier 3  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+13. Coursing Current           tier 1  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+14. Bursting Plague            tier 2  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+15. Overpowering Fury          tier 3  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+16. Rapid Attacks I            tier 1  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+17. Ice Bite II                tier 3  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+18. Mana Flare                 tier 2  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+19. Electromagnetism           tier 3  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+20. Embitter                   tier 2  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+21. Short Fuse I               tier 2  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+22. Haemocrystals              tier 2  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+23. Retreat II                 tier 3  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+24. Stormfire                  tier 3  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+25. Pierce I                   tier 1  Gas Grenade   +0.0%   Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 7
+
+BEST 2-SUPPORT SETS (from the top 9 singles)
+ 1. Fire Attunement + Concentrated Area                                    Gas Grenade  +89.8%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 13
+ 2. Lightning Attunement + Concentrated Area                               Gas Grenade  +88.1%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 13
+ 3. Cold Attunement + Concentrated Area                                    Gas Grenade  +88.1%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 13
+ 4. Fire Attunement + Cooldown Recovery I                                  Gas Grenade  +81.0%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 12
+ 5. Lightning Attunement + Cooldown Recovery I                             Gas Grenade  +79.3%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 12
+ 6. Cold Attunement + Cooldown Recovery I                                  Gas Grenade  +79.3%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 12
+ 7. Fire Attunement + Deliberation                                         Gas Grenade  +70.2%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 12
+ 8. Concentrated Area + Cooldown Recovery I                                Gas Grenade  +69.4%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 12
+ 9. Lightning Attunement + Deliberation                                    Gas Grenade  +68.9%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 12
+10. Cold Attunement + Deliberation                                         Gas Grenade  +68.9%  Explosive Grenade 40, Incendiary Shot 21, Gas Grenade 12
+CURRENT set vs best: Gas Grenade 7 vs 13 (-47.3%)

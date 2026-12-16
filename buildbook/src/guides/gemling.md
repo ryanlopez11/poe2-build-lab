@@ -55,16 +55,26 @@ Every skill gem starts with 2 support sockets. A Lesser Jeweller's Orb adds a 3r
 
 | Skill | Use it from | 1st support | 2nd | 3rd | 4th |
 |---|---|---|---|---|---|
-| **Explosive Grenade** | 1 | Concentrated Area (T1) | Fire Attunement (T1) | Elemental Armament I (T1), later II (T2) | Cooldown Recovery I (T3), later II (T4) |
-| **Incendiary Shot** | 6 | Fire Attunement (T1) | Elemental Armament I (T1), later II (T2) | Rapid Attacks I (T1), later II (T4) | Streamlined Rounds (T3) |
-| **Gas Grenade** | 14 | Fire Attunement (T1) | Concentrated Area (T1) | Cooldown Recovery I (T3) | — |
+| **Explosive Grenade** | 1 | Concentrated Area (T1) | Fire Attunement (T1) | Cooldown Recovery I (T3), later II (T4). Until you find one: Elemental Armament I | Elemental Armament II (T2) |
+| **Incendiary Shot** | 6 | Fire Attunement (T1) | Elemental Armament I (T1), later II (T2) | Streamlined Rounds (T3); swap it for Double Barrel III (T5) when you find one | Rapid Attacks II (T4) |
+| **Gas Grenade** | 14 | Fire Attunement (T1) | Concentrated Area (T1) | Cooldown Recovery I (T3), later II (T4) | — |
 | **Oil Grenade** | 31 | Fire Attunement (T1) | Cooldown Recovery II (T4) | Concentrated Area (T1) | — |
 | **Frost Bomb** | 1 | None needed. Its job is the Exposure debuff, not its own damage |  |  |  |
-| **Withering Presence** | 22 | None needed before 52. It only helps once you wear Blackflame |  |  |  |
+| **Withering Presence** | 22 | None needed before 52. Its Withered makes enemies take more chaos damage, and your damage is fire until Blackflame turns Ignite into chaos (not measured in PoB) |  |  |  |
 
-Measured in Path of Building on a real level 13 Mercenary (Act 1-2 monsters). Each support adds 20-40% on its own. Don't use Multishot on Incendiary Shot: it halves single-target damage. Ignite I and Ignite II add only about 1%, so they aren't in the lists.
+**How these were picked (PoB, 16 Dec).** For each skill, every support you can cut at that stage was tried alone, then every 2-, 3- and 4-support set from the best 9. Done three times: on a real level 13 Mercenary (tiers 1-3), the same friend at level 22 (tiers 1-4), and that level 22 character set to level 40 with Oil Grenade added (tiers 1-5; a projection, not a real level 40 character). The order held at every stage, except the swaps written in the table.
 
-At 52 the leveling skills come off your bar. Move Concentrated Area into Flameblast, and switch Oil Grenade to its endgame supports (table below).
+| Skill | Best set in PoB | vs. the old list |
+|---|---|---|
+| Explosive Grenade, level 22 | Concentrated Area, Fire Attunement, Cooldown Recovery II: 232 DPS | Old 3rd pick, Elemental Armament II: 198. Cooldown Recovery I gives 209 (+6%), II gives 232 (+17%) |
+| Explosive Grenade, level 13, 2 sockets | Concentrated Area, Fire Attunement: 75 | Same |
+| Incendiary Shot, level 22 | Fire Attunement, Elemental Armament II, Streamlined Rounds: 71 | Rapid Attacks was 7th of 9 on its own (+19%); Streamlined Rounds and Double Barrel beat it |
+| Incendiary Shot, level 40, 4 sockets | Double Barrel III, Fire Attunement, Elemental Armament II, Rapid Attacks II | Streamlined Rounds drops out: both add bolts |
+| Gas Grenade, Oil Grenade | Fire Attunement, Concentrated Area, Cooldown Recovery | Same |
+
+Not ranked, because PoB can't judge them fairly: Hit and Run, Ambrosia, Living Lightning (conditions PoB can't see). Deliberation ranks close on several skills but slows you while you use the skill, so it isn't in the lists. Cooldown Recovery assumes you throw the grenade every time it comes off cooldown. Don't use Multishot on Incendiary Shot: it halves single-target damage. Ignite I and Ignite II add only about 1%.
+
+At 52 the leveling skills come off your bar. Give Flameblast its own supports and switch Oil Grenade to its endgame supports (tables below).
 
 ### Your Flameblast setup (add supports in this order)
 
@@ -78,17 +88,19 @@ You will not have six sockets on day one. Add the supports from the top down: ea
 | 4 | Controlled Destruction | 1 | 17% | More spell damage, no critical hits (you do not need crits) |
 | 5 | Burgeon I, then II | 1 / 4 | 17% | More damage the longer you channel |
 
-Do not swap Controlled Destruction for a crit support: the build has an 8% crit chance and gains nothing from crits. Deliberation is the only support that comes close (0.3% less), if you cannot find Controlled Destruction.
+Do not swap Controlled Destruction for a crit support: the build has an 8% crit chance and gains nothing from crits.
+
+**Checked again 16 Dec (PoB, finished build).** Every tier 1-5 support was tried alone, then every 5-support set from the best 10. This exact set came out on top (7,583,151). Burgeon II, Deliberation and Controlled Destruction are within 0.5% of each other for the 5th slot. One support beat it on paper: **Hourglass** (+8% instead of Burgeon II), but it puts a long cooldown on Flameblast and PoB's number ignores the cooldown, so it is not recommended until someone tests it in game.
 
 ### Other skills in the finished build
 
 | Skill | Supports | Weapon set | Value | Notes |
 |---|---|---|---|---|
-| Withering Presence (aura, uses Spirit) | Chaos Mastery, Prolonged Duration II, Cannibalism I | Any | 32% damage | Get it as soon as you have spare Spirit. Tier 4 |
-| Sigil of Power (built into a Chiming Staff only) | Efficiency I, Prolonged Duration I, Second Wind I, Cooldown Recovery I | Staff | 13% damage | Stand in it while you channel on bosses |
+| Withering Presence (aura, uses Spirit) | Chaos Mastery, Prolonged Duration II, Cannibalism I (the top player's picks, not ranked) | Any | 32% damage (PoB) | Get it as soon as you have spare Spirit. Tier 4 |
+| Sigil of Power (built into a Chiming Staff only) | Efficiency I, Prolonged Duration I, Second Wind I, Cooldown Recovery I (the top player's picks, not ranked: they change how often it is up, which PoB doesn't score) | Staff | 13% damage (PoB; spell-only, and Flameblast is a spell) | Stand in it while you channel on bosses |
 | Virtuous Barrier (from your ascendancy) | none | Any | 17% toughness | Keep it up |
-| Oil Grenade | Short Fuse II, Magnified Area II, Encroaching Ground | Crossbow | small | Throw on bosses before channelling |
-| Cast on Dodge + Tornado | Boundless Energy II, Efficiency II, Energy Retention | Any | 2% toughness | Free Tornado when you dodge-roll. Cast on Dodge is tier 14: level 58 |
+| Oil Grenade | Short Fuse II, Magnified Area II, Encroaching Ground (the top player's picks, not ranked) | Crossbow | small | Throw on bosses before channelling |
+| Cast on Dodge + Tornado | Boundless Energy II, Efficiency II, Energy Retention (the top player's picks, not ranked) | Any | 2% toughness (PoB) | Free Tornado when you dodge-roll. Cast on Dodge is tier 14: level 58 |
 | Artillery Ballista, Rapid Shot | Rapid Attacks II, Culling Strike II / Gambleshot, Nimble Reload | Crossbow | small | Optional; extra map clear |
 
 ### Which gems to level first
@@ -104,14 +116,14 @@ The early passives are Ignite nodes, so they help Incendiary Shot while you leve
 | Stage | Level (about) | Do this |
 |---|---|---|
 | Start | 1 | Make a **Mercenary**. Keep the starting crossbow. Socket Explosive Grenade with Concentrated Area, then Fire Attunement, as you get support gems. Add Frost Bomb for tough enemies. |
-| Early Act 1 | 6 | Cut a level-3 uncut gem into **Incendiary Shot**. Put Fire Attunement and Elemental Armament I in it. Give Explosive Grenade Concentrated Area and a second Fire Attunement (supports table above). Act 1 quests in Hunting Grounds and Ogham Farmlands give 2 weapon set points each: spend them as soon as you get them (the Build Planner marks them). |
-| Act 1 end | 14 | Add **Gas Grenade** (tier 5) with Fire Attunement and Concentrated Area, and detonate it with Explosive Grenade. When you find tier-3 supports, add Cooldown Recovery I to both grenades. |
+| Early Act 1 | 6 | Cut a level-3 uncut gem into **Incendiary Shot**. Put Fire Attunement and Elemental Armament I in it. Give Explosive Grenade Concentrated Area and its own copy of Fire Attunement (supports table above). Act 1 quests in Hunting Grounds and Ogham Farmlands give 2 weapon set points each: spend them as soon as you get them (the Build Planner marks them). |
+| Act 1 end | 14 | Add **Gas Grenade** (tier 5) with Fire Attunement and Concentrated Area, and detonate it with Explosive Grenade. When you find tier-3 supports, add Cooldown Recovery I to both grenades and Streamlined Rounds to Incendiary Shot. |
 | 1st ascendancy trial | when it opens | Choose **Gemling Legionnaire**. Take Skill Gem Quality, then **Essence of Virtue** (Virtuous Barrier, +17% toughness). Advanced Thaumaturgy is not reachable yet: it sits behind these two. |
 | Spirit available | when you have 30 spare | Socket **Withering Presence** (tier 4, 30 Spirit). No supports needed yet: it only matters once you wear Blackflame. |
 | From about 30 | 30–52 | On every attribute passive, pick **Intelligence**. Flameblast at gem level 13 needs about 92 Intelligence and a Chiming Staff needs 46. A Mercenary starts with only 7. |
 | Act 3 | 31 | Add **Oil Grenade** (tier 9) with Fire Attunement, Cooldown Recovery II and Concentrated Area. Throw it, then shoot. |
 | 2nd ascendancy trial | when it opens | Skill Gem Quality, then **Advanced Thaumaturgy** (the biggest node, more than double damage). |
-| Switch | 52 | Equip a **Chiming Staff** with +Fire or +Spell skill levels. Cut a level-13 uncut gem into **Flameblast**. Move the crossbow to weapon set 2. Add supports in the order from the Flameblast table (move Concentrated Area over from Explosive Grenade). Remove Explosive Grenade, Gas Grenade, Incendiary Shot and Frost Bomb. Give Oil Grenade its endgame supports. |
+| Switch | 52 | Equip a **Chiming Staff** with +Fire or +Spell skill levels. Cut a level-13 uncut gem into **Flameblast**. Move the crossbow to weapon set 2. Add supports in the order from the Flameblast table (cut a Concentrated Area for it). Remove Explosive Grenade, Gas Grenade, Incendiary Shot and Frost Bomb. Give Oil Grenade its endgame supports. |
 | Before maps | 55–65 | Buy **Blackflame** (~14 Chaos; Amethyst Ring base, level 20+) and **Doedre's Tenure** (~1 Chaos). Cap fire, cold and lightning resistance at 75%. |
 | 3rd and 4th trials | endgame | Skill Gem Quality + **Implanted Gems**, then Reduced Attribute Requirements + **Gem Studded**. |
 
@@ -250,7 +262,7 @@ Build uniques (Blackflame, Doedre's Tenure, Ngamahu's Chosen) show with a pink b
 
 In Path of Building, Flameblast will show only about 57k damage, because it ignores channel stages. That is expected (see the next section).
 
-## Verified numbers and what is uncertain
+## What's checked and what isn't
 
 All numbers come from Path of Building 0.25.0 run headless on a standard boss test (pinnacle boss, quest rewards on, no buffs). The build may assume two things only: the boss is always ignited (Flameblast ignites 100% of the time) and Withered sits at 10 stacks (Blackflame keeps it from expiring).
 
@@ -264,7 +276,7 @@ All numbers come from Path of Building 0.25.0 run headless on a standard boss te
 **Not yet checked in game:**
 
 - The 0.6 s release animation and the damage per stage. Check the Flameblast tooltip at full channel against a hit of about 576k (optimised tree, full gear).
-- Leveling supports were measured in Path of Building on a real level 13 Mercenary; Gas and Oil Grenade use that same level-13 gear, so their order is solid but the damage numbers would be higher later. Support tier timing (when T3 and T4 supports drop) is approximate. Incendiary Shot's pellets are modelled at 3 per shot; the real number isn't measured.
+- Leveling supports: ranked in PoB on a real level 13 and level 22 Mercenary, and a level 40 projection of the same character (16 Dec). The level 40 numbers use level 22 gear. Double Barrel and Streamlined Rounds change how bolts reload; PoB models reload, but that wasn't checked in game. Supports the top player uses on Sigil of Power, Withering Presence, Oil Grenade (endgame) and Cast on Dodge change uptime or area, which PoB doesn't score: copied, not ranked. Support tier timing (when T3 and T4 supports drop) is approximate. Incendiary Shot's pellets are modelled at 3 per shot; the real number isn't measured.
 - The optimised tree was searched with an earlier version of the model. The ranking of nodes should hold, but a re-run could shift a point or two.
 - Prices are poe.ninja values from Dec 13 and move during the league.
 
