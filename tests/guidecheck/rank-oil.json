@@ -1,0 +1,179 @@
+{
+  "baserage":0,
+  "rage":0,
+  "sets":[{
+      "names":"Concentrated Area + Elemental Armament II + Rapid Attacks I",
+      "pct":71.694286097174,
+      "skills":{
+        "Oil Barrage":2654.55058802,
+        "Rend":828.16729065795
+      }
+    },{
+      "names":"Concentrated Area + Elemental Armament II + Elemental Penetration",
+      "pct":67.213961048494,
+      "skills":{
+        "Oil Barrage":2585.2806678448,
+        "Rend":828.16729065795
+      }
+    },{
+      "names":"Concentrated Area + Rapid Attacks I + Elemental Armament I",
+      "pct":67.099116117655,
+      "skills":{
+        "Oil Barrage":2583.5050602482,
+        "Rend":828.16729065795
+      }
+    },{
+      "names":"Concentrated Area + Rapid Attacks I + Elemental Penetration",
+      "pct":64.248389221766,
+      "skills":{
+        "Oil Barrage":2539.4302169334,
+        "Rend":828.16729065795
+      }
+    },{
+      "names":"Concentrated Area + Elemental Armament II + Fire Attunement",
+      "pct":63.418532972215,
+      "skills":{
+        "Oil Barrage":2526.5998808443,
+        "Rend":828.16729065795
+      }
+    },{
+      "names":"Concentrated Area + Elemental Armament I + Elemental Penetration",
+      "pct":62.490934229912,
+      "skills":{
+        "Oil Barrage":2512.2583564826,
+        "Rend":828.16729065795
+      }
+    },{
+      "names":"Concentrated Area + Rapid Attacks I + Fire Attunement",
+      "pct":60.436849792625,
+      "skills":{
+        "Oil Barrage":2480.5003336922,
+        "Rend":828.16729065795
+      }
+    },{
+      "names":"Concentrated Area + Elemental Armament I + Fire Attunement",
+      "pct":58.971466700616,
+      "skills":{
+        "Oil Barrage":2457.8441717605,
+        "Rend":828.16729065795
+      }
+    },{
+      "names":"Concentrated Area + Elemental Armament II + Potent Exposure",
+      "pct":55.621321914956,
+      "skills":{
+        "Oil Barrage":2406.0478714125,
+        "Rend":853.32664688931
+      }
+    },{
+      "names":"Concentrated Area + Elemental Penetration + Fire Attunement",
+      "pct":55.511494459562,
+      "skills":{
+        "Oil Barrage":2404.3498385722,
+        "Rend":828.16729065795
+      }
+    }],
+  "singles":[{
+      "name":"Concentrated Area",
+      "pct":31.431337982576,
+      "tier":1
+    },{
+      "name":"Elemental Armament II",
+      "pct":15.153312395006,
+      "tier":2
+    },{
+      "name":"Rapid Attacks I",
+      "pct":13.721232116876,
+      "tier":1
+    },{
+      "name":"Elemental Armament I",
+      "pct":12.071644434479,
+      "tier":1
+    },{
+      "name":"Elemental Penetration",
+      "pct":9.9439970790891,
+      "tier":2
+    },{
+      "name":"Fire Attunement",
+      "pct":7.8326275190759,
+      "tier":1
+    },{
+      "name":"Potent Exposure",
+      "pct":2.8250120546375,
+      "tier":2
+    },{
+      "name":"Cold Attunement",
+      "pct":1.0192940403858,
+      "tier":1
+    },{
+      "name":"Ignite I",
+      "pct":0.56646315818978,
+      "tier":1
+    },{
+      "name":"Eternal Flame I",
+      "pct":0.30503229365715,
+      "tier":1
+    },{
+      "name":"Frenzied Riposte",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Life Drain",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Minion Pact I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Innervate",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Deep Freeze",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Armour Explosion",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Escalating Poison",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Mana Leech",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Compressed Duration I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Shock Conduction I",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Prolonged Duration I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Frost Nexus",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Pierce I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Enduring Impact I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Slow Potency",
+      "pct":0,
+      "tier":1
+    }],
+  "skill":"Oil Barrage",
+  "slots":3,
+  "tier":2
+}

@@ -36,7 +36,7 @@ Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the
 | 4 | Profile + verified numbers | README 3-4. Every config toggle has a `why`. | `eval.json`; sweep read |
 | 5 | Optimise tree | README 5, `--budget 540`, re-run until summary | Guard violation 0 |
 | 6 | Gear + budget path | README 6. Price key items on the trade site / poe.ninja in the browser pane (date them). Run a "remove the expensive mods" table. | Budget DPS and full DPS both known |
-| 7 | Gems + supports | `supportcheck.lua`, `supportorder.lua`, `groups.lua` for **every** skill on the bar at every stage, not only the main one (GOTCHAS #64) | Ordered supports per skill per stage |
+| 7 | Gems + supports | `stagesupports.lua` (README 14) for **every damage skill at every stage** (gem tier allowed at that level, the stage's PoB code or profile): every support it could take, then every full set. Rage supports at two Rage levels (held and mixed). Save each `--json` to `out/<slug>/rank-<skill>-<level>.json`. Also `groups.lua` for the rest of the bar (GOTCHAS #64, #75) | The guide's pick per skill per stage is the top set, or the guide says why not (game-tested, PoB can't model it) |
 | 8 | Lock check | GOTCHAS #44-48, #53: trial order, ascendancy-only nodes (`unlockConstraint`), attribute needs of off-class gems, gem tiers vs level, item level and base requirements, weapon-implicit skills, which weapon set each skill is used from (#70: in-game weapon rules can be missing from PoB/poe2db) | Every locked thing has a "Locked until" note |
 | 9 | Point order + Build Planner file | README 7 and 9 (`pointorder.lua --unlock-at`, `buildplanner.lua`, `check_build.py`) | `.build` passes the checker |
 | 10 | Numbered tree picture | README 10 (`treedump.lua`, `treeimage.py`, `svg2png.js`) from the `.build` file | PNG + `web-tree.webp`, numbers match the planner |
@@ -46,6 +46,7 @@ Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the
 | 14 | Play view entry | `characters` entry in `buildbook/src/library.js` (below) | Stages cover 1-100, no gaps |
 | 15 | Personal road map (if a code was pasted) | "Leveling characters" in README + below | Road map guide + character entry |
 | 15b | Gear upgrades card + Compare an item (if a code was pasted) | README 13 (`gearcheck` + `statweights` + `gearcard.py --weights`) | `buildbook/src/gear/<id>.json` |
+| 15c | **Fact check (blocks publishing)** | README 14: `bin/lab lua/dumpgamedata.lua` once, then `python3 tools/guidecheck.py <guide.md> builds/<slug>/planner.json --ranking out/<slug>/rank-*.json`. Fix every ERROR. Each WARN gets a fix or a stated reason in the guide. Every NOTE (claim marked not checked) must also appear in the guide's "What's checked" table | 0 errors; the check's output pasted into the PR |
 | 16 | Publish | `node buildbook/build.mjs`, test (below), PR. Ryan merges; the site deploys itself. | PR link sent |
 
 ## The guide page (`buildbook/src/guides/<id>.md`)
@@ -96,6 +97,25 @@ with planner point numbers, `gear`). Add the guide and downloads to `guides` in 
 4. Planner file with `--current` and `--prefix` (README 9); tree picture shows owned points as grey ticks.
 5. Road map guide (`src/guides/<char>.md`, shape of `friend.md`: You are here, Do these next, Road map,
    Gems by level, Passive points next, Gear now/later, Shop search, What's checked) and a `characters` entry.
+
+## Every claim has a source (rule, 2026-12-16)
+
+After three wrong claims in two days (Sigil of Power, Burgeon I on Oil Barrage, "Rend builds Rage") and a missed
+best support (Rage I on Rend), every game-mechanic claim in a guide is one of:
+
+| Tag | Meaning | Example |
+|---|---|---|
+| PoB | Measured or read from PoB game data in this lab, with the number | "Rage I: Rend +31% at 30 Rage (PoB)" |
+| In game | Ryan or a friend saw it | "Burgeon I on Oil Barrage: much worse (Ryan, in game)" |
+| Source | A dated link (poe2db, patch notes, a 1.0 guide) | |
+| Not checked | Said so in the sentence AND listed in "What's checked" | "Tivakai's hook bug (old guide, not re-checked)" |
+
+No other kind of claim ships. In particular:
+- **Buffs:** toggle the buff in PoB on the guide's real skills and quote the change. A 0% change means it is out.
+- **Resources (Rage, charges, Spirit):** name the gem or item that produces it and the PoB stat that does it.
+- **Supports:** the pick is the PoB top set for that stage (`stagesupports.lua`), or the guide says why not.
+  A support PoB scores at 0% is "not measured", never a recommendation, until it is tested in game.
+- `guidecheck.py` checks the mechanical part of this. It does not replace reading the claim.
 
 ## Test and publish
 

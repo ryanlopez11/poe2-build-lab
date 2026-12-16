@@ -1188,28 +1188,39 @@
       ],
       "support_skills": [
         {
-          "id": "Metadata/Items/Gems/SupportGemFireInfusion",
+          "id": "Metadata/Items/Gems/SupportGemRage",
           "level_interval": [
             1,
-            51
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
-          "level_interval": [
-            1,
-            51
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
-          "level_interval": [
-            52,
             100
-          ]
+          ],
+          "additional_text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it after 52: it refills Rage between Flame Breath channels"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval": [
+            1,
+            51
+          ],
+          "additional_text": "+31% Rend in PoB"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+          "level_interval": [
+            22,
+            35
+          ],
+          "additional_text": "3rd socket"
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval": [
+            36,
+            100
+          ],
+          "additional_text": "Tier 4: beats Elemental Armament II on Glyph Howl (+16% vs +13%)"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
           "level_interval": [
             52,
             100
@@ -1230,19 +1241,19 @@
           ]
         }
       ],
-      "additional_text": "Main skill until 52, then pack clear. It makes no Rage: Ferocious Roar and later Eternal Rage do."
+      "additional_text": "Main skill until 52, then pack clear. Rage I makes it give 3 Rage per hit: 1% more damage for all your attacks per Rage, up to 30. Supports ranked in PoB at levels 14, 31 and 48."
     },
     {
       "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
       "level_interval": [
-        6,
+        10,
         100
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
-            6,
+            10,
             100
           ]
         }
@@ -1370,7 +1381,7 @@
         22,
         57
       ],
-      "additional_text": "Your Rage source (Rend makes none). Press before packs and bosses. Eternal Rage replaces it at 58.",
+      "additional_text": "A Rage burst before packs and bosses (Rend with Rage I keeps it up). Eternal Rage replaces it at 58.",
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemRagingCry",
@@ -1389,41 +1400,34 @@
       ],
       "support_skills": [
         {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
-          "level_interval": [
-            31,
-            51
-          ]
-        },
-        {
           "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
           "level_interval": [
             31,
             51
           ],
-          "additional_text": "Move it from Rend: Oil Barrage is your boss skill now (+31% in PoB)"
+          "additional_text": "A second copy (Rend keeps its own): +31% in PoB"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval": [
+            31,
+            35
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval": [
+            36,
+            100
+          ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
           "level_interval": [
             31,
-            51
+            100
           ],
-          "additional_text": "3rd socket (+15% in PoB)"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
-          "level_interval": [
-            52,
-            100
-          ]
+          "additional_text": "3rd socket (+12-15% in PoB). Cold Attunement is +16% on a Talisman with cold added damage like Glyph Howl"
         },
         {
           "id": "Metadata/Items/Gem/SupportGemBurgeonTwo",

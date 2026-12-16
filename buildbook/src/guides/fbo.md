@@ -25,28 +25,28 @@ Flame Breath Oracle is a Druid that turns into a wyvern and channels a jet of fi
 Flame Breath turns you into a wyvern that breathes fire while you hold the key. Rage keeps the channel going, and when it runs out the skill goes on a 6-second cooldown. The build is about making that one channel as long and as hot as possible.
 
 - **Channel length.** The first 4 seconds cost no Rage (up to 1 s more from gem quality). After that it costs 6 Rage per second, or 3 while Empowered. At the build's 42 max Rage that's about 19 seconds of breath per 25-second cycle (76% uptime).
-- **Empowered.** Flame Breath consumes a Power Charge if you have one, which halves its Rage drain and adds extra Lightning damage. In the finished build, Forced Outcome (2nd trial) makes every hit a crit and **Voll's Protector** (level 59) gives a 25% chance for a Power Charge on crit, so you almost always have one. Before you have both, get charges from Devour or Wing Blast before each breath.
+- **Empowered.** Flame Breath consumes a Power Charge if you have one, which halves its Rage drain and adds extra Lightning damage. In the finished build, Forced Outcome (2nd trial) makes every hit a crit and **Voll's Protector** (level 59) gives a 25% chance for a Power Charge on crit, so you almost always have one. Before you have both, get charges from Devour, or Wing Blast when it stuns (a chance), before each breath.
 - **Damage.** Flame Breath converts all physical damage to fire, ignites hard, and hits 8 times as fast as your weapon's base attack speed. That's why the Talisman's damage and attack speed matter so much.
 - **Skip Sigil of Power.** The top player carries a Chiming Staff, but Sigil of Power only gives more *spell* damage, and Flame Breath, Rend, Oil Barrage and Cross Slash are all attacks. In PoB, 4 Sigil stages change Flame Breath's DPS by 0%. The weapon set 2 staff is still needed: Freezing Mark only works with a staff equipped.
 - **Herald of Ash** and **Eternal Rage** use Spirit. The Talisman's +30 Spirit rune pays for one of them.
 
 ## Leveling: Rend to level 52, then Flame Breath
 
-You level as a Rend wyvern and switch your main button to Flame Breath at level 52, when the tier 13 gem can be cut. Rend uses the same Talisman and Power Charges, so nothing is wasted. Rend makes no Rage: Ferocious Roar (Raging Cry) gives it while leveling, Eternal Rage regenerates it from 58. 19 of the 20 Flame Breath Oracles on poe.ninja kept Rend.
+You level as a Rend wyvern and switch your main button to Flame Breath at level 52, when the tier 13 gem can be cut. Rend uses the same Talisman and Power Charges, so nothing is wasted. Rend makes no Rage by itself; give it the **Rage I** support (3 Rage per hit, PoB) and it keeps you near 30 Rage, which is 30% more damage for every attack. Ferocious Roar (Raging Cry) adds a burst, Eternal Rage regenerates it from 58. 19 of the 20 Flame Breath Oracles on poe.ninja kept Rend.
 
 | When | Skills (supports) | What to do |
 |---|---|---|
 | Levels 1-5 | Volcano, Contagion, Frost Bomb for bosses | Druid starts as a caster. Contagion an enemy, then Volcano |
 | Level 6 | **Rend**, Wing Blast (Impact Shockwave), Pounce | Equip a **Talisman** (wyvern skills need one). Check vendors for a better one every level: physical damage and attack speed |
 | End of Act 1 | **Herald of Ash** (Magnified Area I) | Paid for by King in the Mists' +30 Spirit |
-| Level 14 | Rend: **Rapid Attacks I + Fire Attunement**. Devour (Rapid Attacks I) | Fire Attunement is +31% Rend damage here. Lightning Attunement lowers it. Drop Volcano and Contagion. Devour gives Power Charges and healing |
+| Level 14 | Rend: **Rage I + Concentrated Area**. Devour (Rapid Attacks I) | Best 2-support pair in PoB on a level 14 Druid: +71% over no supports, +21% over Rapid Attacks I + Fire Attunement (at 30 Rage; keep hitting). Drop Volcano and Contagion. Devour gives Power Charges and healing |
 | ~14 | Passives: 2× Shapeshifted Damage, then **Bastion of the Forest** | +12% DPS after 3 points, +34% EHP after 5 |
 | Act 2, ~22 | Trial of the Sekhemas: first 2 Oracle points | See Ascendancy |
 | Level 22 | **Cross Slash** (Magnified Area II, Cooldown Recovery II), Ferocious Roar (Raging Cry) | Ferocious Roar gives instant Rage |
 | Level 31 | **Oil Barrage** (Rapid Attacks I, Concentrated Area, then Elemental Armament II) | Your boss button until Flame Breath |
 | Act 3 | Lingering Illusion | Kill Ignagduk for +30 Spirit to pay for it. Trial of Chaos around 36: next 2 Oracle points |
-| Act 4 | Rend: Rapid Attacks II, Close Combat I | The old guide warns Tivakai's grappling hook is bugged in wyvern form: swap the Talisman off for it (not re-checked) |
-| Level 52 | **Flame Breath** (Elemental Armament II, Burgeon II, Momentum, Rageforged II) | The switch. Keep Ferocious Roar for Rage until Eternal Rage at 58 (Rend makes no Rage) |
+| Act 4 | Rend: Rage I, Concentrated Area, Rapid Attacks II | The old guide warns Tivakai's grappling hook is bugged in wyvern form: swap the Talisman off for it (not re-checked) |
+| Level 52 | **Flame Breath** (Elemental Armament II, Burgeon II, Momentum, Rageforged II) | The switch. Rend with Rage I refills Rage between breaths; Ferocious Roar for a burst until Eternal Rage at 58 |
 | Level 58 | **Eternal Rage** | More Rage, longer breaths |
 | Interludes | Freezing Mark, Voltaic Mark (Prolonged Duration II, Charged Mark) | Third Oracle trial: The Unseen Path unlocks the Oracle-only tree nodes |
 
@@ -64,7 +64,7 @@ Some of this guide's tree, gear and Spirit can't be taken on a fresh character. 
 | Spirit for Herald of Ash, Eternal Rage, Lingering Illusion | King in the Mists +30 (Act 1), Ignagduk +30 (Act 3), Lythara +40 (Interlude 3). The endgame Talisman's +30 Spirit rune | Act 1 to Interludes |
 | Empowered breaths without Devour or Wing Blast | **Voll's Protector**: "25% chance to gain a Power Charge on Critical Hit". Requires level 59 | Before it, get Power Charges from Devour or Wing Blast before each breath |
 | The reference Talisman's base, Maji Talisman | Level 79, 100 Str, 67 Int | Use any Talisman you can wield until then |
-| Other reference gear | Plated Vestments 59, Bulwark Greaves 65, Signet Cuffs 65, Jade Tiara 50, Prismatic Ring 52, Sapphire Ring 44, Ornate Belt 31, Chiming Staff 25, Bloodstone Amulet 18 | Item level requirements |
+| Other reference gear | Plated Vestments 59, Bulwark Greaves 65, Signet Cuffs 61, Jade Tiara 50, Prismatic Ring 35, Sapphire Ring 12, Ornate Belt 31, Chiming Staff 25, Bloodstone Amulet 18, Kaom's Heart 67 | Base level requirements (PoB). A rare's mods can raise its requirement |
 | Gems | Cross Slash and Marks 22, Oil Barrage 31, Flame Breath 52, Eternal Rage 58 | Gem tiers |
 
 ## Ascendancy: four trials, in this order
@@ -129,7 +129,7 @@ Flame Breath carries the damage. Eternal Rage regenerates Rage between channels 
 | Skill | Supports | Role |
 |---|---|---|
 | **Flame Breath** | Burgeon II, Momentum, Rageforged II, Elemental Armament II, Rapid Attacks II | Main damage, a channel that ignites |
-| **Rend** | Close Combat II, Rapid Attacks II, Elemental Armament II, Blazing Critical | Filler hits and Rage between channels |
+| **Rend** | Close Combat II, Rapid Attacks II, Elemental Armament II, Blazing Critical | Filler hits. The top player's Rend has no Rage support, so it makes no Rage. Swapping one for Rage I/III would refill Rage between breaths: not measured (PoB can't model the channel) |
 | **Oil Barrage** | Rapid Attacks II, Elemental Armament II, Burgeon II, Retreat III, Ricochet II | Ranged clear |
 | **Cross Slash** | Elemental Armament II, Magnified Area II, Cooldown Recovery II, Close Combat II, Heavy Swing | Stun and burst |
 | **Wing Blast** | Concentrated Area, Impact Shockwave | Knockback when swarmed |
@@ -139,7 +139,7 @@ Flame Breath carries the damage. Eternal Rage regenerates Rage between channels 
 | **Eternal Rage** |  | Spirit buff, Rage |
 | **Pounce** |  | Movement |
 
-Support tiers: Burgeon II 4, Momentum 2, Rageforged II 5, Elemental Armament II 2, Rapid Attacks II 4, Close Combat II 5, Blazing Critical 4, Retreat III 5, Ricochet II 4, Magnified Area II 3, Cooldown Recovery II 4, Heavy Swing 4, Concentrated Area 1, Impact Shockwave 1, Charged Mark 5, Eternal Mark 3, Prolonged Duration II 3, Mark for Death II 4.
+Support tiers (PoB): Rage I 1, Burgeon II 4, Momentum 2, Rageforged II 5, Elemental Armament II 2, Rapid Attacks II 4, Close Combat II 5, Blazing Critical 4, Retreat III 5, Ricochet II 4, Magnified Area II 3, Cooldown Recovery II 4, Heavy Swing 4, Concentrated Area 1, Impact Shockwave 1, Charged Mark 5, Eternal Mark 3, Prolonged Duration II 3, Mark for Death II 4.
 
 ## Gear
 

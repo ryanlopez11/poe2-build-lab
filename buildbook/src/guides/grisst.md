@@ -23,7 +23,7 @@ This guide starts from the PoB code you sent on 13 Dec: **Grisst, level 14 Druid
 | 2 | **Spend your next 5 passive points**: Strength, Shapeshifted Damage, Shapeshifted Damage, Area of Effect, **Bastion of the Forest** | +12% damage after 3 points, +34% toughness after 5 |
 | 3 | **Fix cold resistance.** Any helmet, boots, body or ring with cold resistance beats what you have | 13% now. Act 2 and Act 3 lower it further |
 | 4 | **Check the vendor for a better Talisman every town visit.** Look for % increased Physical Damage, Adds Fire or Physical Damage, Attack Speed | The weapon is most of your damage, now and at the end |
-| 5 | **Pick up Devour** (old guide: available at 14) and give it Rapid Attacks I if you have a spare one | Power Charges and healing. Charges make Flame Breath stronger later |
+| 5 | **Pick up Devour** (tier 5, so level 14: PoB) and give it Rapid Attacks I if you have a spare one | Power Charges and healing. Charges make Flame Breath stronger later |
 
 The highlighted stage is where the build turns into Flame Breath Oracle. Everything before it is Rend, on the same Talisman.
 
@@ -45,34 +45,36 @@ Each node in the file is tagged with the level you should take it at (hover it t
 You turn into a wyvern and channel a jet of fire (Flame Breath). Until Flame Breath unlocks at level 52, you level with **Rend**, a wyvern claw attack that uses the same Talisman, Rage and Power Charges. So nothing you build now is wasted.
 
 - **Talisman:** every wyvern skill needs one. It is the single biggest damage item, before and after 52.
-- **Rage:** Rend does **not** make Rage (PoB game data; Ryan saw it in game). Ferocious Roar (support: Raging Cry) gives it instantly while leveling, and Eternal Rage (58+) regenerates it. Each Rage is 1% more attack damage. Flame Breath spends it to channel longer.
-- **Power Charges:** Flame Breath eats one to become *Empowered* (half the Rage cost, extra lightning damage). Before level 59 you get them from Devour or Wing Blast. After 59, Voll's Protector body armour gives them on crit.
+- **Rage:** Rend makes no Rage on its own (PoB game data; Ryan saw it in game). Put the **Rage I** support on Rend and every Rend hit gives 3 Rage (PoB). Each Rage is 1% more damage for **all** your attacks, up to 30, so it also raises Oil Barrage, Cross Slash and later Flame Breath. Rage drains (PoB: 10 per second after 2 seconds without gaining any), so keep hitting. Ferocious Roar (support: Raging Cry) gives a burst, and Eternal Rage (58+) regenerates it. Flame Breath spends it to channel longer.
+- **Power Charges:** Flame Breath eats one to become *Empowered* (half the Rage cost, extra lightning damage). Before level 59 you get them from Devour, or from Wing Blast when it stuns (a chance, PoB). After 59, Voll's Protector body armour gives them on crit.
 - **Oracle ascendancy:** Forced Outcome (2nd trial) makes every hit a crit. The Unseen Path (3rd trial) unlocks 16 passive nodes that Druids can't otherwise take.
 
 ## Gem plan by level
 
-Skill gems unlock by tier. A tier-N gem needs a level-N uncut skill gem, so the level below is the earliest you can use it. Support gems come in tiers (I, II, III) shown in the gemcutting window.
+Skill gems unlock by tier. A tier-N gem needs a level-N uncut skill gem, so the level below is the earliest you can use it. Support gems come in tiers 1 to 5 (PoB data), shown in the gemcutting window. You can put a copy of the same support on several skills; each copy needs its own uncut support gem.
 
 ### Which skill to use at each level
 
 | Your level | Main skill (what you press) | Supports in it | Add to your bar |
 |---|---|---|---|
-| **14-21 (now)** | Rend | Rapid Attacks I, Fire Attunement | Devour, Herald of Ash, Wing Blast, Pounce |
-| 22-30 | Rend | Same, plus a 3rd support when you get the socket (see below) | **Cross Slash** (tier 7) for stuns and bosses, Ferocious Roar for instant Rage, Freezing Mark |
-| 31-51 | Rend for packs, **Oil Barrage** (tier 9) for bosses and range | Oil Barrage: Rapid Attacks I, Concentrated Area (move it from Rend, +31% in PoB), then Elemental Armament II. Not Burgeon I (you tested it in game: much worse) | Lingering Illusion once Ignagduk's +30 Spirit is in (Act 3) |
-| **52+** | **Flame Breath** (tier 13) | See the Flame Breath table | Rend stays for packs. Rage comes from Ferocious Roar, then Eternal Rage at 58 (Rend makes no Rage) |
+| **14-21** | Rend | Rage I, Concentrated Area (what this guide should have said at 14: +21% over Rapid Attacks I + Fire Attunement, PoB) | Devour, Herald of Ash, Wing Blast, Pounce |
+| 22-30 | Rend | Rage I, Concentrated Area, Elemental Armament II when you get the 3rd socket | **Cross Slash** (tier 7) for stuns and bosses, Ferocious Roar for instant Rage, Freezing Mark |
+| 31-51 | Rend for packs, **Oil Barrage** (tier 9) for bosses and range | Rend: Rage I, Concentrated Area, then Rapid Attacks II (tier 4). Oil Barrage: Concentrated Area, then Cold Attunement and Rapid Attacks II (on Glyph Howl). Burgeon I measured badly in game | Lingering Illusion once Ignagduk's +30 Spirit is in (Act 3) |
+| **52+** | **Flame Breath** (tier 13) | See the Flame Breath table | Rend stays for packs and keeps Rage I: it refills Rage between breaths. Ferocious Roar for a burst, Eternal Rage regenerates it from 58 |
 | 58+ | Flame Breath |  | **Eternal Rage** (tier 14, uses Spirit) |
 
-### Your Rend setup now (add supports in this order)
+### Your Rend setup (ranked in PoB on your level 48 code, boss)
 
-| Order | Support | Damage it adds (PoB, your gear) | Notes |
-|---|---|---|---|
-| 1 | Fire Attunement | 20% | You have it |
-| 2 | Rapid Attacks I, later II | 12% | You have it |
-| 3 | Concentrated Area | +15% if swapped in for a boss | Makes Rend's area smaller. Use it on bosses only, or as a 3rd support once you have one |
-| 4 | Elemental Armament II | +3% | When you find it. The final build uses it |
+Every support you can cut (tiers 1-4) was tried in each slot, then every 3-support set from the best 9. Rage I is scored at **30 Rage** (Rend hitting non-stop) and at **15** (Rend mixed with Oil Barrage, so Rage drains between Rend hits).
 
-The finished Rend uses Close Combat II, Rapid Attacks II, Elemental Armament II and Blazing Critical. Don't chase those now. **Bleed supports don't work for you**: the 1.0 gemcutting list has no support that makes Rend bleed by itself.
+| Rank | Rend supports | Rend DPS | Oil Barrage DPS | Notes |
+|---|---|---|---|---|
+| Now | Rapid Attacks I, Fire Attunement, Concentrated Area | 4,099 | 13,599 | Fire Attunement is only +4% on Glyph Howl (its added damage is cold and physical) |
+| **1** | **Rage I, Concentrated Area, Rapid Attacks II** | **5,368** (+31%) | **17,804** (+31%) | At 30 Rage. Rage is more damage for all attacks, so Oil Barrage gains too |
+| 1 at 15 Rage | Rage I, Concentrated Area, Rapid Attacks II | 4,732 (+15%) | 15,695 (+15%) | Still the best pick for your total damage |
+| No Rapid Attacks II yet | Rage I, Concentrated Area, Cold Attunement | 5,342 (+30%) | 17,804 | Cold Attunement is tier 1 |
+
+Rage II scores the same as Rage I in PoB, so cut the cheaper Rage I. Not ranked because PoB can't judge them fairly: **Hit and Run** (Rend only usable after you move), **Ambrosia** (spends your mana flask) and **Living Lightning** (triggered bolts). **Bleed supports don't work for you**: the 1.0 gemcutting list has no support that makes Rend bleed by itself.
 
 ### Your Flame Breath setup at 52 (add supports in this order)
 
@@ -106,14 +108,15 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 |---|---|---|
 | **Now** | 14 | The five steps at the top. Devour onto your bar |
 | Act 2 | 15-22 | Passives through Bastion of the Forest. Keep fixing cold resistance |
-| **Act 2 boss** (Jamanra) | ~31 | He hits with lightning, fire and physical. Get **lightning resistance to 75%** first (at 55% your biggest lightning hit is 1,804; at 75% it is 3,401, PoB). Swap Fire Attunement for Concentrated Area on Rend for the fight (+20%, 734 to 883 DPS). Run past him when he throws the beacons |
 | **1st trial** (Trial of the Sekhemas) | ~22 | Choose **Oracle**. Take Critical Damage Bonus on You, then **The Lesser Harm** (enemy hits against you are Unlucky) |
 | Act 2-3 | 22 | Cut Cross Slash and Freezing Mark. Ferocious Roar on your bar. **Freezing Mark needs a staff equipped**: cast it from a staff in weapon set 2: swap, Mark, swap back |
+| **Act 2 boss** (Jamanra) | ~31 | He hits with lightning, fire and physical. Get **lightning resistance to 75%** first (at 55% your biggest lightning hit is 1,804; at 75% it is 3,401, PoB). Concentrated Area on Rend (+20%, 734 to 883 DPS; Rage I as well: about +32% more at 30 Rage, measured later in PoB). Run past him when he throws the beacons |
 | Act 3 | 25+ | Keep **any staff** in weapon set 2 for Freezing Mark. Skip Sigil of Power: Sigil of Power only buffs spells; Rend, Oil Barrage, Cross Slash and Flame Breath are attacks, so it adds nothing (PoB) |
 | Act 3 | 31 | Cut **Oil Barrage**. Kill Ignagduk for +30 Spirit, then add Lingering Illusion |
 | **2nd trial** (Trial of Chaos) | ~36 | Critical Hit Chance, then **Forced Outcome** (every hit crits). The biggest damage node in the build |
 | Act 4 | 40-50 | The old guide warns Tivakai's grappling hook doesn't work in wyvern form. Unequip the Talisman for it (not re-checked) |
-| **Switch** | 52 | Cut **Flame Breath**. Supports in the order above. Rend stays for packs. Keep Ferocious Roar for Rage until Eternal Rage at 58 |
+| **You, now** | 48 | On Rend, replace Fire Attunement with **Rage I** (tier 1): Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage). Then Rapid Attacks I with Rapid Attacks II when you cut one. On Oil Barrage, Cold Attunement or Rapid Attacks II in place of Rapid Attacks I (+3% to +7%) |
+| **Switch** | 52 | Cut **Flame Breath**. Supports in the order above. Rend stays for packs with Rage I, which refills Rage between breaths. Ferocious Roar for a burst until Eternal Rage at 58 |
 |  | 58 | Cut **Eternal Rage** |
 |  | 59 | **Voll's Protector** (body armour). Power Charges on crit from now on |
 | **3rd trial** | Interludes, ~50-60 | Passive Point, then **The Unseen Path**. Now go back and take the locked nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom |
@@ -155,7 +158,7 @@ Your first 50 points from here are all unlocked, and they add about +58% damage 
 | When | Item | Notes |
 |---|---|---|
 | 22+ | Any staff, weapon set 2 | For Freezing Mark (Sigil of Power does nothing for this build) |
-| 59 | Voll's Protector | Your Power Charge source. Kaom's Heart is the tankier alternative (+30% toughness, fewer charges) |
+| 59 | Voll's Protector | Your Power Charge source. Kaom's Heart (level 67) is the tankier alternative (+30% toughness, fewer charges) |
 | When affordable | Yoke of Suffering amulet | About +24% damage |
 | 79 | Maji Talisman base | The final weapon base. Any Talisman you can wield until then |
 
@@ -198,7 +201,11 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 | Rend 426 DPS, the support values, the next 50 points | PoB on your own code, Act 1 monsters. Solid for comparing options, not a promise of in-game numbers |
 | Flame Breath support order | Elemental Armament and Rapid Attacks measured. Rageforged, Burgeon and Momentum can't be measured in PoB |
 | Trial levels (~22, ~36, ~50-60, ~60-75) | From the old guide. Typical, not fixed |
-| Devour at 14, the Tivakai hook bug | From the old guide, not re-checked |
+| Devour at 14 | PoB game data: tier 5 = level 14 |
+| The Tivakai hook bug | From the old guide, not re-checked |
+| Support picks for Rend and Oil Barrage | Ranked in PoB on your level 48 code (every tier 1-4 support, then every 3-support set). Rage I assumes 15 to 30 Rage held; how much Rage you really hold depends on how often Rend hits |
+| Hit and Run, Ambrosia, Living Lightning | Not ranked: PoB can't judge them fairly |
+| Ferocious Roar's Rage | PoB doesn't model it without Raging Cry. Not measured |
 | Flame Breath endgame damage (816k) | A model of the channel. Matches poe2db's data, not timed in game |
 
 

@@ -269,7 +269,7 @@ python3 tools/check_item.py --char grisst --item item.txt
 setup.sh, versions.lock, patches/   pinned, patched PoB headless
 bin/lab                             runs a lab script under the pinned LuaJIT
 lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
-lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua
+lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua stagesupports.lua dumpgamedata.lua
 tools/decode.py snapshot.py multistart.py filter.py check_build.py ninja_extract.js
 configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
@@ -280,3 +280,33 @@ out/                                generated (git-ignored)
 ```
 
 Never edit or add game files. Filters are the only thing that goes into the game folder, and Ryan places them.
+
+## 14. Guide fact check and per-stage support ranking
+
+Run before publishing any guide, road map, Play-view entry or planner file (GUIDE-WORKFLOW step 15c).
+
+```bash
+bin/lab lua/dumpgamedata.lua                      # once per PoB pin -> out/gamedata.json
+# rank every support a skill could take at a stage (Rage I scored at the Rage you hold)
+bin/lab lua/stagesupports.lua --build=$PWD/builds/x/stage.xml --profile=$PWD/builds/x/profile-boss.json \
+    --skill="Rend" --tier=4 --slots=3 --top=9 --rage=30 --baserage=0 \
+    --exclude="Hit and Run,Ambrosia I,Ambrosia II,Living Lightning I,Living Lightning II" \
+    --json=$PWD/out/x/rank-rend-48.json
+python3 tools/guidecheck.py buildbook/src/guides/x.md builds/x/planner.json buildbook/src/library.js \
+    --ranking out/x/rank-rend-48.json
+```
+
+`guidecheck.py` checks: gem names exist; tier claims; tier-to-level unlocks (tier 3 = 6, 4 = 10, 5 = 14, 7 = 22,
+8 = 26, 9 = 31, 11 = 41, 13 = 52, 14 = 58); every support listed for a skill can support it (PoB's own type rules,
+including a gem's extra effects and minion types); spell-only buffs in an attack guide; "X gives Rage / Power
+Charges" needs a PoB stat on X (or on a support named with it); quest Spirit amounts; base and unique level and
+attribute requirements; "not checked" claims are listed and a "What's checked" section exists. With `--ranking`,
+a support the guide picks that PoB scores at 0% or outside the top 25 is a warning. Exit code 1 on any error.
+Known limits: it reads text patterns, so a claim worded unusually can slip past; totem, meta and companion skills
+use another skill's types, so those support checks are warnings, not errors.
+
+`stagesupports.lua` strips the skill's supports, scores each compatible support gem of tier 1..`--tier` alone, keeps
+the `--top` best and tries every `--slots`-sized set. It prints every profile skill, because Rage (and other global
+effects) raise all attacks. Tier-0 gems are skipped (GOTCHAS #51). `--exclude` is for supports PoB can't judge fairly
+(usage conditions, flask charges, triggered bolts): name them in the guide as not measured.
+

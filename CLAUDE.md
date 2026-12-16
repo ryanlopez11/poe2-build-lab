@@ -9,3 +9,4 @@
 - Never touch Ryan's PC or game files; never suggest anything that could flag his account. Filters are handed to him to place.
 - Style for Ryan: facts first, tables, say when a number is uncertain, no flattery.
 - Ryan reports something odd in game (an error, a locked node, a skill not working)? Scan our own guides and road maps (`buildbook/src/`) for an explanation FIRST, before PoB data or external sites (his rule, 2026-12-14; GOTCHAS #70).
+- Before publishing any guide, road map, Play-view entry or planner change: rank supports per stage with `lua/stagesupports.lua` and run `python3 tools/guidecheck.py` (README 14, GUIDE-WORKFLOW 15c). 0 errors, and every claim tagged PoB / in game / source / not checked (Ryan's ask, 2026-12-16; GOTCHAS #75).
