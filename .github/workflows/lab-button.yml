@@ -11,7 +11,9 @@ on:
 permissions:
   contents: write
   issues: write
-  actions: write
+  actions: read
+  pages: write
+  id-token: write
 concurrency:
   group: lab-button
   cancel-in-progress: false
@@ -20,6 +22,8 @@ jobs:
     if: startsWith(github.event.issue.title, 'Refresh gear:') || startsWith(github.event.issue.title, 'Check item:')
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      deploy: ${{ steps.refresh.outputs.deploy }}
     env:
       GH_TOKEN: ${{ github.token }}
       TITLE: ${{ github.event.issue.title }}
@@ -67,6 +71,7 @@ jobs:
         if: steps.req.outputs.allowed == 'true'
         run: ./setup.sh
       - name: Refresh gear numbers
+        id: refresh
         if: steps.req.outputs.allowed == 'true' && steps.req.outputs.kind == 'refresh'
         run: |
           set -o pipefail
@@ -75,7 +80,7 @@ jobs:
           git add buildbook builds
           git commit -m "Gear numbers refreshed for ${{ steps.req.outputs.char }} (issue #$NUM)"
           git pull --rebase -q origin main && git push origin HEAD:main
-          gh workflow run pages.yml --ref main
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
           { echo "Done. $(grep '^SUMMARY' /tmp/log | sed 's/^SUMMARY //')"; echo; echo "The Build Book updates in about a minute: close and reopen the app (or refresh the page)."; echo; echo '<!--BB {"kind": "refresh", "ok": true} -->'; } > /tmp/reply.md
       - name: Check the item
         if: steps.req.outputs.allowed == 'true' && steps.req.outputs.kind == 'item'
@@ -90,3 +95,25 @@ jobs:
           fi
           gh issue comment "$NUM" --body-file /tmp/reply.md
           gh issue close "$NUM"
+
+  # Publish here, not by dispatching pages.yml: a Pages deploy dispatched by the bot token fails with
+  # "Fetching artifact metadata failed" (GOTCHAS #74).
+  deploy:
+    needs: run
+    if: needs.run.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: buildbook/site
+      - id: deployment
+        uses: actions/deploy-pages@v4
