@@ -137,7 +137,7 @@ window.LIBRARY = {
           gear: "Talisman first. Elemental Armament II goes into Rend when you find it.",
           play: "Bosses: swap to the staff (weapon set 2), Freezing Mark, swap back; then Cross Slash up close so both claw gouges hit the marked boss: that activates the Mark (extra shockwave + its cold buff). Use it again whenever the boss is Primed for Stun. Keep Rending." },
         { from: 31, to: 35, title: "Act 3: add Oil Barrage", do: [
-            "Cut Oil Barrage (tier 9). Supports: Rapid Attacks I, then Concentrated Area (move it from Rend, +31% in PoB) or Burgeon I (ramps up the longer you channel; PoB can't measure it, so test it in game), then Elemental Armament II.",
+            "Cut Oil Barrage (tier 9). Supports: Rapid Attacks I, Concentrated Area (move it from Rend, +31% in PoB), then Elemental Armament II. Not Burgeon I: tested in game, much worse.",
             "Kill Ignagduk for +30 Spirit, then add Lingering Illusion."],
           press: "Rend for packs, Oil Barrage for bosses and range", supports: "Oil Barrage: Rapid Attacks I, Concentrated Area, Elemental Armament II",
           bar: "Lingering Illusion, Cross Slash, Freezing Mark, Ferocious Roar, Devour, Herald of Ash",

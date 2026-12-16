@@ -34,3 +34,4 @@ instead of the current one: lightning max hit 1,804 -> 3,401, Rend -1.5%.
 Oil Barrage (gem level 9, `act2/with-oil.xml`, Act 2 boss view): 1,758 DPS with Burgeon I + Rapid Attacks I.
 Removing Rapid Attacks I -12.1%; Burgeon I 0% (PoB does not model channel ramp). Replacing Burgeon I:
 Concentrated Area +31.4%, Elemental Armament II +15.1%, Living Lightning I +15.0%, Ambrosia I +14.9%, Elemental Armament I +12.0%.
+2026-12-15: Ryan tested Burgeon I on Oil Barrage in game: "real bad". Concentrated Area is the only pick.
