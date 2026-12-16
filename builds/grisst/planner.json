@@ -5,7 +5,7 @@
   "trialLevels": [22, 36, 55, 68],
   "currentLevel": 14,
   "skills": [
-    { "gem": "Rend", "levels": [1, 100], "text": "Main skill until 52. After that it builds Rage for Flame Breath.",
+    { "gem": "Rend", "levels": [1, 100], "text": "Main skill until 52, then pack clear. It makes no Rage: Ferocious Roar and later Eternal Rage do.",
       "supports": [ { "gem": "Fire Attunement", "levels": [1, 51] }, { "gem": "Rapid Attacks I", "levels": [1, 51] } ],
       "finalSupportsFrom": 52 },
     { "gem": "Herald of Ash", "levels": [6, 100], "supports": ["Magnified Area I"] },
@@ -14,7 +14,7 @@
     { "gem": "Devour", "levels": [14, 58], "text": "Power Charges and healing. Drop it at 59, when Voll's Protector gives charges." },
     { "gem": "Cross Slash", "levels": [22, 100], "text": "Stun and burst on bosses.", "finalSupportsFrom": 52 },
     { "gem": "Freezing Mark", "levels": [22, 100], "text": "Mark the boss.", "finalSupportsFrom": 52 },
-    { "gem": "Ferocious Roar", "levels": [22, 51], "text": "Instant Rage while leveling." },
+    { "gem": "Ferocious Roar", "levels": [22, 57], "text": "Your Rage source (Rend makes none). Press before packs and bosses. Eternal Rage replaces it at 58.", "supports": [ { "gem": "Raging Cry", "levels": [22, 57] } ] },
     { "gem": "Oil Barrage", "levels": [31, 100], "text": "Ranged clear and early bosses.",
       "supports": [ { "gem": "Rapid Attacks I", "levels": [31, 51] }, { "gem": "Concentrated Area", "levels": [31, 51], "text": "Move it from Rend: Oil Barrage is your boss skill now (+31% in PoB)" }, { "gem": "Elemental Armament II", "levels": [31, 51], "text": "3rd socket (+15% in PoB)" } ],
       "finalSupportsFrom": 52 },

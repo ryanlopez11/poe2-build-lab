@@ -128,7 +128,7 @@ window.LIBRARY = {
           play: "Pounce into a pack, Rend until it dies, Pounce on. Wing Blast when surrounded. Devour a corpse for life or a Power Charge." },
         { from: 22, to: 30, title: "1st trial: become an Oracle", do: [
             "Trial of the Sekhemas (~22): choose Oracle. Take Critical Damage Bonus on You, then The Lesser Harm.",
-            "Cut Cross Slash and Freezing Mark. Put Ferocious Roar on your bar.",
+            "Cut Cross Slash and Freezing Mark. Put Ferocious Roar (support: Raging Cry) on your bar: it is your Rage source, Rend makes none.",
             "Freezing Mark needs the staff out: with only the Talisman it says \"No valid Weapon equipped\". Cast it from a staff in weapon set 2 (any staff): swap, Mark, swap back.",
             "Keep any staff in weapon set 2 for Freezing Mark. Skip Sigil of Power: it only buffs spells and all your damage skills are attacks (PoB)."],
           press: "Rend", supports: "Fire Attunement, Rapid Attacks I, plus a 3rd when you get the socket",
@@ -152,10 +152,10 @@ window.LIBRARY = {
           gear: "Talisman upgrades, resistances." },
         { from: 52, to: 57, title: "Switch to Flame Breath", do: [
             "Cut Flame Breath (tier 13). Add supports in this order: Elemental Armament II, Rapid Attacks II, Rageforged II, Burgeon II, Momentum.",
-            "Rend stays on the bar as your Rage builder.",
+            "Rend stays on the bar for packs. It makes no Rage: keep Ferocious Roar (Raging Cry) for Rage until Eternal Rage at 58.",
             "Level Flame Breath first, then Rend, then Oil Barrage."],
           press: "Flame Breath", supports: "Elemental Armament II, Rapid Attacks II, Rageforged II, Burgeon II, Momentum",
-          bar: "Rend (Rage), Oil Barrage, Cross Slash, Freezing Mark, Devour or Wing Blast (Power Charges)",
+          bar: "Ferocious Roar (Rage), Rend, Oil Barrage, Cross Slash, Freezing Mark, Devour or Wing Blast (Power Charges)",
           passives: "Follow the Build Planner.",
           gear: "Talisman. Any staff in weapon set 2 (for Freezing Mark).",
           play: "Bosses: swap to the staff, Mark, swap back. Get a Power Charge. Channel Flame Breath until Rage runs out, then Rend to rebuild during the 6 s cooldown. Maps: Oil Barrage and Rend for packs, Flame Breath for rares and bosses." },

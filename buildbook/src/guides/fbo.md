@@ -32,7 +32,7 @@ Flame Breath turns you into a wyvern that breathes fire while you hold the key. 
 
 ## Leveling: Rend to level 52, then Flame Breath
 
-You level as a Rend wyvern and switch your main button to Flame Breath at level 52, when the tier 13 gem can be cut. Rend uses the same Talisman, Rage and Power Charges, so nothing is wasted. 19 of the 20 Flame Breath Oracles on poe.ninja kept Rend.
+You level as a Rend wyvern and switch your main button to Flame Breath at level 52, when the tier 13 gem can be cut. Rend uses the same Talisman and Power Charges, so nothing is wasted. Rend makes no Rage: Ferocious Roar (Raging Cry) gives it while leveling, Eternal Rage regenerates it from 58. 19 of the 20 Flame Breath Oracles on poe.ninja kept Rend.
 
 | When | Skills (supports) | What to do |
 |---|---|---|
@@ -46,7 +46,7 @@ You level as a Rend wyvern and switch your main button to Flame Breath at level 
 | Level 31 | **Oil Barrage** (Rapid Attacks I, Concentrated Area, then Elemental Armament II) | Your boss button until Flame Breath |
 | Act 3 | Lingering Illusion | Kill Ignagduk for +30 Spirit to pay for it. Trial of Chaos around 36: next 2 Oracle points |
 | Act 4 | Rend: Rapid Attacks II, Close Combat I | The old guide warns Tivakai's grappling hook is bugged in wyvern form: swap the Talisman off for it (not re-checked) |
-| Level 52 | **Flame Breath** (Elemental Armament II, Burgeon II, Momentum, Rageforged II) | The switch. Rend becomes the Rage builder |
+| Level 52 | **Flame Breath** (Elemental Armament II, Burgeon II, Momentum, Rageforged II) | The switch. Keep Ferocious Roar for Rage until Eternal Rage at 58 (Rend makes no Rage) |
 | Level 58 | **Eternal Rage** | More Rage, longer breaths |
 | Interludes | Freezing Mark, Voltaic Mark (Prolonged Duration II, Charged Mark) | Third Oracle trial: The Unseen Path unlocks the Oracle-only tree nodes |
 
@@ -124,7 +124,7 @@ This is the order with the final gear. While leveling, Grisst's own review put *
 
 ## Gems: final setup
 
-Flame Breath carries the damage. Rend builds Rage between channels, and the weapon-swap staff is there for Freezing Mark. This is the top player's level 86 setup, minus Sigil of Power (spell-only buff, no effect on this build).
+Flame Breath carries the damage. Eternal Rage regenerates Rage between channels (Rend makes none), and the weapon-swap staff is there for Freezing Mark. This is the top player's level 86 setup, minus Sigil of Power (spell-only buff, no effect on this build).
 
 | Skill | Supports | Role |
 |---|---|---|
@@ -191,14 +191,14 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 ## How to play
 
-Mark the boss, then channel Flame Breath until your Rage runs out. Fill the 6-second cooldown with Rend, Oil Barrage and Cross Slash, which also rebuilds Rage.
+Mark the boss, then channel Flame Breath until your Rage runs out. Fill the 6-second cooldown with Rend, Oil Barrage and Cross Slash while Eternal Rage refills your Rage.
 
 **Bosses**
 
 1. Swap to the staff, cast **Freezing Mark** on the boss (it needs a staff equipped in game), swap back.
 2. Apply **Freezing Mark** and **Voltaic Mark**.
 3. Channel **Flame Breath** with full Rage. You can move while channelling. The first 4 s cost no Rage, then it drains (half as fast while Empowered by a Power Charge).
-4. During the cooldown: Cross Slash up close (both gouges on the marked boss activate the Mark; best when the boss is Primed for Stun), Rend to rebuild Rage, Wing Blast if adds crowd you.
+4. During the cooldown: Cross Slash up close (both gouges on the marked boss activate the Mark; best when the boss is Primed for Stun), Rend for damage while Eternal Rage refills Rage, Wing Blast if adds crowd you.
 
 **Mapping**
 
