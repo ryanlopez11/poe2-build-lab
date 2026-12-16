@@ -193,7 +193,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 ### From 52, with Flame Breath
 
-- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. Press Ferocious Roar before the channel for Rage (Eternal Rage regenerates it from 58). Then Rend (Rage II, about 6 hits, 3.5 s) until Rage is full and breathe again: the 6-second cooldown starts when the breath starts, so it is already over (Ryan, in game). Cross Slash when the boss is stunnable.
+- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. Press Ferocious Roar before the channel for Rage (Eternal Rage regenerates it from 58). Then Ferocious Roar (Raging Cry) for full Rage and breathe again (Ryan, in game): Roar's 8 s cooldown and Flame Breath's 6 s both start on use, so both are ready after an 11 s breath (PoB data). Rend with Rage II is the refill when Roar has no enemies near (it needs them). Cross Slash when the boss is stunnable.
 - Maps: Oil Barrage and Rend for packs. Save Flame Breath for rares and bosses.
 
 ## Files

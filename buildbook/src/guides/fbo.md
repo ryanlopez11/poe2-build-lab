@@ -191,14 +191,14 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 ## How to play
 
-Mark the boss, then channel Flame Breath until your Rage runs out. Rend until Rage is full again (about 3 s at endgame), then breathe again: the cooldown is already over.
+Mark the boss, then Ferocious Roar (Raging Cry) for full Rage, channel Flame Breath until Rage runs out, Roar, breathe again. Roar (8 s cooldown) and Flame Breath (6 s) both start their cooldowns on use, so both are ready when a channel ends (Ryan, in game at 56; PoB data). Rend with Rage II is the fallback refill.
 
 **Bosses**
 
 1. Swap to the staff, cast **Freezing Mark** on the boss (it needs a staff equipped in game), swap back.
 2. Apply **Freezing Mark** and **Voltaic Mark**.
 3. Channel **Flame Breath** with full Rage. You can move while channelling. The first 4 s cost no Rage, then it drains (half as fast while Empowered by a Power Charge).
-4. Between breaths: Rend (Rage II) until Rage is full, then breathe again. Cross Slash up close when the boss is Primed for Stun (both gouges on the marked boss activate the Mark), Wing Blast if adds crowd you.
+4. Between breaths: Ferocious Roar for full Rage, then breathe again (Rend with Rage II if Roar isn't ready). Cross Slash up close when the boss is Primed for Stun (both gouges on the marked boss activate the Mark), Wing Blast if adds crowd you.
 
 **Mapping**
 

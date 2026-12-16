@@ -158,7 +158,7 @@ window.LIBRARY = {
           bar: "Ferocious Roar (Rage), Rend, Oil Barrage, Cross Slash, Freezing Mark, Devour or Wing Blast (Power Charges)",
           passives: "Follow the Build Planner.",
           gear: "Talisman. Any staff in weapon set 2 (for Freezing Mark).",
-          play: "Bosses: swap to the staff, Mark, swap back. Get a Power Charge. Channel Flame Breath until Rage runs out, Rend (Rage II) until Rage is full (about 3.5 s, 6 hits), then breathe again: the cooldown starts when the breath starts, so it is already over. Maps: Oil Barrage and Rend for packs, Flame Breath for rares and bosses." },
+          play: "Bosses: swap to the staff, Mark, swap back. Get a Power Charge. Bosses: Ferocious Roar (Raging Cry) for full Rage, breathe until Rage runs out, Roar again, breathe again (Ryan, in game). Roar's 8 s cooldown and Flame Breath's 6 s both start on use, so after an 11 s breath both are ready. Packs without Roar: Rend (Rage II) to refill. Maps: Oil Barrage and Rend for packs, Flame Breath for rares and bosses." },
         { from: 58, to: 59, title: "Eternal Rage and Voll's Protector", do: [
             "58: cut Eternal Rage (tier 14), but it reserves 100 Spirit (PoB): with Herald of Ash (30) you need 130. Until then Rend with Rage II is your Rage refill, and it is faster (about 8.7 Rage/s vs 3.5/s from a level 14 Eternal Rage, PoB). Spirit: Lythara quest in Interlude 3 (+40), Spirit on gear.",
             "59: wear Voll's Protector. Power Charges on crit from now on.",
