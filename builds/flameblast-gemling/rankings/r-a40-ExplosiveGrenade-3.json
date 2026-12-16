@@ -1,0 +1,199 @@
+{
+  "baserage":0,
+  "rage":0,
+  "sets":[{
+      "names":"Cooldown Recovery II + Concentrated Area + Fire Attunement",
+      "pct":160.13170045188,
+      "skills":{
+        "Explosive Grenade":154.5041622863,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    },{
+      "names":"Cooldown Recovery II + Concentrated Area + Elemental Armament II",
+      "pct":149.90360037347,
+      "skills":{
+        "Explosive Grenade":148.42922396986,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    },{
+      "names":"Cooldown Recovery II + Fire Attunement + Elemental Armament II",
+      "pct":146.96407123943,
+      "skills":{
+        "Explosive Grenade":146.68330263239,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    },{
+      "names":"Cooldown Recovery II + Concentrated Area + Deliberation",
+      "pct":141.21427264878,
+      "skills":{
+        "Explosive Grenade":143.26823321555,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    },{
+      "names":"Cooldown Recovery II + Concentrated Area + Elemental Armament I",
+      "pct":138.86814045848,
+      "skills":{
+        "Explosive Grenade":141.87475757208,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    },{
+      "names":"Concentrated Area + Cooldown Recovery I + Fire Attunement",
+      "pct":138.6315742545,
+      "skills":{
+        "Explosive Grenade":141.73425004029,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    },{
+      "names":"Cooldown Recovery II + Fire Attunement + Deliberation",
+      "pct":137.09759278894,
+      "skills":{
+        "Explosive Grenade":140.82314800663,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    },{
+      "names":"Cooldown Recovery II + Concentrated Area + Close Combat II",
+      "pct":135.82812258586,
+      "skills":{
+        "Explosive Grenade":140.06915135827,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    },{
+      "names":"Cooldown Recovery II + Fire Attunement + Elemental Armament I",
+      "pct":135.47712029377,
+      "skills":{
+        "Explosive Grenade":139.86067497879,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    },{
+      "names":"Cooldown Recovery II + Fire Attunement + Close Combat II",
+      "pct":131.91939390119,
+      "skills":{
+        "Explosive Grenade":137.74757790151,
+        "Gas Grenade":16.774298423581,
+        "Incendiary Shot":52.004416129967,
+        "Oil Grenade":12.416185596394
+      }
+    }],
+  "singles":[{
+      "name":"Cooldown Recovery II",
+      "pct":44.461160181036,
+      "tier":4
+    },{
+      "name":"Concentrated Area",
+      "pct":33.706287874141,
+      "tier":1
+    },{
+      "name":"Cooldown Recovery I",
+      "pct":33.106879411793,
+      "tier":3
+    },{
+      "name":"Fire Attunement",
+      "pct":31.647852767919,
+      "tier":1
+    },{
+      "name":"Elemental Armament II",
+      "pct":26.464861258559,
+      "tier":2
+    },{
+      "name":"Deliberation",
+      "pct":22.191595733297,
+      "tier":3
+    },{
+      "name":"Elemental Armament I",
+      "pct":21.034115379608,
+      "tier":1
+    },{
+      "name":"Close Combat II",
+      "pct":19.797407894398,
+      "tier":5
+    },{
+      "name":"Elemental Focus",
+      "pct":13.620424163531,
+      "tier":3
+    },{
+      "name":"Close Combat I",
+      "pct":13.226439379264,
+      "tier":3
+    },{
+      "name":"Chaos Attunement",
+      "pct":11.098906099088,
+      "tier":3
+    },{
+      "name":"Fire Mastery",
+      "pct":8.5084060473679,
+      "tier":5
+    },{
+      "name":"Eternal Flame II",
+      "pct":7.1784015030805,
+      "tier":3
+    },{
+      "name":"Eternal Flame I",
+      "pct":5.3838011273104,
+      "tier":1
+    },{
+      "name":"Ignite III",
+      "pct":4.1275808642713,
+      "tier":5
+    },{
+      "name":"Ignite II",
+      "pct":3.302064691417,
+      "tier":3
+    },{
+      "name":"Supercritical",
+      "pct":3.125291269005,
+      "tier":3
+    },{
+      "name":"Ignite I",
+      "pct":2.4765485185628,
+      "tier":1
+    },{
+      "name":"Heft",
+      "pct":1.1574803536882,
+      "tier":5
+    },{
+      "name":"Neural Overload",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Corrosion",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Planned Fuse",
+      "pct":0,
+      "tier":5
+    },{
+      "name":"Excision",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Pinned",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Amplification",
+      "pct":0,
+      "tier":2
+    }],
+  "skill":"Explosive Grenade",
+  "slots":3,
+  "tier":5
+}

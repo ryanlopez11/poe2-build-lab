@@ -1,0 +1,169 @@
+{
+  "baserage":0,
+  "rage":0,
+  "sets":[{
+      "names":"Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Controlled Destruction",
+      "pct":273.08425753001,
+      "skills":{
+        "Flameblast":8215703.3952394
+      }
+    },{
+      "names":"Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Burgeon II",
+      "pct":271.90809780372,
+      "skills":{
+        "Flameblast":8189803.1347443
+      }
+    },{
+      "names":"Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Deliberation",
+      "pct":271.90809780372,
+      "skills":{
+        "Flameblast":8189803.1347443
+      }
+    },{
+      "names":"Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Controlled Destruction",
+      "pct":261.28380607013,
+      "skills":{
+        "Flameblast":7955845.1804592
+      }
+    },{
+      "names":"Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Burgeon II",
+      "pct":260.16013038197,
+      "skills":{
+        "Flameblast":7931100.6730723
+      }
+    },{
+      "names":"Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Deliberation",
+      "pct":260.16013038197,
+      "skills":{
+        "Flameblast":7931100.6730723
+      }
+    },{
+      "names":"Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Fire Attunement",
+      "pct":259.84000732071,
+      "skills":{
+        "Flameblast":7924051.2303039
+      }
+    },{
+      "names":"Searing Flame II + Considered Casting + Hourglass + Concentrated Area + Fire Mastery",
+      "pct":257.78085352801,
+      "skills":{
+        "Flameblast":7878706.5220656
+      }
+    },{
+      "names":"Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Fire Attunement",
+      "pct":248.51140342438,
+      "skills":{
+        "Flameblast":7674583.5896413
+      }
+    },{
+      "names":"Considered Casting + Searing Flame I + Hourglass + Concentrated Area + Fire Mastery",
+      "pct":246.51725365979,
+      "skills":{
+        "Flameblast":7630670.3377126
+      }
+    }],
+  "singles":[{
+      "name":"Searing Flame II",
+      "pct":36.374560650918,
+      "tier":3
+    },{
+      "name":"Considered Casting",
+      "pct":34.125068392363,
+      "tier":2
+    },{
+      "name":"Searing Flame I",
+      "pct":32.243997057346,
+      "tier":2
+    },{
+      "name":"Hourglass",
+      "pct":30.054007044678,
+      "tier":1
+    },{
+      "name":"Concentrated Area",
+      "pct":30.054007044678,
+      "tier":1
+    },{
+      "name":"Controlled Destruction",
+      "pct":20.420376893221,
+      "tier":1
+    },{
+      "name":"Burgeon II",
+      "pct":19.999903010396,
+      "tier":4
+    },{
+      "name":"Deliberation",
+      "pct":19.999903010396,
+      "tier":3
+    },{
+      "name":"Fire Attunement",
+      "pct":16.129047901549,
+      "tier":1
+    },{
+      "name":"Fire Mastery",
+      "pct":15.464507462542,
+      "tier":5
+    },{
+      "name":"Ignite III",
+      "pct":13.70190113371,
+      "tier":5
+    },{
+      "name":"Ignite II",
+      "pct":11.418250944759,
+      "tier":3
+    },{
+      "name":"Burgeon I",
+      "pct":10.054104034283,
+      "tier":1
+    },{
+      "name":"Ignite I",
+      "pct":9.1346007558068,
+      "tier":1
+    },{
+      "name":"Supercritical",
+      "pct":2.962962962963,
+      "tier":3
+    },{
+      "name":"Extraction",
+      "pct":1.0874227062955,
+      "tier":3
+    },{
+      "name":"Elemental Penetration",
+      "pct":1.04357862621,
+      "tier":2
+    },{
+      "name":"Chaos Attunement",
+      "pct":0.62137797716708,
+      "tier":3
+    },{
+      "name":"Rapid Casting II",
+      "pct":0.59243320247011,
+      "tier":4
+    },{
+      "name":"Rapid Casting I",
+      "pct":0.4543968726745,
+      "tier":1
+    },{
+      "name":"Momentum",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Charge Inhibitor",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Arcane Surge",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Reprieve",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Brutality II",
+      "pct":0,
+      "tier":2
+    }],
+  "skill":"Flameblast",
+  "slots":5,
+  "tier":5
+}

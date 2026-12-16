@@ -1,0 +1,54 @@
+Loading main script...
+Unicode support detected
+Loading passive tree data for version '1_0'...
+Loading passive tree assets...
+Processing tree...
+Uniques loaded
+Rares loaded
+Startup time: 0 ms
+pellet model: Fragmentation Rounds, 3 pellets hit per shot
+pellet model: Permafrost Bolts, 3 pellets hit per shot
+pellet model: Incendiary Shot, 3 pellets hit per shot
+Incendiary Shot, no supports: Explosive Grenade 97, Incendiary Shot 33, Gas Grenade 17, Oil Grenade 12 (Rage 0)
+CURRENT Fire Attunement + Elemental Armament I: Explosive Grenade 97, Incendiary Shot 52, Gas Grenade 17, Oil Grenade 12
+188 candidate supports (tier 1-5, compatible with Incendiary Shot)
+
+SINGLE SUPPORT (alone in the skill)
+ 1. Double Barrel III          tier 5  Incendiary Shot  +37.9%   Explosive Grenade 97, Incendiary Shot 45, Gas Grenade 17, Oil Grenade 12
+ 2. Fire Attunement            tier 1  Incendiary Shot  +31.7%   Explosive Grenade 97, Incendiary Shot 43, Gas Grenade 17, Oil Grenade 12
+ 3. Elemental Armament II      tier 2  Incendiary Shot  +26.2%   Explosive Grenade 97, Incendiary Shot 42, Gas Grenade 17, Oil Grenade 12
+ 4. Double Barrel II           tier 2  Incendiary Shot  +25.8%   Explosive Grenade 97, Incendiary Shot 41, Gas Grenade 17, Oil Grenade 12
+ 5. Nimble Reload              tier 4  Incendiary Shot  +25.8%   Explosive Grenade 97, Incendiary Shot 41, Gas Grenade 17, Oil Grenade 12
+ 6. Deliberation               tier 3  Incendiary Shot  +21.2%   Explosive Grenade 97, Incendiary Shot 40, Gas Grenade 17, Oil Grenade 12
+ 7. Elemental Armament I       tier 1  Incendiary Shot  +21.2%   Explosive Grenade 97, Incendiary Shot 40, Gas Grenade 17, Oil Grenade 12
+ 8. Streamlined Rounds         tier 3  Incendiary Shot  +19.2%   Explosive Grenade 97, Incendiary Shot 39, Gas Grenade 17, Oil Grenade 12
+ 9. Rapid Attacks II           tier 4  Incendiary Shot  +18.8%   Explosive Grenade 97, Incendiary Shot 39, Gas Grenade 17, Oil Grenade 12
+10. Double Barrel I            tier 1  Incendiary Shot  +18.5%   Explosive Grenade 97, Incendiary Shot 39, Gas Grenade 17, Oil Grenade 12
+11. Close Combat I             tier 3  Incendiary Shot  +15.8%   Explosive Grenade 97, Incendiary Shot 38, Gas Grenade 17, Oil Grenade 12
+12. Close Combat II            tier 5  Incendiary Shot  +15.8%   Explosive Grenade 97, Incendiary Shot 38, Gas Grenade 17, Oil Grenade 12
+13. Ammo Conservation II       tier 4  Incendiary Shot  +15.8%   Explosive Grenade 97, Incendiary Shot 38, Gas Grenade 17, Oil Grenade 12
+14. Rapid Attacks I            tier 1  Incendiary Shot  +14.1%   Explosive Grenade 97, Incendiary Shot 38, Gas Grenade 17, Oil Grenade 12
+15. Elemental Focus            tier 3  Incendiary Shot  +12.7%   Explosive Grenade 97, Incendiary Shot 37, Gas Grenade 17, Oil Grenade 12
+16. Ammo Conservation I        tier 2  Incendiary Shot  +12.2%   Explosive Grenade 97, Incendiary Shot 37, Gas Grenade 17, Oil Grenade 12
+17. Measured Ammo Conservation tier 5  Incendiary Shot  +11.4%   Explosive Grenade 97, Incendiary Shot 37, Gas Grenade 17, Oil Grenade 12
+18. Chaos Attunement           tier 3  Incendiary Shot  +10.6%   Explosive Grenade 97, Incendiary Shot 36, Gas Grenade 17, Oil Grenade 12
+19. Fire Mastery               tier 5  Incendiary Shot   +5.4%   Explosive Grenade 97, Incendiary Shot 35, Gas Grenade 17, Oil Grenade 12
+20. Ignite III                 tier 5  Incendiary Shot   +3.2%   Explosive Grenade 97, Incendiary Shot 34, Gas Grenade 17, Oil Grenade 12
+21. Supercritical              tier 3  Incendiary Shot   +2.7%   Explosive Grenade 97, Incendiary Shot 34, Gas Grenade 17, Oil Grenade 12
+22. Ignite II                  tier 3  Incendiary Shot   +2.7%   Explosive Grenade 97, Incendiary Shot 34, Gas Grenade 17, Oil Grenade 12
+23. Ignite I                   tier 1  Incendiary Shot   +2.1%   Explosive Grenade 97, Incendiary Shot 34, Gas Grenade 17, Oil Grenade 12
+24. Eternal Flame II           tier 3  Incendiary Shot   +1.5%   Explosive Grenade 97, Incendiary Shot 33, Gas Grenade 17, Oil Grenade 12
+25. Eternal Flame I            tier 1  Incendiary Shot   +1.2%   Explosive Grenade 97, Incendiary Shot 33, Gas Grenade 17, Oil Grenade 12
+
+BEST 3-SUPPORT SETS (from the top 9 singles)
+ 1. Double Barrel III + Fire Attunement + Elemental Armament II            Incendiary Shot +125.5%  Explosive Grenade 97, Incendiary Shot 74, Gas Grenade 17, Oil Grenade 12
+ 2. Double Barrel III + Fire Attunement + Elemental Armament I             Incendiary Shot +117.8%  Explosive Grenade 97, Incendiary Shot 72, Gas Grenade 17, Oil Grenade 12
+ 3. Double Barrel III + Fire Attunement + Deliberation                     Incendiary Shot +117.8%  Explosive Grenade 97, Incendiary Shot 72, Gas Grenade 17, Oil Grenade 12
+ 4. Double Barrel III + Fire Attunement + Rapid Attacks II                 Incendiary Shot +116.1%  Explosive Grenade 97, Incendiary Shot 71, Gas Grenade 17, Oil Grenade 12
+ 5. Double Barrel III + Fire Attunement + Nimble Reload                    Incendiary Shot +112.3%  Explosive Grenade 97, Incendiary Shot 70, Gas Grenade 17, Oil Grenade 12
+ 6. Fire Attunement + Elemental Armament II + Streamlined Rounds           Incendiary Shot +111.4%  Explosive Grenade 97, Incendiary Shot 70, Gas Grenade 17, Oil Grenade 12
+ 7. Double Barrel III + Elemental Armament II + Rapid Attacks II           Incendiary Shot +107.1%  Explosive Grenade 97, Incendiary Shot 68, Gas Grenade 17, Oil Grenade 12
+ 8. Fire Attunement + Elemental Armament II + Nimble Reload                Incendiary Shot +105.8%  Explosive Grenade 97, Incendiary Shot 68, Gas Grenade 17, Oil Grenade 12
+ 9. Fire Attunement + Elemental Armament II + Double Barrel II             Incendiary Shot +105.8%  Explosive Grenade 97, Incendiary Shot 68, Gas Grenade 17, Oil Grenade 12
+10. Double Barrel III + Elemental Armament II + Nimble Reload              Incendiary Shot +103.5%  Explosive Grenade 97, Incendiary Shot 67, Gas Grenade 17, Oil Grenade 12
+CURRENT set vs best: Incendiary Shot 52 vs 74 (-29.9%)

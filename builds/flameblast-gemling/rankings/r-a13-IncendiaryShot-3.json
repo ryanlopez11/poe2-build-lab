@@ -1,0 +1,189 @@
+{
+  "baserage":0,
+  "rage":0,
+  "sets":[{
+      "names":"Streamlined Rounds + Fire Attunement + Elemental Armament I",
+      "pct":121.04628613483,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":35.406800703004
+      }
+    },{
+      "names":"Streamlined Rounds + Fire Attunement + Deliberation",
+      "pct":121.04628613483,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":35.406800703004
+      }
+    },{
+      "names":"Streamlined Rounds + Fire Attunement + Elemental Armament II",
+      "pct":121.04628613483,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":35.406800703004
+      }
+    },{
+      "names":"Fire Attunement + Double Barrel II + Elemental Armament II",
+      "pct":110.02858979216,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":33.642005711725
+      }
+    },{
+      "names":"Fire Attunement + Deliberation + Elemental Armament II",
+      "pct":103.32239697827,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":32.567819682232
+      }
+    },{
+      "names":"Fire Attunement + Elemental Armament II + Double Barrel I",
+      "pct":97.954272824514,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":31.707963109275
+      }
+    },{
+      "names":"Fire Attunement + Double Barrel II + Close Combat I",
+      "pct":97.891457199515,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":31.69790141426
+      }
+    },{
+      "names":"Fire Attunement + Double Barrel II + Deliberation",
+      "pct":97.891457199515,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":31.69790141426
+      }
+    },{
+      "names":"Double Barrel II + Deliberation + Elemental Armament II",
+      "pct":97.891457199515,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":31.69790141426
+      }
+    },{
+      "names":"Double Barrel II + Deliberation + Elemental Armament I",
+      "pct":97.891457199515,
+      "skills":{
+        "Explosive Grenade":40.084920371343,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":31.69790141426
+      }
+    }],
+  "singles":[{
+      "name":"Streamlined Rounds",
+      "pct":38.914829660473,
+      "tier":3
+    },{
+      "name":"Fire Attunement",
+      "pct":33.375977536364,
+      "tier":1
+    },{
+      "name":"Double Barrel II",
+      "pct":25.919095422429,
+      "tier":2
+    },{
+      "name":"Deliberation",
+      "pct":23.727904765701,
+      "tier":3
+    },{
+      "name":"Close Combat I",
+      "pct":23.727904765701,
+      "tier":3
+    },{
+      "name":"Elemental Armament I",
+      "pct":21.674439289088,
+      "tier":1
+    },{
+      "name":"Elemental Armament II",
+      "pct":21.674439289088,
+      "tier":2
+    },{
+      "name":"Double Barrel I",
+      "pct":18.545116295508,
+      "tier":1
+    },{
+      "name":"Chaos Attunement",
+      "pct":14.484887839029,
+      "tier":3
+    },{
+      "name":"Rapid Attacks I",
+      "pct":14.165714448022,
+      "tier":1
+    },{
+      "name":"Ammo Conservation I",
+      "pct":12.264243307965,
+      "tier":2
+    },{
+      "name":"Elemental Focus",
+      "pct":7.2375201204489,
+      "tier":3
+    },{
+      "name":"Supercritical",
+      "pct":3.653260671041,
+      "tier":3
+    },{
+      "name":"Ignite II",
+      "pct":3.3496312391085,
+      "tier":3
+    },{
+      "name":"Ignite I",
+      "pct":2.6225813443399,
+      "tier":1
+    },{
+      "name":"Eternal Flame II",
+      "pct":2.4697517865225,
+      "tier":3
+    },{
+      "name":"Eternal Flame I",
+      "pct":1.9470353045528,
+      "tier":1
+    },{
+      "name":"Rising Tempest",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Stoicism I",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Grounding Rod",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Static Shocks",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Charge Inhibitor",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Dismember II",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Electrocute",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Dismember I",
+      "pct":0,
+      "tier":1
+    }],
+  "skill":"Incendiary Shot",
+  "slots":3,
+  "tier":3
+}
