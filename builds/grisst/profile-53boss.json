@@ -1,0 +1,51 @@
+{
+ "name": "Grisst level 53 boss view (Flame Breath)",
+ "skills": [
+  "Flame Breath",
+  "Rend",
+  "Oil Barrage"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "questAct 4Eye of HinekoraSilent Hall": {
+   "value": false,
+   "why": "level 48: quest usually done around level 50 (typical, not checked)"
+  },
+  "questInterlude 2Khari CrossingMolten Shrine": {
+   "value": false,
+   "why": "level 48: quest usually done around level 57 (typical, not checked)"
+  },
+  "questInterlude 3Kriar VillageLythara": {
+   "value": false,
+   "why": "level 48: quest usually done around level 60 (typical, not checked)"
+  },
+  "enemyIsBoss": {
+   "value": "Boss",
+   "why": "boss fight: where support choice matters most"
+  },
+  "enemyLevel": {
+   "value": 55,
+   "why": "Act 4 end / interlude bosses around level 53-55 (approx)"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "campaign: penalty not modelled; resistances are tracked on the Stats card"
+  },
+  "conditionEnemyIgnited": {
+   "value": true,
+   "why": "Flame Breath ignites on hit; ignite is up during any boss channel"
+  },
+  "conditionCritRecently": {
+   "value": true,
+   "why": "Forced Outcome: every hit crits, several hits a second"
+  }
+ },
+ "notes": "Rage set by lab.rageModel (channel cycle, minus Rageforged spend). Model assumes Empowered and +1 s free from quality; Grisst has quality 0 and is not always Empowered, so absolute FB DPS is high; use for ranking.",
+ "mechanics": {
+  "noCooldownCap": true,
+  "rage": "channel"
+ }
+}

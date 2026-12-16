@@ -8,15 +8,15 @@ Flame Breath Oracle is a Druid that turns into a wyvern and channels a jet of fi
 
 |  | Damage per second | Effective HP | Smallest hit that kills you | Life | Energy Shield |
 |---|---|---|---|---|---|
-| Top player's character (level 86) | 816,000 | 5,706 | 2,637 | 1,878 | 832 |
-| **This guide's tree** (optimised) | **772,000** | **6,923** | **3,218** | 1,899 | 832 |
+| Top player's character (level 86) | 790,000 | 5,706 | 2,637 | 1,878 | 832 |
+| **This guide's tree** (optimised) | **748,000** | **6,923** | **3,218** | 1,899 | 832 |
 | This guide's tree on mid-tier rares (no Divines) | 216,000 | 6,068 | 2,831 |  |  |
 
 **Where it stands.** On full gear it matches the best Mercenary builds the lab has tested (Arc and Plasma Blast Gemling). On budget rares it still beats every non-Gemling Mercenary tested. It is niche: on poe.ninja, 20 of 1,099 Oracles use Flame Breath, and 3 of them are level 90+.
 
 **What is not certain**
 
-- **The damage is a model.** Flame Breath has a 6-second cooldown. Stock PoB caps it at 6,198 DPS. The lab instead models one long channel extended by Rage, then the cooldown, which works out to 76% uptime. The game data on poe2db matches the model when the channel is Empowered by a Power Charge. The finished build almost always is, but only once it has Forced Outcome and Voll's Protector (level 59). Without a charge, damage would be 12-15% lower. No timed in-game test has been published.
+- **The damage is a model.** Flame Breath has a 6-second cooldown. Stock PoB caps it at 6,198 DPS. The lab instead models one long channel extended by Rage, then the cooldown, which works out to 73.5% uptime (Rageforged II's Rage cost included since 16 Dec: about -3% damage). The game data on poe2db matches the model when the channel is Empowered by a Power Charge. The finished build almost always is, but only once it has Forced Outcome and Voll's Protector (level 59). Without a charge, damage would be 12-15% lower. Ryan timed it at level ~52 with Rageforged I: about 7 s, 11 s Empowered. Rageforged spends 10 Rage when the breath starts, so it ran on 20: 4 + 20/6 and 4 + 20/3, matching the game data.
 - **The budget gear is a guess.** The "mid-tier rares" were written by hand, and prices were not checked.
 - **Crown of Eyes is a trap here.** Half of the Flame Breath Oracles on poe.ninja wear it, but on this tree it loses 8% of the overall score.
 
@@ -24,8 +24,8 @@ Flame Breath Oracle is a Druid that turns into a wyvern and channels a jet of fi
 
 Flame Breath turns you into a wyvern that breathes fire while you hold the key. Rage keeps the channel going, and when it runs out the skill goes on a 6-second cooldown. The build is about making that one channel as long and as hot as possible.
 
-- **Channel length.** The first 4 seconds cost no Rage (up to 1 s more from gem quality). After that it costs 6 Rage per second, or 3 while Empowered. At the build's 42 max Rage that's about 19 seconds of breath per 25-second cycle (76% uptime).
-- **Empowered.** Flame Breath consumes a Power Charge if you have one, which halves its Rage drain and adds extra Lightning damage. In the finished build, Forced Outcome (2nd trial) makes every hit a crit and **Voll's Protector** (level 59) gives a 25% chance for a Power Charge on crit, so you almost always have one. Before you have both, get charges from Devour, or Wing Blast when it stuns (a chance), before each breath.
+- **Channel length.** The first 4 seconds cost no Rage (up to 1 s more from gem quality). After that it costs 6 Rage per second, or 3 while Empowered. Rageforged spends 10 Rage when the breath starts (II skips that 30% of the time). At the build's 42 max Rage that's about 17 seconds of breath per 23-second cycle (73.5% uptime).
+- **Empowered.** Flame Breath consumes a Power Charge if you have one, which halves its Rage drain and adds extra Lightning damage. In the finished build, Forced Outcome (2nd trial) makes every hit a crit and **Voll's Protector** (level 59) gives a 25% chance for a Power Charge on crit, so you almost always have one. Before you have both, get charges from Devour, Lingering Illusion (pick up the Remnant a destroyed copy drops) or Wing Blast when it stuns (a chance), before each breath.
 - **Damage.** Flame Breath converts all physical damage to fire, ignites hard, and hits 8 times as fast as your weapon's base attack speed. That's why the Talisman's damage and attack speed matter so much.
 - **Skip Sigil of Power.** The top player carries a Chiming Staff, but Sigil of Power only gives more *spell* damage, and Flame Breath, Rend, Oil Barrage and Cross Slash are all attacks. In PoB, 4 Sigil stages change Flame Breath's DPS by 0%. The weapon set 2 staff is still needed: Freezing Mark only works with a staff equipped.
 - **Herald of Ash** and **Eternal Rage** use Spirit. The Talisman's +30 Spirit rune pays for one of them.
@@ -221,12 +221,12 @@ All numbers come from Path of Building v0.25.0 (commit 868135ae47), run headless
 | One standard fight for every build | Pinnacle boss, endgame -60% resistances, every campaign quest done, no buffs or conditions except two with a stated reason: enemy ignited (Flame Breath ignites on hit) and crit recently (it crits several times a second) |
 | Quest choice rewards actually applied | ES 706 → 832. The old guide never applied Tribal Medicine |
 | Tree optimiser | 4 swaps from the player's tree: DPS -5.3%, EHP +21%, score +4.4%. Weapon-set points unchanged (24 and 22) |
-| Cooldown cap | Stock PoB: 6,198 DPS. Lab model: one Rage-extended channel per 6 s cooldown, uptime 76% at 42 Rage |
+| Cooldown cap | Stock PoB: 6,198 DPS. Lab model: one Rage-extended channel per 6 s cooldown, uptime 73.5% at 42 Rage after Rageforged II's average 7 Rage |
 | Model vs game data | poe2db: Rage cost ignored for the first 4 s (+up to 1 s from quality), then 6 Rage/s, 50% less while Empowered, 6 s cooldown. Empowered with quality matches the model. Not Empowered would be 12-15% lower. The finished build crits every hit (Forced Outcome, 2nd trial) and Voll's Protector (level 59) gives a 25% Power Charge chance on crit, so it should almost always be Empowered |
 | Gear check | Each mod removed, the best addable mods at two tiers, popular uniques tested. Crown of Eyes -7.8%, Kaom's Heart instead of Voll's Protector +15.6% (all from EHP) |
 | Ladder | poe.ninja, Conquerors of Wraeclast, 13 Dec 2026: 20 of 1,099 Oracles use Flame Breath, 3 at level 90+ |
 
-**Still to check in game:** time one Flame Breath channel at full Rage. The model says 5 s + max Rage ÷ 3.
+**Timed in game (Ryan, 16 Dec, level ~52, Rageforged I, quality 5%):** about 7 s without a Power Charge, 11 s Empowered. Rageforged I spends 10 of his 30 Rage at the start, so the breath runs on 20: 4 s + 20 ÷ 6 = 7.3 s and 4 s + 20 ÷ 3 = 10.7 s. The game data holds; the lab model now subtracts Rageforged's cost.
 
 **Sources:** [poe2db: Flame Breath](https://poe2db.tw/us/Flame_Breath) · [poe.ninja Flame Breath Oracles](https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Oracle&skills=Flame+Breath) · [forum: Flame Breath and Oil Barrage](https://fr.pathofexile.com/forum/view-thread/3892369)
 

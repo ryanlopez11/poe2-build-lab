@@ -21,8 +21,8 @@ check when PoB is updated (README "Updating Path of Building").
 
 | Tree | DPS | TotalEHP | Smallest max hit | Score |
 |---|---:|---:|---:|---:|
-| Player tree | 815,602 | 5,706 | 2,637 | 3.861e7 |
-| Optimised (`optimized-pob-code.txt`) | 772,313 (−5.3%) | 6,923 (+21%) | 3,218 (+22%) | 4.032e7 (+4.4%) |
+| Player tree | 815,602 (789,940 with Rageforged's Rage cost, 2026-12-16) | 5,706 | 2,637 | 3.861e7 |
+| Optimised (`optimized-pob-code.txt`) | 772,313 (−5.3%; 747,923 with Rageforged's Rage cost) | 6,923 (+21%) | 3,218 (+22%) | 4.032e7 (+4.4%) |
 
 4 swaps, all guards met, weapon-set points unchanged (24:22). With the old life+ES metric the optimizer would
 not have seen most of this defence gain. Whether −5% damage for +21% EHP is the right trade is a judgement
@@ -63,11 +63,13 @@ Budget kit (talisman, amulet, body, helmet, gloves all mid-tier rares, cumulativ
 Items were written by hand as "mid-tier" guesses; prices were not checked.
 
 Model dependence: stock PoB caps Flame Breath by its 6 s cooldown → **6,198 DPS** standard. The lab number assumes
-the channel is not capped (patch 0001) and uses `lab.rageModel` (channel 5 s + R/3 s, then 6 s cooldown, uptime 0.76).
+the channel is not capped (patch 0001) and uses `lab.rageModel` (channel 5 s + (R − Rageforged spend)/3 s, then 6 s cooldown; uptime 0.76 before 2026-12-16, 0.735 now that Rageforged II's average 7 Rage is subtracted).
 PoB lists Rage cost 360/min (6/s); if the channel is extended at R/6 s instead, uptime drops ~10-12%. Not verified in game.
 
 Game data check (poe2db, 2026-12-13, https://poe2db.tw/us/Flame_Breath): Rage cost ignored for the first 4 s (+0-1 s
 from quality), then 6 Rage/s, 50% less while Empowered (consumes a Power Charge), cooldown 6 s, minimum channel 3 s.
 At 42 max Rage: Empowered + 20% quality = 4+1+42/3 = 19 s = `lab.rageModel` exactly; not Empowered = 11-12 s (-12 to -15%).
+
+**In game (Ryan, Grisst level ~52, 2026-12-16, quality 5%, Rageforged I on Flame Breath):** about **7 s** without a Power Charge and **11 s** Empowered. Explained by Rageforged I spending 10 of his 30 Rage at the start: 4 + 20/6 = 7.3 s, 4 + 20/3 = 10.7 s. Game data confirmed; `lab.rageModel` now subtracts the Rageforged spend (`lab.rageSpend`: I = 10, II = 7 average). Endgame DPS 815,602 -> 789,940 (-3.1%), optimised 772,313 -> 747,923 (-3.2%), uptime 0.760 -> 0.735 (GOTCHAS #78).
 The build gets Power Charges from "25% chance to gain a Power Charge on Critical Hit" + Forced Outcome (all hits crit).
 Updated guide (Claude Doc): https://claude.ai/artifact/RkvE28pTVdgW4hGFDmVHKL

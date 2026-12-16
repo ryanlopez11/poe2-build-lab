@@ -233,11 +233,27 @@ end
 
 -- Rage drained while channelling: average Rage over a cycle and the share of time spent channelling.
 -- Cycle: channel for T = 5 + R/3 s while Rage falls from R to 0 (poe2db: 4 s free + 1 s from 20% quality, then 3 Rage/s while Empowered).
+-- Rageforged spends Rage when the channel starts (I: 10; II: 10 with a 30% skip, so 7 on average), so the channel runs on
+-- R - spend (GOTCHAS #78; Ryan timed 7 s / 11 s Empowered at 30 Rage with Rageforged I = 4 + 20/6, 4 + 20/3).
 -- These constants came from the Flame Breath Oracle work; check them for any new build that uses it.
-function lab.rageModel(R)
+function lab.rageModel(R, spend)
+	R = math.max(0, R - (spend or 0))
 	local T = 5 + R / 3
 	local avg = (5 * R + (R / 3) * (R / 2)) / T
 	return avg, T / (T + 6)
+end
+
+-- Rage a channelled Flame Breath group spends up front from Rageforged (0 if none).
+function lab.rageSpend()
+	for _, g in ipairs(build.skillsTab.socketGroupList) do
+		if g.enabled ~= false and g.gemList[1] and g.gemList[1].nameSpec == "Flame Breath" then
+			for _, gem in ipairs(g.gemList) do
+				if gem.enabled ~= false and gem.nameSpec == "Rageforged II" then return 7 end
+				if gem.enabled ~= false and gem.nameSpec == "Rageforged I" then return 10 end
+			end
+		end
+	end
+	return 0
 end
 
 ---------------------------------------------------------------- skills + numbers
@@ -333,7 +349,7 @@ function lab.evaluator(profile)
 		local dps = math.exp(logsum / #groups)
 		local uptime = profile.uptime or 1
 		if profile.mechanics.rage == "channel" then
-			local _, up = lab.rageModel(first.MaximumRage or 30)
+			local _, up = lab.rageModel(first.MaximumRage or 30, lab.rageSpend())
 			uptime = uptime * up
 		end
 		local D = lab.defenseValue(d, metric)
@@ -349,7 +365,7 @@ end
 function lab.applyRage(profile)
 	if profile.mechanics.rage ~= "channel" then return end
 	local R = build.calcsTab.mainOutput.MaximumRage or 30
-	build.configTab.input.multiplierRage = math.floor(lab.rageModel(R) + 0.5)
+	build.configTab.input.multiplierRage = math.floor(lab.rageModel(R, lab.rageSpend()) + 0.5)
 	build.configTab:BuildModList() lab.frames(2)
 end
 
