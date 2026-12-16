@@ -70,6 +70,6 @@ Game data check (poe2db, 2026-12-13, https://poe2db.tw/us/Flame_Breath): Rage co
 from quality), then 6 Rage/s, 50% less while Empowered (consumes a Power Charge), cooldown 6 s, minimum channel 3 s.
 At 42 max Rage: Empowered + 20% quality = 4+1+42/3 = 19 s = `lab.rageModel` exactly; not Empowered = 11-12 s (-12 to -15%).
 
-**In game (Ryan, Grisst level ~52, 2026-12-16):** one channel at full Rage (30), no Power Charge, quality 0 = **about 9 s**. Model: 4 s free + 30/6 = 9 s. Matches. Empowered timing (model: 4 + 30/3 = 14 s) not timed yet.
+**In game (Ryan, Grisst level ~52, 2026-12-16, quality 0, not the full build):** about **7 s** without a Power Charge and **11 s** Empowered. Game data (4 s free, 6 Rage/s, half while Empowered) fits both if the channel started with about **20 Rage**, not 30: 4 + 20/6 = 7.3 s, 4 + 20/3 = 10.7 s. Starting Rage was not read off the screen, so this is a fit, not a confirmation. If the free time were 3 s instead (the other fit: 3 s free, 24 Rage), the endgame model drops from 19 s to 18 s per channel, uptime 0.76 to 0.75, about -1% DPS.
 The build gets Power Charges from "25% chance to gain a Power Charge on Critical Hit" + Forced Outcome (all hits crit).
 Updated guide (Claude Doc): https://claude.ai/artifact/RkvE28pTVdgW4hGFDmVHKL

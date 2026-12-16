@@ -208,7 +208,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 | Support picks for Rend and Oil Barrage | Ranked in PoB on your level 48 code (every tier 1-4 support, then every 3-support set). Rage I assumes 15 to 30 Rage held; how much Rage you really hold depends on how often Rend hits |
 | Hit and Run, Ambrosia, Living Lightning | Not ranked: PoB can't judge them fairly |
 | Ferocious Roar's Rage | PoB doesn't model it without Raging Cry. Not measured |
-| Flame Breath endgame damage (816k) | A model of the channel. Matches poe2db's data. Channel length timed in game without a Power Charge: about 9 s at 30 Rage, as modelled (Ryan, 16 Dec). Empowered not timed yet |
+| Flame Breath endgame damage (816k) | A model of the channel. Matches poe2db's data. Timed in game at ~52: about 7 s, 11 s Empowered (Ryan, 16 Dec). Fits the game data if you started at ~20 Rage; the starting Rage wasn't read, so not confirmed |
 
 
 ## Passive tree picture

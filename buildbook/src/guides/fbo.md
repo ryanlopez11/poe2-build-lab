@@ -16,7 +16,7 @@ Flame Breath Oracle is a Druid that turns into a wyvern and channels a jet of fi
 
 **What is not certain**
 
-- **The damage is a model.** Flame Breath has a 6-second cooldown. Stock PoB caps it at 6,198 DPS. The lab instead models one long channel extended by Rage, then the cooldown, which works out to 76% uptime. The game data on poe2db matches the model when the channel is Empowered by a Power Charge. The finished build almost always is, but only once it has Forced Outcome and Voll's Protector (level 59). Without a charge, damage would be 12-15% lower. The non-Empowered channel length was timed in game (about 9 s at 30 Rage, as modelled); the Empowered one isn't yet.
+- **The damage is a model.** Flame Breath has a 6-second cooldown. Stock PoB caps it at 6,198 DPS. The lab instead models one long channel extended by Rage, then the cooldown, which works out to 76% uptime. The game data on poe2db matches the model when the channel is Empowered by a Power Charge. The finished build almost always is, but only once it has Forced Outcome and Voll's Protector (level 59). Without a charge, damage would be 12-15% lower. Ryan timed it at level ~52: about 7 s, 11 s Empowered, which fits the game data at ~20 starting Rage (not confirmed).
 - **The budget gear is a guess.** The "mid-tier rares" were written by hand, and prices were not checked.
 - **Crown of Eyes is a trap here.** Half of the Flame Breath Oracles on poe.ninja wear it, but on this tree it loses 8% of the overall score.
 
@@ -226,7 +226,7 @@ All numbers come from Path of Building v0.25.0 (commit 868135ae47), run headless
 | Gear check | Each mod removed, the best addable mods at two tiers, popular uniques tested. Crown of Eyes -7.8%, Kaom's Heart instead of Voll's Protector +15.6% (all from EHP) |
 | Ladder | poe.ninja, Conquerors of Wraeclast, 13 Dec 2026: 20 of 1,099 Oracles use Flame Breath, 3 at level 90+ |
 
-**Checked in game (Ryan, 16 Dec):** a channel at 30 Rage without a Power Charge lasts about 9 s, as the model says (4 s free + 30 ÷ 6). **Still to check:** the Empowered channel (model: 4 s + 30 ÷ 3 = 14 s).
+**Timed in game (Ryan, 16 Dec, level ~52, no gem quality):** about 7 s without a Power Charge, 11 s Empowered. That fits the game data if the channel started at about 20 Rage (4 s + 20 ÷ 6, 4 s + 20 ÷ 3). **Still to check:** a timing with the Rage number read just before the breath. If the model's free time is off, the endgame damage changes by about 1%.
 
 **Sources:** [poe2db: Flame Breath](https://poe2db.tw/us/Flame_Breath) · [poe.ninja Flame Breath Oracles](https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Oracle&skills=Flame+Breath) · [forum: Flame Breath and Oil Barrage](https://fr.pathofexile.com/forum/view-thread/3892369)
 
