@@ -58,7 +58,7 @@ Some of this guide's tree, gear and Spirit can't be taken on a fresh character. 
 
 | Locked | Opens with | Approx. when |
 |---|---|---|
-| **16 Oracle-only tree nodes**: Comradery and its 3 small nodes, Calculated Hunter and 3 Critical Damage nodes, Hidden Forms and Shapeshifted Elemental Damage, Everlasting Bloom and 5 duration nodes | Ascendancy notable **The Unseen Path** (3rd Oracle trial) | Interludes, level 50-60 |
+| **16 Oracle-only tree nodes**: Comradery and its 3 small nodes, Calculated Hunter and 3 Critical Damage nodes, Hidden Forms and Shapeshifted Elemental Damage, Everlasting Bloom and 5 duration nodes | Ascendancy notable **The Unseen Path** (3rd Oracle trial) | After level 60 (Grisst was 60 in Act 5 without it, in game; exact level not checked) |
 | **Unforgiving** | **Entwined Realities** (4th trial). It has no path from the tree otherwise | Early maps |
 | Weapon-set notables (marked WS in the route) | Weapon-set points, 2 per quest: Crowbell and Una's Lute (Act 1), Kabala and The Final Letter (Act 2), Mighty Silverfist and Blood Sacrifice (Act 3), Blind Beast and Hinekora (Act 4), Oswin, Clearing the Way, Abominable Yeti (Interludes), Siege of Oriath (Epilogue). 24 in total | Spread over the campaign |
 | Spirit for Herald of Ash, Eternal Rage, Lingering Illusion | King in the Mists +30 (Act 1), Ignagduk +30 (Act 3), Lythara +40 (Interlude 3). The endgame Talisman's +30 Spirit rune | Act 1 to Interludes |

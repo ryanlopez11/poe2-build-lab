@@ -38,7 +38,7 @@ PoE2 has an official Build Planner that shows the plan right on your passive tre
 | 3 | In game, press **P** for the passive tree, click the **blue Build Planner icon** at the top left, and pick the build |
 | 4 | Follow the highlighted nodes. Use this guide for what the planner can't tell you: **why**, **when things unlock**, **which gems to swap when**, and **how to play** |
 
-Each node in the file is tagged with the level you should take it at (hover it to see "Point N, about level L"). The nodes that need The Unseen Path (3rd trial) are set for level 58 or later, and Unforgiving for after the 4th trial. The file hasn't been tested in game yet. If the planner shows a locked node earlier than that, skip it and come back after the trial. The list is in the Leveling table below.
+Each node in the file is tagged with the level you should take it at (hover it to see "Point N, about level L"). The nodes that need The Unseen Path (3rd trial) are the **last** passives in the file and say "Locked until The Unseen Path"; Unforgiving comes after the 4th trial. Take every unmarked node first, even when a locked node's level has passed: the trial can come much later than our level estimate (Grisst was level 60 in Act 5 without it; Ryan, in game). The file was regenerated from Grisst's level 60 code and starts from that tree. The list is in the Leveling table below.
 
 ## How the build works
 
@@ -126,7 +126,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | **Switch** | 52 | Cut **Flame Breath**. Supports in the order above. Rend stays for packs with Rage I, which refills Rage between breaths. Ferocious Roar for a burst until Eternal Rage at 58 |
 |  | 58 | Cut **Eternal Rage** |
 |  | 59 | **Voll's Protector** (body armour). Power Charges on crit from now on |
-| **3rd trial** | Interludes, ~50-60 | Passive Point, then **The Unseen Path**. Now go back and take the locked nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom |
+| **3rd trial** | After level 60 (not reached at 60 in Act 5, Ryan in game; exact level not checked) | Passive Point, then **The Unseen Path**. Only then take the locked nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom |
 | Interlude 3 | ~60 | Kill Lythara for +40 Spirit |
 | **4th trial** | Early maps, ~60-75 | Passive Point, then **Entwined Realities**. Take Unforgiving (+4 max Rage) |
 | Maps | 79 | A **Maji Talisman** base becomes wearable (100 Str, 67 Int) |
@@ -142,7 +142,8 @@ The Build Planner shows which nodes to take. These are the points worth knowing 
 | Your next 5 points | Strength, 2× Shapeshifted Damage, Area of Effect, **Bastion of the Forest** | +12% damage after 3 points, +34% toughness after 5 |
 | Next 10-20 points | **All Natural** before **Mind Over Matter** if you can path to it | All Natural gives +5% all resistances and 30% elemental damage. Mind Over Matter takes hits from mana first, and your mana pool is still small (my judgement, not a PoB number) |
 | Around 30 points | 3 Channelling Damage nodes | They do nothing for Rend. They're for Flame Breath at 52, so take them late |
-| 3rd trial | Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom and their small nodes | Locked until The Unseen Path |
+| Level 60, before the 3rd trial | Shapeshifted Skill Speed → **Swift Claw**, 2× Area Damage, 3× Critical Damage → **Barbaric Strength** (8 points) | +23% damage, all unlocked (PoB, level 60 code, boss view). **Mind Over Matter** is next in the tree (+36% toughness, PoB) but halves mana recovery; you ran dry with it before, so take it last and watch your mana |
+| 3rd trial | Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom and their small nodes | Locked until The Unseen Path. The planner lists them last |
 | 4th trial | Unforgiving | Locked until Entwined Realities |
 
 **Radial Force** is your one wasted point (worth 0). Refund it when you have spare gold.

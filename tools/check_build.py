@@ -18,7 +18,13 @@ def pob_sets():
     tree = open(os.path.join(POB, "TreeData", "1_0", "tree.lua"), encoding="utf-8").read()
     gems = open(os.path.join(POB, "Data", "Gems.lua"), encoding="utf-8").read()
     inv = open(os.path.join(POB, "Data", "InventorySlots.lua"), encoding="utf-8").read()
+    # nodes that need an ascendancy notable first (Oracle's The Unseen Path etc., GOTCHAS #53/#87)
+    locked = set()
+    for m in re.finditer(r'stringId="([^"]+)"(.*?)(?=stringId=|\Z)', tree, re.S):
+        if re.search(r'unlockConstraint=\{\s*ascendancy=', m.group(2)):
+            locked.add(m.group(1))
     return {
+        "locked": locked,
         "passive": set(re.findall(r'stringId="([^"]+)"', tree)),
         "ascendancy": set(re.findall(r'internalId="([^"]+)"', tree)),
         "gem": set(re.findall(r'gameId = "([^"]+)"', gems)),
@@ -96,6 +102,22 @@ def check(path):
         if i in seen:
             errs.append(f"{w}: duplicate passive {i}")
         seen.add(i)
+    # GOTCHAS #87: a trial-locked node must never come before a node you can take without the trial. The trial can
+    # be far later than any level estimate (Grisst: level 60, no 3rd trial, planner said Calculated Hunter at 58).
+    if ids:
+        first_locked = None
+        for n, p in enumerate(d.get("passives", [])):
+            i = p if isinstance(p, str) else p.get("id") if isinstance(p, dict) else None
+            text = p.get("additional_text", "") if isinstance(p, dict) else ""
+            if not i or i.startswith("Ascendancy") or "already have" in text:
+                continue
+            if i in ids["locked"]:
+                if "Locked until" not in text:
+                    errs.append(f"passives[{n}]: {i} needs an ascendancy trial but its text does not say 'Locked until'")
+                first_locked = first_locked or (n, i)
+            elif first_locked and "Locked until" not in text:
+                errs.append(f"passives[{n}]: {i} (open) comes after trial-locked {first_locked[1]} (passives[{first_locked[0]}]); "
+                            "locked nodes go last (buildplanner.lua does this)")
     for n, s in enumerate(d.get("skills", [])):
         w = f"skills[{n}]"
         need_id(s, w, "gem")

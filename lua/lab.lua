@@ -257,6 +257,17 @@ local function fightModel(profile, Rmax)
 	return fightUp, fightRage
 end
 
+-- A tree node that can't be allocated yet: it has an unlockConstraint (Oracle-only nodes need The Unseen Path,
+-- the 3rd trial) whose unlocking node isn't allocated in the current tree (GOTCHAS #45, #53, #87).
+function lab.lockedNow(n)
+	if not (n and n.unlockConstraint) then return false end
+	for _, id in ipairs(n.unlockConstraint.nodes or {}) do
+		local u = build.spec.nodes[id]
+		if u and u.alloc then return false end
+	end
+	return true
+end
+
 ---------------------------------------------------------------- skills + numbers
 -- Resolve skill names (first gem nameSpec or group label) to socket group indices.
 function lab.findGroups(names)

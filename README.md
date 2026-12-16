@@ -183,7 +183,7 @@ For a character already in progress add `--current=<their build>` (nodes they ha
 `--prefix=<nextpoints.lua --out json>` (their next points, valued on their own gear). Example: `builds/grisst/planner.json`.
 
 What it does: passives in point order, each with `level_interval [L, 100]` (L = PoB's own level estimate for that
-many points; ascendancy-locked nodes never before their trial) and hover text "Point N, about level L"; ascendancy
+many points; ascendancy-locked nodes, and nodes reachable only through them, come after every open node and never before their trial; `check_build.py` fails a file that breaks this, GOTCHAS #87; regression `tests/check_build/run.sh`) and hover text "Point N, about level L"; ascendancy
 nodes at `trialLevels`; skills and supports from `planner.json` with level ranges (`finalSupportsFrom` adds the final
 build's supports); gear notes per slot plus the final build's items as endgame targets (`finalItemsFrom`). Ids come
 from PoB data the way PoB's own exporter (`src/Modules/BuildExportPoE2.lua`) does it (GOTCHAS #54). It refuses to write
