@@ -1,0 +1,189 @@
+{
+  "baserage":0,
+  "rage":0,
+  "sets":[{
+      "names":"Concentrated Area + Fire Attunement + Cooldown Recovery I",
+      "pct":153.16338877032,
+      "skills":{
+        "Explosive Grenade":101.48034279798,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Concentrated Area + Fire Attunement + Elemental Armament II",
+      "pct":146.8220307374,
+      "skills":{
+        "Explosive Grenade":98.938414480021,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Concentrated Area + Fire Attunement + Eternal Flame II",
+      "pct":139.4077412996,
+      "skills":{
+        "Explosive Grenade":95.966402462778,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Concentrated Area + Fire Attunement + Deliberation",
+      "pct":139.04077395392,
+      "skills":{
+        "Explosive Grenade":95.819303894471,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Concentrated Area + Cooldown Recovery I + Elemental Armament II",
+      "pct":138.83815404577,
+      "skills":{
+        "Explosive Grenade":95.738083865634,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Fire Attunement + Cooldown Recovery I + Elemental Armament II",
+      "pct":137.01832819924,
+      "skills":{
+        "Explosive Grenade":95.008608124154,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Concentrated Area + Fire Attunement + Elemental Armament I",
+      "pct":135.45073109352,
+      "skills":{
+        "Explosive Grenade":94.380238072584,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Concentrated Area + Cooldown Recovery I + Deliberation",
+      "pct":132.35061425604,
+      "skills":{
+        "Explosive Grenade":93.137558706862,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Fire Attunement + Cooldown Recovery I + Deliberation",
+      "pct":128.30927254498,
+      "skills":{
+        "Explosive Grenade":91.517590100048,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    },{
+      "names":"Concentrated Area + Cooldown Recovery I + Elemental Armament I",
+      "pct":127.82403847554,
+      "skills":{
+        "Explosive Grenade":91.3230844097,
+        "Gas Grenade":6.9012101136364,
+        "Incendiary Shot":21.363926704101
+      }
+    }],
+  "singles":[{
+      "name":"Concentrated Area",
+      "pct":37.632434827316,
+      "tier":1
+    },{
+      "name":"Fire Attunement",
+      "pct":35.090778744791,
+      "tier":1
+    },{
+      "name":"Cooldown Recovery I",
+      "pct":31.764832726676,
+      "tier":3
+    },{
+      "name":"Elemental Armament II",
+      "pct":27.922859640612,
+      "tier":2
+    },{
+      "name":"Deliberation",
+      "pct":24.822279086865,
+      "tier":3
+    },{
+      "name":"Elemental Armament I",
+      "pct":22.158230397201,
+      "tier":1
+    },{
+      "name":"Eternal Flame II",
+      "pct":17.806223577662,
+      "tier":3
+    },{
+      "name":"Close Combat I",
+      "pct":14.847020980547,
+      "tier":3
+    },{
+      "name":"Chaos Attunement",
+      "pct":13.726655058877,
+      "tier":3
+    },{
+      "name":"Eternal Flame I",
+      "pct":13.354667683246,
+      "tier":1
+    },{
+      "name":"Ignite II",
+      "pct":7.1224894310647,
+      "tier":3
+    },{
+      "name":"Ignite I",
+      "pct":5.3418670732985,
+      "tier":1
+    },{
+      "name":"Supercritical",
+      "pct":3.684640131572,
+      "tier":3
+    },{
+      "name":"Elemental Focus",
+      "pct":0.03842799887892,
+      "tier":3
+    },{
+      "name":"Compound Fracture",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Brutality I",
+      "pct":0,
+      "tier":1
+    },{
+      "name":"Mana Leech",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Overpowering Fury",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Longshot II",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Fiery Death",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Biting Frost I",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Longshot I",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Soul Drain",
+      "pct":0,
+      "tier":3
+    },{
+      "name":"Amplification",
+      "pct":0,
+      "tier":2
+    },{
+      "name":"Verglas",
+      "pct":0,
+      "tier":3
+    }],
+  "skill":"Explosive Grenade",
+  "slots":3,
+  "tier":3
+}

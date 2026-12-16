@@ -654,15 +654,15 @@
         },{
           "id":"Metadata/Items/Gems/SupportGemFireInfusion",
           "level_interval":[1,51],
-          "additional_text":"2nd"
-        },{
-          "id":"Metadata/Items/Gems/SupportGemPrimalArmament",
-          "level_interval":[1,51],
-          "additional_text":"3rd (Elemental Armament II when you find it)"
+          "additional_text":"2nd (its own copy)"
         },{
           "id":"Metadata/Items/Gems/SupportGemIngenuity",
           "level_interval":[14,51],
-          "additional_text":"4th, tier 3 (Cooldown Recovery II at tier 4)"
+          "additional_text":"3rd, tier 3 (Cooldown Recovery II at tier 4). Until you find one: Elemental Armament I"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+          "level_interval":[14,51],
+          "additional_text":"4th, tier 2"
         }],
       "additional_text":"Packs. From 14 it also blows up Gas Grenade's cloud. Add supports in the order listed."
     },{
@@ -681,13 +681,13 @@
           "level_interval":[6,51],
           "additional_text":"2nd (Elemental Armament II when you find it)"
         },{
-          "id":"Metadata/Items/Gems/SupportGemMartialTempo",
-          "level_interval":[6,51],
-          "additional_text":"3rd (Rapid Attacks II at tier 4)"
-        },{
           "id":"Metadata/Items/Gem/SupportGemStreamlinedRounds",
           "level_interval":[14,51],
-          "additional_text":"4th, tier 3"
+          "additional_text":"3rd, tier 3 (swap for Double Barrel III at tier 5)"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval":[22,51],
+          "additional_text":"4th, tier 4"
         }],
       "additional_text":"Fire bolts that ignite. Your single-target skill until 52. Shoot from close range: more pellets hit."
     },{
@@ -704,7 +704,7 @@
         },{
           "id":"Metadata/Items/Gems/SupportGemIngenuity",
           "level_interval":[14,51],
-          "additional_text":"3rd, tier 3"
+          "additional_text":"3rd, tier 3 (Cooldown Recovery II at tier 4)"
         }],
       "additional_text":"Throw it, then Explosive Grenade into the cloud to blow it up."
     },{

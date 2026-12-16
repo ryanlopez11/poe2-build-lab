@@ -2,6 +2,18 @@
 
 2026-12-13 ·
 
+## Update 16 Dec: do these now (your level 22 code)
+
+Every support was re-ranked in Path of Building on your level 22 code, trying every support you can cut and every set of them. Three changes:
+
+| # | Change | Damage (PoB, your gear) |
+|---|---|---|
+| 1 | **Explosive Grenade:** take out Elemental Armament I and put in **Fire Attunement** (cut its own copy; Incendiary Shot keeps its one). Keep Concentrated Area | 132 → 146 (+10%) |
+| 2 | **Explosive Grenade, 3rd socket:** **Cooldown Recovery I** (tier 3), later II (tier 4). Until you have one, put Elemental Armament I back in the 3rd socket | 209 with Cooldown Recovery I (+58% over now), 232 with II. 186 with Elemental Armament I |
+| 3 | **Incendiary Shot, 3rd socket:** **Streamlined Rounds** (tier 3), not Rapid Attacks I | 54 → 67 (+23%). Rapid Attacks I would give 62 |
+
+Gas Grenade (Fire Attunement, Concentrated Area) is already right. Its 3rd support is Cooldown Recovery too. Also still open from 14 Dec: your weapon set points. Planner points 12-15 should be on weapon set 1 (see the passive section).
+
 ## You are here
 
 This road map starts from the PoB code sent on 13 Dec: a level 13 Mercenary, no ascendancy yet, Explosive Grenade and Incendiary Shot on a rare Tense Crossbow. You are on track. Your first 10 passive points are exactly the first 10 of the build plan.
@@ -23,7 +35,7 @@ This road map starts from the PoB code sent on 13 Dec: a level 13 Mercenary, no 
 | # | Do this | Why |
 |---|---|---|
 | 1 | Clean up your skill bar. Keep Incendiary Shot, Explosive Grenade and Frost Bomb. Remove Flash Grenade, Permafrost Bolts and Fragmentation Rounds | Frost Bomb is a cold skill but its pulses put Elemental Exposure on enemies, which lowers their fire resistance too: about +25% fire damage on anything in it. Use it on bosses and rares |
-| 2 | Move supports: Elemental Armament I from Permafrost Bolts into Incendiary Shot (next to Fire Attunement). Concentrated Area and the other Elemental Armament I from Fragmentation Rounds into Explosive Grenade. Then cut a second Fire Attunement for Explosive Grenade | Explosive Grenade goes from about 40 to 68 damage per second (+70%). Incendiary Shot gains about 16%. Since patch 0.3 you can use the same support in more than one skill |
+| 2 | Supports: Incendiary Shot = Fire Attunement, Elemental Armament I. Explosive Grenade = Concentrated Area, Fire Attunement (cut its own copy). The same support can sit in several skills, but each skill needs its own copy | Explosive Grenade goes from about 40 to 68 damage per second (+70%). Incendiary Shot gains about 16%. Since patch 0.3 you can use the same support in more than one skill |
 | 3 | Open the passive tree and spend your weapon set points. Take the 4 nodes the Build Planner marks as points 12-15: Fire Damage, Smoke Inhalation, Flammability Magnitude, Incendiary | Two Act 1 quests (Hunting Grounds and Ogham Farmlands) give 2 weapon set points each. None are spent in your code. Smoke Inhalation and Incendiary are two of the build's ignite notables, and they work now with the crossbow in weapon set 1 |
 | 4 | Fix resistances. Any armour piece or ring with fire, lightning or cold resistance beats what you have. Swap the gloves first: +1 to Level of all Melee Skills does nothing for you | Fire 16% and lightning 10% will get you killed in Act 2 |
 | 5 | At level 14, cut Gas Grenade (tier 5) and give it Fire Attunement and Concentrated Area. For big packs, rares and bosses: throw it, then throw Explosive Grenade straight away on the same spot (don't wait for the cloud) | Explosive Grenade is a Detonator: it blows up the gas cloud. Weak packs die before the combo goes off, so use Incendiary Shot or Explosive Grenade alone on them |
@@ -84,14 +96,14 @@ Same lists as the full guide and the Build Planner file. Every skill gem starts 
 
 | Skill | 1st support | 2nd | 3rd | 4th |
 |---|---|---|---|---|
-| **Explosive Grenade** | Concentrated Area (you have it, in Fragmentation Rounds) | Fire Attunement (cut a second copy) | Elemental Armament I (you have a spare), later II | Cooldown Recovery I (T3), later II (T4) |
-| **Incendiary Shot** | Fire Attunement (already in) | Elemental Armament I (you have it, in Permafrost Bolts), later II | Rapid Attacks I (cut it), later II (T4) | Streamlined Rounds (T3) |
-| **Gas Grenade** (from 14) | Fire Attunement | Concentrated Area | Cooldown Recovery I (T3) | — |
+| **Explosive Grenade** | Concentrated Area | Fire Attunement (its own copy) | Cooldown Recovery I (T3), later II (T4). Until then: Elemental Armament I | Elemental Armament II |
+| **Incendiary Shot** | Fire Attunement | Elemental Armament I, later II | Streamlined Rounds (T3). Swap for Double Barrel III (T5) when you find one | Rapid Attacks II (T4) |
+| **Gas Grenade** (from 14) | Fire Attunement | Concentrated Area | Cooldown Recovery I (T3), later II (T4) | — |
 | **Oil Grenade** (from 31) | Fire Attunement | Cooldown Recovery II (T4) | Concentrated Area | — |
 | **Frost Bomb** | None needed |  |  |  |
-| **Withering Presence** (from 22) | None needed before 52 |  |  |  |
+| **Withering Presence** (from 22) | None needed before 52. It helps chaos damage; yours is fire until Blackflame |  |  |  |
 
-What this does on your character today (PoB): Explosive Grenade 40 → 55 with Concentrated Area → 75 with Fire Attunement too → about 99 with all three. Incendiary Shot gains about 16% from Elemental Armament I and another 14% from Rapid Attacks I.
+How these were picked: every support you can cut was tried alone, then every 2- and 3-support set, in PoB on your level 13 and level 22 codes and a level 40 projection (tiers 1-5). Numbers for today are in the update at the top. Not ranked (PoB can't judge them fairly): Hit and Run, Ambrosia, Living Lightning. Deliberation ranks close but slows you while you use the skill.
 
 If you only have two of a support right now, put Explosive Grenade's first: it is your main damage in Act 1-2. Don't use Multishot on Incendiary Shot (it halves single-target damage), and skip Ignite I and II (about 1%).
 
@@ -112,7 +124,7 @@ You won't have six sockets on day one. Each row is worth more than the one below
 | Skill | Supports | When |
 |---|---|---|
 | Withering Presence (30 Spirit) | Chaos Mastery, Prolonged Duration II, Cannibalism I | 22+. Matters once Blackflame is on |
-| Oil Grenade | Until 52: see the table above. From 52: Short Fuse II, Magnified Area II, Encroaching Ground | 31+ |
+| Oil Grenade | Until 52: see the table above. From 52: Short Fuse II, Magnified Area II, Encroaching Ground (the top player's picks: they spread the oil wider and faster, which PoB doesn't score, so not ranked) | 31+ |
 | Sigil of Power (comes with the Chiming Staff) | Efficiency I, Prolonged Duration I, Second Wind I, Cooldown Recovery I | 52+ |
 | Cast on Dodge + Tornado | Boundless Energy II, Efficiency II, Energy Retention | 58+ |
 
@@ -183,7 +195,9 @@ All numbers come from Path of Building 0.25 on your own code, set to Act 1-2 mon
 
 | Claim | How sure |
 |---|---|
-| Support values, Frost Bomb's +25%, Explosive Grenade 40 → 68 | PoB on your gear. Good for comparing options, not exact in-game numbers |
+| Support picks for every leveling skill | Ranked in PoB on 16 Dec (level 13 and 22 codes, level 40 projection). Good for comparing options, not exact in-game numbers. Cooldown Recovery assumes you throw each grenade as soon as it's ready |
+| Frost Bomb's +25% | PoB on your level 13 gear |
+| Double Barrel and Streamlined Rounds | Both change how bolts load and reload. PoB models reload; not checked in game |
 | Incendiary Shot's damage | Partly uncertain. Each shot fires 10 pellets (15% of the crossbow's damage each at gem level 4) and several can hit one target. PoB counts one, so the lab adds a pellet count: about 25 DPS with 3 pellets hitting, 55 point blank with 7. The real count and the "fragments can Merge" effect are not measured yet. Support percentages don't depend on it |
 | Your first 10 points match the planner | Checked node by node against Flameblast Ignite Gemling.build |
 | You have 4 unspent weapon set points | Likely. Your code has none spent, and the two Act 1 quests give 4. Check the top of your passive tree |
