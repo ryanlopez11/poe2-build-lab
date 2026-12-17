@@ -1,5 +1,5 @@
 {
- "name": "friend level 34 view (gear card, made by tools/refresh_gear.py)",
+ "name": "friend level 36 view (gear card, made by tools/refresh_gear.py)",
  "skills": [
   "Explosive Grenade",
   "Incendiary Shot"
@@ -11,31 +11,31 @@
  "config": {
   "questAct 3Azak BogIgnagduk": {
    "value": false,
-   "why": "level 34: quest usually done around level 38 (typical, not checked)"
+   "why": "level 36: quest usually done around level 38 (typical, not checked)"
   },
   "questAct 3Jiquani's MachinariumBlackjaw": {
    "value": false,
-   "why": "level 34: quest usually done around level 40 (typical, not checked)"
+   "why": "level 36: quest usually done around level 40 (typical, not checked)"
   },
   "questAct 4Eye of HinekoraSilent Hall": {
    "value": false,
-   "why": "level 34: quest usually done around level 50 (typical, not checked)"
+   "why": "level 36: quest usually done around level 50 (typical, not checked)"
   },
   "questInterlude 2Khari CrossingMolten Shrine": {
    "value": false,
-   "why": "level 34: quest usually done around level 57 (typical, not checked)"
+   "why": "level 36: quest usually done around level 57 (typical, not checked)"
   },
   "questInterlude 3Kriar VillageLythara": {
    "value": false,
-   "why": "level 34: quest usually done around level 60 (typical, not checked)"
+   "why": "level 36: quest usually done around level 60 (typical, not checked)"
   },
   "enemyIsBoss": {
    "value": "None",
    "why": "leveling view: normal monsters near the character's level"
   },
   "enemyLevel": {
-   "value": 36,
-   "why": "level 34 character, monsters around level 36"
+   "value": 38,
+   "why": "level 36 character, monsters around level 38"
   },
   "resistancePenalty": {
    "value": 0,
