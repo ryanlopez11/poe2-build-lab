@@ -312,7 +312,7 @@ use another skill's types, so those support checks are warnings, not errors.
 `stagesupports.lua` strips the skill's supports, scores each compatible support gem of tier 1..`--tier` alone, keeps
 the `--top` best and tries every `--slots`-sized set. It prints every profile skill, because Rage (and other global
 effects) raise all attacks. Tier-0 gems are skipped (GOTCHAS #51). `--exclude` is for supports PoB can't judge fairly
-(usage conditions, flask charges, triggered bolts): name them in the guide as not measured.
+(usage conditions, flask charges, triggered bolts): name them in the guide as not measured. `--keep="Rage II"` holds a support in every set for a reason single-skill DPS can't see (Rage II on Rend refills Flame Breath's Rage, fight simulator); exclude Rageforged there, since it spends the Rage Flame Breath needs.
 
 ### 14b. Fight simulator (rotation, uptime, Rage)
 
