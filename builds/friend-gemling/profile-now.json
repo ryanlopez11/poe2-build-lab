@@ -1,5 +1,5 @@
 {
- "name": "friend level 39 view (gear card, made by tools/refresh_gear.py)",
+ "name": "friend level 41 view (gear card, made by tools/refresh_gear.py)",
  "skills": [
   "Explosive Grenade",
   "Incendiary Shot"
@@ -9,29 +9,25 @@
   "weight": 0.5
  },
  "config": {
-  "questAct 3Jiquani's MachinariumBlackjaw": {
-   "value": false,
-   "why": "level 39: quest usually done around level 40 (typical, not checked)"
-  },
   "questAct 4Eye of HinekoraSilent Hall": {
    "value": false,
-   "why": "level 39: quest usually done around level 50 (typical, not checked)"
+   "why": "level 41: quest usually done around level 50 (typical, not checked)"
   },
   "questInterlude 2Khari CrossingMolten Shrine": {
    "value": false,
-   "why": "level 39: quest usually done around level 57 (typical, not checked)"
+   "why": "level 41: quest usually done around level 57 (typical, not checked)"
   },
   "questInterlude 3Kriar VillageLythara": {
    "value": false,
-   "why": "level 39: quest usually done around level 60 (typical, not checked)"
+   "why": "level 41: quest usually done around level 60 (typical, not checked)"
   },
   "enemyIsBoss": {
    "value": "None",
    "why": "leveling view: normal monsters near the character's level"
   },
   "enemyLevel": {
-   "value": 41,
-   "why": "level 39 character, monsters around level 41"
+   "value": 43,
+   "why": "level 41 character, monsters around level 43"
   },
   "resistancePenalty": {
    "value": 0,
