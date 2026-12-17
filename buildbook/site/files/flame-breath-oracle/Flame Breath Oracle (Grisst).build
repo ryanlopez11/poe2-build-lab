@@ -1,1694 +1,849 @@
 {
-  "name": "Flame Breath Oracle (Grisst)",
-  "author": "Ryan's build lab",
-  "description": "Grisst's road map from level 14 to the finished Flame Breath Oracle. Rend until 52, then Flame Breath. Passives are numbered in the order to take them; hover a node for its point number and rough level. Nodes that need The Unseen Path (3rd trial) or Entwined Realities (4th) only show from those trials. Levels are estimates from Path of Building, not fixed.",
-  "ascendancy": "Druid1",
-  "passives": [
-    {
-      "id": "placeholder2",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "area_attacks5_",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "melee2",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "area_attacks4",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "templar_druid_notable1",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "area_of_effect1",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "auras1",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "auras18",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "auras4",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "auras3",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "intelligence34",
-      "level_interval": [
-        1,
-        100
-      ],
-      "additional_text": "<green>{You already have this.}"
-    },
-    {
-      "id": "attributes31",
-      "level_interval": [
-        14,
-        100
-      ],
-      "additional_text": "<b>{Point 12}<grey>{, about level 14.}"
-    },
-    {
-      "id": "shapeshifting24_",
-      "level_interval": [
-        14,
-        100
-      ],
-      "additional_text": "<b>{Point 13}<grey>{, about level 14.}"
-    },
-    {
-      "id": "shapeshifting23",
-      "level_interval": [
-        14,
-        100
-      ],
-      "additional_text": "<b>{Point 14}<grey>{, about level 14.}"
-    },
-    {
-      "id": "area_of_effect4",
-      "level_interval": [
-        14,
-        100
-      ],
-      "additional_text": "<b>{Point 15}<grey>{, about level 14.}"
-    },
-    {
-      "id": "templar_druid_notable2",
-      "level_interval": [
-        14,
-        100
-      ],
-      "additional_text": "<b>{Point 16}<grey>{, about level 14.}"
-    },
-    {
-      "id": "strength13",
-      "level_interval": [
-        14,
-        100
-      ],
-      "additional_text": "<b>{Point 17}<grey>{, about level 14.}"
-    },
-    {
-      "id": "attributes49",
-      "level_interval": [
-        15,
-        100
-      ],
-      "additional_text": "<b>{Point 18}<grey>{, about level 15.}"
-    },
-    {
-      "id": "intelligence74",
-      "level_interval": [
-        16,
-        100
-      ],
-      "additional_text": "<b>{Point 19}<grey>{, about level 16.}"
-    },
-    {
-      "id": "strength44",
-      "level_interval": [
-        17,
-        100
-      ],
-      "additional_text": "<b>{Point 20}<grey>{, about level 17.}"
-    },
-    {
-      "id": "intelligence8",
-      "level_interval": [
-        18,
-        100
-      ],
-      "additional_text": "<b>{Point 21}<grey>{, about level 18.}"
-    },
-    {
-      "id": "bear1",
-      "level_interval": [
-        19,
-        100
-      ],
-      "additional_text": "<b>{Point 22}<grey>{, about level 19.}"
-    },
-    {
-      "id": "intelligence72",
-      "level_interval": [
-        20,
-        100
-      ],
-      "additional_text": "<b>{Point 23}<grey>{, about level 20.}"
-    },
-    {
-      "id": "attributes3",
-      "level_interval": [
-        21,
-        100
-      ],
-      "additional_text": "<b>{Point 24}<grey>{, about level 21.}"
-    },
-    {
-      "id": "intelligence71",
-      "level_interval": [
-        22,
-        100
-      ],
-      "additional_text": "<b>{Point 25}<grey>{, about level 22.}"
-    },
-    {
-      "id": "intelligence41__",
-      "level_interval": [
-        23,
-        100
-      ],
-      "additional_text": "<b>{Point 26}<grey>{, about level 23.}"
-    },
-    {
-      "id": "attributes83",
-      "level_interval": [
-        24,
-        100
-      ],
-      "additional_text": "<b>{Point 27}<grey>{, about level 24.}"
-    },
-    {
-      "id": "attributes13",
-      "level_interval": [
-        25,
-        100
-      ],
-      "additional_text": "<b>{Point 28}<grey>{, about level 25.}"
-    },
-    {
-      "id": "attributes14",
-      "level_interval": [
-        26,
-        100
-      ],
-      "additional_text": "<b>{Point 29}<grey>{, about level 26.}"
-    },
-    {
-      "id": "passive_keystone_mind_over_matter",
-      "level_interval": [
-        27,
-        100
-      ],
-      "additional_text": "<b>{Point 30}<grey>{, about level 27.}"
-    },
-    {
-      "id": "elemental10",
-      "level_interval": [
-        28,
-        100
-      ],
-      "additional_text": "<b>{Point 31}<grey>{, about level 28.}"
-    },
-    {
-      "id": "elemental7",
-      "level_interval": [
-        28,
-        100
-      ],
-      "additional_text": "<b>{Point 32}<grey>{, about level 28.}"
-    },
-    {
-      "id": "elemental39",
-      "level_interval": [
-        28,
-        100
-      ],
-      "additional_text": "<b>{Point 33}<grey>{, about level 28.}"
-    },
-    {
-      "id": "criticals35",
-      "level_interval": [
-        28,
-        100
-      ],
-      "additional_text": "<b>{Point 34}<grey>{, about level 28.}"
-    },
-    {
-      "id": "attributes4",
-      "level_interval": [
-        28,
-        100
-      ],
-      "additional_text": "<b>{Point 35}<grey>{, about level 28.}"
-    },
-    {
-      "id": "energy_shield_and_armour8",
-      "level_interval": [
-        29,
-        100
-      ],
-      "additional_text": "<b>{Point 36}<grey>{, about level 29.}"
-    },
-    {
-      "id": "energy_shield_and_armour6_",
-      "level_interval": [
-        30,
-        100
-      ],
-      "additional_text": "<b>{Point 37}<grey>{, about level 30.}"
-    },
-    {
-      "id": "energy_shield_and_armour7",
-      "level_interval": [
-        31,
-        100
-      ],
-      "additional_text": "<b>{Point 38}<grey>{, about level 31.}"
-    },
-    {
-      "id": "energy_shield_and_armour11",
-      "level_interval": [
-        32,
-        100
-      ],
-      "additional_text": "<b>{Point 39}<grey>{, about level 32.}"
-    },
-    {
-      "id": "jewel_slot1969",
-      "level_interval": [
-        33,
-        100
-      ],
-      "additional_text": "<b>{Point 40}<grey>{, about level 33.}"
-    },
-    {
-      "id": "elemental6",
-      "level_interval": [
-        34,
-        100
-      ],
-      "additional_text": "<b>{Point 41}<grey>{, about level 34.}"
-    },
-    {
-      "id": "criticals2_",
-      "level_interval": [
-        35,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 42}<grey>{, about level 35.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "criticals25_",
-      "level_interval": [
-        36,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 43}<grey>{, about level 36.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "channelling1",
-      "level_interval": [
-        37,
-        100
-      ],
-      "additional_text": "<b>{Point 44}<grey>{, about level 37.}"
-    },
-    {
-      "id": "channelling2",
-      "level_interval": [
-        38,
-        100
-      ],
-      "additional_text": "<b>{Point 45}<grey>{, about level 38.}"
-    },
-    {
-      "id": "channelling3",
-      "level_interval": [
-        39,
-        100
-      ],
-      "additional_text": "<b>{Point 46}<grey>{, about level 39.}"
-    },
-    {
-      "id": "channelling9",
-      "level_interval": [
-        40,
-        100
-      ],
-      "additional_text": "<b>{Point 47}<grey>{, about level 40.}"
-    },
-    {
-      "id": "strength46",
-      "level_interval": [
-        41,
-        100
-      ],
-      "additional_text": "<b>{Point 48}<grey>{, about level 41.}"
-    },
-    {
-      "id": "wolf1",
-      "level_interval": [
-        42,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 49}<grey>{, about level 42.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wolf2_",
-      "level_interval": [
-        43,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 50}<grey>{, about level 43.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wolf5",
-      "level_interval": [
-        44,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 51}<grey>{, about level 44.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wolf11",
-      "level_interval": [
-        44,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 52}<grey>{, about level 44.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wolf6",
-      "level_interval": [
-        44,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 53}<grey>{, about level 44.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wolf18",
-      "level_interval": [
-        44,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 54}<grey>{, about level 44.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wyvern18",
-      "level_interval": [
-        44,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 55}<grey>{, about level 44.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wyvern1",
-      "level_interval": [
-        45,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 56}<grey>{, about level 45.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wyvern12__",
-      "level_interval": [
-        46,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 57}<grey>{, about level 46.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wyvern5",
-      "level_interval": [
-        47,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 58}<grey>{, about level 47.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "elemental33",
-      "level_interval": [
-        48,
-        100
-      ],
-      "additional_text": "<b>{Point 59}<grey>{, about level 48.}"
-    },
-    {
-      "id": "wyvern14",
-      "level_interval": [
-        49,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 60}<grey>{, about level 49.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "channelling5",
-      "level_interval": [
-        50,
-        100
-      ],
-      "additional_text": "<b>{Point 61}<grey>{, about level 50.}"
-    },
-    {
-      "id": "wyvern13__",
-      "level_interval": [
-        51,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 62}<grey>{, about level 51.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "wyvern4",
-      "level_interval": [
-        51,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 63}<grey>{, about level 51.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "cast_speed2",
-      "level_interval": [
-        51,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 64}<grey>{, about level 51.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "strength47",
-      "level_interval": [
-        51,
-        100
-      ],
-      "additional_text": "<b>{Point 65}<grey>{, about level 51.}"
-    },
-    {
-      "id": "strength48",
-      "level_interval": [
-        51,
-        100
-      ],
-      "additional_text": "<b>{Point 66}<grey>{, about level 51.}"
-    },
-    {
-      "id": "attributes84",
-      "level_interval": [
-        51,
-        100
-      ],
-      "additional_text": "<b>{Point 67}<grey>{, about level 51.}"
-    },
-    {
-      "id": "attributes15",
-      "level_interval": [
-        52,
-        100
-      ],
-      "additional_text": "<b>{Point 68}<grey>{, about level 52.}"
-    },
-    {
-      "id": "attributes16",
-      "level_interval": [
-        53,
-        100
-      ],
-      "additional_text": "<b>{Point 69}<grey>{, about level 53.}"
-    },
-    {
-      "id": "strength54",
-      "level_interval": [
-        54,
-        100
-      ],
-      "additional_text": "<b>{Point 70}<grey>{, about level 54.}"
-    },
-    {
-      "id": "strength45_",
-      "level_interval": [
-        55,
-        100
-      ],
-      "additional_text": "<b>{Point 71}<grey>{, about level 55.}"
-    },
-    {
-      "id": "strength2",
-      "level_interval": [
-        55,
-        100
-      ],
-      "additional_text": "<b>{Point 72}<grey>{, about level 55.}"
-    },
-    {
-      "id": "shapeshifting1",
-      "level_interval": [
-        55,
-        100
-      ],
-      "additional_text": "<b>{Point 73}<grey>{, about level 55.}"
-    },
-    {
-      "id": "shapeshifting7",
-      "level_interval": [
-        56,
-        100
-      ],
-      "additional_text": "<b>{Point 74}<grey>{, about level 56.}"
-    },
-    {
-      "id": "shapeshifting11",
-      "level_interval": [
-        57,
-        100
-      ],
-      "additional_text": "<b>{Point 75}<grey>{, about level 57.}"
-    },
-    {
-      "id": "oracle_slow_crits1",
-      "level_interval": [
-        58,
-        100
-      ],
-      "additional_text": "<b>{Point 76}<grey>{, about level 58.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "oracle_slow_crits2",
-      "level_interval": [
-        59,
-        100
-      ],
-      "additional_text": "<b>{Point 77}<grey>{, about level 59.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "oracle_slow_crits3",
-      "level_interval": [
-        60,
-        100
-      ],
-      "additional_text": "<b>{Point 78}<grey>{, about level 60.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "oracle_slow_crits4__",
-      "level_interval": [
-        61,
-        100
-      ],
-      "additional_text": "<b>{Point 79}<grey>{, about level 61.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "oracle_damage_and_minions3",
-      "level_interval": [
-        62,
-        100
-      ],
-      "additional_text": "<b>{Point 80}<grey>{, about level 62.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "oracle_damage_and_minions2",
-      "level_interval": [
-        63,
-        100
-      ],
-      "additional_text": "<b>{Point 81}<grey>{, about level 63.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "oracle_damage_and_minions1",
-      "level_interval": [
-        64,
-        100
-      ],
-      "additional_text": "<b>{Point 82}<grey>{, about level 64.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "oracle_damage_and_minions4",
-      "level_interval": [
-        64,
-        100
-      ],
-      "additional_text": "<b>{Point 83}<grey>{, about level 64.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "shapeshifting2",
-      "level_interval": [
-        64,
-        100
-      ],
-      "additional_text": "<b>{Point 84}<grey>{, about level 64.}"
-    },
-    {
-      "id": "shapeshifting5",
-      "level_interval": [
-        64,
-        100
-      ],
-      "additional_text": "<b>{Point 85}<grey>{, about level 64.}"
-    },
-    {
-      "id": "oracle_shapeshifting_path1",
-      "level_interval": [
-        64,
-        100
-      ],
-      "additional_text": "<b>{Point 86}<grey>{, about level 64.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "oracle_shapeshifting_path3",
-      "level_interval": [
-        64,
-        100
-      ],
-      "additional_text": "<b>{Point 87}<grey>{, about level 64.}<orange>{ Locked until The Unseen Path (trial 3).}"
-    },
-    {
-      "id": "criticals68",
-      "level_interval": [
-        64,
-        100
-      ],
-      "additional_text": "<b>{Point 88}<grey>{, about level 64.}"
-    },
-    {
-      "id": "criticals71",
-      "level_interval": [
-        64,
-        100
-      ],
-      "additional_text": "<b>{Point 89}<grey>{, about level 64.}"
-    },
-    {
-      "id": "criticals72",
-      "level_interval": [
-        64,
-        100
-      ],
-      "additional_text": "<b>{Point 90}<grey>{, about level 64.}"
-    },
-    {
-      "id": "criticals74",
-      "level_interval": [
-        65,
-        100
-      ],
-      "additional_text": "<b>{Point 91}<grey>{, about level 65.}"
-    },
-    {
-      "id": "area_attacks12",
-      "level_interval": [
-        66,
-        100
-      ],
-      "additional_text": "<b>{Point 92}<grey>{, about level 66.}"
-    },
-    {
-      "id": "area_attacks6__",
-      "level_interval": [
-        67,
-        100
-      ],
-      "additional_text": "<b>{Point 93}<grey>{, about level 67.}"
-    },
-    {
-      "id": "area_attacks29",
-      "level_interval": [
-        68,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 94}<grey>{, about level 68.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "strength11",
-      "level_interval": [
-        69,
-        100
-      ],
-      "additional_text": "<b>{Point 95}<grey>{, about level 69.}"
-    },
-    {
-      "id": "oracle_duration_physical1__",
-      "level_interval": [
-        69,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 96}<grey>{, about level 69.}<orange>{ Locked until The Unseen Path (trial 3).}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "oracle_duration_physical2",
-      "level_interval": [
-        69,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 97}<grey>{, about level 69.}<orange>{ Locked until The Unseen Path (trial 3).}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "oracle_duration_physical3",
-      "level_interval": [
-        69,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 98}<grey>{, about level 69.}<orange>{ Locked until The Unseen Path (trial 3).}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "oracle_duration_physical4",
-      "level_interval": [
-        69,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 99}<grey>{, about level 69.}<orange>{ Locked until The Unseen Path (trial 3).}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "oracle_duration_physical8",
-      "level_interval": [
-        69,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 100}<grey>{, about level 69.}<orange>{ Locked until The Unseen Path (trial 3).}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "oracle_duration_physical9",
-      "level_interval": [
-        69,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 101}<grey>{, about level 69.}<orange>{ Locked until The Unseen Path (trial 3).}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "area_attacks8",
-      "level_interval": [
-        70,
-        100
-      ],
-      "additional_text": "<b>{Point 102}<grey>{, about level 70.}"
-    },
-    {
-      "id": "strength59_",
-      "level_interval": [
-        71,
-        100
-      ],
-      "additional_text": "<b>{Point 103}<grey>{, about level 71.}"
-    },
-    {
-      "id": "attributes81",
-      "level_interval": [
-        72,
-        100
-      ],
-      "additional_text": "<b>{Point 104}<grey>{, about level 72.}"
-    },
-    {
-      "id": "attributes51",
-      "level_interval": [
-        73,
-        100
-      ],
-      "additional_text": "<b>{Point 105}<grey>{, about level 73.}"
-    },
-    {
-      "id": "strength61_",
-      "level_interval": [
-        74,
-        100
-      ],
-      "additional_text": "<b>{Point 106}<grey>{, about level 74.}"
-    },
-    {
-      "id": "attributes48",
-      "level_interval": [
-        75,
-        100
-      ],
-      "additional_text": "<b>{Point 107}<grey>{, about level 75.}"
-    },
-    {
-      "id": "strength68",
-      "level_interval": [
-        76,
-        100
-      ],
-      "additional_text": "<b>{Point 108}<grey>{, about level 76.}"
-    },
-    {
-      "id": "slow_attacks2_",
-      "level_interval": [
-        77,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 109}<grey>{, about level 77.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "slow_attacks3",
-      "level_interval": [
-        78,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 110}<grey>{, about level 78.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "slow_attacks5",
-      "level_interval": [
-        79,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 111}<grey>{, about level 79.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "slow_attacks10",
-      "level_interval": [
-        80,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 112}<grey>{, about level 80.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "criticals61",
-      "level_interval": [
-        81,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 113}<grey>{, about level 81.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "criticals62",
-      "level_interval": [
-        82,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 114}<grey>{, about level 82.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "criticals65",
-      "level_interval": [
-        83,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 115}<grey>{, about level 83.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "criticals64",
-      "level_interval": [
-        84,
-        100
-      ],
-      "weapon_set": 1,
-      "additional_text": "<b>{Point 116}<grey>{, about level 84.}\n<grey>{Weapon set 1 point.}"
-    },
-    {
-      "id": "strength57",
-      "level_interval": [
-        84,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 117}<grey>{, about level 84.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "strength58",
-      "level_interval": [
-        84,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 118}<grey>{, about level 84.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "passive_keystone_unwavering_stance_",
-      "level_interval": [
-        85,
-        100
-      ],
-      "additional_text": "<b>{Point 119}<grey>{, about level 85.}"
-    },
-    {
-      "id": "rage14_",
-      "level_interval": [
-        86,
-        100
-      ],
-      "additional_text": "<b>{Point 120}<grey>{, about level 86.}"
-    },
-    {
-      "id": "chill_and_freeze26",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 121}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "chill_and_freeze29",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 122}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "chill_and_freeze30",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 123}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "duration2",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 124}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "chill_and_freeze31_",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 125}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "duration1_",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 126}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "duration3",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 127}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "duration13",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 128}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "duration15",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 129}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "duration4",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 130}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "duration8",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 131}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "duration5",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 132}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "duration14",
-      "level_interval": [
-        86,
-        100
-      ],
-      "weapon_set": 2,
-      "additional_text": "<b>{Point 133}<grey>{, about level 86.}\n<grey>{Weapon set 2 point.}"
-    },
-    {
-      "id": "AscendancyDruid1Small7",
-      "level_interval": [
-        22,
-        100
-      ],
-      "additional_text": "<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Critical Damage Bonus on You, then The Lesser Harm.}"
-    },
-    {
-      "id": "AscendancyDruid1Notable7",
-      "level_interval": [
-        22,
-        100
-      ],
-      "additional_text": "<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Critical Damage Bonus on You, then The Lesser Harm.}"
-    },
-    {
-      "id": "AscendancyDruid1Small8",
-      "level_interval": [
-        36,
-        100
-      ],
-      "additional_text": "<b>{Ascendancy trial 2}<grey>{ (about level 36). Take Critical Hit Chance, then Forced Outcome.}"
-    },
-    {
-      "id": "AscendancyDruid1Notable8",
-      "level_interval": [
-        36,
-        100
-      ],
-      "additional_text": "<b>{Ascendancy trial 2}<grey>{ (about level 36). Take Critical Hit Chance, then Forced Outcome.}"
-    },
-    {
-      "id": "AscendancyDruid1Small1",
-      "level_interval": [
-        55,
-        100
-      ],
-      "additional_text": "<b>{Ascendancy trial 3}<grey>{ (about level 55). Take Passive Point, then The Unseen Path.}"
-    },
-    {
-      "id": "AscendancyDruid1Notable2",
-      "level_interval": [
-        55,
-        100
-      ],
-      "additional_text": "<b>{Ascendancy trial 3}<grey>{ (about level 55). Take Passive Point, then The Unseen Path.}"
-    },
-    {
-      "id": "AscendancyDruid1Small2",
-      "level_interval": [
-        68,
-        100
-      ],
-      "additional_text": "<b>{Ascendancy trial 4}<grey>{ (about level 68). Take Passive Point, then Entwined Realities.}"
-    },
-    {
-      "id": "AscendancyDruid1Notable1",
-      "level_interval": [
-        68,
-        100
-      ],
-      "additional_text": "<b>{Ascendancy trial 4}<grey>{ (about level 68). Take Passive Point, then Entwined Realities.}"
-    }
-  ],
-  "skills": [
-    {
-      "id": "Metadata/Items/Gems/SkillGemRend",
-      "level_interval": [
-        1,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemRage",
-          "level_interval": [
-            1,
-            100
-          ],
-          "additional_text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it after 52: it refills Rage between Flame Breath channels"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
-          "level_interval": [
-            1,
-            51
-          ],
-          "additional_text": "+31% Rend in PoB"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
-          "level_interval": [
-            22,
-            51
-          ],
-          "additional_text": "3rd socket"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemColdInfusion",
-          "level_interval": [
-            40,
-            51
-          ],
-          "additional_text": "4th socket, with a cold-adds Talisman like Glyph Howl"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval": [
-            40,
-            100
-          ],
-          "additional_text": "5th socket (tier IV). Elemental Focus if you have no IV"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemBlazingCritical",
-          "level_interval": [
-            52,
-            100
-          ]
-        }
-      ],
-      "additional_text": "Main skill until 52, then pack clear. Rage I makes it give 3 Rage per hit: 1% more damage for all your attacks per Rage, up to 30. Supports ranked in PoB at levels 14, 31 and 48."
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
-      "level_interval": [
-        10,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
-          "level_interval": [
-            10,
-            100
-          ]
-        }
-      ]
-    },
-    {
-      "id": "Metadata/Items/Gem/SkillGemWingBlast",
-      "level_interval": [
-        6,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
-          "level_interval": [
-            14,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemImpactShockwave",
-          "level_interval": [
-            14,
-            100
-          ]
-        }
-      ],
-      "additional_text": "Knockback when you are surrounded. Also a Power Charge source until 59."
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemWolfPounce",
-      "level_interval": [
-        6,
-        100
-      ],
-      "additional_text": "Movement."
-    },
-    {
-      "id": "Metadata/Items/Gem/SkillGemWyvernDevour",
-      "level_interval": [
-        14,
-        58
-      ],
-      "additional_text": "Power Charges and healing. Drop it at 59, when Voll's Protector gives charges."
-    },
-    {
-      "id": "Metadata/Items/Gem/SkillGemWolfCrossSlash",
-      "level_interval": [
-        22,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemIngenuityTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemHeavySwing",
-          "level_interval": [
-            52,
-            100
-          ]
-        }
-      ],
-      "additional_text": "Stun and burst on bosses."
-    },
-    {
-      "id": "Metadata/Items/Gem/SkillGemFreezingMark",
-      "level_interval": [
-        22,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemChargedMark",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemEternalMark",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        }
-      ],
-      "additional_text": "Mark the boss."
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemFerociousRoar",
-      "level_interval": [
-        22,
-        57
-      ],
-      "additional_text": "A Rage burst before packs and bosses (Rend with Rage I keeps it up). Eternal Rage replaces it at 58.",
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gem/SupportGemRagingCry",
-          "level_interval": [
-            22,
-            57
-          ]
-        }
-      ]
-    },
-    {
-      "id": "Metadata/Items/Gem/SkillGemOilBarrage",
-      "level_interval": [
-        31,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
-          "level_interval": [
-            31,
-            51
-          ],
-          "additional_text": "A second copy (Rend keeps its own): +31% in PoB"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
-          "level_interval": [
-            31,
-            35
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval": [
-            36,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
-          "level_interval": [
-            31,
-            100
-          ],
-          "additional_text": "3rd socket (+12-15% in PoB). Cold Attunement is +16% on a Talisman with cold added damage like Glyph Howl"
-        },
-        {
-          "id": "Metadata/Items/Gem/SupportGemBurgeonTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gem/SupportGemRetreatThree",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gem/SupportGemRicochetTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        }
-      ],
-      "additional_text": "Ranged clear and your boss skill from 31. Channel in short bursts: it drains mana faster than you regenerate."
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemLingeringIllusion",
-      "level_interval": [
-        31,
-        57
-      ],
-      "additional_text": "Uses the +30 Spirit from Ignagduk (Act 3). Swap for Eternal Rage at 58."
-    },
-    {
-      "id": "Metadata/Items/Gem/SkillGemWyvernFlameBreath",
-      "level_interval": [
-        52,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
-          "level_interval": [
-            52,
-            100
-          ],
-          "additional_text": "1st: +20% damage"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval": [
-            52,
-            100
-          ],
-          "additional_text": "2nd: +11% damage"
-        },
-        {
-          "id": "Metadata/Items/Gem/SupportGemRageforgedTwo",
-          "level_interval": [
-            52,
-            100
-          ],
-          "additional_text": "3rd: longer channels (PoB can't measure it)"
-        },
-        {
-          "id": "Metadata/Items/Gem/SupportGemBurgeonTwo",
-          "level_interval": [
-            52,
-            100
-          ],
-          "additional_text": "4th (PoB can't measure it)"
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMomentum",
-          "level_interval": [
-            52,
-            100
-          ],
-          "additional_text": "5th (PoB can't measure it)"
-        }
-      ],
-      "additional_text": "The build. Channel on rares and bosses. Add supports in the order listed."
-    },
-    {
-      "id": "Metadata/Items/Gem/SkillGemVoltaicMark",
-      "level_interval": [
-        52,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gem/SupportGemSingleOutTwo",
-          "level_interval": [
-            52,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemEternalMark",
-          "level_interval": [
-            52,
-            100
-          ]
-        }
-      ],
-      "additional_text": "Second mark for bosses."
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemEternalRage",
-      "level_interval": [
-        58,
-        100
-      ],
-      "additional_text": "Uses Spirit. More Rage for longer channels."
-    }
-  ],
-  "inventory_slots": [
-    {
-      "inventory_id": "Amulet1",
-      "unique_name": "Yoke of Suffering",
-      "level_interval": [
-        60,
-        100
-      ],
-      "additional_text": "<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Yoke of Suffering\nBloodstone Amulet}}\n\n<rgb(184, 218, 241)>{Allocates Honed Blade}\n<rgb(136, 136, 255)>{+31 to maximum Life}\n<rgb(136, 136, 255)>{+13% to all Elemental Resistances}\n<rgb(136, 136, 255)>{16% increased Elemental Damage}\n<rgb(136, 136, 255)>{Enemies take 16% increased Damage for each Elemental Ailment type among\nyour Ailments on them}\n<rgb(136, 136, 255)>{34% reduced Duration of Ignite, Shock and Chill on Enemies}"
-    },
-    {
-      "inventory_id": "Belt1",
-      "level_interval": [
-        65,
-        100
-      ],
-      "additional_text": "<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Dragon Bond\nOrnate Belt}}\n\n<rgb(136, 136, 255)>{Has 1 Charm Slot}\n<rgb(136, 136, 255)>{14% reduced Charm Charges used}\n<rgb(136, 136, 255)>{+42 to maximum Life}\n<rgb(136, 136, 255)>{+76 to maximum Mana}\n<rgb(136, 136, 255)>{22% increased Flask Mana Recovery rate}\n<rgb(136, 136, 255)>{+18 to Strength}\n<rgb(136, 136, 255)>{+25% to Fire Resistance}\n<rgb(136, 136, 255)>{+15% to Lightning Resistance}"
-    },
-    {
-      "inventory_id": "BodyArmour1",
-      "level_interval": [
-        1,
-        58
-      ],
-      "additional_text": "Life and cold resistance. Cold resistance is your weak spot."
-    },
-    {
-      "inventory_id": "BodyArmour1",
-      "unique_name": "Voll's Protector",
-      "level_interval": [
-        59,
-        100
-      ],
-      "additional_text": "<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Voll's Protector\nPlated Vestments}}\n\n<rgb(184, 218, 241)>{Bonded: +40 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +40 to maximum Mana}\n<rgb(184, 218, 241)>{+36% to Cold Resistance}\n<rgb(136, 136, 255)>{197% increased Armour and Energy Shield}\n<rgb(136, 136, 255)>{25% reduced maximum Mana}\n<rgb(136, 136, 255)>{+13% to Chaos Resistance}\n<rgb(136, 136, 255)>{25% chance to gain a Power Charge on Critical Hit}"
-    },
-    {
-      "inventory_id": "Boots1",
-      "level_interval": [
-        1,
-        64
-      ],
-      "additional_text": "Life, movement speed, resistances."
-    },
-    {
-      "inventory_id": "Boots1",
-      "level_interval": [
-        65,
-        100
-      ],
-      "additional_text": "<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Glyph Sole\nBulwark Greaves}}\n\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(184, 218, 241)>{+18% to Fire Resistance}\n<rgb(136, 136, 255)>{30% increased Movement Speed}\n<rgb(136, 136, 255)>{+96 to Armour}\n<rgb(136, 136, 255)>{+26 to Strength}\n<rgb(136, 136, 255)>{+35% to Lightning Resistance}\n<rgb(136, 136, 255)>{43% reduced Chill Duration on you}\n<rgb(184, 218, 241)>{+107 to maximum Life}"
-    },
-    {
-      "inventory_id": "Gloves1",
-      "level_interval": [
-        1,
-        64
-      ],
-      "additional_text": "Adds Fire or Lightning Damage to Attacks."
-    },
-    {
-      "inventory_id": "Gloves1",
-      "level_interval": [
-        65,
-        100
-      ],
-      "additional_text": "<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Sorrow Clutches\nSignet Cuffs}}\n\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(184, 218, 241)>{+18% to Cold Resistance}\n<rgb(136, 136, 255)>{+67 to Armour}\n<rgb(136, 136, 255)>{+20 to maximum Energy Shield}\n<rgb(136, 136, 255)>{+79 to maximum Life}\n<rgb(136, 136, 255)>{26% increased Critical Hit Chance}\n<rgb(136, 136, 255)>{16% increased Attack Speed}\n<rgb(136, 136, 255)>{+28% of Armour also applies to Elemental Damage}\n<rgb(136, 136, 255)>{Adds 10 to 18 Physical Damage to Attacks}"
-    },
-    {
-      "inventory_id": "Helm1",
-      "level_interval": [
-        1,
-        64
-      ],
-      "additional_text": "Life, cold resistance, % of Armour also applies to Elemental Damage."
-    },
-    {
-      "inventory_id": "Helm1",
-      "level_interval": [
-        65,
-        100
-      ],
-      "additional_text": "<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Dread Horn\nJade Tiara}}\n\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(184, 218, 241)>{+18% to Cold Resistance}\n<rgb(136, 136, 255)>{+56 to maximum Energy Shield}\n<rgb(136, 136, 255)>{+158 to Accuracy Rating}\n<rgb(136, 136, 255)>{+162 to maximum Life}\n<rgb(136, 136, 255)>{18% increased Critical Hit Chance}\n<rgb(136, 136, 255)>{+33% to Fire Resistance}\n<rgb(136, 136, 255)>{+32% to Lightning Resistance}"
-    },
-    {
-      "inventory_id": "Ring1",
-      "level_interval": [
-        65,
-        100
-      ],
-      "additional_text": "<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Gale Twirl\nSapphire Ring}}\n\n<rgb(136, 136, 255)>{+28% to Cold Resistance}\n<rgb(136, 136, 255)>{Adds 2 to 6 Physical Damage to Attacks}\n<rgb(136, 136, 255)>{10% increased Fire Damage}\n<rgb(136, 136, 255)>{+10 to Evasion Rating}\n<rgb(136, 136, 255)>{+26% to Lightning Resistance}\n<rgb(136, 136, 255)>{Leech 5.59% of Physical Attack Damage as Mana}\n<rgb(184, 218, 241)>{+27 to Intelligence}"
-    },
-    {
-      "inventory_id": "Ring2",
-      "level_interval": [
-        1,
-        64
-      ],
-      "additional_text": "Adds Fire Damage to Attacks, cold resistance."
-    },
-    {
-      "inventory_id": "Ring2",
-      "level_interval": [
-        65,
-        100
-      ],
-      "additional_text": "<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Vengeance Finger\nPrismatic Ring}}\n\n<rgb(136, 136, 255)>{+9% to all Elemental Resistances}\n<rgb(136, 136, 255)>{Adds 22 to 36 Fire damage to Attacks}\n<rgb(136, 136, 255)>{Adds 5 to 11 Cold damage to Attacks}\n<rgb(136, 136, 255)>{+141 to Evasion Rating}\n<rgb(136, 136, 255)>{16% increased Rarity of Items found}\n<rgb(136, 136, 255)>{12.1 Life Regeneration per second}\n<rgb(184, 218, 241)>{+35% to Fire Resistance}"
-    },
-    {
-      "inventory_id": "Weapon1",
-      "level_interval": [
-        1,
-        78
-      ],
-      "additional_text": "Any Talisman you can wield. Look for % increased Physical Damage, Adds Physical or Fire Damage, Attack Speed. Check vendors every town: the Talisman is most of your damage."
-    },
-    {
-      "inventory_id": "Weapon1",
-      "level_interval": [
-        79,
-        100
-      ],
-      "additional_text": "<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Fate Talons\nMaji Talisman}}\n\n<rgb(184, 218, 241)>{+30 to Spirit}\n<rgb(136, 136, 255)>{+8 to Maximum Rage}\n<rgb(136, 136, 255)>{95% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 16 to 33 Physical Damage}\n<rgb(136, 136, 255)>{Adds 99 to 172 Fire Damage}\n<rgb(136, 136, 255)>{26% increased Attack Speed}\n<rgb(136, 136, 255)>{Causes 75% increased Stun Buildup}\n<rgb(184, 218, 241)>{41% increased Critical Hit Chance}"
-    },
-    {
-      "inventory_id": "Weapon2",
-      "level_interval": [
-        25,
-        100
-      ],
-      "additional_text": "Any staff in weapon set 2, for Freezing Mark (it needs a staff equipped). Skip Sigil of Power: it only buffs spells, and your damage skills are all attacks."
-    }
-  ]
+  "name":"Flame Breath Oracle (Grisst)",
+  "author":"Ryan's build lab",
+  "description":"Grisst's road map from level 14 to the finished Flame Breath Oracle. Rend until 52, then Flame Breath. Updated from Grisst at level 60. Passives are numbered in the order to take them; hover a node for its point number and rough level. Nodes that need The Unseen Path (3rd trial) are last in the list and marked Locked: take every unmarked node first, even if the planner's level for a locked node has passed. Levels are estimates from Path of Building, not fixed.",
+  "ascendancy":"Druid1",
+  "passives":[{
+      "id":"placeholder2",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"area_attacks5_",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"melee2",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"area_attacks4",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"templar_druid_notable1",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"area_of_effect1",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"auras1",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"area_of_effect4",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"auras18",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"templar_druid_notable2",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"auras4",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"auras3",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"intelligence34",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"criticals2_",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"attributes31",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"criticals25_",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"channelling1",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"shapeshifting24_",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"strength13",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"channelling2",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"shapeshifting23",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes49",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"channelling3",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"intelligence74",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"channelling9",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"strength44",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"intelligence8",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"bear1",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes4",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"intelligence72",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"strength46",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"energy_shield_and_armour8",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes3",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"strength47",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"wolf1",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"energy_shield_and_armour6_",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"wyvern18",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"intelligence71",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"strength48",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"wolf2_",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"energy_shield_and_armour7",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"wyvern1",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"elemental10",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"intelligence41__",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes84",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"wolf5",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"energy_shield_and_armour11",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"wyvern13__",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"wyvern12__",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"elemental6",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"elemental7",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes83",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes15",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"wolf11",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"wolf6",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"jewel_slot1969",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"wyvern14",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"wyvern4",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"wyvern5",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"elemental33",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"elemental39",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes13",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"attributes16",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"wolf18",
+      "level_interval":[1,100],
+      "weapon_set":1,
+      "additional_text":"<green>{You already have this.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"attributes14",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"strength54",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"strength45_",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"strength2",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"shapeshifting1",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"shapeshifting7",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"shapeshifting11",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"passive_keystone_mind_over_matter",
+      "level_interval":[60,100],
+      "additional_text":"<b>{Point 72}<grey>{, about level 60.}"
+    },{
+      "id":"shapeshifting2",
+      "level_interval":[60,100],
+      "additional_text":"<b>{Point 73}<grey>{, about level 60.}"
+    },{
+      "id":"shapeshifting5",
+      "level_interval":[60,100],
+      "additional_text":"<b>{Point 74}<grey>{, about level 60.}"
+    },{
+      "id":"area_attacks12",
+      "level_interval":[60,100],
+      "additional_text":"<b>{Point 75}<grey>{, about level 60.}"
+    },{
+      "id":"area_attacks6__",
+      "level_interval":[61,100],
+      "additional_text":"<b>{Point 76}<grey>{, about level 61.}"
+    },{
+      "id":"criticals68",
+      "level_interval":[62,100],
+      "additional_text":"<b>{Point 77}<grey>{, about level 62.}"
+    },{
+      "id":"criticals71",
+      "level_interval":[63,100],
+      "additional_text":"<b>{Point 78}<grey>{, about level 63.}"
+    },{
+      "id":"criticals72",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 79}<grey>{, about level 64.}"
+    },{
+      "id":"criticals74",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 80}<grey>{, about level 64.}"
+    },{
+      "id":"criticals35",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 81}<grey>{, about level 64.}"
+    },{
+      "id":"channelling5",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 82}<grey>{, about level 64.}"
+    },{
+      "id":"cast_speed2",
+      "level_interval":[64,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 83}<grey>{, about level 64.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks29",
+      "level_interval":[64,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 84}<grey>{, about level 64.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"strength11",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 85}<grey>{, about level 64.}"
+    },{
+      "id":"area_attacks8",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 86}<grey>{, about level 64.}"
+    },{
+      "id":"strength59_",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 87}<grey>{, about level 64.}"
+    },{
+      "id":"attributes81",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 88}<grey>{, about level 64.}"
+    },{
+      "id":"attributes51",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Point 89}<grey>{, about level 65.}"
+    },{
+      "id":"strength61_",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Point 90}<grey>{, about level 65.}"
+    },{
+      "id":"attributes48",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Point 91}<grey>{, about level 65.}"
+    },{
+      "id":"strength68",
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 92}<grey>{, about level 66.}"
+    },{
+      "id":"slow_attacks2_",
+      "level_interval":[67,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 93}<grey>{, about level 67.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"slow_attacks3",
+      "level_interval":[68,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 94}<grey>{, about level 68.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"slow_attacks5",
+      "level_interval":[69,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 95}<grey>{, about level 69.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"slow_attacks10",
+      "level_interval":[70,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 96}<grey>{, about level 70.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"criticals61",
+      "level_interval":[71,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 97}<grey>{, about level 71.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"criticals62",
+      "level_interval":[72,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 98}<grey>{, about level 72.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"criticals65",
+      "level_interval":[73,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 99}<grey>{, about level 73.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"criticals64",
+      "level_interval":[74,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 100}<grey>{, about level 74.}\n<grey>{Weapon set 1 point.}"
+    },{
+      "id":"strength57",
+      "level_interval":[74,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 101}<grey>{, about level 74.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"strength58",
+      "level_interval":[74,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 102}<grey>{, about level 74.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"passive_keystone_unwavering_stance_",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Point 103}<grey>{, about level 75.}"
+    },{
+      "id":"chill_and_freeze26",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 104}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"chill_and_freeze29",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 105}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"chill_and_freeze30",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 106}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"duration2",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 107}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"chill_and_freeze31_",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 108}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"duration1_",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 109}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"duration3",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 110}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"duration13",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 111}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"duration15",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 112}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"duration4",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 113}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"duration8",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 114}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"duration5",
+      "level_interval":[75,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 115}<grey>{, about level 75.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"rage14_",
+      "level_interval":[76,100],
+      "additional_text":"<b>{Point 116}<grey>{, about level 76.}"
+    },{
+      "id":"duration14",
+      "level_interval":[76,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 117}<grey>{, about level 76.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"oracle_slow_crits1",
+      "level_interval":[77,100],
+      "additional_text":"<b>{Point 118}<grey>{, about level 77.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_slow_crits2",
+      "level_interval":[78,100],
+      "additional_text":"<b>{Point 119}<grey>{, about level 78.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_slow_crits3",
+      "level_interval":[79,100],
+      "additional_text":"<b>{Point 120}<grey>{, about level 79.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_slow_crits4__",
+      "level_interval":[80,100],
+      "additional_text":"<b>{Point 121}<grey>{, about level 80.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_damage_and_minions3",
+      "level_interval":[81,100],
+      "additional_text":"<b>{Point 122}<grey>{, about level 81.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_damage_and_minions2",
+      "level_interval":[82,100],
+      "additional_text":"<b>{Point 123}<grey>{, about level 82.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_damage_and_minions1",
+      "level_interval":[83,100],
+      "additional_text":"<b>{Point 124}<grey>{, about level 83.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_damage_and_minions4",
+      "level_interval":[84,100],
+      "additional_text":"<b>{Point 125}<grey>{, about level 84.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_shapeshifting_path1",
+      "level_interval":[85,100],
+      "additional_text":"<b>{Point 126}<grey>{, about level 85.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_shapeshifting_path3",
+      "level_interval":[86,100],
+      "additional_text":"<b>{Point 127}<grey>{, about level 86.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}"
+    },{
+      "id":"oracle_duration_physical1__",
+      "level_interval":[86,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 128}<grey>{, about level 86.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"oracle_duration_physical2",
+      "level_interval":[86,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 129}<grey>{, about level 86.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"oracle_duration_physical3",
+      "level_interval":[86,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 130}<grey>{, about level 86.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"oracle_duration_physical4",
+      "level_interval":[86,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 131}<grey>{, about level 86.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"oracle_duration_physical8",
+      "level_interval":[86,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 132}<grey>{, about level 86.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"oracle_duration_physical9",
+      "level_interval":[86,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 133}<grey>{, about level 86.}<orange>{ Locked until The Unseen Path (trial 3). Take every unmarked node first.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"AscendancyDruid1Small7",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Critical Damage Bonus on You, then The Lesser Harm.}"
+    },{
+      "id":"AscendancyDruid1Notable7",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Critical Damage Bonus on You, then The Lesser Harm.}"
+    },{
+      "id":"AscendancyDruid1Small8",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Ascendancy trial 2}<grey>{ (about level 36). Take Critical Hit Chance, then Forced Outcome.}"
+    },{
+      "id":"AscendancyDruid1Notable8",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Ascendancy trial 2}<grey>{ (about level 36). Take Critical Hit Chance, then Forced Outcome.}"
+    },{
+      "id":"AscendancyDruid1Small1",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Ascendancy trial 3}<grey>{ (about level 65). Take Passive Point, then The Unseen Path.}"
+    },{
+      "id":"AscendancyDruid1Notable2",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Ascendancy trial 3}<grey>{ (about level 65). Take Passive Point, then The Unseen Path.}"
+    },{
+      "id":"AscendancyDruid1Small2",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 75). Take Passive Point, then Entwined Realities.}"
+    },{
+      "id":"AscendancyDruid1Notable1",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 75). Take Passive Point, then Entwined Realities.}"
+    }],
+  "skills":[{
+      "id":"Metadata/Items/Gems/SkillGemRend",
+      "level_interval":[1,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemRage",
+          "level_interval":[1,100],
+          "additional_text":"Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it for good, Rage II if you have it: it refills Rage between Flame Breath channels (endgame model: 66% -> 86% uptime with Eternal Rage)"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval":[1,100],
+          "additional_text":"+31% Rend in PoB"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval":[36,100],
+          "additional_text":"3rd socket (tier IV), +16% in PoB. Elemental Armament II (+15%) if you have no IV. Rend comes from the Talisman: it has 3 sockets until item or character level 64 (source, not checked in game)"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+          "level_interval":[64,100],
+          "additional_text":"4th socket, once the game gives it (level 64, not checked)"
+        }],
+      "additional_text":"Main skill until 52, then pack clear. Rage I makes it give 3 Rage per hit: 1% more damage for all your attacks per Rage, up to 30. Supports ranked in PoB at levels 14, 31, 48 and 53 (3 sockets)."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemHeraldOfAsh",
+      "level_interval":[10,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval":[10,100]
+        }]
+    },{
+      "id":"Metadata/Items/Gem/SkillGemWingBlast",
+      "level_interval":[6,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval":[14,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemImpactShockwave",
+          "level_interval":[14,100]
+        }],
+      "additional_text":"Knockback when you are surrounded. Also a Power Charge source until 59."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemWolfPounce",
+      "level_interval":[6,100],
+      "additional_text":"Movement."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemWyvernDevour",
+      "level_interval":[14,58],
+      "additional_text":"Power Charges and healing. Drop it at 59, when Voll's Protector gives charges."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemWolfCrossSlash",
+      "level_interval":[22,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemIngenuityTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemCloseCombatTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemHeavySwing",
+          "level_interval":[52,100]
+        }],
+      "additional_text":"Stun and burst on bosses."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemFreezingMark",
+      "level_interval":[22,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemChargedMark",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemEternalMark",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemPersistenceTwo",
+          "level_interval":[52,100]
+        }],
+      "additional_text":"Mark the boss."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemFerociousRoar",
+      "level_interval":[22,57],
+      "support_skills":[{
+          "id":"Metadata/Items/Gem/SupportGemRagingCry",
+          "level_interval":[22,57]
+        }],
+      "additional_text":"A Rage burst before packs and bosses (Rend with Rage I keeps it up). Eternal Rage replaces it at 58."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemOilBarrage",
+      "level_interval":[31,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval":[31,51],
+          "additional_text":"A second copy (Rend keeps its own): +31% in PoB"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval":[31,35]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval":[36,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+          "level_interval":[31,100],
+          "additional_text":"3rd socket (+12-15% in PoB). Cold Attunement is +16% on a Talisman with cold added damage like Glyph Howl"
+        },{
+          "id":"Metadata/Items/Gem/SupportGemBurgeonTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemRetreatThree",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemRicochetTwo",
+          "level_interval":[52,100]
+        }],
+      "additional_text":"Ranged clear and early bosses."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemLingeringIllusion",
+      "level_interval":[31,57],
+      "additional_text":"Uses the +30 Spirit from Ignagduk (Act 3). Swap for Eternal Rage at 58."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemWyvernFlameBreath",
+      "level_interval":[52,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+          "level_interval":[52,100],
+          "additional_text":"1st: +20% damage"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval":[52,100],
+          "additional_text":"2nd: +11% damage"
+        },{
+          "id":"Metadata/Items/Gem/SupportGemRageforgedTwo",
+          "level_interval":[52,100],
+          "additional_text":"3rd: longer channels (PoB can't measure it)"
+        },{
+          "id":"Metadata/Items/Gem/SupportGemBurgeonTwo",
+          "level_interval":[52,100],
+          "additional_text":"4th (PoB can't measure it)"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMomentum",
+          "level_interval":[52,100],
+          "additional_text":"5th (PoB can't measure it)"
+        }],
+      "additional_text":"The build. Channel on rares and bosses. Add supports in the order listed."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemVoltaicMark",
+      "level_interval":[52,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemPersistenceTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gem/SupportGemSingleOutTwo",
+          "level_interval":[52,100]
+        },{
+          "id":"Metadata/Items/Gems/SupportGemEternalMark",
+          "level_interval":[52,100]
+        }],
+      "additional_text":"Second mark for bosses."
+    },{
+      "id":"Metadata/Items/Gems/SkillGemEternalRage",
+      "level_interval":[58,100],
+      "additional_text":"Uses Spirit. More Rage for longer channels."
+    }],
+  "inventory_slots":[{
+      "inventory_id":"Amulet1",
+      "unique_name":"Yoke of Suffering",
+      "level_interval":[60,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Yoke of Suffering\nBloodstone Amulet}}\n\n<rgb(184, 218, 241)>{Allocates Honed Blade}\n<rgb(136, 136, 255)>{+31 to maximum Life}\n<rgb(136, 136, 255)>{+13% to all Elemental Resistances}\n<rgb(136, 136, 255)>{16% increased Elemental Damage}\n<rgb(136, 136, 255)>{Enemies take 16% increased Damage for each Elemental Ailment type among\nyour Ailments on them}\n<rgb(136, 136, 255)>{34% reduced Duration of Ignite, Shock and Chill on Enemies}"
+    },{
+      "inventory_id":"Belt1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Dragon Bond\nOrnate Belt}}\n\n<rgb(136, 136, 255)>{Has 1 Charm Slot}\n<rgb(136, 136, 255)>{14% reduced Charm Charges used}\n<rgb(136, 136, 255)>{+42 to maximum Life}\n<rgb(136, 136, 255)>{+76 to maximum Mana}\n<rgb(136, 136, 255)>{22% increased Flask Mana Recovery rate}\n<rgb(136, 136, 255)>{+18 to Strength}\n<rgb(136, 136, 255)>{+25% to Fire Resistance}\n<rgb(136, 136, 255)>{+15% to Lightning Resistance}"
+    },{
+      "inventory_id":"BodyArmour1",
+      "level_interval":[1,58],
+      "additional_text":"Life and cold resistance. Cold resistance is your weak spot."
+    },{
+      "inventory_id":"BodyArmour1",
+      "unique_name":"Voll's Protector",
+      "level_interval":[59,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Voll's Protector\nPlated Vestments}}\n\n<rgb(184, 218, 241)>{Bonded: +40 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +40 to maximum Mana}\n<rgb(184, 218, 241)>{+36% to Cold Resistance}\n<rgb(136, 136, 255)>{197% increased Armour and Energy Shield}\n<rgb(136, 136, 255)>{25% reduced maximum Mana}\n<rgb(136, 136, 255)>{+13% to Chaos Resistance}\n<rgb(136, 136, 255)>{25% chance to gain a Power Charge on Critical Hit}"
+    },{
+      "inventory_id":"Boots1",
+      "level_interval":[1,64],
+      "additional_text":"Life, movement speed, resistances."
+    },{
+      "inventory_id":"Boots1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Glyph Sole\nBulwark Greaves}}\n\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(184, 218, 241)>{+18% to Fire Resistance}\n<rgb(136, 136, 255)>{30% increased Movement Speed}\n<rgb(136, 136, 255)>{+96 to Armour}\n<rgb(136, 136, 255)>{+26 to Strength}\n<rgb(136, 136, 255)>{+35% to Lightning Resistance}\n<rgb(136, 136, 255)>{43% reduced Chill Duration on you}\n<rgb(184, 218, 241)>{+107 to maximum Life}"
+    },{
+      "inventory_id":"Gloves1",
+      "level_interval":[1,64],
+      "additional_text":"Adds Fire or Lightning Damage to Attacks."
+    },{
+      "inventory_id":"Gloves1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Sorrow Clutches\nSignet Cuffs}}\n\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(184, 218, 241)>{+18% to Cold Resistance}\n<rgb(136, 136, 255)>{+67 to Armour}\n<rgb(136, 136, 255)>{+20 to maximum Energy Shield}\n<rgb(136, 136, 255)>{+79 to maximum Life}\n<rgb(136, 136, 255)>{26% increased Critical Hit Chance}\n<rgb(136, 136, 255)>{16% increased Attack Speed}\n<rgb(136, 136, 255)>{+28% of Armour also applies to Elemental Damage}\n<rgb(136, 136, 255)>{Adds 10 to 18 Physical Damage to Attacks}"
+    },{
+      "inventory_id":"Helm1",
+      "level_interval":[1,64],
+      "additional_text":"Life, cold resistance, % of Armour also applies to Elemental Damage."
+    },{
+      "inventory_id":"Helm1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Dread Horn\nJade Tiara}}\n\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(184, 218, 241)>{+18% to Cold Resistance}\n<rgb(136, 136, 255)>{+56 to maximum Energy Shield}\n<rgb(136, 136, 255)>{+158 to Accuracy Rating}\n<rgb(136, 136, 255)>{+162 to maximum Life}\n<rgb(136, 136, 255)>{18% increased Critical Hit Chance}\n<rgb(136, 136, 255)>{+33% to Fire Resistance}\n<rgb(136, 136, 255)>{+32% to Lightning Resistance}"
+    },{
+      "inventory_id":"Ring1",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Gale Twirl\nSapphire Ring}}\n\n<rgb(136, 136, 255)>{+28% to Cold Resistance}\n<rgb(136, 136, 255)>{Adds 2 to 6 Physical Damage to Attacks}\n<rgb(136, 136, 255)>{10% increased Fire Damage}\n<rgb(136, 136, 255)>{+10 to Evasion Rating}\n<rgb(136, 136, 255)>{+26% to Lightning Resistance}\n<rgb(136, 136, 255)>{Leech 5.59% of Physical Attack Damage as Mana}\n<rgb(184, 218, 241)>{+27 to Intelligence}"
+    },{
+      "inventory_id":"Ring2",
+      "level_interval":[1,64],
+      "additional_text":"Adds Fire Damage to Attacks, cold resistance."
+    },{
+      "inventory_id":"Ring2",
+      "level_interval":[65,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Vengeance Finger\nPrismatic Ring}}\n\n<rgb(136, 136, 255)>{+9% to all Elemental Resistances}\n<rgb(136, 136, 255)>{Adds 22 to 36 Fire damage to Attacks}\n<rgb(136, 136, 255)>{Adds 5 to 11 Cold damage to Attacks}\n<rgb(136, 136, 255)>{+141 to Evasion Rating}\n<rgb(136, 136, 255)>{16% increased Rarity of Items found}\n<rgb(136, 136, 255)>{12.1 Life Regeneration per second}\n<rgb(184, 218, 241)>{+35% to Fire Resistance}"
+    },{
+      "inventory_id":"Weapon1",
+      "level_interval":[1,78],
+      "additional_text":"Any Talisman you can wield. Look for % increased Physical Damage, Adds Physical or Fire Damage, Attack Speed. Check vendors every town: the Talisman is most of your damage."
+    },{
+      "inventory_id":"Weapon1",
+      "level_interval":[79,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Fate Talons\nMaji Talisman}}\n\n<rgb(184, 218, 241)>{+30 to Spirit}\n<rgb(136, 136, 255)>{+8 to Maximum Rage}\n<rgb(136, 136, 255)>{95% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 16 to 33 Physical Damage}\n<rgb(136, 136, 255)>{Adds 99 to 172 Fire Damage}\n<rgb(136, 136, 255)>{26% increased Attack Speed}\n<rgb(136, 136, 255)>{Causes 75% increased Stun Buildup}\n<rgb(184, 218, 241)>{41% increased Critical Hit Chance}"
+    },{
+      "inventory_id":"Weapon2",
+      "level_interval":[25,100],
+      "additional_text":"Any staff in weapon set 2, for Freezing Mark (it needs a staff equipped). Skip Sigil of Power: it only buffs spells, and your damage skills are all attacks."
+    }]
 }

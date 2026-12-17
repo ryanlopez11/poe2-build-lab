@@ -74,7 +74,9 @@ number so you can see how much config inflated it. Writes `out/<snapshot>/rankin
   "name": "Flame Breath Oracle",
   "skills": ["Flame Breath"],                 // first gem name or group label; several = geometric mean
   "mechanics": { "noCooldownCap": true,       // patches/0001: channelled skills not capped by cooldown
-                 "rage": "channel" },         // Rage drain model (lab.rageModel)
+                 "rage": "channel" },         // Rage channel: uptime + Rage from the fight simulator (README 14b)
+  "fight": { "skills": ["Flame Breath", "Rend", "Ferocious Roar"], "channel": "Flame Breath", "seconds": 60,
+             "assume": { "empowered": true } },   // fight bar for lua/fight.lua; skills the build lacks are skipped
   "defense": { "metric": "blend", "weight": 0.5 },   // blend | ehp | maxhit | lifees
   "uptime": 1.0,
   // "mechanics": { "pellets": { "Incendiary Shot": 3 } }  shotgun pellets hitting one target (GOTCHAS #63)                               // extra multiplier for skills not used 100% of the time
@@ -181,7 +183,7 @@ For a character already in progress add `--current=<their build>` (nodes they ha
 `--prefix=<nextpoints.lua --out json>` (their next points, valued on their own gear). Example: `builds/grisst/planner.json`.
 
 What it does: passives in point order, each with `level_interval [L, 100]` (L = PoB's own level estimate for that
-many points; ascendancy-locked nodes never before their trial) and hover text "Point N, about level L"; ascendancy
+many points; ascendancy-locked nodes, and nodes reachable only through them, come after every open node and never before their trial; `check_build.py` fails a file that breaks this, GOTCHAS #87; regression `tests/check_build/run.sh`) and hover text "Point N, about level L"; ascendancy
 nodes at `trialLevels`; skills and supports from `planner.json` with level ranges (`finalSupportsFrom` adds the final
 build's supports); gear notes per slot plus the final build's items as endgame targets (`finalItemsFrom`). Ids come
 from PoB data the way PoB's own exporter (`src/Modules/BuildExportPoE2.lua`) does it (GOTCHAS #54). It refuses to write
@@ -269,7 +271,7 @@ python3 tools/check_item.py --char grisst --item item.txt
 setup.sh, versions.lock, patches/   pinned, patched PoB headless
 bin/lab                             runs a lab script under the pinned LuaJIT
 lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
-lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua stagesupports.lua grouptoggle.lua dumpgamedata.lua
+lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua stagesupports.lua grouptoggle.lua dumpgamedata.lua resview.lua resquests.lua resnodes.lua fight.lua fightsim.lua
 tools/decode.py snapshot.py multistart.py filter.py check_build.py ninja_extract.js
 configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
@@ -309,6 +311,30 @@ use another skill's types, so those support checks are warnings, not errors.
 the `--top` best and tries every `--slots`-sized set. It prints every profile skill, because Rage (and other global
 effects) raise all attacks. Tier-0 gems are skipped (GOTCHAS #51). `--exclude` is for supports PoB can't judge fairly
 (usage conditions, flask charges, triggered bolts): name them in the guide as not measured.
+
+### 14b. Fight simulator (rotation, uptime, Rage)
+
+For any build whose damage depends on timing (cooldowns, channels, Rage, warcries), simulate the boss fight instead
+of writing an uptime formula (GOTCHAS #84, #85):
+
+```bash
+bin/lab lua/fightsim.lua --build=$PWD/builds/x/stage.xml --profile=$PWD/builds/x/profile-boss.json \
+    [--skills="Flame Breath,Rend,Ferocious Roar"] [--assume="empowered=false"] [--seconds=60] [--json=out/x/fight.json]
+tests/fightsim/run.sh                              # regression: matches Ryan's in-game Flame Breath timings
+```
+
+`lua/fight.lua` reads every bar skill's numbers from PoB (DPS at 0 and max Rage, cooldown, stored uses, attack or
+warcry use time, Rage per hit from Rage supports, warcry Rage per enemy Power (boss = 20), Rage channel cost, free and
+minimum channel time, Empowered cost change, Rageforged spend and skip chance, "cannot gain Rage during use", Rage
+regeneration, inherent Rage loss), plays a fight in 0.05 s steps and searches rotations: channel start Rage, Rage
+builders in priority order, filler attack. It prints the best rotation, its damage share, the first events and the
+**open assumptions** (rules not in the data, `fight.ASSUMPTIONS`, each with the in-game test that settles it). The
+guide's "How to play" boss rotation comes from this output, and its "What's checked" table lists the open assumptions.
+
+With `"mechanics": { "rage": "channel" }`, `lab.evaluator` and `lab.applyRage` (eval, optimize, gearcheck,
+stagesupports, ...) take channel uptime and average Rage from the simulator's best rotation on `profile.fight.skills`.
+PoB numbers per skill are cached by that skill's gems, gem levels and max Rage, so a support swap recalculates one
+skill; tree or gear changes that alter attack speed without changing max Rage are not picked up until `fight.reset()`.
 
 Skills that do no damage themselves (buffs, curses, marks, Pain Offering) score -100% there (GOTCHAS #79). Measure the
 skill itself with `bin/lab lua/grouptoggle.lua --build=B --profile=P` (disables each group alone, prints score and

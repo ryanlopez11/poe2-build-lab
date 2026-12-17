@@ -18,7 +18,7 @@ local A = lab.args()
 assert(A.build and A.plan and A.order and A.out, "need --build, --plan, --order and --out")
 local plan = lab.readJSON(A.plan)
 local orderData = lab.readJSON(A.order)
-local trialLevels = plan.trialLevels or { 22, 36, 55, 68 }
+local trialLevels = plan.trialLevels or { 22, 36, 65, 75 } -- 3rd trial: not reached at 60 in Act 5 (GOTCHAS #87)
 local problems, warnings = {}, {}
 local function bad(fmt, ...) problems[#problems + 1] = string.format(fmt, ...) end
 local function warn(fmt, ...) warnings[#warnings + 1] = string.format(fmt, ...) end
@@ -132,6 +132,32 @@ end
 for _, o in ipairs(orderData.order or {}) do push(o.id, "order", o.weaponSet) end
 for id, n in pairs(final) do if not placed[id] then bad("final-tree node %s (%d) is missing from the order", n.dn, id) end end
 
+-- trial-locked nodes go AFTER every node you can take without the trial (GOTCHAS #87). The trial can come much later
+-- than our level estimate (Grisst was level 60 without the 3rd trial and the planner showed Calculated Hunter at 58).
+-- Nodes that are only reachable through a locked node are deferred with it and get the same trial tag.
+local gatedBy = {} -- seq id -> trial-locked node it waits on
+do
+	local function ascLocked(n) return n.unlockConstraint and n.unlockConstraint.ascendancy end
+	local early, late, have = {}, {}, { [classStart.id] = true }
+	for _, s in ipairs(seq) do
+		local ok = s.src == "have"
+		if not ok and not ascLocked(s.node) then
+			for _, l in ipairs(s.node.linked) do if have[l.id] then ok = true break end end
+			if not ok and s.node.intuitiveLeapLikesAffecting and #s.node.intuitiveLeapLikesAffecting > 0 then ok = true end
+		end
+		if ok then early[#early + 1] = s have[s.id] = true
+		else
+			if not ascLocked(s.node) then
+				for _, l in ipairs(s.node.linked) do if gatedBy[l.id] then gatedBy[s.id] = gatedBy[l.id] break end end
+				if not gatedBy[s.id] then for _, l in ipairs(s.node.linked) do if ascLocked(l) and final[l.id] then gatedBy[s.id] = l break end end end
+			else gatedBy[s.id] = s.node end
+			late[#late + 1] = s
+		end
+	end
+	seq = early
+	for _, s in ipairs(late) do seq[#seq + 1] = s end
+end
+
 -- connectivity: each node must touch the class start or an earlier node
 do
 	local have = { [classStart.id] = true }
@@ -181,13 +207,15 @@ for i, s in ipairs(seq) do
 		end
 		why = " Needs " .. table.concat(names, " and ") .. " first."
 	end
-	if s.node.unlockConstraint and not mainUnlock then
+	local lockNode = (s.node.unlockConstraint and not mainUnlock) and s.node or gatedBy[s.id]
+	if lockNode then
 		local t = 0
-		for _, uid in ipairs(s.node.unlockConstraint.nodes or {}) do t = math.max(t, trialOf[uid] or 0) end
+		for _, uid in ipairs(lockNode.unlockConstraint.nodes or {}) do t = math.max(t, trialOf[uid] or 0) end
 		if t == 0 then bad("%s needs an unlock that is not in the ascendancy plan", s.node.dn)
 		else
-			local unlock = spec.nodes[s.node.unlockConstraint.nodes[1]]
-			why = string.format(" Locked until %s (trial %d).", unlock and unlock.dn or "?", t)
+			local unlock = spec.nodes[lockNode.unlockConstraint.nodes[1]]
+			why = string.format(" Locked until %s (trial %d)%s. Take every unmarked node first.", unlock and unlock.dn or "?", t,
+				lockNode ~= s.node and (", reached through " .. lockNode.dn) or "")
 			L = math.max(L, trialLevels[t])
 		end
 	end

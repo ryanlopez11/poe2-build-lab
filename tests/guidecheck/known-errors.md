@@ -10,3 +10,4 @@
 - Ignagduk +40 Spirit.
 
 ## What's checked
+- Bosses: channel Flame Breath, then fill the 6-second cooldown with Rend (the old rotation, GOTCHAS #84).

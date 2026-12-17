@@ -38,7 +38,7 @@ PoE2 has an official Build Planner that shows the plan right on your passive tre
 | 3 | In game, press **P** for the passive tree, click the **blue Build Planner icon** at the top left, and pick the build |
 | 4 | Follow the highlighted nodes. Use this guide for what the planner can't tell you: **why**, **when things unlock**, **which gems to swap when**, and **how to play** |
 
-Each node in the file is tagged with the level you should take it at (hover it to see "Point N, about level L"). The nodes that need The Unseen Path (3rd trial) are set for level 58 or later, and Unforgiving for after the 4th trial. The file hasn't been tested in game yet. If the planner shows a locked node earlier than that, skip it and come back after the trial. The list is in the Leveling table below.
+Each node in the file is tagged with the level you should take it at (hover it to see "Point N, about level L"). The nodes that need The Unseen Path (3rd trial) are the **last** passives in the file and say "Locked until The Unseen Path"; Unforgiving comes after the 4th trial. Take every unmarked node first, even when a locked node's level has passed: the trial can come much later than our level estimate (Grisst was level 60 in Act 5 without it; Ryan, in game). The file was regenerated from Grisst's level 60 code and starts from that tree. The list is in the Leveling table below.
 
 ## How the build works
 
@@ -61,7 +61,7 @@ Skill gems unlock by tier. A tier-N gem needs a level-N uncut skill gem, so the 
 | 22-30 | Rend | Rage I, Concentrated Area, Elemental Armament II when you get the 3rd socket | **Cross Slash** (tier 7) for stuns and bosses, Ferocious Roar for instant Rage, Freezing Mark |
 | 31-51 | Rend for packs, **Oil Barrage** (tier 9) for bosses and range | Rend: Rage I, Concentrated Area, then Rapid Attacks II (tier 4). Oil Barrage: Concentrated Area, then Cold Attunement and Rapid Attacks II (on Glyph Howl). Burgeon I measured badly in game | Lingering Illusion once Ignagduk's +30 Spirit is in (Act 3) |
 | **52+** | **Flame Breath** (tier 13) | See the Flame Breath table | Rend stays for packs and keeps Rage I: it refills Rage between breaths. Ferocious Roar for a burst, Eternal Rage regenerates it from 58 |
-| 58+ | Flame Breath |  | **Eternal Rage** (tier 14, uses Spirit) |
+| 58+ | Flame Breath |  | **Eternal Rage** (tier 14) once you have 100 Spirit free (PoB; 130 with Herald of Ash). Rend with Rage II refills Rage faster until then |
 
 ### Your Rend setup (ranked in PoB on your level 48 code, boss)
 
@@ -126,7 +126,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | **Switch** | 52 | Cut **Flame Breath**. Supports in the order above. Rend stays for packs with Rage I, which refills Rage between breaths. Ferocious Roar for a burst until Eternal Rage at 58 |
 |  | 58 | Cut **Eternal Rage** |
 |  | 59 | **Voll's Protector** (body armour). Power Charges on crit from now on |
-| **3rd trial** | Interludes, ~50-60 | Passive Point, then **The Unseen Path**. Now go back and take the locked nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom |
+| **3rd trial** | After level 60 (not reached at 60 in Act 5, Ryan in game; exact level not checked) | Passive Point, then **The Unseen Path**. Only then take the locked nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom |
 | Interlude 3 | ~60 | Kill Lythara for +40 Spirit |
 | **4th trial** | Early maps, ~60-75 | Passive Point, then **Entwined Realities**. Take Unforgiving (+4 max Rage) |
 | Maps | 79 | A **Maji Talisman** base becomes wearable (100 Str, 67 Int) |
@@ -142,7 +142,8 @@ The Build Planner shows which nodes to take. These are the points worth knowing 
 | Your next 5 points | Strength, 2× Shapeshifted Damage, Area of Effect, **Bastion of the Forest** | +12% damage after 3 points, +34% toughness after 5 |
 | Next 10-20 points | **All Natural** before **Mind Over Matter** if you can path to it | All Natural gives +5% all resistances and 30% elemental damage. Mind Over Matter takes hits from mana first, and your mana pool is still small (my judgement, not a PoB number) |
 | Around 30 points | 3 Channelling Damage nodes | They do nothing for Rend. They're for Flame Breath at 52, so take them late |
-| 3rd trial | Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom and their small nodes | Locked until The Unseen Path |
+| Level 60, before the 3rd trial | Shapeshifted Skill Speed → **Swift Claw**, 2× Area Damage, 3× Critical Damage → **Barbaric Strength** (8 points) | +23% damage, all unlocked (PoB, level 60 code, boss view). **Mind Over Matter** is next in the tree (+36% toughness, PoB) but halves mana recovery; you ran dry with it before, so take it last and watch your mana |
+| 3rd trial | Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom and their small nodes | Locked until The Unseen Path. The planner lists them last |
 | 4th trial | Unforgiving | Locked until Entwined Realities |
 
 **Radial Force** is your one wasted point (worth 0). Refund it when you have spare gold.
@@ -193,7 +194,20 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 ### From 52, with Flame Breath
 
-- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Channel Flame Breath until Rage runs out. Press Ferocious Roar before the channel for Rage (Eternal Rage regenerates it from 58). During the 6-second cooldown, Rend and Cross Slash when the boss is stunnable.
+### Boss rotation (fight simulator)
+
+From `lua/fightsim.lua` on your level 56 code (60 s boss fight, every skill's numbers from PoB). It found the same order you did:
+
+1. **Ferocious Roar** (Raging Cry): a boss counts as 20 enemy Power, so you get 56 Rage, capped at your 30.
+2. **Flame Breath** until Rage runs out: **11.0 s** Empowered, 7.6 s without a Power Charge (you timed about 11 and 7).
+3. Roar, breathe again. Both cooldowns ran out during the breath.
+
+| Bar | Flame Breath uptime |
+|---|---|
+| **Roar + Flame Breath** | **93%** |
+| Rend with Rage II as the refill, no Roar | 73% |
+
+- Bosses: swap to the staff, Mark the boss, swap back. Get a Power Charge (Devour or Wing Blast until you have Voll's). Then the boss rotation above: Roar, breathe, Roar, breathe. Rend with Rage II is the refill when Roar has no enemies near (it needs them). Cross Slash when the boss is stunnable.
 - Maps: Oil Barrage and Rend for packs. Save Flame Breath for rares and bosses.
 
 ## Files
@@ -213,8 +227,9 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 | The Tivakai hook bug | From the old guide, not re-checked |
 | Support picks for Rend and Oil Barrage | Ranked in PoB on your level 48 code (every tier 1-4 support, then every 3-support set). Rage I assumes 15 to 30 Rage held; how much Rage you really hold depends on how often Rend hits |
 | Hit and Run, Ambrosia, Living Lightning | Not ranked: PoB can't judge them fairly |
-| Ferocious Roar's Rage | PoB doesn't model it without Raging Cry. Not measured |
-| Flame Breath endgame damage (790k) | A model of the channel, matching poe2db's data. Timed in game at ~52 with Rageforged I: about 7 s, 11 s Empowered = 4 s + 20 Rage at 6/s or 3/s (Rageforged spends 10 of your 30 at the start). The model now counts that |
+| Ferocious Roar's Rage | Game data: 2 Rage per enemy Power plus Raging Cry's 4 per 5 Power; a boss is 20 Power = 56 Rage (fight simulator). You saw it fill Rage in game |
+| Flame Breath endgame damage (790k) | A model of the channel, matching poe2db's data. Timed in game at ~52 with Rageforged I: about 7 s, 11 s Empowered = 4 s + 20 Rage at 6/s or 3/s (Rageforged spends 10 of your 30 at the start). The model now counts that. The cooldown starts when the breath starts (you, in game), so refilling Rage is the limit. Fight simulator: 93% uptime with Roar first at 56 |
+| Fight simulator assumptions you haven't tested | You can't use other skills while channelling. Every breath is Empowered. Every Rend hits. No inherent Rage loss during a breath. Tell me if any is wrong |
 
 
 ## Passive tree picture

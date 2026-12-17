@@ -109,7 +109,7 @@ window.LIBRARY = {
       unlocks: [
         { id: "t1", label: "1st trial (~22): Critical Damage Bonus on You, then The Lesser Harm", gives: "Enemy hits against you are Unlucky" },
         { id: "t2", label: "2nd trial (~36): Critical Hit Chance, then Forced Outcome", gives: "Every hit crits. Biggest damage node" },
-        { id: "t3", label: "3rd trial (~50-60): Passive Point, then The Unseen Path", gives: "Opens 16 tree nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom" },
+        { id: "t3", label: "3rd trial (after 60): Passive Point, then The Unseen Path", gives: "Opens 16 tree nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom" },
         { id: "t4", label: "4th trial (~60-75): Passive Point, then Entwined Realities", gives: "Opens Unforgiving (+4 max Rage)" },
         { id: "i-voll", label: "Voll's Protector (level 59)", gives: "Power Charges on crit. Before it, use Devour or Wing Blast" },
         { id: "i-maji", label: "Maji Talisman base (level 79, 100 Str, 67 Int)", gives: "The final weapon base" }],
@@ -158,14 +158,14 @@ window.LIBRARY = {
           bar: "Ferocious Roar (Rage), Rend, Oil Barrage, Cross Slash, Freezing Mark, Devour or Wing Blast (Power Charges)",
           passives: "Follow the Build Planner.",
           gear: "Talisman. Any staff in weapon set 2 (for Freezing Mark).",
-          play: "Bosses: swap to the staff, Mark, swap back. Get a Power Charge. Channel Flame Breath until Rage runs out, then Rend to rebuild during the 6 s cooldown. Maps: Oil Barrage and Rend for packs, Flame Breath for rares and bosses." },
+          play: "Bosses: swap to the staff, Mark, swap back. Get a Power Charge. Bosses: Ferocious Roar (Raging Cry) for full Rage, breathe until Rage runs out, Roar again, breathe again (Ryan, in game). Roar's 8 s cooldown and Flame Breath's 6 s both start on use, so after an 11 s breath both are ready. Packs without Roar: Rend (Rage II) to refill. Maps: Oil Barrage and Rend for packs, Flame Breath for rares and bosses." },
         { from: 58, to: 59, title: "Eternal Rage and Voll's Protector", do: [
-            "58: cut Eternal Rage (Spirit buff, more Rage).",
+            "58: cut Eternal Rage (tier 14), but it reserves 100 Spirit (PoB): with Herald of Ash (30) you need 130. Until then Rend with Rage II is your Rage refill, and it is faster (about 8.7 Rage/s vs 3.5/s from a level 14 Eternal Rage, PoB). Spirit: Lythara quest in Interlude 3 (+40), Spirit on gear.",
             "59: wear Voll's Protector. Power Charges on crit from now on.",
-            "3rd trial (Interludes, ~50-60): Passive Point, then The Unseen Path. Then take Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom."],
+            "Comradery, Calculated Hunter, Hidden Forms and Everlasting Bloom stay locked until the 3rd trial (The Unseen Path), which comes after 60 (Ryan: not reached at 60 in Act 5). Take the unlocked nodes first."],
           press: "Flame Breath", supports: "Elemental Armament II, Rapid Attacks II, Rageforged II, Burgeon II, Momentum",
           bar: "Eternal Rage, Rend, Oil Barrage, Cross Slash, Freezing Mark",
-          passives: "Locked nodes open after The Unseen Path (see the list on the left).",
+          passives: "Before the 3rd trial (PoB, level 60 code): Shapeshifted Skill Speed, Swift Claw, 2 Area Damage, 3 Critical Damage, Barbaric Strength (+23% damage). Mind Over Matter last (halves mana recovery). Locked nodes are last in the Build Planner.",
           gear: "Voll's Protector body. Kaom's Heart is the tankier option (fewer charges)." },
         { from: 60, to: 78, title: "Interlude 3 and early maps", do: [
             "Interlude 3 (~60): kill Lythara for +40 Spirit.",
@@ -265,7 +265,7 @@ window.LIBRARY = {
           gear: "Blackflame ring doubles damage. Doedre's Tenure: 100% increased Spell Damage." },
         { from: 58, to: 64, title: "Cast on Dodge and the last trials", do: [
             "58: Cast on Dodge with Tornado (Boundless Energy II, Efficiency II, Energy Retention).",
-            "3rd and 4th trials (55-70): Skill Gem Quality + Implanted Gems, then Reduced Attribute Requirements + Gem Studded.",
+            "3rd and 4th trials (after 60; Grisst had not reached the 3rd at 60): Skill Gem Quality + Implanted Gems, then Reduced Attribute Requirements + Gem Studded.",
             "Cap fire, cold and lightning at 75% before maps."],
           press: "Flameblast", supports: "Searing Flame II, Considered Casting, Concentrated Area, Controlled Destruction, Burgeon II",
           bar: "Cast on Dodge + Tornado, Oil Grenade, Sigil of Power, Withering Presence",

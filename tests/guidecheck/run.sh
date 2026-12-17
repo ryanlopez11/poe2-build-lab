@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/../.." || exit 1
 out=$(python3 tools/guidecheck.py tests/guidecheck/known-errors.md tests/guidecheck/known-planner.json --ranking tests/guidecheck/rank-oil.json)
 fail=0
-for want in "SOURCE.*Rend" "BUFF.*Sigil of Power" "RANK.*Burgeon I" "TIER.*Oil Barrage tier 7" "UNLOCK.*tier 9 = 30" "ITEM.*Voll's Protector" "SUPPORT.*Rage I cannot support Herald of Ash" "QUEST.*Ignagduk" "SOCKETS.*Rend"; do
+for want in "SOURCE.*Rend" "BUFF.*Sigil of Power" "RANK.*Burgeon I" "TIER.*Oil Barrage tier 7" "UNLOCK.*tier 9 = 30" "ITEM.*Voll's Protector" "SUPPORT.*Rage I cannot support Herald of Ash" "QUEST.*Ignagduk" "SOCKETS.*Rend" "ROTATION.*Flame Breath"; do
   echo "$out" | grep -q "$want" || { echo "MISSED: $want"; fail=1; }
 done
 [ $fail = 0 ] && echo "guidecheck regression: all known errors caught"

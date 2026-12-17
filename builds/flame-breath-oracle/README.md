@@ -63,13 +63,13 @@ Budget kit (talisman, amulet, body, helmet, gloves all mid-tier rares, cumulativ
 Items were written by hand as "mid-tier" guesses; prices were not checked.
 
 Model dependence: stock PoB caps Flame Breath by its 6 s cooldown → **6,198 DPS** standard. The lab number assumes
-the channel is not capped (patch 0001) and uses `lab.rageModel` (channel 5 s + (R − Rageforged spend)/3 s, then 6 s cooldown; uptime 0.76 before 2026-12-16, 0.735 now that Rageforged II's average 7 Rage is subtracted).
+the channel is not capped (patch 0001) and takes channel uptime and Rage from the fight simulator (`lua/fight.lua`, README 14b), which plays the bar with PoB's numbers (GOTCHAS #84-#86). Uptime: 0.621 on the ladder bar (Eternal Rage only), 0.835 with Rage II on Rend in place of Close Combat II, **0.954 with Ferocious Roar + Raging Cry** added (56 Rage from a boss's 20 Power; Eternal Rage then adds nothing on bosses). Before 2026-12-16 a hand formula put the cooldown after the channel (0.735).
 PoB lists Rage cost 360/min (6/s); if the channel is extended at R/6 s instead, uptime drops ~10-12%. Not verified in game.
 
 Game data check (poe2db, 2026-12-13, https://poe2db.tw/us/Flame_Breath): Rage cost ignored for the first 4 s (+0-1 s
 from quality), then 6 Rage/s, 50% less while Empowered (consumes a Power Charge), cooldown 6 s, minimum channel 3 s.
-At 42 max Rage: Empowered + 20% quality = 4+1+42/3 = 19 s = `lab.rageModel` exactly; not Empowered = 11-12 s (-12 to -15%).
+At 42 max Rage: Empowered + 20% quality = 4+1+42/3 = 19 s = the fight simulator's breath length exactly (16.7 s with Rageforged II's average 7); not Empowered = 11-12 s (-12 to -15%).
 
-**In game (Ryan, Grisst level ~52, 2026-12-16, quality 5%, Rageforged I on Flame Breath):** about **7 s** without a Power Charge and **11 s** Empowered. Explained by Rageforged I spending 10 of his 30 Rage at the start: 4 + 20/6 = 7.3 s, 4 + 20/3 = 10.7 s. Game data confirmed; `lab.rageModel` now subtracts the Rageforged spend (`lab.rageSpend`: I = 10, II = 7 average). Endgame DPS 815,602 -> 789,940 (-3.1%), optimised 772,313 -> 747,923 (-3.2%), uptime 0.760 -> 0.735 (GOTCHAS #82).
+**In game (Ryan, Grisst level ~52, 2026-12-16, quality 5%, Rageforged I on Flame Breath):** about **7 s** without a Power Charge and **11 s** Empowered. Explained by Rageforged I spending 10 of his 30 Rage at the start: 4 + 20/6 = 7.3 s, 4 + 20/3 = 10.7 s. Game data confirmed; the model subtracts the Rageforged spend (I = 10, II = 7 average; now read from the support's stats by `lua/fight.lua`). Endgame DPS 815,602 -> 789,940 (-3.1%), optimised 772,313 -> 747,923 (-3.2%), uptime 0.760 -> 0.735 (GOTCHAS #82).
 The build gets Power Charges from "25% chance to gain a Power Charge on Critical Hit" + Forced Outcome (all hits crit).
 Updated guide (Claude Doc): https://claude.ai/artifact/RkvE28pTVdgW4hGFDmVHKL

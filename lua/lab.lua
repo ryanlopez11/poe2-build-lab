@@ -231,29 +231,41 @@ function lab.applyMechanics(profile)
 	end
 end
 
--- Rage drained while channelling: average Rage over a cycle and the share of time spent channelling.
--- Cycle: channel for T = 5 + R/3 s while Rage falls from R to 0 (poe2db: 4 s free + 1 s from 20% quality, then 3 Rage/s while Empowered).
--- Rageforged spends Rage when the channel starts (I: 10; II: 10 with a 30% skip, so 7 on average), so the channel runs on
--- R - spend (GOTCHAS #82; Ryan timed 7 s / 11 s Empowered at 30 Rage with Rageforged I = 4 + 20/6, 4 + 20/3).
--- These constants came from the Flame Breath Oracle work; check them for any new build that uses it.
-function lab.rageModel(R, spend)
-	R = math.max(0, R - (spend or 0))
-	local T = 5 + R / 3
-	local avg = (5 * R + (R / 3) * (R / 2)) / T
-	return avg, T / (T + 6)
-end
-
--- Rage a channelled Flame Breath group spends up front from Rageforged (0 if none).
-function lab.rageSpend()
+-- Rage-channel skills (profile.mechanics.rage == "channel", e.g. Flame Breath): uptime and Rage come from
+-- the fight simulator (lua/fight.lua), which plays the profile's fight bar (profile.fight.skills) with PoB's
+-- numbers and picks the best rotation. It replaced a hand-written formula in 2026-12 (GOTCHAS #84, #85).
+-- The bar is described once and reused while its gems and max Rage stay the same.
+local fightSig, fightUp, fightRage
+local function fightModel(profile, Rmax)
+	local F = require("fight")
+	local names = (profile.fight and profile.fight.skills) or profile.skills
+	local sig = { tostring(Rmax) }
+	local want = {}
+	for _, n in ipairs(names) do want[n] = true end
 	for _, g in ipairs(build.skillsTab.socketGroupList) do
-		if g.enabled ~= false and g.gemList[1] and g.gemList[1].nameSpec == "Flame Breath" then
+		if g.enabled ~= false and g.gemList[1] and (want[g.gemList[1].nameSpec] or want[g.label or ""]) then
 			for _, gem in ipairs(g.gemList) do
-				if gem.enabled ~= false and gem.nameSpec == "Rageforged II" then return 7 end
-				if gem.enabled ~= false and gem.nameSpec == "Rageforged I" then return 10 end
+				if gem.enabled ~= false then sig[#sig + 1] = gem.nameSpec .. "@" .. tostring(gem.level) .. "/" .. tostring(gem.quality) end
 			end
 		end
 	end
-	return 0
+	sig = table.concat(sig, ",")
+	if sig ~= fightSig then
+		fightUp, fightRage = F.channelModel(profile, true)
+		fightSig = sig
+	end
+	return fightUp, fightRage
+end
+
+-- A tree node that can't be allocated yet: it has an unlockConstraint (Oracle-only nodes need The Unseen Path,
+-- the 3rd trial) whose unlocking node isn't allocated in the current tree (GOTCHAS #45, #53, #87).
+function lab.lockedNow(n)
+	if not (n and n.unlockConstraint) then return false end
+	for _, id in ipairs(n.unlockConstraint.nodes or {}) do
+		local u = build.spec.nodes[id]
+		if u and u.alloc then return false end
+	end
+	return true
 end
 
 ---------------------------------------------------------------- skills + numbers
@@ -349,8 +361,7 @@ function lab.evaluator(profile)
 		local dps = math.exp(logsum / #groups)
 		local uptime = profile.uptime or 1
 		if profile.mechanics.rage == "channel" then
-			local _, up = lab.rageModel(first.MaximumRage or 30, lab.rageSpend())
-			uptime = uptime * up
+			uptime = uptime * fightModel(profile, first.MaximumRage or 0)
 		end
 		local D = lab.defenseValue(d, metric)
 		return {
@@ -361,11 +372,11 @@ function lab.evaluator(profile)
 	end
 end
 
--- Set the Rage config input to the channel-cycle average (profile.mechanics.rage == "channel")
+-- Set the Rage config input to the simulator's average Rage while channelling (profile.mechanics.rage == "channel")
 function lab.applyRage(profile)
 	if profile.mechanics.rage ~= "channel" then return end
-	local R = build.calcsTab.mainOutput.MaximumRage or 30
-	build.configTab.input.multiplierRage = math.floor(lab.rageModel(R, lab.rageSpend()) + 0.5)
+	local _, rage = fightModel(profile, build.calcsTab.mainOutput.MaximumRage or 0)
+	build.configTab.input.multiplierRage = math.floor(rage + 0.5)
 	build.configTab:BuildModList() lab.frames(2)
 end
 

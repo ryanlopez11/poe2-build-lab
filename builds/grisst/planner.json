@@ -1,12 +1,12 @@
 {
   "name": "Flame Breath Oracle (Grisst)",
   "author": "Ryan's build lab",
-  "description": "Grisst's road map from level 14 to the finished Flame Breath Oracle. Rend until 52, then Flame Breath. Passives are numbered in the order to take them; hover a node for its point number and rough level. Nodes that need The Unseen Path (3rd trial) or Entwined Realities (4th) only show from those trials. Levels are estimates from Path of Building, not fixed.",
-  "trialLevels": [22, 36, 55, 68],
-  "currentLevel": 14,
+  "description": "Grisst's road map from level 14 to the finished Flame Breath Oracle. Rend until 52, then Flame Breath. Updated from Grisst at level 60. Passives are numbered in the order to take them; hover a node for its point number and rough level. Nodes that need The Unseen Path (3rd trial) are last in the list and marked Locked: take every unmarked node first, even if the planner's level for a locked node has passed. Levels are estimates from Path of Building, not fixed.",
+  "trialLevels": [22, 36, 65, 75],
+  "currentLevel": 60,
   "skills": [
     { "gem": "Rend", "granted": "item", "levels": [1, 100], "text": "Main skill until 52, then pack clear. Rage I makes it give 3 Rage per hit: 1% more damage for all your attacks per Rage, up to 30. Supports ranked in PoB at levels 14, 31, 48 and 53 (3 sockets).",
-      "supports": [ { "gem": "Rage I", "levels": [1, 100], "text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it after 52: until Eternal Rage (58) it is what refills Rage between Flame Breath channels. Rage II if you have it" }, { "gem": "Concentrated Area", "levels": [1, 100], "text": "+31% Rend in PoB" }, { "gem": "Rapid Attacks II", "levels": [36, 100], "text": "3rd socket (tier IV), +16% in PoB. Elemental Armament II (+15%) if you have no IV. Rend comes from the Talisman: it has 3 sockets until item or character level 64 (source, not checked in game)" }, { "gem": "Elemental Armament II", "levels": [64, 100], "text": "4th socket, once the game gives it (level 64, not checked)" } ] },
+      "supports": [ { "gem": "Rage I", "levels": [1, 100], "text": "Rage on every hit: Rend and Oil Barrage +15% to +31% (PoB, 15 to 30 Rage held). Keep it for good, Rage II if you have it: it refills Rage between Flame Breath channels (endgame model: 66% -> 86% uptime with Eternal Rage)" }, { "gem": "Concentrated Area", "levels": [1, 100], "text": "+31% Rend in PoB" }, { "gem": "Rapid Attacks II", "levels": [36, 100], "text": "3rd socket (tier IV), +16% in PoB. Elemental Armament II (+15%) if you have no IV. Rend comes from the Talisman: it has 3 sockets until item or character level 64 (source, not checked in game)" }, { "gem": "Elemental Armament II", "levels": [64, 100], "text": "4th socket, once the game gives it (level 64, not checked)" } ] },
     { "gem": "Herald of Ash", "levels": [10, 100], "supports": ["Magnified Area I"] },
     { "gem": "Wing Blast", "levels": [6, 100], "text": "Knockback when you are surrounded. Also a Power Charge source until 59.", "finalSupportsFrom": 14 },
     { "gem": "Pounce", "levels": [6, 100], "text": "Movement." },

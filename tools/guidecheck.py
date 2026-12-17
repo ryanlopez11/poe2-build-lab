@@ -20,6 +20,8 @@ Checks (GUIDE-WORKFLOW step "Fact check", GOTCHAS #72-#74):
   SOCKETS  planner skills with "granted": "item" / "ascendancy" (Talisman Rend, ...) can't take
            Jeweller's Orbs: no level may list more supports than the game gives (2, 3 at 36,
            4 at 64, 5 at 90; GRANTED_SOCKETS, GOTCHAS #83)
+  ROTATION a guide with a Rage-consuming skill (Flame Breath) needs a boss rotation from lua/fight.lua: a heading with "rotation" and the words
+           "fight simulator", plus its open assumptions in "What's checked" (GOTCHAS #84-#86)
   NOTE     claims marked as not checked ("old guide", "not re-checked", "guess", ...) are listed,
            and the guide must have a "What's checked" section so readers see them
 Exit code 1 if any ERROR (or any WARN with --strict).
@@ -210,6 +212,13 @@ class Checker:
                 unverified.append((where, line.strip()[:140]))
         for where, l in unverified:
             self.report("NOTE", "NOTE", where, "marked not checked: " + l)
+        # skills whose damage depends on a resource refilled between uses (Rage channels): the rotation decides it
+        timed = sorted(g["name"] for g in mentioned if "ConsumesRage" in g["skillTypes"])
+        if path.endswith(".md") and timed:
+            has_rotation = bool(re.search(r"^#+ .*rotation", text, re.I | re.M)) and "fight simulator" in text.lower()
+            if not has_rotation:
+                self.report("ERROR", "ROTATION", os.path.relpath(path, ROOT),
+                            f"{', '.join(timed)}: timing decides the damage. Add a \"Boss rotation (fight simulator)\" section from lua/fightsim.lua (README 14b) and list its open assumptions in \"What's checked\"")
         if path.endswith(".md") and not has_checked_section:
             self.report("WARN", "NOTE", os.path.relpath(path, ROOT), "no \"What's checked\" section: readers can't see which claims are unverified")
 

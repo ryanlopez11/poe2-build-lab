@@ -59,7 +59,8 @@ while point < POINTS do
 		local n = spec.nodes[id]
 		if n and not n.alloc and n.path and #n.path > 0 then
 			local inside, add = true, {}
-			for _, p in ipairs(n.path) do if not final[p.id] then inside = false end add[p] = true end
+			-- never route through a node the character can't take yet (trial-locked; GOTCHAS #87)
+			for _, p in ipairs(n.path) do if not final[p.id] or lab.lockedNow(p) then inside = false end add[p] = true end
 			if inside then
 				local g = (ev({ addNodes = add }).score - cur) / #n.path
 				if g > 1e-9 and (not bestG or g > bestG) then best, bestG, bestPath = n, g, n.path end
