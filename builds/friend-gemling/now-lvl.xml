@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build ascendClassName="Gemling Legionnaire" characterLevelAutoMode="false" className="Mercenary" level="37" mainSocketGroup="2" targetVersion="0_1" viewMode="IMPORT">
+	<Build ascendClassName="Gemling Legionnaire" characterLevelAutoMode="false" className="Mercenary" level="39" mainSocketGroup="2" targetVersion="0_1" viewMode="IMPORT">
 		<Buffs buffList="Ice Bite, Virtuous Barrier" combatList="" curseList="Frost Bomb, Oil Grenade"/>
 		<TimelessData devotionVariant1="1" devotionVariant2="1" searchList="" searchListFallback=""/>
 	</Build>
@@ -103,16 +103,6 @@ Implicits: 3
 			<ModRange id="8" range="0.5"/>
 		</Item>
 		<Item id="6">
-			Rarity: NORMAL
-Crimson Amulet
-Unique ID: 9d555eea883b549a271ae1f2bfccb0fdb77e18ea04615758efa75fef4c4336a8
-Item Level: 9
-LevelReq: 0
-Implicits: 1
-2.7 Life Regeneration per second
-			<ModRange id="1" range="0.5"/>
-		</Item>
-		<Item id="7">
 			Rarity: MAGIC
 Colossal Life Flask of the Verdant
 Unique ID: 1be5d33c0777b8fff68a025bbf61438a30a9905d63cd5eac6634bd3e34ad401a
@@ -123,7 +113,7 @@ Implicits: 0
 Gains 0.20 Charges per Second
 			<ModRange id="1" range="0.5"/>
 		</Item>
-		<Item id="8">
+		<Item id="7">
 			Rarity: RARE
 Skull Knot
 Ruby Ring
@@ -144,67 +134,104 @@ Gain 8 Mana per enemy killed
 			<ModRange id="5" range="0.5"/>
 			<ModRange id="6" range="0.5"/>
 		</Item>
-		<Item id="9">
-			Rarity: RARE
-Foe Sole
-Braced Sabatons
-Armour: 56
-Evasion: 42
-Unique ID: 7402c8385a835846548bc124269edecb1ad5877e475179a4f89412c1ad850b4b
-Item Level: 25
+		<Item id="8">
+			Rarity: NORMAL
+Ruby Charm
+Unique ID: a6ed93677f6330261e30649dcdc072a36079ca77ba5092b7eb21f1f0fc0d2af5
+Item Level: 11
 Quality: 0
-LevelReq: 17
-Implicits: 0
-10% increased Movement Speed
-+15 to Armour
-+7 to Evasion Rating
-+14 to Strength
-+14% to Lightning Resistance
-+69 to Stun Threshold
+LevelReq: 5
+Implicits: 1
+Used when you take Fire damage from a Hit
+		</Item>
+		<Item id="9">
+			Rarity: MAGIC
+Shade&apos;s Jade Amulet of the Flatworm
+Unique ID: db908cd6b577504b4ffbd627432386edd2628f03cacecf4eb0fa66f8d81e3b57
+Item Level: 36
+LevelReq: 8
+Implicits: 1
++14 to Dexterity
+13% increased Evasion Rating
+3.5 Life Regeneration per second
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
+		</Item>
+		<Item id="10">
+			Rarity: RARE
+Oblivion Hoof
+Studded Boots
+Evasion: 379
+Unique ID: abbba0a5f2f3b456b06310bbe155e0ddb3e2fcabb5fa945018fee5ab29c3ff9d
+Item Level: 38
+Quality: 0
+Sockets: S
+Rune: Lesser Desert Rune
+LevelReq: 54
+Implicits: 3
+{enchant}{rune}Bonded: +20 to maximum Life
+{enchant}{rune}Bonded: +20 to maximum Mana
+{enchant}{rune}+10% to Fire Resistance
++81 to Evasion Rating
+42% increased Evasion Rating
++12 to maximum Mana
+15% reduced Attribute Requirements
++12 to Dexterity
++20% to Cold Resistance
 			<ModRange id="4" range="0.5"/>
 			<ModRange id="5" range="0.5"/>
 			<ModRange id="6" range="0.5"/>
-		</Item>
-		<Item id="10">
-			Rarity: MAGIC
-Smoking Amethyst Ring of the Seal
-Unique ID: c3d99178e8e9fd4a11b057fd6628b50c950966a02022a97243b14d213182b24a
-Item Level: 20
-LevelReq: 20
-Implicits: 1
-+8% to Chaos Resistance
-Adds 7 to 12 Fire damage to Attacks
-+8% to Cold Resistance
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+			<ModRange id="8" range="0.5"/>
+			<ModRange id="9" range="0.5"/>
 		</Item>
 		<Item id="11">
 			Rarity: RARE
-Chimeric Lash
-Long Belt
-Charm Slots: 1
-Unique ID: 33152e7665c1b5b5507ae23e5dfda3b17d4559829ff4a4e7e4def1a2306b6489
-Item Level: 20
-LevelReq: 20
+Fate Knuckle
+Prismatic Ring
+Unique ID: e9f8f927cf03323c5e6f11f24478784231783491ce3008d87a0d03e45bd8abab
+Item Level: 42
+LevelReq: 35
+Implicits: 1
++7% to all Elemental Resistances
+Adds 6 to 9 Physical Damage to Attacks
++33 to maximum Life
++7 to Strength
+Gain 4 Life per enemy killed
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="12">
+			Rarity: RARE
+Nemesis Clasp
+Wide Belt
+Charm Slots: 2
+Unique ID: 690c3b092b5fc84651f94764b831d43b1638eaa60bef296e795410cc8a6b592f
+Item Level: 36
+LevelReq: 26
 Implicits: 2
-16% increased Charm Effect Duration
-Has 1 Charm Slot
-12% increased Flask Mana Recovery rate
-+8% to Fire Resistance
-+6% to Cold Resistance
-12% increased Charm Charges gained
+Has 2 Charm Slots
+24% increased Flask Charges gained
++17 to maximum Mana
+22% increased Flask Mana Recovery rate
+10% increased Charm Effect Duration
++20 to Strength
++6% to Lightning Resistance
+7 Life Regeneration per second
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 			<ModRange id="4" range="0.5"/>
 			<ModRange id="5" range="0.5"/>
 			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+			<ModRange id="8" range="0.5"/>
 		</Item>
-		<Item id="12">
+		<Item id="13">
 			Rarity: UNIQUE
 Taryn&apos;s Shiver
 Gelid Staff
@@ -224,7 +251,7 @@ Enemies Frozen by you take 100% increased Damage
 			<ModRange id="4" range="0.5"/>
 			<ModRange id="5" range="0.5"/>
 		</Item>
-		<Item id="13">
+		<Item id="14">
 			Rarity: MAGIC
 Dense Colossal Mana Flask of the Verdant
 Unique ID: 907db485467152d278f4478429e437b866404c7abf414b4fe739950fe424aa58
@@ -237,7 +264,7 @@ Gains 0.20 Charges per Second
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 		</Item>
-		<Item id="14">
+		<Item id="15">
 			Rarity: RARE
 Hypnotic Hold
 Bolstered Mitts
@@ -265,25 +292,25 @@ Gain 18 Life per enemy killed
 		</Item>
 		<ItemSet id="1" title="Default" weaponSet="1">
 			<Slot itemId="4" itemPbURL="" name="Weapon 1"/>
-			<Slot itemId="12" itemPbURL="" name="Weapon 1 Swap"/>
+			<Slot itemId="13" itemPbURL="" name="Weapon 1 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
 			<Slot itemId="5" itemPbURL="" name="Helmet"/>
 			<Slot itemId="3" itemPbURL="" name="Body Armour"/>
-			<Slot itemId="14" itemPbURL="" name="Gloves"/>
-			<Slot itemId="9" itemPbURL="" name="Boots"/>
-			<Slot itemId="6" itemPbURL="" name="Amulet"/>
-			<Slot itemId="10" itemPbURL="" name="Ring 1"/>
-			<Slot itemId="8" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="15" itemPbURL="" name="Gloves"/>
+			<Slot itemId="10" itemPbURL="" name="Boots"/>
+			<Slot itemId="9" itemPbURL="" name="Amulet"/>
+			<Slot itemId="11" itemPbURL="" name="Ring 1"/>
+			<Slot itemId="7" itemPbURL="" name="Ring 2"/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
-			<Slot itemId="11" itemPbURL="" name="Belt"/>
+			<Slot itemId="12" itemPbURL="" name="Belt"/>
 			<Slot itemId="2" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="1" itemPbURL="" name="Charm 2"/>
-			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
-			<Slot itemId="7" itemPbURL="" name="Flask 1"/>
-			<Slot itemId="13" itemPbURL="" name="Flask 2"/>
+			<Slot itemId="8" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="6" itemPbURL="" name="Flask 1"/>
+			<Slot itemId="14" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Leg 1"/>
@@ -305,13 +332,14 @@ Gain 18 Life per enemy killed
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:11641">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemAscendancyVirtuousBarrier" level="10" nameSpec="Virtuous Barrier" quality="0" skillId="VirtuousBarrierPlayer" variantId="AscendancyGemlingVirtuousBarrier"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="false" set2="true" set3="false" slot="Weapon 1 Swap" source="Item:12:Taryn&apos;s Shiver, Gelid Staff">
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="false" set2="true" set3="false" slot="Weapon 1 Swap" source="Item:13:Taryn&apos;s Shiver, Gelid Staff">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemFreezingShards" level="3" nameSpec="Freezing Shards" quality="0" skillId="FreezingShardsPlayer" variantId="FreezingShards"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
 				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemGasGrenade" level="9" nameSpec="Gas Grenade" quality="0" skillId="ToxicGrenadePlayer" variantId="ToxicGrenade"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" variantId="AddedFireDamageSupport"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemIngenuity" level="1" nameSpec="Cooldown Recovery I" quality="0" skillId="SupportCooldownRecoveryPlayer" variantId="CooldownRecoverySupport"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
 				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemIncendiaryShot" level="9" nameSpec="Incendiary Shot" quality="0" skillId="IncendiaryShotAmmoPlayer" variantId="IncendiaryShot"/>
@@ -352,9 +380,9 @@ Gain 18 Life per enemy killed
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="3" ascendancyInternalId="Mercenary3" classId="9" classInternalId="9" masteryEffects="" nodes="55,1773,2847,4525,6660,7526,7741,8510,9796,11641,12293,13030,14343,17702,18923,20952,21572,21755,24367,24922,27262,28876,34201,34882,36298,39050,40918,42500,48635,49110,49657,50986,51048,51213,52125,52746,54148,54282,54417,54746,55536,55802,56608,56978,58814,59881,59915,61976,62310,63526" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="3" ascendancyInternalId="Mercenary3" classId="9" classInternalId="9" masteryEffects="" nodes="55,1773,2847,4525,6660,7526,7741,8510,9796,11641,12293,13030,14343,17702,17717,18923,20952,21572,21755,24367,24922,27262,28876,34201,34882,36298,39050,40918,42500,48635,49110,49657,50986,51048,51213,52125,52746,54148,54282,54417,54746,55536,55802,56608,56978,58713,58814,59881,59915,61976,62310,63526" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgkDMAA3Bu0LHxGtGgQdZh49IT4mRC15MAUy5jgHRSZJ61HYVERU-18vYVpqfnDMhZmIQo3KmIqf1qYEvfu_1sH5x2jIDcudzgrThNQK1JHV2tn63SDekuW-6enqC_IY82b4JgAA
+				https://www.pathofexile.com/passive-skill-tree/AAAABgkDMgA3Bu0LHxGtGgQdZh49IT4mRC15MAUy5jgHRSZFNUnrUdhURFT7Xy9hWmp-cMyFmYhCjcqYip_WpgS9-7_WwfnHaMgNy53OCtOE1ArUkdXa2frdIN6S5Vnlvunp6gvyGPNm-CYAAA==
 			</URL>
 			<WeaponSet1 nodes="55,8510,13030"/>
 			<Sockets/>
