@@ -1,0 +1,13 @@
+{
+  "note": "Changes newer than names.json. 'removed' wins over names.json; 'added' is accepted as real. Every entry needs a source. Drop entries once names.json is refreshed past them.",
+  "removed": [
+    {"name": "Crimson Copper", "source": "In game 2026-12-17: filter load error 'No base types found exactly matching \"Crimson Copper\"' (Ryan's friend). NeverSink 1.0.1 changelog: crimson currencies renamed to Sanguar."},
+    {"name": "Crimson Leather", "source": "NeverSink 1.0.1 (2026-12-17) dropped it in the same rename."},
+    {"name": "Crimson Silver", "source": "NeverSink 1.0.1 (2026-12-17) dropped it in the same rename."}
+  ],
+  "added": [
+    {"name": "Sanguar Oil", "source": "NeverSink 1.0.1 (2026-12-17), rename of a Crimson currency; not in names.json snapshot 1.0.0.4.3 yet."},
+    {"name": "Sanguar Resin", "source": "NeverSink 1.0.1 (2026-12-17), rename of a Crimson currency; not in names.json snapshot 1.0.0.4.3 yet."},
+    {"name": "Sanguar Thread", "source": "NeverSink 1.0.1 (2026-12-17), rename of a Crimson currency; not in names.json snapshot 1.0.0.4.3 yet."}
+  ]
+}

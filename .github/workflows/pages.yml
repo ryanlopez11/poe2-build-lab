@@ -3,7 +3,7 @@ name: Build Book site
 on:
   push:
     branches: [main]
-    paths: ['buildbook/**', '.github/workflows/pages.yml']
+    paths: ['buildbook/**', 'filters/gamedata/**', 'tools/filtercheck.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check filter item names (GOTCHAS #88)
+        run: python3 tools/filtercheck.py buildbook/site/files/*/*.filter
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

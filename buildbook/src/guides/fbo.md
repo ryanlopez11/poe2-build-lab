@@ -166,7 +166,9 @@ Spend on the Talisman first. A mid-tier rare Talisman halves the build's damage,
 
 ## Item filter
 
-Three filters, each NeverSink Regular 1.0.0a with a Flame Breath Oracle layer on top. They are in the project files under filters/flame-breath-oracle/.
+Three filters, each NeverSink Regular 1.0.1a with a Flame Breath Oracle layer on top. They are in the project files under filters/flame-breath-oracle/.
+
+**"Failed to load Item Filter ... Crimson Copper"?** Your copy is from before 17 Dec 2026. A game patch renamed some currencies and the old NeverSink base still named them. Download the filters again from this page (1.0.1a, fixed) and pick them again in Options. Every filter here is now checked against the game's item names before it is published.
 
 | File | Use from | What the build layer does |
 |---|---|---|

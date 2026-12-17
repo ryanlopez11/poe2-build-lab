@@ -5,7 +5,7 @@ Usage:
   bin/lab lua/dumpgamedata.lua            # once per PoB pin: writes out/gamedata.json
   python3 tools/guidecheck.py FILE [FILE ...] [--strict] [--ranking out/rank-SKILL.json ...]
 
-FILE can be a guide (.md), buildbook/src/library.js, or a builds/<slug>/planner.json.
+FILE can be a guide (.md), buildbook/src/library.js, a builds/<slug>/planner.json, or a .filter.
 Checks (GUIDE-WORKFLOW step "Fact check", GOTCHAS #72-#74):
   GEM      every "Name II"-style gem name exists in PoB
   TIER     "Name (tier N)", "Support tiers: Name N", Tier table columns match PoB
@@ -22,6 +22,8 @@ Checks (GUIDE-WORKFLOW step "Fact check", GOTCHAS #72-#74):
            4 at 64, 5 at 90; GRANTED_SOCKETS, GOTCHAS #83)
   ROTATION a guide with a Rage-consuming skill (Flame Breath) needs a boss rotation from lua/fight.lua: a heading with "rotation" and the words
            "fight simulator", plus its open assumptions in "What's checked" (GOTCHAS #84-#86)
+  FILTER   every BaseType / Class name in a .filter exists in the game (tools/filtercheck.py;
+           the game refuses the whole filter at the first unknown name, GOTCHAS #88)
   NOTE     claims marked as not checked ("old guide", "not re-checked", "guess", ...) are listed,
            and the guide must have a "What's checked" section so readers see them
 Exit code 1 if any ERROR (or any WARN with --strict).
@@ -343,8 +345,18 @@ class Checker:
                 self.report("WARN", "RANK", where, f"{sup} on {skill} is not in PoB's top 25 for this stage ({rel})")
         self.report("NOTE", "RANK", rel, f"best {r['slots']}-support set for {r['skill']} (tier <= {r['tier']}): {' + '.join(best)}")
 
+    def check_filter(self, path):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import filtercheck
+        names, removed, ver = filtercheck.load_names()
+        rel = os.path.relpath(path, ROOT)
+        for ln, kind, v, why in filtercheck.check_text(open(path, encoding="utf-8-sig").read(), names, removed):
+            self.report("ERROR", "FILTER", f"{rel}:{ln}", f'{kind} "{v}": {why} (game data {ver}); the game will refuse this filter')
+
     def run(self, path):
-        if path.endswith(".json"):
+        if path.endswith(".filter"):
+            self.check_filter(path)
+        elif path.endswith(".json"):
             self.check_planner(path)
         else:
             self.check_text(path, open(path, encoding="utf-8").read())
