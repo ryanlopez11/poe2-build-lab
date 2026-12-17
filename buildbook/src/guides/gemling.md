@@ -243,7 +243,9 @@ Short channels clear packs fine; you do not need 10 stages on white and blue mon
 
 ## Loot filters and PoB codes
 
-Three loot filters, each the full NeverSink Regular filter (1.0.0a) with a build layer on top. Use one at a time and switch as you progress.
+Three loot filters, each the full NeverSink Regular filter (1.0.1a) with a build layer on top. Use one at a time and switch as you progress.
+
+**"Failed to load Item Filter ... Crimson Copper"?** Your copy is from before 17 Dec 2026. A game patch renamed some currencies and the old NeverSink base still named them. Download the filters again from this page (1.0.1a, fixed) and pick them again in Options. Every filter here is now checked against the game's item names before it is published.
 
 | File | Use from | What it highlights |
 |---|---|---|

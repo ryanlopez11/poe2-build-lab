@@ -1,0 +1,10 @@
+# Known past error (2026-12-17): NeverSink 1.0.0a still had "Crimson Copper" after GGG renamed it.
+# The game refused the whole filter: "Line 2538: ... No base types found exactly matching "Crimson Copper"".
+Show
+	BaseType == "Crimson Copper" "Crimson Iron" "Scarlet Hide"
+	SetFontSize 42
+#Show
+#	BaseType == "Commented Out Is Ignored"
+Show
+	Class == "Body Armours" "Not A Class"
+	BaseType "Legacy of"

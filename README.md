@@ -163,7 +163,9 @@ python3 tools/filter.py builds/flame-breath-oracle/filter.json
 ```
 
 Three files in `out/<slug>/filters/`: 1-Leveling, 2-EarlyMaps, 3-Endgame, each = build layer + NeverSink
-Regular. Details and the `filter.json` format: [docs/filters.md](docs/filters.md).
+Regular. Every file is checked for item names the game doesn't know (`tools/filtercheck.py`, GOTCHAS #88);
+a new NeverSink release only needs `python3 tools/filter.py --rebase <files>`. Details and the
+`filter.json` format: [docs/filters.md](docs/filters.md).
 
 ### 9. In-game Build Planner file (.build)
 

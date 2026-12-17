@@ -104,7 +104,9 @@ Paste one line into a vendor's search box. Not tested in game.
 | Minion Spirit Walker 2-EarlyMaps.filter | Maps (area level 65+) |
 | Minion Spirit Walker 3-Endgame.filter | Tier 15+ maps |
 
-Filters go in `Documents\My Games\Path of Exile 2\`, then pick them in Options > Game > Item Filter. They are NeverSink Regular 1.0.0a with a build layer on top: sceptres, spears and maces, the guide's uniques and evasion/energy shield armour stand out. While leveling, normal and magic armour of other types is hidden; rares and uniques never are.
+Filters go in `Documents\My Games\Path of Exile 2\`, then pick them in Options > Game > Item Filter. They are NeverSink Regular 1.0.1a with a build layer on top: sceptres, spears and maces, the guide's uniques and evasion/energy shield armour stand out. While leveling, normal and magic armour of other types is hidden; rares and uniques never are.
+
+**"Failed to load Item Filter ... Crimson Copper"?** Your copy is from before 17 Dec 2026. A game patch renamed some currencies and the old NeverSink base still named them. Download the filters again from this page (1.0.1a, fixed) and pick them again in Options. Every filter here is now checked against the game's item names before it is published.
 
 ## What's checked and what isn't
 

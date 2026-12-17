@@ -44,3 +44,23 @@ NeverSink Regular 1.0.0a uses alert sounds 1-6, so 12-14 never collide with curr
 The base file lives in `filters/neversink/NeverSink-<TYPE>-<VERSION>.filter`. Every generated file records
 that version in its header with a link to the releases page. To update: download the new Regular filter,
 put it in `filters/neversink/` (delete the old one), regenerate, and give Ryan the new files.
+Faster when only NeverSink changed: `python3 tools/filter.py --rebase <files>` swaps the NeverSink part of
+existing files and keeps each build layer byte for byte (also works on the hand-made Tactician file).
+Get the file with `git clone --depth 30 https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2` (the
+GitHub API is not allowed for that repo from the cloud session; plain git is) and read CHANGELOG.md.
+
+## Item names are checked (GOTCHAS #88)
+
+The game refuses the whole filter at the first BaseType or Class name it doesn't know. A patch on
+2026-12-17 renamed three currencies (Crimson Copper / Leather / Silver -> Sanguar Oil / Resin / Thread) and
+every filter we had stopped loading. Now:
+
+- `tools/filtercheck.py FILE...` checks every rule line against `filters/gamedata/names.json` (RePoE
+  snapshot of the game files) plus `filters/gamedata/overrides.json` (renames newer than the snapshot, each
+  with a source). `==` is exact but case-insensitive; a bare `BaseType "X"` must be part of some name.
+- `tools/filter.py` runs it on every file it writes and exits with an error if a name is unknown.
+- `tools/guidecheck.py` takes `.filter` files too (rule FILTER), and the Pages workflow checks every filter
+  in `buildbook/site/files/` before publishing.
+- Refresh the name list after a patch: `git clone --depth 1 https://github.com/repoe-fork/poe2`, then
+  `python3 tools/filtercheck.py --update-from poe2/data --version <game version> --date <YYYY-MM-DD>`,
+  and drop overrides the new snapshot already covers. RePoE lags patches by hours to a day.

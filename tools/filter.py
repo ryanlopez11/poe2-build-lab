@@ -2,6 +2,7 @@
 """Build-layer item filters on top of NeverSink's filter.
 
   python3 tools/filter.py builds/<slug>/filter.json [--neversink FILE] [--outdir out/<slug>/filters]
+  python3 tools/filter.py --rebase FILE.filter [FILE ...]   (new NeverSink base, build layer kept as is)
 
 Writes three files you swap between as you progress (all contain the full NeverSink filter below
 the build block):
@@ -12,13 +13,20 @@ the build block):
 Inputs: the build's filter.json (format in docs/filters.md), the gear-check JSON it points to
 (lua/gearcheck.lua --out), and out/bases.json (bin/lab lua/dumpbases.lua). The NeverSink file
 is filters/neversink/*.filter by default; its VERSION line is recorded in every output.
+Every written file goes through tools/filtercheck.py; a name the game does not know is an error,
+because the game refuses the whole filter at the first one (GOTCHAS #88).
 
-Sound tiers use built-in alert sounds that NeverSink Regular 1.0.0a does not use (it uses 1-6),
+--rebase swaps only the NeverSink part of already generated (or hand-made) filters, for when
+NeverSink ships a fix but the build layer has not changed. No gear check or bases needed.
+
+Sound tiers use built-in alert sounds that NeverSink Regular (1.0.0a-1.0.1a) does not use (it uses 1-6),
 so a build drop never sounds like currency. See GOTCHAS.md before changing them.
 """
 import argparse, datetime, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import filtercheck  # noqa: E402
 
 # Built-in alert sounds (id, volume). NeverSink Regular uses ids 1-6.
 SOUNDS = {"A": (12, 300), "B": (13, 300), "C": (14, 250)}
@@ -78,7 +86,11 @@ def neversink_body(path):
     if i < 0:
         sys.exit(f"{path} does not look like a NeverSink filter")
     j = text.rfind("\n#====", 0, i)  # include the ==== line above the title
-    body = text[j + 1:] if j >= 0 else text[i:]
+    if j < 0 and text.startswith("#===="):  # title block at the very top of NeverSink's file
+        j = -1
+        body = text
+    else:
+        body = text[j + 1:] if j >= 0 else text[i:]
     ver = re.search(r"# VERSION:\s*(\S+)", body)
     typ = re.search(r"# TYPE:\s*(\S+)", body)
     return body, (ver.group(1) if ver else "unknown"), (typ.group(1) if typ else "unknown")
@@ -173,18 +185,54 @@ def generate(spec, gear, bases, stage):
     return out, weapon_classes, armour_tags
 
 
+def verify(paths):
+    """Run filtercheck on written files; exit non-zero if the game would refuse any of them."""
+    names, removed, ver = filtercheck.load_names()
+    bad = 0
+    for fn in paths:
+        for ln, kind, v, why in filtercheck.check_text(open(fn, encoding="utf-8").read(), names, removed):
+            print(f"ERROR {fn}:{ln}: {kind} \"{v}\": {why}", file=sys.stderr)
+            bad += 1
+    if bad:
+        sys.exit(f"{bad} unknown item name(s): the game will refuse these filters. Get a fixed NeverSink base "
+                 f"or fix the build spec, then regenerate. (game data {ver}; see GOTCHAS #88)")
+    print(f"filtercheck: {len(paths)} file(s), all BaseType/Class names known (game data {ver} + overrides)")
+
+
+def rebase(paths, ns):
+    body, ver, typ = neversink_body(ns)
+    for fn in paths:
+        text = open(fn, encoding="utf-8-sig").read().replace("\r\n", "\n")
+        i = text.find("# NeverSink's Indepth Loot Filter")
+        if i < 0:
+            sys.exit(f"{fn}: no NeverSink part found")
+        lines = text[:i].split("\n")[:-1]  # lines above the title
+        if len(lines) >= 2 and lines[-1].startswith("#====") and lines[-2].strip() == "":
+            lines = lines[:-1]  # NeverSink's own top rule line sits right above its title
+        layer = "\n".join(lines) + "\n"
+        layer = re.sub(r"(# Base filter: NeverSink \S+ VERSION )[0-9][0-9A-Za-z.]*[0-9A-Za-z]", lambda m: m.group(1) + ver, layer)
+        open(fn, "w", encoding="utf-8", newline="\r\n").write(layer + body)
+        print(f"rebased {fn} on NeverSink {typ} {ver}")
+    verify(paths)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("spec")
+    p.add_argument("spec", nargs="?")
+    p.add_argument("--rebase", nargs="+", metavar="FILTER")
     p.add_argument("--neversink")
     p.add_argument("--bases", default=os.path.join(ROOT, "out", "bases.json"))
     p.add_argument("--outdir")
     a = p.parse_args()
-    spec_dir = os.path.dirname(os.path.abspath(a.spec))
-    spec = json.load(open(a.spec, encoding="utf-8"))
     ns = a.neversink or (sorted(glob.glob(os.path.join(ROOT, "filters", "neversink", "*.filter"))) or [None])[-1]
     if not ns:
         sys.exit("no NeverSink filter found; put one in filters/neversink/ or pass --neversink")
+    if a.rebase:
+        return rebase(a.rebase, ns)
+    if not a.spec:
+        p.error("give a filter.json spec, or --rebase FILES")
+    spec_dir = os.path.dirname(os.path.abspath(a.spec))
+    spec = json.load(open(a.spec, encoding="utf-8"))
     body, ver, typ = neversink_body(ns)
     if not os.path.exists(a.bases):
         sys.exit(f"{a.bases} missing: run  bin/lab lua/dumpbases.lua --out={a.bases}")
@@ -199,6 +247,7 @@ def main():
     outdir = a.outdir or os.path.join(ROOT, "out", os.path.basename(spec_dir), "filters")
     os.makedirs(outdir, exist_ok=True)
     today = datetime.date.today().isoformat()
+    written = []
     for n, (stage, label) in enumerate([("leveling", "Leveling"), ("earlymaps", "EarlyMaps"), ("endgame", "Endgame")], 1):
         blocks, wc, at = generate(spec, gear, bases, stage)
         head = [
@@ -217,6 +266,8 @@ def main():
         fn = os.path.join(outdir, f"{spec['name']} {n}-{label}.filter")
         open(fn, "w", encoding="utf-8", newline="\r\n").write(text)
         print(f"wrote {fn}  ({len(blocks)} build rules, NeverSink {ver})")
+        written.append(fn)
+    verify(written)
 
 
 if __name__ == "__main__":
