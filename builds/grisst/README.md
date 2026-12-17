@@ -49,6 +49,8 @@ and Living Lightning excluded (PoB can't judge them fairly). Rage I scored at th
 | now-lvl.xml (lvl 48, profile-48boss) | Rend | 1-4 | 30 | Rage I + Concentrated Area + Rapid Attacks II: 5,368 (Oil Barrage 17,804) | current 4,099 (Oil Barrage 13,599) |
 | now-lvl.xml | Rend | 1-4 | 15 | Concentrated Area + Rapid Attacks II + Cold Attunement 4,746; with Rage I 4,732 but Oil Barrage 15,695 | |
 | now-lvl.xml | Oil Barrage | 1-4 | - | Concentrated Area + Cold Attunement + Rapid Attacks II: 14,578 | current 13,599 (-6.7%) |
+| lvl60/grisst.xml (lvl 60, profile-53boss, enemy ignited by Flame Breath) | Rend, 3 sockets (4th at 64), Rage II kept (`--keep`), Rageforged and Hourglass excluded | 1-5 | 30 | Rage II + Concentrated Area + Immolate 6,408; 4 sockets + Close Combat II 7,565 | current Rage II + Conc + Rapid Attacks II 6,218 |
+| lvl60/grisst.xml | Oil Barrage, 4 sockets | 1-5 | - | Concentrated Area + Immolate + Elemental Armament II + Elemental Focus 26,924 (Close Combat II ties, but only up close) | current Rapid Attacks I + Conc + EA II 20,778 (-23%) |
 
 Fire Attunement is only +4% on Rend with Glyph Howl (cold and physical added damage). PoB doesn't count Ferocious
 Roar's Rage without Raging Cry, so the "no Rage support" rows assume 0 Rage. Flame Breath (52+) not ranked yet: no

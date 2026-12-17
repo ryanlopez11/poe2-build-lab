@@ -1,6 +1,8 @@
 -- stagesupports.lua: rank every support a skill could use at a road map stage, then the best full sets.
 -- Usage: bin/lab lua/stagesupports.lua --build=FILE --profile=P.json --skill="Rend" [--tier=2]
---        [--slots=3] [--top=10] [--rage=30] [--baserage=0] [--exclude="Hit and Run,Ambrosia I"] [--json=out.json]
+--        [--slots=3] [--top=10] [--rage=30] [--baserage=0] [--exclude="Hit and Run,Ambrosia I"] [--keep="Rage II"] [--json=out.json]
+-- --keep: supports that stay in every set for a reason PoB's single-skill DPS can't see (Rage II on Rend refills
+-- Flame Breath's Rage, fight simulator); they count toward --slots and the rest are ranked around them.
 -- Strips the skill's supports, tries each support gem with 1 <= Tier <= --tier that PoB says can
 -- support it (one at a time), keeps the --top best, then tries every --slots-sized set of those.
 -- Rage: PoB only counts Rage you tell it about. --rage is the average Rage while a Rage support
@@ -27,7 +29,11 @@ local main = A.skill
 local function setRage(n)
 	build.configTab.input.multiplierRage = n build.configTab:BuildModList()
 end
+local keep = {}
 local function setSupports(list)
+	local full = {} for _, c in ipairs(keep) do full[#full + 1] = c end
+	for _, c in ipairs(list) do full[#full + 1] = c end
+	list = full
 	for k = #g.gemList, 2, -1 do g.gemList[k] = nil end
 	local rage = false
 	for _, c in ipairs(list) do
@@ -63,6 +69,15 @@ for id, gd in pairs(build.data.gems) do
 		cands[#cands + 1] = { id = id, gd = gd }
 	end
 end
+for _, n in ipairs(lab.split(A.keep)) do
+	local found
+	for id, gd in pairs(build.data.gems) do if gd.name == n and gd.grantedEffect and gd.grantedEffect.support then found = { id = id, gd = gd } end end
+	assert(found, "--keep: no support gem named " .. n)
+	keep[#keep + 1] = found excl[n] = true
+end
+for i = #cands, 1, -1 do if excl[cands[i].gd.name] then table.remove(cands, i) end end
+nSlots = nSlots - #keep
+if #keep > 0 then base = setSupports({}) end
 local function line(r)
 	local t = {}
 	for _, n in ipairs(profile.skills) do t[#t + 1] = string.format("%s %.0f", n, r.skills[n] or 0) end
@@ -72,7 +87,7 @@ local function pct(r) return ((r.skills[main] or 0) / math.max(base.skills[main]
 lab.say("%s, no supports: %s (Rage %d)", main, line(base), rageOff)
 local cur = {}
 for k = 2, #orig do
-	for _, c in ipairs(cands) do if c.gd.name == orig[k].nameSpec then cur[#cur + 1] = c end end
+	for _, c in ipairs(cands) do if c.gd.name == orig[k].nameSpec then cur[#cur + 1] = c end end -- kept gems are added by setSupports
 end
 local rc = setSupports(cur)
 local names = {} for _, c in ipairs(cur) do names[#names + 1] = c.gd.name end
