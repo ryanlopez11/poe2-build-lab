@@ -1,7 +1,7 @@
 {
   "name":"Flame Breath Oracle (Grisst)",
   "author":"Ryan's build lab",
-  "description":"Grisst's road map from level 14 to the finished Flame Breath Oracle. Rend until 52, then Flame Breath. Updated from Grisst at level 60. Passives are numbered in the order to take them; hover a node for its point number and rough level. Nodes that need The Unseen Path (3rd trial) are last in the list and marked Locked: take every unmarked node first, even if the planner's level for a locked node has passed. Levels are estimates from Path of Building, not fixed.",
+  "description":"Grisst's road map from level 14 to the finished Flame Breath Oracle. Rend until 52, then Flame Breath. Updated from Grisst at level 66. Passives are numbered in the order to take them; hover a node for its point number and rough level. Nodes that need The Unseen Path (3rd trial) are last in the list and marked Locked: take every unmarked node first, even if the planner's level for a locked node has passed. Levels are estimates from Path of Building, not fixed.",
   "ascendancy":"Druid1",
   "passives":[{
       "id":"placeholder2",
@@ -287,7 +287,15 @@
       "level_interval":[1,100],
       "additional_text":"<green>{You already have this.}"
     },{
+      "id":"area_attacks12",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
       "id":"strength2",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"area_attacks6__",
       "level_interval":[1,100],
       "additional_text":"<green>{You already have this.}"
     },{
@@ -295,7 +303,15 @@
       "level_interval":[1,100],
       "additional_text":"<green>{You already have this.}"
     },{
+      "id":"criticals68",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
       "id":"shapeshifting7",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"criticals71",
       "level_interval":[1,100],
       "additional_text":"<green>{You already have this.}"
     },{
@@ -303,87 +319,71 @@
       "level_interval":[1,100],
       "additional_text":"<green>{You already have this.}"
     },{
-      "id":"passive_keystone_mind_over_matter",
-      "level_interval":[60,100],
-      "additional_text":"<b>{Point 72}<grey>{, about level 60.}"
+      "id":"criticals72",
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
     },{
       "id":"shapeshifting2",
-      "level_interval":[60,100],
-      "additional_text":"<b>{Point 73}<grey>{, about level 60.}"
-    },{
-      "id":"shapeshifting5",
-      "level_interval":[60,100],
-      "additional_text":"<b>{Point 74}<grey>{, about level 60.}"
-    },{
-      "id":"area_attacks12",
-      "level_interval":[60,100],
-      "additional_text":"<b>{Point 75}<grey>{, about level 60.}"
-    },{
-      "id":"area_attacks6__",
-      "level_interval":[61,100],
-      "additional_text":"<b>{Point 76}<grey>{, about level 61.}"
-    },{
-      "id":"criticals68",
-      "level_interval":[62,100],
-      "additional_text":"<b>{Point 77}<grey>{, about level 62.}"
-    },{
-      "id":"criticals71",
-      "level_interval":[63,100],
-      "additional_text":"<b>{Point 78}<grey>{, about level 63.}"
-    },{
-      "id":"criticals72",
-      "level_interval":[64,100],
-      "additional_text":"<b>{Point 79}<grey>{, about level 64.}"
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
     },{
       "id":"criticals74",
-      "level_interval":[64,100],
-      "additional_text":"<b>{Point 80}<grey>{, about level 64.}"
+      "level_interval":[1,100],
+      "additional_text":"<green>{You already have this.}"
+    },{
+      "id":"passive_keystone_mind_over_matter",
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 79}<grey>{, about level 66.}"
+    },{
+      "id":"shapeshifting5",
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 80}<grey>{, about level 66.}"
     },{
       "id":"criticals35",
-      "level_interval":[64,100],
-      "additional_text":"<b>{Point 81}<grey>{, about level 64.}"
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 81}<grey>{, about level 66.}"
     },{
       "id":"channelling5",
-      "level_interval":[64,100],
-      "additional_text":"<b>{Point 82}<grey>{, about level 64.}"
-    },{
-      "id":"cast_speed2",
-      "level_interval":[64,100],
-      "weapon_set":2,
-      "additional_text":"<b>{Point 83}<grey>{, about level 64.}\n<grey>{Weapon set 2 point.}"
-    },{
-      "id":"area_attacks29",
-      "level_interval":[64,100],
-      "weapon_set":1,
-      "additional_text":"<b>{Point 84}<grey>{, about level 64.}\n<grey>{Weapon set 1 point.}"
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 82}<grey>{, about level 66.}"
     },{
       "id":"strength11",
-      "level_interval":[64,100],
-      "additional_text":"<b>{Point 85}<grey>{, about level 64.}"
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 83}<grey>{, about level 66.}"
     },{
       "id":"area_attacks8",
-      "level_interval":[64,100],
-      "additional_text":"<b>{Point 86}<grey>{, about level 64.}"
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 84}<grey>{, about level 66.}"
     },{
       "id":"strength59_",
-      "level_interval":[64,100],
-      "additional_text":"<b>{Point 87}<grey>{, about level 64.}"
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 85}<grey>{, about level 66.}"
     },{
       "id":"attributes81",
-      "level_interval":[64,100],
-      "additional_text":"<b>{Point 88}<grey>{, about level 64.}"
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 86}<grey>{, about level 66.}"
+    },{
+      "id":"cast_speed2",
+      "level_interval":[66,100],
+      "weapon_set":2,
+      "additional_text":"<b>{Point 87}<grey>{, about level 66.}\n<grey>{Weapon set 2 point.}"
+    },{
+      "id":"area_attacks29",
+      "level_interval":[66,100],
+      "weapon_set":1,
+      "additional_text":"<b>{Point 88}<grey>{, about level 66.}\n<grey>{Weapon set 1 point.}"
     },{
       "id":"attributes51",
-      "level_interval":[65,100],
-      "additional_text":"<b>{Point 89}<grey>{, about level 65.}"
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 89}<grey>{, about level 66.}"
     },{
       "id":"strength61_",
-      "level_interval":[65,100],
-      "additional_text":"<b>{Point 90}<grey>{, about level 65.}"
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 90}<grey>{, about level 66.}"
     },{
       "id":"attributes48",
-      "level_interval":[65,100],
-      "additional_text":"<b>{Point 91}<grey>{, about level 65.}"
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 91}<grey>{, about level 66.}"
     },{
       "id":"strength68",
       "level_interval":[66,100],
