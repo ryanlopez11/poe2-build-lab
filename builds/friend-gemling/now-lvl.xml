@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build ascendClassName="Gemling Legionnaire" characterLevelAutoMode="false" className="Mercenary" level="36" mainSocketGroup="2" targetVersion="0_1" viewMode="IMPORT">
+	<Build ascendClassName="Gemling Legionnaire" characterLevelAutoMode="false" className="Mercenary" level="37" mainSocketGroup="2" targetVersion="0_1" viewMode="IMPORT">
 		<Buffs buffList="Ice Bite, Virtuous Barrier" combatList="" curseList="Frost Bomb, Oil Grenade"/>
 		<TimelessData devotionVariant1="1" devotionVariant2="1" searchList="" searchListFallback=""/>
 	</Build>
@@ -84,18 +84,23 @@ Evasion: 80
 Unique ID: 97574fca0bb49d7304f26dc3039ae1e62e941e6702562aaec90cb237d50c4b2b
 Item Level: 26
 Quality: 0
+Sockets: S
+Rune: Lesser Storm Rune
 LevelReq: 26
-Implicits: 0
+Implicits: 3
+{enchant}{rune}Bonded: +20 to maximum Life
+{enchant}{rune}Bonded: +20 to maximum Mana
+{enchant}{rune}+10% to Lightning Resistance
 +13 to Armour
 +10 to Evasion Rating
 +11 to Dexterity
 +7% to Fire Resistance
 +14% to Cold Resistance
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
 			<ModRange id="4" range="0.5"/>
 			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+			<ModRange id="8" range="0.5"/>
 		</Item>
 		<Item id="6">
 			Rarity: NORMAL
@@ -119,16 +124,25 @@ Gains 0.20 Charges per Second
 			<ModRange id="1" range="0.5"/>
 		</Item>
 		<Item id="8">
-			Rarity: MAGIC
-Ruby Ring of the Storm
-Unique ID: 3eafbeb35ae793ea8e124231a6b98dfdc2f986bf5d50c20792a57f615299a622
-Item Level: 33
-LevelReq: 20
+			Rarity: RARE
+Skull Knot
+Ruby Ring
+Unique ID: f3a1e6bb7ddf3532516df27fb36c74c27cea02a0a2a366a0aa17fdb83268fc25
+Item Level: 36
+LevelReq: 26
 Implicits: 1
-+26% to Fire Resistance
-+17% to Lightning Resistance
++28% to Fire Resistance
+Adds 8 to 12 Cold damage to Attacks
+1.3 Life Regeneration per second
+12% increased Mana Regeneration Rate
+Gain 8 Mana per enemy killed
+5% increased Light Radius
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
 		</Item>
 		<Item id="9">
 			Rarity: RARE
@@ -295,7 +309,7 @@ Gain 18 Life per enemy killed
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemFreezingShards" level="3" nameSpec="Freezing Shards" quality="0" skillId="FreezingShardsPlayer" variantId="FreezingShards"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemGasGrenade" level="6" nameSpec="Gas Grenade" quality="0" skillId="ToxicGrenadePlayer" variantId="ToxicGrenade"/>
+				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemGasGrenade" level="9" nameSpec="Gas Grenade" quality="0" skillId="ToxicGrenadePlayer" variantId="ToxicGrenade"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" variantId="AddedFireDamageSupport"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
 			</Skill>
@@ -326,7 +340,7 @@ Gain 18 Life per enemy killed
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemIngenuity" level="1" nameSpec="Cooldown Recovery I" quality="0" skillId="SupportCooldownRecoveryPlayer" variantId="CooldownRecoverySupport"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="true" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemFrostBomb" level="2" nameSpec="Frost Bomb" quality="0" skillId="FrostBombPlayer" variantId="FrostBomb"/>
+				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemFrostBomb" level="9" nameSpec="Frost Bomb" quality="0" skillId="FrostBombPlayer" variantId="FrostBomb"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
 				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemPermafrostBolts" level="3" nameSpec="Permafrost Bolts" quality="0" skillId="PermafrostBoltsAmmoPlayer" variantId="PermafrostBolts"/>
@@ -338,9 +352,9 @@ Gain 18 Life per enemy killed
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="3" ascendancyInternalId="Mercenary3" classId="9" classInternalId="9" masteryEffects="" nodes="55,1773,2847,4525,7526,7741,8510,9796,11641,13030,14343,17702,18923,20952,21572,21755,24367,24922,27262,28876,34201,34882,36298,40918,42500,48635,49110,49657,50986,51048,51213,52125,52746,54148,54282,54417,54746,55536,55802,56608,56978,58814,59881,59915,61976,62310,63526" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="3" ascendancyInternalId="Mercenary3" classId="9" classInternalId="9" masteryEffects="" nodes="55,1773,2847,4525,6660,7526,7741,8510,9796,11641,12293,13030,14343,17702,18923,20952,21572,21755,24367,24922,27262,28876,34201,34882,36298,39050,40918,42500,48635,49110,49657,50986,51048,51213,52125,52746,54148,54282,54417,54746,55536,55802,56608,56978,58814,59881,59915,61976,62310,63526" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgkDLQA3Bu0LHxGtHWYePSE-JkQteTLmOAdFJknrUdhURFT7Xy9hWmp-cMyFmYhCjcqf1qYEvfu_1sH5x2jIDcudzgrThNQK1JHV2tn63SDekuW-6enqC_IY82b4JgAA
+				https://www.pathofexile.com/passive-skill-tree/AAAABgkDMAA3Bu0LHxGtGgQdZh49IT4mRC15MAUy5jgHRSZJ61HYVERU-18vYVpqfnDMhZmIQo3KmIqf1qYEvfu_1sH5x2jIDcudzgrThNQK1JHV2tn63SDekuW-6enqC_IY82b4JgAA
 			</URL>
 			<WeaponSet1 nodes="55,8510,13030"/>
 			<Sockets/>
