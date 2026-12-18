@@ -40,6 +40,10 @@ if forMain and forMain.uptime ~= best.uptime then
 	lab.say("  NOTE: the most total damage skips %s; played for it, uptime is %.1f%% (%s first). Its supports may be the issue.",
 		profile.fight.channel, forMain.uptime * 100, #forMain.policy.builders > 0 and forMain.policy.builders[1] or "no builder")
 end
+if best.uptime == 0 and profile.fight.channel and best.rageBy[profile.fight.channel] then
+	lab.say("  %s is not a Rage channel: played as an attack at PoB's hit rate; average Rage while using it %.1f",
+		profile.fight.channel, best.rageBy[profile.fight.channel])
+end
 lab.say("\nDamage share:")
 for n, d in pairs(best.dmg) do lab.say("  %-18s %5.1f%% of damage, %5.1f%% of time", n, d / best.total * 100, (best.time[n] or 0) / seconds * 100) end
 lab.say("\nFirst events:")

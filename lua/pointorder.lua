@@ -31,9 +31,12 @@ local function kind(n) return n.type == "Keystone" and "Keystone" or ((n.type ==
 
 -- record the final tree
 local final, asc, ws, attrChoice, wsMode = {}, {}, {}, {}, {}
+-- names as allocated: removing a multiple-choice node (Master at Arms' Formative Years -> Abundance) resets its
+-- name to the choice's, so read names once, before any valuation (GOTCHAS #90)
+local ascName = {}
 for id, n in pairs(spec.allocNodes) do
 	if n.ascendancyName then
-		if n.type ~= "AscendClassStart" then asc[#asc + 1] = n end
+		if n.type ~= "AscendClassStart" then asc[#asc + 1] = n ascName[n.id] = n.dn end
 	elseif n.type ~= "ClassStart" then
 		-- weapon-set nodes are ordered too (main nodes can sit behind them); they are labelled
 		final[id] = true
@@ -50,7 +53,7 @@ local ascRows = {}
 for _, n in ipairs(asc) do
 	if n.type == "Notable" or n.isNotable then
 		local r = ev({ removeNodes = { [n] = true } })
-		ascRows[#ascRows + 1] = { name = n.dn, id = n.id, valuePct = (full.score / math.max(r.score, 1) - 1) * 100, text = text(n) }
+		ascRows[#ascRows + 1] = { name = ascName[n.id], id = n.id, valuePct = (full.score / math.max(r.score, 1) - 1) * 100, text = text(n) }
 	end
 end
 table.sort(ascRows, function(a, b) return a.valuePct > b.valuePct end)
@@ -149,20 +152,20 @@ do
 		for _, r in ipairs(ascRows) do rows[#rows + 1] = r end
 		for _, n in ipairs(asc) do -- notables missing from ascRows (no value) go last
 			local seen = false
-			for _, r in ipairs(rows) do if r.name == n.dn then seen = true end end
-			if not seen and (n.type == "Notable" or n.isNotable) then rows[#rows + 1] = { name = n.dn, valuePct = 0 } end
+			for _, r in ipairs(rows) do if r.name == ascName[n.id] then seen = true end end
+			if not seen and (n.type == "Notable" or n.isNotable) then rows[#rows + 1] = { name = ascName[n.id], valuePct = 0 } end
 		end
 		for _, r in ipairs(rows) do
 			local target
-			for _, n in ipairs(asc) do if n.dn == r.name then target = n end end
+			for _, n in ipairs(asc) do if ascName[n.id] == r.name then target = n end end
 			if target then
 				local chain, c = {}, target
 				while c and c ~= startNode do table.insert(chain, 1, c) c = parent[c.id] end
-				for _, c2 in ipairs(chain) do if not taken[c2.id] then taken[c2.id] = true ascPlan[#ascPlan + 1] = c2.dn end end
+				for _, c2 in ipairs(chain) do if not taken[c2.id] then taken[c2.id] = true ascPlan[#ascPlan + 1] = ascName[c2.id] end end
 			end
 		end
 		-- small nodes not on any notable's path
-		for _, n in ipairs(asc) do if not taken[n.id] then taken[n.id] = true ascPlan[#ascPlan + 1] = n.dn end end
+		for _, n in ipairs(asc) do if not taken[n.id] then taken[n.id] = true ascPlan[#ascPlan + 1] = ascName[n.id] end end
 		lab.say("\nASCENDANCY BY TRIAL (2 points per trial, path nodes included)")
 		for i = 1, #ascPlan, 2 do lab.say("  trial %d: %s%s", (i + 1) / 2, ascPlan[i], ascPlan[i + 1] and (", " .. ascPlan[i + 1]) or "") end
 	end

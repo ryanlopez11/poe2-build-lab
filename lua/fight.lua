@@ -35,6 +35,9 @@ F.ASSUMPTIONS = {
 	empowered = { value = true, status = "not checked",
 		text = "Flame Breath is Empowered (a Power Charge is up) for every channel",
 		test = "Watch Power Charges before each breath" },
+	attackRageforgedSpend = { value = false, status = "not checked",
+		text = "Rageforged's Rage spend is not simulated on a mana channel played as attacks (Cyclone); Rage is assumed to stay near max from Rage on hit",
+		test = "Spin on a boss for 10 s with Rageforged and Rage I: the Rage bar should stay near full" },
 	everyAttackHits = { value = true, status = "not checked",
 		text = "Every attack hits the boss (Rage on hit counts every use)",
 		test = "Rend a boss for 3 s and count Rage gained" },
@@ -180,7 +183,7 @@ function F.simulate(desc, policy, seconds, assume)
 	local rage, lastGain, t = 0, -1e9, 0
 	local busy, act = 0, nil                    -- current action ends at `busy`
 	local chan = nil                            -- { s, elapsed }
-	local dmg, time = {}, {}
+	local dmg, time, rageSum = {}, {}, {}
 	local chanTime, chanRage, events = 0, 0, {}
 	local function gain(x) if x > 0 then rage = math.min(desc.Rmax, rage + x) lastGain = t end end
 	local function ready(s) return charges[s.name] > 0 end
@@ -233,10 +236,13 @@ function F.simulate(desc, policy, seconds, assume)
 				log("%s starts at %.0f Rage", c.name, rage + spent)
 			elseif pick then
 				use(pick)
-				busy = t + pick.useTime
+				-- start from the previous action's end, not the step: an attack faster than the 0.05 s step
+				-- (Cyclone 0.11 s) would otherwise lose up to a step per use (GOTCHAS #89)
+				busy = ((busy > t - DT) and busy or t) + pick.useTime
 				act = pick
 				dmg[pick.name] = (dmg[pick.name] or 0) + dps(pick) * pick.useTime
 				time[pick.name] = (time[pick.name] or 0) + pick.useTime
+				rageSum[pick.name] = (rageSum[pick.name] or 0) + rage * pick.useTime
 				gain(pick.rageOnUse + pick.ragePerHit * pick.hitRate)
 				if pick.warcry then log("%s: Rage %.0f", pick.name, rage) end
 			else
@@ -254,7 +260,9 @@ function F.simulate(desc, policy, seconds, assume)
 	end
 	local total = 0
 	for _, v in pairs(dmg) do total = total + v end
-	return { total = total, dps = total / seconds, dmg = dmg, time = time, uptime = chanTime / seconds,
+	local rageBy = {}
+	for k, v in pairs(rageSum) do rageBy[k] = (time[k] or 0) > 0 and v / time[k] or 0 end
+	return { total = total, dps = total / seconds, dmg = dmg, time = time, uptime = chanTime / seconds, rageBy = rageBy,
 		rage = chanTime > 0 and chanRage / chanTime or 0, events = events, policy = policy }
 end
 
@@ -272,7 +280,11 @@ function F.search(desc, profile, seconds, objective)
 		if s.rageOnUse > 0 or s.ragePerHit > 0 then builders[#builders + 1] = s.name end
 		if not s.channel and not s.warcry and s.dps0 > 0 then fillers[#fillers + 1] = s.name end
 	end
-	if main then channels = { main } end
+	-- fight.channel must be a Rage-costing channel (Flame Breath). A mana channel such as Cyclone is played
+	-- as an attack at PoB's hit rate (filler), so it can gain Rage on hit like any attack (GOTCHAS #89).
+	local mainIsRageChannel = false
+	for _, s in ipairs(desc.skills) do if s.name == main and s.channel then mainIsRageChannel = true end end
+	if main and mainIsRageChannel then channels = { main } elseif main then channels = {} end
 	if #channels == 0 then channels = { false } end
 	-- builder orders: none, each alone, and all pairs both ways (bars rarely have more than 2-3)
 	local orders = { {} }
@@ -306,6 +318,12 @@ function F.channelModel(profile, refresh)
 	if refresh or not cache then cache = F.describe(profile) end
 	local main = (profile.fight and profile.fight.channel) or profile.skills[1]
 	local best = F.search(cache, profile, profile.fight and profile.fight.seconds or 60, main)
+	if best.uptime == 0 and best.time[main] then
+		-- attack-style main skill (mana channel such as Cyclone): uptime = its share of the fight,
+		-- Rage = the fight's average Rage while it is used
+		local secs = profile.fight and profile.fight.seconds or 60
+		return math.min(1, best.time[main] / secs), best.rageBy and best.rageBy[main] or best.rage, best
+	end
 	return best.uptime, best.rage, best
 end
 function F.reset() cache = nil F._calcCache = {} end
