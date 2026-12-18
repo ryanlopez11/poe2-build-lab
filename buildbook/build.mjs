@@ -16,6 +16,7 @@ const DL = {
   gemling: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Flameblast Gemling 2-EarlyMaps.filter', 'Flameblast Gemling 3-Endgame.filter', 'flameblast-gemling-pob-code (optimised tree).txt', 'flameblast-gemling-pob-code (ladder player tree).txt', 'Gemling passive tree in order.png']),
   friend: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Gemling passive tree in order.png']),
   spiritwalker: F(msw, ['Minion Army Spirit Walker (friend).build', 'Minion Spirit Walker 1-Leveling.filter', 'Minion Spirit Walker 2-EarlyMaps.filter', 'Minion Spirit Walker 3-Endgame.filter', 'Spirit Walker passive tree in order.png']),
+  meatloaf: F('meatloaf', ['Meatloaf Cyclone Duelist.build', 'Meatloaf Cyclone 1-Leveling.filter', 'Meatloaf Cyclone 2-EarlyMaps.filter', 'Meatloaf Cyclone 3-Endgame.filter', 'meatloaf-pob-code (finished build, top gear).txt', 'meatloaf-pob-code (budget rares).txt', 'Meatloaf passive tree in order.png']),
   tactician: F('crossbow-tactician', ['Crossbow Tactician 1.0 (NeverSink Regular).filter'])
 };
 for (const list of Object.values(DL)) for (const f of list) if (!fs.existsSync('site/' + decodeURIComponent(f.url))) throw new Error('missing ' + f.url);

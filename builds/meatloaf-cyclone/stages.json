@@ -1,0 +1,264 @@
+{
+ "12": {
+  "items": {
+   "Weapon 1": "Rarity: RARE\nStage Edge\nVampiric Longsword\nItem Level: 14\nImplicits: 0\n40% increased Physical Damage\nAdds 3 to 6 Physical Damage",
+   "Body Armour": "Rarity: RARE\nStage Coat\nRogue Armour\nItem Level: 14\nImplicits: 0\n+30 to maximum Life\n+15% to Fire Resistance",
+   "Helmet": "Rarity: RARE\nStage Helm\nGuarded Helm\nItem Level: 14\nImplicits: 0\n+15 to maximum Life\n+15% to Cold Resistance",
+   "Ring 1": "Rarity: RARE\nStage Band\nIron Ring\nItem Level: 14\nImplicits: 0\nAdds 1 to 3 Physical Damage to Attacks\n+15% to Lightning Resistance",
+   "Ring 2": "Rarity: RARE\nStage Loop\nRuby Ring\nItem Level: 14\nImplicits: 0\n+15 to maximum Life\n+7% to Cold Resistance",
+   "Amulet": "Rarity: RARE\nStage Charm\nAmber Amulet\nItem Level: 14\nImplicits: 0\n+15 to Strength\n+20 to maximum Life"
+  },
+  "skills": [
+   [
+    "Bloodied Blade",
+    "Fire Attunement",
+    "Rage I"
+   ],
+   [
+    "Charged Slash"
+   ],
+   [
+    "Earthrend"
+   ],
+   [
+    "Engage"
+   ],
+   [
+    "Sand Scour"
+   ],
+   [
+    "Haemorrhage"
+   ],
+   [
+    "Sword Slash"
+   ]
+  ],
+  "main": "Bloodied Blade"
+ },
+ "22": {
+  "items": {
+   "Weapon 1": "Rarity: RARE\nStage Edge\nRippled Longsword\nItem Level: 24\nImplicits: 0\n60% increased Physical Damage\nAdds 6 to 11 Physical Damage",
+   "Body Armour": "Rarity: RARE\nStage Coat\nVagabond Armour\nItem Level: 24\nImplicits: 0\n+50 to maximum Life\n+20% to Fire Resistance",
+   "Helmet": "Rarity: RARE\nStage Helm\nVisored Helm\nItem Level: 24\nImplicits: 0\n+25 to maximum Life\n+20% to Cold Resistance",
+   "Ring 1": "Rarity: RARE\nStage Band\nIron Ring\nItem Level: 24\nImplicits: 0\nAdds 2 to 5 Physical Damage to Attacks\n+20% to Lightning Resistance",
+   "Ring 2": "Rarity: RARE\nStage Loop\nRuby Ring\nItem Level: 24\nImplicits: 0\n+25 to maximum Life\n+10% to Cold Resistance",
+   "Amulet": "Rarity: RARE\nStage Charm\nAmber Amulet\nItem Level: 24\nImplicits: 0\n+20 to Strength\n+30 to maximum Life"
+  },
+  "skills": [
+   [
+    "Cyclone",
+    "Rage I",
+    "Chaos Attunement",
+    "Rapid Attacks II"
+   ],
+   [
+    "Bloodied Blade",
+    "Fire Attunement",
+    "Rage I"
+   ],
+   [
+    "Herald of Blood"
+   ],
+   [
+    "Blood of the Arena"
+   ]
+  ],
+  "main": "Cyclone"
+ },
+ "40": {
+  "items": {
+   "Weapon 1": "Rarity: RARE\nStage Edge\nSaw Blade\nItem Level: 42\nImplicits: 0\n80% increased Physical Damage\nAdds 12 to 20 Physical Damage\n10% increased Attack Speed",
+   "Body Armour": "Rarity: RARE\nStage Coat\nScale Mail\nItem Level: 42\nImplicits: 0\n+70 to maximum Life\n+30% to Fire Resistance",
+   "Helmet": "Rarity: RARE\nStage Helm\nShielded Helm\nItem Level: 42\nImplicits: 0\n+35 to maximum Life\n+30% to Cold Resistance",
+   "Ring 1": "Rarity: RARE\nStage Band\nIron Ring\nItem Level: 42\nImplicits: 0\nAdds 4 to 8 Physical Damage to Attacks\n+30% to Lightning Resistance",
+   "Ring 2": "Rarity: RARE\nStage Loop\nRuby Ring\nItem Level: 42\nImplicits: 0\n+35 to maximum Life\n+15% to Cold Resistance",
+   "Amulet": "Rarity: RARE\nStage Charm\nAmber Amulet\nItem Level: 42\nImplicits: 0\n+25 to Strength\n+40 to maximum Life\n+1 to Level of all Melee Skills"
+  },
+  "skills": [
+   [
+    "Cyclone",
+    "Rage I",
+    "Pure Brutality",
+    "Heft",
+    "Close Combat II"
+   ],
+   [
+    "Herald of Blood"
+   ],
+   [
+    "Blood of the Arena"
+   ]
+  ],
+  "main": "Cyclone"
+ },
+ "62": {
+  "items": {
+   "Weapon 1": "Rarity: RARE\nStage Edge\nDread Longsword\nItem Level: 64\nImplicits: 0\n100% increased Physical Damage\nAdds 20 to 34 Physical Damage\n12% increased Attack Speed",
+   "Body Armour": "Rarity: RARE\nStage Coat\nHeroic Armour\nItem Level: 64\nImplicits: 0\n+90 to maximum Life\n+35% to Fire Resistance",
+   "Helmet": "Rarity: RARE\nStage Helm\nGallant Helm\nItem Level: 64\nImplicits: 0\n+45 to maximum Life\n+35% to Cold Resistance",
+   "Ring 1": "Rarity: RARE\nStage Band\nIron Ring\nItem Level: 64\nImplicits: 0\nAdds 7 to 13 Physical Damage to Attacks\n+35% to Lightning Resistance",
+   "Ring 2": "Rarity: RARE\nStage Loop\nRuby Ring\nItem Level: 64\nImplicits: 0\n+45 to maximum Life\n+17% to Cold Resistance",
+   "Amulet": "Rarity: RARE\nStage Charm\nAmber Amulet\nItem Level: 64\nImplicits: 0\n+30 to Strength\n+60 to maximum Life\n+2 to Level of all Melee Skills"
+  },
+  "skills": [
+   [
+    "Cyclone",
+    "Rage I",
+    "Pure Brutality",
+    "Heft",
+    "Close Combat II",
+    "Rapid Attacks II"
+   ],
+   [
+    "Herald of Blood"
+   ],
+   [
+    "Blood of the Arena"
+   ],
+   [
+    "Berserk"
+   ]
+  ],
+  "main": "Cyclone"
+ },
+ "budget": {
+  "level": 92,
+  "items": {
+   "Weapon 1": "Rarity: RARE\nBudget Edge\nDread Longsword\nItem Level: 80\nImplicits: 0\n120% increased Physical Damage\nAdds 30 to 52 Physical Damage\n12% increased Attack Speed\n+150 to Accuracy Rating",
+   "Body Armour": "Rarity: RARE\nBudget Coat\nHeroic Armour\nItem Level: 80\nImplicits: 0\n+100 to maximum Life\n80% increased Armour\n+35% to Fire Resistance\n+35% to Cold Resistance\n+25% to Lightning Resistance",
+   "Helmet": "Rarity: RARE\nBudget Helm\nGallant Helm\nItem Level: 80\nImplicits: 0\n+80 to maximum Life\n60% increased Armour\n+35% to Lightning Resistance\n+30% to Fire Resistance",
+   "Gloves": "Rarity: RARE\nBudget Mitts\nMassive Mitts\nItem Level: 80\nImplicits: 0\n+70 to maximum Life\nAdds 8 to 14 Physical Damage to Attacks\n+35% to Cold Resistance\n+30 to Dexterity\n+25% to Fire Resistance",
+   "Boots": "Rarity: RARE\nBudget Greaves\nTasalian Greaves\nItem Level: 80\nImplicits: 0\n+70 to maximum Life\n25% increased Movement Speed\n+35% to Lightning Resistance\n+25 to Dexterity\n+20 to Strength",
+   "Belt": "Rarity: RARE\nBudget Cord\nHeavy Belt\nItem Level: 80\nImplicits: 0\n+80 to maximum Life\n+35% to Fire Resistance\n+30% to Lightning Resistance\n+25% to Chaos Resistance",
+   "Ring 1": "Rarity: RARE\nBudget Band\nIron Ring\nItem Level: 80\nImplicits: 0\nAdds 10 to 18 Physical Damage to Attacks\n+60 to maximum Life\nLeech 5% of Physical Attack Damage as Mana\n+30% to Cold Resistance\n+20% to Fire Resistance",
+   "Ring 2": "Rarity: RARE\nBudget Loop\nRuby Ring\nItem Level: 80\nImplicits: 0\nAdds 10 to 18 Physical Damage to Attacks\n+60 to maximum Life\n+30% to Lightning Resistance\n+20% to Fire Resistance\n+20% to Cold Resistance",
+   "Amulet": "Rarity: RARE\nBudget Charm\nSolar Amulet\nItem Level: 80\nImplicits: 0\n+1 to Level of all Melee Skills\n+70 to maximum Life\n+25 to Strength\n+20% to Chaos Resistance",
+   "Flask 1": "Rarity: MAGIC\nUltimate Life Flask\nItem Level: 60\nImplicits: 0\n"
+  },
+  "skills": [
+   [
+    "Cyclone",
+    "Rageforged II",
+    "Heft",
+    "Pure Brutality",
+    "Rage I",
+    "Close Combat II"
+   ],
+   [
+    "Blood of the Arena"
+   ],
+   [
+    "Herald of Blood"
+   ],
+   [
+    "Berserk"
+   ]
+  ],
+  "main": "Cyclone"
+ },
+ "budget-bp": {
+  "level": 92,
+  "items": {
+   "Weapon 1": "Rarity: RARE\nBudget Edge\nDread Longsword\nItem Level: 80\nImplicits: 0\n120% increased Physical Damage\nAdds 30 to 52 Physical Damage\n12% increased Attack Speed\n+150 to Accuracy Rating",
+   "Body Armour": "Rarity: RARE\nBudget Coat\nHeroic Armour\nItem Level: 80\nImplicits: 0\n+100 to maximum Life\n80% increased Armour\n+35% to Fire Resistance\n+35% to Cold Resistance\n+25% to Lightning Resistance",
+   "Helmet": "Rarity: UNIQUE\nBlood Price\nFierce Greathelm\nArmour: 615\nItem Level: 82\nQuality: 20\nSockets: S\nRune: Soul Core of Tacati\nLevelReq: 51\nImplicits: 1\n{enchant}{rune}+13% to Chaos Resistance\n97% increased Armour\n+192 to maximum Life\nAttacks gain added Physical damage equal to 19% of their Life Cost\nEnemies in your Presence have at least 10% of Life Reserved\nBlood Magic\nExtra blood",
+   "Gloves": "Rarity: RARE\nBudget Mitts\nMassive Mitts\nItem Level: 80\nImplicits: 0\n+70 to maximum Life\nAdds 8 to 14 Physical Damage to Attacks\n+35% to Cold Resistance\n+30 to Dexterity\n+25% to Fire Resistance",
+   "Boots": "Rarity: RARE\nBudget Greaves\nTasalian Greaves\nItem Level: 80\nImplicits: 0\n+70 to maximum Life\n25% increased Movement Speed\n+35% to Lightning Resistance\n+25 to Dexterity\n+20 to Strength",
+   "Belt": "Rarity: RARE\nBudget Cord\nHeavy Belt\nItem Level: 80\nImplicits: 0\n+80 to maximum Life\n+35% to Fire Resistance\n+30% to Lightning Resistance\n+25% to Chaos Resistance",
+   "Ring 1": "Rarity: RARE\nBudget Band\nIron Ring\nItem Level: 80\nImplicits: 0\nAdds 10 to 18 Physical Damage to Attacks\n+60 to maximum Life\nLeech 5% of Physical Attack Damage as Life\n+30% to Cold Resistance\n+20% to Fire Resistance",
+   "Ring 2": "Rarity: RARE\nBudget Loop\nRuby Ring\nItem Level: 80\nImplicits: 0\nAdds 10 to 18 Physical Damage to Attacks\n+60 to maximum Life\n+30% to Lightning Resistance\n+20% to Fire Resistance\n+20% to Cold Resistance",
+   "Amulet": "Rarity: RARE\nBudget Charm\nSolar Amulet\nItem Level: 80\nImplicits: 0\n+1 to Level of all Melee Skills\n+70 to maximum Life\n+25 to Strength\n+20% to Chaos Resistance",
+   "Flask 1": "Rarity: MAGIC\nUltimate Life Flask\nItem Level: 60\nImplicits: 0\n"
+  },
+  "skills": [
+   [
+    "Cyclone",
+    "Rageforged II",
+    "Heft",
+    "Pure Brutality",
+    "Rage I",
+    "Close Combat II"
+   ],
+   [
+    "Blood of the Arena"
+   ],
+   [
+    "Herald of Blood"
+   ],
+   [
+    "Berserk"
+   ]
+  ],
+  "main": "Cyclone"
+ },
+ "budget-w3": {
+  "level": 92,
+  "items": {
+   "Weapon 1": "Rarity: RARE\nBudget Edge\nDread Longsword\nItem Level: 80\nImplicits: 0\n120% increased Physical Damage\nAdds 30 to 52 Physical Damage\n12% increased Attack Speed\n+3 to Level of all Melee Skills",
+   "Body Armour": "Rarity: RARE\nBudget Coat\nHeroic Armour\nItem Level: 80\nImplicits: 0\n+100 to maximum Life\n80% increased Armour\n+35% to Fire Resistance\n+35% to Cold Resistance\n+25% to Lightning Resistance",
+   "Helmet": "Rarity: UNIQUE\nBlood Price\nFierce Greathelm\nArmour: 615\nItem Level: 82\nQuality: 20\nSockets: S\nRune: Soul Core of Tacati\nLevelReq: 51\nImplicits: 1\n{enchant}{rune}+13% to Chaos Resistance\n97% increased Armour\n+192 to maximum Life\nAttacks gain added Physical damage equal to 19% of their Life Cost\nEnemies in your Presence have at least 10% of Life Reserved\nBlood Magic\nExtra blood",
+   "Gloves": "Rarity: RARE\nBudget Mitts\nMassive Mitts\nItem Level: 80\nImplicits: 0\n+70 to maximum Life\nAdds 8 to 14 Physical Damage to Attacks\n+35% to Cold Resistance\n+30 to Dexterity\n+25% to Fire Resistance",
+   "Boots": "Rarity: RARE\nBudget Greaves\nTasalian Greaves\nItem Level: 80\nImplicits: 0\n+70 to maximum Life\n25% increased Movement Speed\n+35% to Lightning Resistance\n+25 to Dexterity\n+20 to Strength",
+   "Belt": "Rarity: RARE\nBudget Cord\nHeavy Belt\nItem Level: 80\nImplicits: 0\n+80 to maximum Life\n+35% to Fire Resistance\n+30% to Lightning Resistance\n+25% to Chaos Resistance",
+   "Ring 1": "Rarity: RARE\nBudget Band\nIron Ring\nItem Level: 80\nImplicits: 0\nAdds 10 to 18 Physical Damage to Attacks\n+60 to maximum Life\nLeech 5% of Physical Attack Damage as Life\n+30% to Cold Resistance\n+20% to Fire Resistance",
+   "Ring 2": "Rarity: RARE\nBudget Loop\nRuby Ring\nItem Level: 80\nImplicits: 0\nAdds 10 to 18 Physical Damage to Attacks\n+60 to maximum Life\n+30% to Lightning Resistance\n+20% to Fire Resistance\n+20% to Cold Resistance",
+   "Amulet": "Rarity: RARE\nBudget Charm\nSolar Amulet\nItem Level: 80\nImplicits: 0\n+1 to Level of all Melee Skills\n+70 to maximum Life\n+25 to Strength\n+20% to Chaos Resistance",
+   "Flask 1": "Rarity: MAGIC\nUltimate Life Flask\nItem Level: 60\nImplicits: 0\n"
+  },
+  "skills": [
+   [
+    "Cyclone",
+    "Rageforged II",
+    "Heft",
+    "Pure Brutality",
+    "Rage I",
+    "Close Combat II"
+   ],
+   [
+    "Blood of the Arena"
+   ],
+   [
+    "Herald of Blood"
+   ],
+   [
+    "Berserk"
+   ]
+  ],
+  "main": "Cyclone"
+ },
+ "budget-a3": {
+  "level": 92,
+  "items": {
+   "Weapon 1": "Rarity: RARE\nBudget Edge\nDread Longsword\nItem Level: 80\nImplicits: 0\n120% increased Physical Damage\nAdds 30 to 52 Physical Damage\n12% increased Attack Speed\n+3 to Level of all Melee Skills",
+   "Body Armour": "Rarity: RARE\nBudget Coat\nHeroic Armour\nItem Level: 80\nImplicits: 0\n+100 to maximum Life\n80% increased Armour\n+35% to Fire Resistance\n+35% to Cold Resistance\n+25% to Lightning Resistance",
+   "Helmet": "Rarity: UNIQUE\nBlood Price\nFierce Greathelm\nArmour: 615\nItem Level: 82\nQuality: 20\nSockets: S\nRune: Soul Core of Tacati\nLevelReq: 51\nImplicits: 1\n{enchant}{rune}+13% to Chaos Resistance\n97% increased Armour\n+192 to maximum Life\nAttacks gain added Physical damage equal to 19% of their Life Cost\nEnemies in your Presence have at least 10% of Life Reserved\nBlood Magic\nExtra blood",
+   "Gloves": "Rarity: RARE\nBudget Mitts\nMassive Mitts\nItem Level: 80\nImplicits: 0\n+70 to maximum Life\nAdds 8 to 14 Physical Damage to Attacks\n+35% to Cold Resistance\n+30 to Dexterity\n+25% to Fire Resistance",
+   "Boots": "Rarity: RARE\nBudget Greaves\nTasalian Greaves\nItem Level: 80\nImplicits: 0\n+70 to maximum Life\n25% increased Movement Speed\n+35% to Lightning Resistance\n+25 to Dexterity\n+20 to Strength",
+   "Belt": "Rarity: RARE\nBudget Cord\nHeavy Belt\nItem Level: 80\nImplicits: 0\n+80 to maximum Life\n+35% to Fire Resistance\n+30% to Lightning Resistance\n+25% to Chaos Resistance",
+   "Ring 1": "Rarity: RARE\nBudget Band\nIron Ring\nItem Level: 80\nImplicits: 0\nAdds 10 to 18 Physical Damage to Attacks\n+60 to maximum Life\nLeech 5% of Physical Attack Damage as Life\n+30% to Cold Resistance\n+20% to Fire Resistance",
+   "Ring 2": "Rarity: RARE\nBudget Loop\nRuby Ring\nItem Level: 80\nImplicits: 0\nAdds 10 to 18 Physical Damage to Attacks\n+60 to maximum Life\n+30% to Lightning Resistance\n+20% to Fire Resistance\n+20% to Cold Resistance",
+   "Amulet": "Rarity: RARE\nBudget Charm\nSolar Amulet\nItem Level: 80\nImplicits: 0\n+3 to Level of all Melee Skills\n+70 to maximum Life\n+25 to Strength\n+20% to Chaos Resistance",
+   "Flask 1": "Rarity: MAGIC\nUltimate Life Flask\nItem Level: 60\nImplicits: 0\n"
+  },
+  "skills": [
+   [
+    "Cyclone",
+    "Rageforged II",
+    "Heft",
+    "Pure Brutality",
+    "Rage I",
+    "Close Combat II"
+   ],
+   [
+    "Blood of the Arena"
+   ],
+   [
+    "Herald of Blood"
+   ],
+   [
+    "Berserk"
+   ]
+  ],
+  "main": "Cyclone"
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Meatloaf Cyclone Master at Arms",
+  "skills": [
+    "Cyclone"
+  ],
+  "mechanics": {
+    "rage": "channel"
+  },
+  "defense": {
+    "metric": "blend",
+    "weight": 0.5
+  },
+  "config": {},
+  "notes": "Draft; config toggles added only after the sweep.",
+  "fight": {
+    "skills": [
+      "Cyclone",
+      "Engage",
+      "Sword Slash"
+    ],
+    "channel": "Cyclone",
+    "seconds": 60,
+    "why": "Boss bar: Cyclone channel plus every skill that can give Rage or fill time. Skills the build lacks are skipped."
+  }
+}

@@ -23,7 +23,8 @@ window.LIBRARY = {
     oracle:    { name: "Oracle",              cls: "druid",     img: "img/asc_oracle.webp" },
     gemling:   { name: "Gemling Legionnaire", cls: "mercenary", img: "img/asc_gemling.webp" },
     tactician: { name: "Tactician",           cls: "mercenary", img: "img/asc_tactician.webp" },
-    spiritwalker: { name: "Spirit Walker",    cls: "huntress",  img: "img/asc_spiritwalker.webp" }
+    spiritwalker: { name: "Spirit Walker",    cls: "huntress",  img: "img/asc_spiritwalker.webp" },
+    masteratarms: { name: "Master at Arms",   cls: "duelist",   img: "img/asc_masteratarms.webp" }
   },
 
   guides: [
@@ -66,6 +67,9 @@ window.LIBRARY = {
     { id: "spiritwalker", type: "Road map", title: "Minion Army Spirit Walker road map (from level 33)", build: "Minion Army Spirit Walker (Maxroll)",
       asc: "spiritwalker", skill: "img/skill_wildprotector.webp", forWho: "Friend", date: "2026-12-14",
       note: "Follows Maxroll's guide by Helm Breaker, checked against his character" },
+    { id: "meatloaf", type: "Guide", title: "The Meatloaf Guide: Cyclone Duelist", build: "Cyclone Master at Arms",
+      asc: "masteratarms", skill: "img/class_duelist.webp", forWho: "Friend (new to ARPGs)", date: "2026-12-18",
+      note: "Hold one button and spin. Level 1 to endgame, budget path included" },
     { id: "tactician", type: "Guide", title: "Tactician Leveling Guide (PoE2)", build: "Crossbow Tactician",
       asc: "tactician", skill: "img/skill_galvanic.webp", forWho: "Friend", date: "2026-12-13", note: "Easy leveling guide",
       url: "https://claude.ai/artifact/YWNGb5MLDkSBxnmLM1t4gb",
@@ -362,6 +366,74 @@ window.LIBRARY = {
             "Convalescence (Cooldown Recovery II, Prolonged Duration II, Rapid Casting II)."],
           press: "Same", supports: "See the guide's Mid CI and Late setups", bar: "+ Convalescence",
           passives: "Points 113-125: Chaos Inoculation, Abasement, Shimmering Mirage, last companion nodes.", gear: "Maximum energy shield everywhere; chaos resistance no longer matters." }
+      ] }
+    ,
+    { id: "meatloaf", name: "Meatloaf (Cyclone Duelist)", who: "Friend", asc: "masteratarms", build: "Cyclone Master at Arms",
+      roadmap: "meatloaf", guide: "meatloaf", startLevel: 1,
+      targets: [
+        { k: "fire", v: 75, by: 65, why: "Cap before maps" }, { k: "cold", v: 75, by: 65, why: "Cap before maps" },
+        { k: "light", v: 75, by: 65, why: "Cap before maps" },
+        { k: "str", v: 157, by: 80, why: "Finished gear and gems need about 157 Str (PoB); about 103 at 62" },
+        { k: "dex", v: 86, by: 80, why: "Finished gear needs about 86 Dex (PoB); about 62 at 62" }],
+      shop: [
+        { label: "Leveling", to: 51, q: '"two hand|physical dam|resist"', what: "Two-handed swords, physical damage, resistances" },
+        { label: "Early maps", to: 79, q: '"melee skills|physical dam|resist|maximum life"', what: "+melee skill levels, physical damage, resistances, life" },
+        { label: "Endgame", to: 100, q: '"melee skills|attack speed|chaos res|maximum life"', what: "+melee levels, attack speed, chaos res, life" }],
+      unlocks: [
+        { id: "t1", label: "1st trial (~22): Armour and Evasion, then Pit Fighter", gives: "Become a Master at Arms" },
+        { id: "t2", label: "2nd trial (~36): Passive Points, then Manifold Master + Weapon Mastery: Conviction", gives: "Physical hits are Lucky (+12.4% damage, PoB)" },
+        { id: "t3", label: "3rd trial (after 60): Armour and Evasion, then Abundance", gives: "Life leech can overflow max life (not measured)" },
+        { id: "t4", label: "4th trial (~75): Attack Damage, then Traditions of Combat (Karui Artefacts)", gives: "+200 life (not measured)" },
+        { id: "i-cyc", label: "Two-handed sword + level-22 uncut skill gem for Cyclone", gives: "The whole build from 22" },
+        { id: "i-bp", label: "Blood Price helmet (~9 Chaos, level 51, optional)", gives: "+10% damage (PoB); spinning costs life: wear it with a life leech ring" }],
+      always: ["Hold Cyclone. That's the build from level 22.",
+               "Check resistances after every act: 75% fire, cold and lightning before maps.",
+               "Weapon set points: switch the tree to set 1 and spend them on the next numbers. Damage suddenly low? Press weapon swap once."],
+      stages: [
+        { from: 1, to: 9, title: "Act 1: Bloodied Blade", do: [
+            "Socket Bloodied Blade. Supports as you find them: Fire Attunement, then Rage I.",
+            "Equip a two-handed sword as soon as one drops (the leveling filter highlights them).",
+            "Points 1-8 (Guts and Glory at 5)."],
+          press: "Bloodied Blade", supports: "Bloodied Blade: Fire Attunement, Rage I (PoB best at 12)",
+          bar: "Bloodied Blade", passives: "Points 1-8: Guts and Glory (5).",
+          gear: "Two-handed sword with the most physical damage. Life and resistances elsewhere." },
+        { from: 10, to: 21, title: "Herald and weapon set points", do: [
+            "Herald of Blood (tier 4) once King in the Mists gives you 30 Spirit.",
+            "Weapon set points from Act 1 quests: switch the tree to set 1, spend them on the next numbers.",
+            "Fire and cold resistance on any gear that has it."],
+          press: "Bloodied Blade", supports: "Bloodied Blade: Fire Attunement, Rage I. Herald of Blood: none",
+          bar: "Herald of Blood", passives: "Points 9-24: Armed to the Teeth (11), Overwhelm (21), Curved Weapon (22).",
+          gear: "Look for a better two-handed sword every town visit." },
+        { from: 22, to: 39, title: "Cyclone and Master at Arms", do: [
+            "1st trial: Master at Arms. Armour and Evasion, then Pit Fighter.",
+            "Cut a level-22 uncut skill gem into Cyclone. Drop Bloodied Blade. Hold Cyclone.",
+            "Spin in bursts and use a mana flask: Cyclone costs more mana than you regenerate (PoB: 18/s vs 5/s at 22).",
+            "2nd trial (~36): Passive Points, then Manifold Master; pick Weapon Mastery: Conviction."],
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Chaos Attunement (tier 3; Fire Attunement until found), Rapid Attacks II (tier 4). PoB best at 22",
+          bar: "Herald of Blood", passives: "Points 25-46: Cruel Methods (27), jewel (28), Backup Plan (30), Battle Trance (40, +8 max Rage), Mass Hysteria (44).",
+          gear: "Mana leech or mana regeneration on a ring. Resistances." },
+        { from: 40, to: 57, title: "Tier 5 supports", do: [
+            "Cyclone supports: Rage I, Pure Brutality, Heft, Close Combat II (remove Chaos Attunement and Rapid Attacks II).",
+            "From 51: Blood Price helmet (~9 Chaos) only with a life leech ring; watch your life bar while spinning.",
+            "Fire resistance before Act 3's end, all three at 75% before maps."],
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Pure Brutality, Heft, Close Combat II (PoB best at 40)",
+          bar: "Herald of Blood", passives: "Points 47-72: Blazing Arms (47), Greatsword (point 58), Tempered Defences (64).",
+          gear: "Two-handed sword with physical damage and attack speed. Strength on gear (about 103 by 62)." },
+        { from: 58, to: 79, title: "Berserk, 3rd trial, maps", do: [
+            "58: Berserk (tier 14). +19.7% damage (PoB).",
+            "62: Rapid Attacks II back in as the 5th Cyclone support.",
+            "3rd trial (after 60): Armour and Evasion, then Abundance. 4th trial (~75): Attack Damage, then Traditions of Combat, pick Karui Artefacts.",
+            "Switch to the Meatloaf Cyclone 2-EarlyMaps filter in maps."],
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Pure Brutality, Heft, Close Combat II, Rapid Attacks II (PoB best at 62). Berserk, Herald of Blood: none",
+          bar: "Herald of Blood, Berserk", passives: "Points 73-101: Crushing Verdict (73), Colossal Weapon (76), Perpetual Motion (79), Battle Dance (81), jewel (89), Giantslayer (100).",
+          gear: "Weapon with +3 to Level of all Melee Skills, then an amulet with the same." },
+        { from: 80, to: 100, title: "Endgame", do: [
+            "Swap Rapid Attacks II for Rageforged II.",
+            "Upgrade order: weapon, amulet, gloves, then Morior Invictus and the other defensive uniques.",
+            "Switch to the 3-Endgame filter in tier 15+ maps."],
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Pure Brutality, Heft, Close Combat II, Rageforged II (PoB best, finished build)",
+          bar: "Herald of Blood, Berserk", passives: "Points 102-121: Quick Sand, Sand in the Eyes, Passthrough Rounds, Iron Reflexes (113), Voracious, Crushing Judgement, jewel.",
+          gear: "Full list in the guide." }
       ] }
   ]
 };

@@ -155,6 +155,18 @@ bin/lab lua/nextpoints.lua --build=B --target=builds/<target>/optimized-pob-code
 points toward a target build's tree, valued with the character's own gear. Check the code for duplicated
 socket groups first (GOTCHAS #49).
 
+### Leveling stages for a fresh-character guide (no PoB code to start from)
+
+```bash
+python3 tools/stagebuild.py --final FINAL.xml --planner "<file>.build" --stages builds/<slug>/stages.json --stage 22 --out out/<slug>/stage-22.xml
+python3 tools/setsupports.py IN.xml OUT.xml --skill Cyclone --supports "Rage I,Heft"
+```
+
+`stagebuild.py` makes a stage character from the final build: passives the planner gives by that level (or `--all-passives`
+for budget-gear checks), that level, the stage's raw item texts and skill groups from `stages.json` (gem levels from PoB's
+level requirements). Rank its supports with `stagesupports.lua`, apply the best set with `setsupports.py`, then run the
+fight simulator on it. One-weapon builds: set `"singleWeaponSet": true` in planner.json (GOTCHAS #91).
+
 ### 8. Filters
 
 ```bash
