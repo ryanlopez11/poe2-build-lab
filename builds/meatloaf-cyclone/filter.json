@@ -1,0 +1,11 @@
+{
+  "name": "Meatloaf Cyclone",
+  "gear": "out/meatloaf-cyclone/gear.json",
+  "weaponClasses": ["Two Hand Swords"],
+  "uniques": [
+    { "name": "Blood Price", "base": "Fierce Greathelm" },
+    { "name": "Morior Invictus", "base": "Grand Regalia" },
+    { "name": "Mageblood", "base": "Utility Belt" }
+  ],
+  "mustPick": []
+}

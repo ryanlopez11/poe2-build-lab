@@ -1,0 +1,55 @@
+{
+ "name": "Meatloaf Cyclone, level 12 stage (act boss)",
+ "skills": [
+  "Bloodied Blade",
+  "Charged Slash",
+  "Earthrend",
+  "Engage",
+  "Sand Scour",
+  "Haemorrhage",
+  "Sword Slash"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "questAct 2Spires of DesharSisters of Garukhan Shrine": {
+   "value": false,
+   "why": "level 12: quest usually done around level 28 (typical, not checked)"
+  },
+  "questAct 3Azak BogIgnagduk": {
+   "value": false,
+   "why": "level 12: quest usually done around level 38 (typical, not checked)"
+  },
+  "questAct 3Jiquani's MachinariumBlackjaw": {
+   "value": false,
+   "why": "level 12: quest usually done around level 40 (typical, not checked)"
+  },
+  "questAct 4Eye of HinekoraSilent Hall": {
+   "value": false,
+   "why": "level 12: quest usually done around level 50 (typical, not checked)"
+  },
+  "questInterlude 2Khari CrossingMolten Shrine": {
+   "value": false,
+   "why": "level 12: quest usually done around level 57 (typical, not checked)"
+  },
+  "questInterlude 3Kriar VillageLythara": {
+   "value": false,
+   "why": "level 12: quest usually done around level 60 (typical, not checked)"
+  },
+  "enemyIsBoss": {
+   "value": "Boss",
+   "why": "campaign act boss: where a new player gets stuck, and single-target is what supports change most"
+  },
+  "enemyLevel": {
+   "value": 14,
+   "why": "level 12 character, area level about 14"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "campaign: penalty not modelled; resistances tracked separately"
+  }
+ },
+ "notes": "Stage view for support ranking and the fight simulator, built by tools/stagebuild.py from builds/meatloaf-cyclone/stages.json. Not a ranking config."
+}

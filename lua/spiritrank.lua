@@ -2,7 +2,7 @@
 -- Usage: bin/lab lua/spiritrank.lua --build=FILE --profile=P.json --free=40 [--tier=14] [--level=14] [--addspirit=40]
 -- --only="War Banner,Attrition": just these. --set=k=v,...: config inputs (banner planted, valour).
 -- --addspirit: Spirit the character has that PoB doesn't see (1.0's Gemcrust Skull: PoB's quest list still has the
--- pre-1.0 Interlude reward, GOTCHAS #89). Without it PoB over-reserves and silently drops the new skill (0% everywhere).
+-- pre-1.0 Interlude reward, GOTCHAS #93). Without it PoB over-reserves and silently drops the new skill (0% everywhere).
 -- Adds each candidate alone as a new socket group (gem level --level, capped by its data), runs the profile's
 -- evaluator (fight simulator included) and prints score / damage / EHP change. Uses PoB's own numbers, so a buff
 -- that needs a config condition PoB doesn't set (minions, charges, on-kill effects) shows 0%: say "not measured".

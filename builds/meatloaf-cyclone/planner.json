@@ -1,0 +1,167 @@
+{
+ "name": "Meatloaf (Cyclone Duelist)",
+ "author": "Ryan's build lab",
+ "description": "Duelist to Master at Arms. Bloodied Blade until 21, then hold Cyclone with a two-hand sword. Rage I on Cyclone keeps Rage full. Passives are numbered in the order to take them; hover a node for its point number and rough level. You only use weapon set 1: spend weapon set points on the next numbers with the tree switched to set 1. Levels are Path of Building estimates.",
+ "trialLevels": [
+  22,
+  36,
+  65,
+  75
+ ],
+ "skills": [
+  {
+   "gem": "Bloodied Blade",
+   "levels": [
+    1,
+    21
+   ],
+   "text": "Your attack until 21. Add supports in the order listed.",
+   "supports": [
+    {
+     "gem": "Fire Attunement",
+     "levels": [
+      1,
+      21
+     ],
+     "text": "1st"
+    },
+    {
+     "gem": "Rage I",
+     "levels": [
+      1,
+      21
+     ],
+     "text": "2nd: Rage makes every attack stronger"
+    }
+   ]
+  },
+  {
+   "gem": "Cyclone",
+   "levels": [
+    22,
+    100
+   ],
+   "text": "Hold to spin. Your only damage button from 22. Supports in the order listed; swap as you find higher tiers.",
+   "supports": [
+    {
+     "gem": "Rage I",
+     "levels": [
+      22,
+      100
+     ],
+     "text": "1st, always: keeps Rage full while you spin"
+    },
+    {
+     "gem": "Chaos Attunement",
+     "levels": [
+      22,
+      39
+     ],
+     "text": "2nd, tier 3 (Fire Attunement until you find one). Remove it at 40"
+    },
+    {
+     "gem": "Rapid Attacks II",
+     "levels": [
+      22,
+      79
+     ],
+     "text": "3rd, tier 4"
+    },
+    {
+     "gem": "Pure Brutality",
+     "levels": [
+      40,
+      100
+     ],
+     "text": "tier 5, from 40"
+    },
+    {
+     "gem": "Heft",
+     "levels": [
+      40,
+      100
+     ],
+     "text": "tier 5, from 40"
+    },
+    {
+     "gem": "Close Combat II",
+     "levels": [
+      40,
+      100
+     ],
+     "text": "tier 5, from 40"
+    },
+    {
+     "gem": "Rageforged II",
+     "levels": [
+      80,
+      100
+     ],
+     "text": "tier 5, endgame: replaces Rapid Attacks II"
+    }
+   ]
+  },
+  {
+   "gem": "Herald of Blood",
+   "levels": [
+    10,
+    100
+   ],
+   "text": "Spirit buff: enemies you kill explode. Map clear only; no single-target value in PoB."
+  },
+  {
+   "gem": "Berserk",
+   "levels": [
+    58,
+    100
+   ],
+   "text": "Spirit buff, tier 14: stronger Rage, +20% damage in PoB at full Rage. Costs life while Rage is not falling."
+  }
+ ],
+ "skipSkills": [
+  "Engage",
+  "Sword Slash",
+  "Blood Pool",
+  "Sandblast",
+  "Gladiator's Prowess",
+  "Attrition",
+  "Parry"
+ ],
+ "items": [
+  {
+   "slot": "Weapon 1",
+   "levels": [
+    1,
+    21
+   ],
+   "text": "Any sword. From about 5, a two-hand sword (Bastard Sword, Vampiric Longsword) with the most physical damage."
+  },
+  {
+   "slot": "Weapon 1",
+   "levels": [
+    22,
+    79
+   ],
+   "text": "Two-hand sword: % increased Physical Damage, Adds Physical Damage, Attack Speed, +Level of all Melee Skills. Cyclone needs a two-hand sword (or two swords)."
+  },
+  {
+   "slot": "Helmet",
+   "levels": [
+    51,
+    100
+   ],
+   "unique": "Blood Price",
+   "text": "Blood Price (about 9 Chaos, level 51): skills cost life instead of mana, so you never run out of mana while spinning."
+  },
+  {
+   "slot": "Ring 1",
+   "levels": [
+    22,
+    100
+   ],
+   "text": "Adds Physical Damage to Attacks, life, resistances. One ring with Leech (life leech after Blood Price)."
+  }
+ ],
+ "finalItemsFrom": 80,
+ "singleWeaponSet": true
+}
