@@ -12,7 +12,7 @@ Tags used below: **data** = read from poe2db's current game data (18 Dec). **sou
 |---|---|---|---|
 | Waystone modifiers | Each mod adds 7-10% pack size, 10-16% rarity or about 20% more rare monsters, plus 10-25% more waystones (data) | 1 orb per mod, more danger | **Now**, magic waystones; rare from Tier 6 |
 | Atlas passives | Up to +75% rare monsters, +10% boss waystones per node, extra Rogue Exiles (data) | Points come from Fortress icon maps and quests (source) | **As points arrive**, order below |
-| Tablets in Towers | One tablet affects every map in range, 10 uses (data) | Tablets drop from towers, Rogue Exiles; cheap on trade | **Every tower you clear** |
+| Tablets in the Map Device | Each tablet adds its mechanic to the map you open with it; 10 uses (data) | Tablets drop from towers, Rogue Exiles; cheap on trade | **Every map, once you have them** |
 | Waystone tier | Higher area level: better item levels and bigger drops | Harder monsters | **After resistances are capped**, gates below |
 | Item rarity on your gear | More rare drops | Takes a gear slot's affix | **Skip for now**: damage and resistances first (not checked) |
 
@@ -106,11 +106,19 @@ Rotation stays the same: Ferocious Roar to 30 Rage, then breathe. Empowered brea
 
 ## Towers and tablets
 
-A Precursor Tower map reveals the area around it and gives a tablet when you activate the beacon after the boss. Put a tablet in the Tower and it adds its mechanic to the maps in range; most tablets have 10 uses (data).
+**Correction (18 Dec):** an earlier version said to put tablets in Towers. That was the Early Access system, changed in patch 0.3.1 ([PC Gamer](https://www.pcgamer.com/games/rpg/path-of-exile-2-is-making-a-surprise-atlas-overhaul-next-week-to-liberate-its-players-from-tower-tyranny)). In 1.0, tablets go **in the Map Device next to the waystone**, and affect that one map (poe2db: "used in the Map Device"; Conquest Capped 1.0).
+
+| Rule | Detail |
+|---|---|
+| Slots | Waystone with 0-2 mods: 1 tablet. 3-5 mods: 2 tablets. 6+ mods: 3 tablets (source) |
+| Uses | Normal tablets: 10 uses, one per map. Unique tablets: 5, except unique Irradiated and Abyss tablets: 1 (data + source) |
+| Not allowed | Unique maps, maps already opened (source) |
+| Towers | Still worth clearing: they reveal the area and give a tablet (data) |
 
 | Tablet | Adds | For Grisst |
 |---|---|---|
 | **Breach** | An Otherworldly Breach | Most loot per map, and Flame Breath clears packs. Deadly at low resistances (source) |
+| **Abyss** | Abysses (pits that spawn packs) | Abyssal bones and Desecrated currency for crafting or selling. Packs come to you; good for a channel build (not checked) |
 | **Ritual** | Ritual altars | Good loot, high difficulty (source) |
 | **Overseer** | Empowers the map boss | Powerful bosses drop more and higher waystones. Needs Eons of Domination to drop (data) |
 | Expedition | An Expedition | Low difficulty, currency and crafting (source) |
@@ -121,7 +129,7 @@ A Precursor Tower map reveals the area around it and gives a tablet when you act
 
 How to use them:
 1. Clear each Tower with your **worst** spare waystone. The Tower is for the reveal and the tablet, not loot (source).
-2. Slot tablets right away, before you run the maps around that Tower (source).
+2. Put a tablet in the Map Device with every waystone. A 3-mod waystone takes two tablets.
 3. Start with one tablet at a time. Stacking tablets on a 5-6 mod waystone multiplies the danger (source).
 
 ## When to push to a higher tier
@@ -138,9 +146,9 @@ These gates are our suggestion, not a 1.0 rule (not checked). The one hard rule:
 
 | Session | Do this |
 |---|---|
-| 1 | Finish capping lightning resistance (see your road map: Shaman cluster, lightning nodes, belt/ring). Run Tier 1-5 waystones with Transmute + Augment. Clear the first Tower and slot its tablet |
+| 1 | Finish capping lightning resistance (see your road map: Shaman cluster, lightning nodes, belt/ring). Run Tier 1-5 waystones with Transmute + Augment. Clear the first Tower and use its tablet in your next map |
 | 2 | Follow the quest log: Towers, then a Gateway. Spend points 1-5 from the Atlas table |
-| 3 | From Tier 6: Alchemy every waystone, avoid the bad mods, take Mutating Monsters and Adaptive Biology, buy 2-3 waystone-quantity tablets |
+| 3 | From Tier 6: Alchemy every waystone, avoid the bad mods, take Mutating Monsters and Adaptive Biology, buy 2-3 waystone-quantity tablets and put one in the Map Device with every waystone |
 
 ## What's checked
 
