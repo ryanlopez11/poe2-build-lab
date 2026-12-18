@@ -1,0 +1,148 @@
+# Early mapping plan: more loot from waystones (PoE2 1.0)
+
+2026-12-18 · for Grisst (Flame Breath Oracle, level 66, first maps)
+
+## Short answer
+
+**Yes, white waystone loot is thin, and that is how 1.0 is built.** Almost all map loot comes from things you add: waystone modifiers, more rare monsters, tablets and Atlas passives. A plain Tier 1 waystone has none of them. Every waystone modifier in 1.0 also adds "more Waystones found", so crafted waystones are what keep you from running out (poe2db waystone mod list, read 18 Dec).
+
+Tags used below: **data** = read from poe2db's current game data (18 Dec). **source** = a 1.0 web guide, named in What's checked. **not checked** = our reasoning, not tested in game or in PoB.
+
+| Lever | Effect on loot | Cost to you | Do it |
+|---|---|---|---|
+| Waystone modifiers | Each mod adds 7-10% pack size, 10-16% rarity or about 20% more rare monsters, plus 10-25% more waystones (data) | 1 orb per mod, more danger | **Now**, magic waystones; rare from Tier 6 |
+| Atlas passives | Up to +75% rare monsters, +10% boss waystones per node, extra Rogue Exiles (data) | Points come from Fortress icon maps and quests (source) | **As points arrive**, order below |
+| Tablets in Towers | One tablet affects every map in range, 10 uses (data) | Tablets drop from towers, Rogue Exiles; cheap on trade | **Every tower you clear** |
+| Waystone tier | Higher area level: better item levels and bigger drops | Harder monsters | **After resistances are capped**, gates below |
+| Item rarity on your gear | More rare drops | Takes a gear slot's affix | **Skip for now**: damage and resistances first (not checked) |
+
+## Where you are
+
+| What | Now | Map target |
+|---|---|---|
+| Level | 66 | Waystone Tier 1 is area level 65, Tier 6 is area level 70, Tier 11 is area level 75, Tier 15 is area level 79 (data) |
+| Resistance penalty | -60% in maps | Area level 65+ applies -60% (data) |
+| Lightning resistance | ~68% after the tree fixes | **75% before Tier 6** |
+| Chaos resistance | 22% | Raise it when gear offers it. It matters more with "extra chaos damage" waystone mods |
+| Life + ES | 1,264 + 265 | No 1.0 source gives a firm number. One guide's 2,000 life is a red-map target, not a white-map rule (source) |
+| Spirit | 100 | Eternal Rage fits now |
+
+## The 1.0 endgame route (what unlocks what)
+
+The Atlas tree only has 75 points, and they come from **maps with icons inside the Precursor Fortress and from quest steps**, not from normal maps (patch notes, as quoted by GetRekt and Poe-Vault). So the fastest way to more loot is pushing this route, not grinding white maps.
+
+| Step | What you do | What it gives |
+|---|---|---|
+| 1 | Run maps from the Ziggurat Refuge (centre of the Atlas). Clear the first Precursor Tower you reach | Reveals a large area; the first Tower also reveals the Fortress (source) |
+| 2 | Burning Monolith: take the quest for the two Gateways | Unlocks the Gateway step (source) |
+| 3 | Western and Eastern Gateway, then each Enigma Chamber | Gateway bosses drop several waystones. **Gateway done = the "70+ area" Atlas nodes below start working** (data) |
+| 4 | Arbiter of Ash (unlimited attempts) | Opens the Fortress centre (source) |
+| 5 | Patriarch Halls and Matriarch Halls | **One death fails these.** Run them only when you rarely die (patch notes) |
+| 6 | Arbiter of Divinity (unlimited attempts) | Ends the storyline. Points for the Atlas tree (data: 3 per Arbiter kill) |
+| 7 | Icon maps in the Fortress | More points until the 75 are spent (source) |
+
+Each death costs one portal. Lose them all and the map's extra objectives are gone (source).
+
+## Atlas passives: take them in this order
+
+Every node text below is from poe2db's current Atlas data (data). **Not checked:** how the nodes connect on the tree. If a node isn't reachable yet, take the next one in the list and come back.
+
+| # | Node | What it does | Why first | Works from |
+|---|---|---|---|---|
+| 1 | **Eons of Escalation** | +75% rare monsters, 1 rare per map duplicated, +10% boss waystones, tablets +10% rarity from their mechanic | Rares carry the loot, and Flame Breath melts rares | Now |
+| 2 | **Eons of Domination** | +20% rarity from map bosses, +15% rarity from unique monsters, +10% boss waystones, Overseer tablets drop from Powerful bosses | Boss waystones = sustain | Now |
+| 3 | **Eons of Contamination** | +110% magic monsters, +5% rarity per magic monster mod, +10% boss waystones, unlocks Irradiated tablets | More packs to kill, more boss waystones | Now |
+| 4 | **Fellow Outcasts** | +300% Rogue Exiles, 10% chance they drop an extra waystone | Exiles drop gear and waystones | Now |
+| 5 | **Dressed in Fineries** | Rogue Exiles: +15% rarity, max sockets, +20% equipped uniques | Pairs with Fellow Outcasts | Now |
+| 6 | **Mutating Monsters** | +1 mod on rares, each monster mod gives at least +100% rarity, +10% boss waystones, +10% tablets | Biggest loot node, but rares get harder | Gateway done, Tier 6+ |
+| 7 | **Adaptive Biology** | Same as Mutating Monsters (a second copy) | Same | Gateway done, Tier 6+ |
+| 8 | **The Journey Ahead** | Pick one: +10% pack size, or rarity. **Don't pick** +25% monster effectiveness | Pick pack size: more monsters to kill and Flame Breath hits many (not checked) | Gateway done, Tier 6+ |
+| 9 | **Nemesis Rising** | Pick one: +75% chance of an extra rare in rare packs, or +15% rarity from rares | Pick the extra rare (not checked) | Gateway done, Tier 6+ |
+| 10 | **Environment of the Exceptional** | Rare tablets with +1 mod, exceptional gear drops, +15% boss waystones | Better tablets | Burning Monolith done, Tier 11+ |
+
+Skip for now: the strongbox, shrine, Azmeri spirit and summoning circle nodes (smaller loot, not checked), and any multi-choice option that only raises monster effectiveness. Mutating Monsters and Adaptive Biology make rares tougher; if rares start killing you, refund those two first (not checked).
+
+## Waystone crafting by tier
+
+A white waystone has no mods. Every mod you add raises loot **and** "Waystones found", so modded waystones sustain themselves (data). Budget orbs per tier:
+
+| Tier | Craft | Why |
+|---|---|---|
+| 1-5 (now) | Orb of Transmutation, then Augmentation (2 mods). Regal if you have spares | Cheap, and still +2 mods of loot and waystones |
+| 6-10 | Orb of Alchemy (rare) | More mods, more boss waystones |
+| 11-13 | Alchemy, then Exalted if the mods are safe | Stay here while gear catches up (source) |
+| 14-15 | Exalted Orbs to fill | Where the loot is (source) |
+| 15 to 16 | Vaal Orb on a Tier 15 | The only way to get Tier 16 (source) |
+
+**Stop at 5 mods while you still die sometimes.** One 1.0 guide says a 6th mod removes your revives, so one death loses the map (source, not checked in game). Out of waystones? Combine 3 of one tier into 1 of the next tier at the bench (source), or buy one from Doryani, who sells waystones one tier below your highest completed map (source).
+
+### Mods to avoid on Grisst
+
+| Mod | Why (Grisst) | Tag |
+|---|---|---|
+| **-3 to -10% maximum Player Resistances** | Your lightning isn't capped yet; this lowers the cap itself | data |
+| **20-40% less Recovery Rate of Life and ES** | Less healing from flasks and leech | data |
+| **Monster Damage Penetrates 6-16% Elemental Resistances** | Same effect as lower resistances | data |
+| Extra Chaos damage (5-24%) | Chaos resistance is 22% | data, risk not checked |
+| Monster crit chance (80-300%) | Big hits on 1,500 total life | data, risk not checked |
+
+**The cooldown mod is fine when you have a Power Charge.** "Players have 15-30% less Cooldown Recovery Rate" looks bad for Flame Breath and Ferocious Roar, so we ran it through the fight simulator (below). With a Power Charge your breath lasts longer than both cooldowns, so it changes almost nothing. Without one, the 30% roll costs 8%.
+
+Fine for this build: pack size mods (evasive, accuracy, shocked ground, extra projectiles), monster life (+rare monsters), chilled ground (rarity). Monster elemental resistance (+20-40%) costs some fire damage but gives 14% rarity; take it on white and yellow maps (not checked in PoB: our test gave no change, which looks like a config problem, so treat the cost as unknown).
+
+### Boss rotation with the cooldown mod (fight simulator)
+
+Level 66 code, Tier 6 map boss (area level 70), -60% resistances, boss ignited, 60 s fight, from `lua/fightsim.lua` with the mod added in PoB's custom modifiers:
+
+| Waystone mod | Flame Breath cooldown | Roar cooldown | Fight DPS, Empowered | Fight DPS, no Power Charge |
+|---|---|---|---|---|
+| None | 6.0 s | 8.0 s | 38,513 | 38,723 |
+| 15% less Cooldown Recovery | 7.1 s | 9.4 s | 38,500 (0%) | not run |
+| 30% less Cooldown Recovery | 8.6 s | 11.5 s | 38,487 (-0.1%) | 35,628 (**-8%**) |
+
+Rotation stays the same: Ferocious Roar to 30 Rage, then breathe. Empowered breaths last 12 s, longer than both cooldowns; without a Power Charge they last 8 s, so the 8.6 s cooldown makes you wait. Absolute DPS is high (the model's Empowered and quality assumptions); use it for the comparison only.
+
+## Towers and tablets
+
+A Precursor Tower map reveals the area around it and gives a tablet when you activate the beacon after the boss. Put a tablet in the Tower and it adds its mechanic to the maps in range; most tablets have 10 uses (data).
+
+| Tablet | Adds | For Grisst |
+|---|---|---|
+| **Breach** | An Otherworldly Breach | Most loot per map, and Flame Breath clears packs. Deadly at low resistances (source) |
+| **Ritual** | Ritual altars | Good loot, high difficulty (source) |
+| **Overseer** | Empowers the map boss | Powerful bosses drop more and higher waystones. Needs Eons of Domination to drop (data) |
+| Expedition | An Expedition | Low difficulty, currency and crafting (source) |
+| Delirium | A Delirium mirror | Moderate difficulty, lower reward (source) |
+| Irradiated | +1 monster level to a map | Needs Eons of Contamination (data) |
+
+**Tablet mods worth paying for** (all data): "30-40% increased Quantity of Waystones found in Map", "18-30% increased Quantity of Waystones dropped by Map Bosses", "8-12% increased Rarity of Items found in Map", "5-7% increased Pack Size in Map", "25-35% increased number of Rare Monsters". Waystone-quantity tablets are usually cheap on trade (not checked; your Merchant tabs let you buy them).
+
+How to use them:
+1. Clear each Tower with your **worst** spare waystone. The Tower is for the reveal and the tablet, not loot (source).
+2. Slot tablets right away, before you run the maps around that Tower (source).
+3. Start with one tablet at a time. Stacking tablets on a 5-6 mod waystone multiplies the danger (source).
+
+## When to push to a higher tier
+
+| Gate | Move up when | Stay or drop back when |
+|---|---|---|
+| Tier 1-5 to 6+ | Fire, cold and lightning are **75% in a map**, and the Gateways are done | Lightning under 75%, or you die more than once in 5 maps |
+| Tier 6-10 to 11+ | Chaos resistance about 40%+, boss fights feel safe, 4-mod rares don't kill you | Waystone count is going down |
+| Tier 11-13 to 14-15 | Rarely dying on 5-mod waystones | Same |
+
+These gates are our suggestion, not a 1.0 rule (not checked). The one hard rule: **dying is what costs waystones.** A map you finish with 5 mods returns more waystones than it costs; a map you die in returns none of its extra objectives.
+
+## Your next three sessions
+
+| Session | Do this |
+|---|---|
+| 1 | Finish capping lightning resistance (see your road map: Shaman cluster, lightning nodes, belt/ring). Run Tier 1-5 waystones with Transmute + Augment. Clear the first Tower and slot its tablet |
+| 2 | Push the route: Burning Monolith, both Gateways. Spend points 1-5 from the Atlas table |
+| 3 | From Tier 6: Alchemy every waystone, avoid the bad mods, take Mutating Monsters and Adaptive Biology, buy 2-3 waystone-quantity tablets |
+
+## What's checked
+
+- **Data (poe2db, read 18 Dec 2026 in the browser pane):** Atlas node texts and requirements, waystone tier to area level, resistance penalty by level, waystone mod list with their loot and waystone bonuses, tablet types and Precursor Tower tablet mods. poe2db's page matches the 1.0 Atlas (Arbiters, Precursor Fortress, 3 points per Arbiter).
+- **Sources (1.0 web guides, not tested in game):** quest route and Doryani and 3-to-1 bench ([Conquest Capped, 1.0 endgame](https://conquestcapped.com/guides/path-of-exile-2/endgame/)); craft per tier, 5-mod stop and 6th-mod revive loss ([dving.net, 1.0 waystone crafting](https://dving.net/guides/poe-2-waystone-crafting-guide)); 75 points from Fortress icon maps, failable Halls, portals ([GetRekt](https://www.getrekt.com/news/poe2-atlas-endgame-explained-1-0/), [Poe-Vault](https://www.poe-vault.com/poe2/news/path-of-exile-2-patch-1-0-rebuilds-the-atlas-tree-and-changes-endgame-progression)); tablet difficulty and Tower use (Maxroll's tips, written for Early Access, kept only where 1.0 data agrees).
+- **PoB / fight simulator:** cooldown mod table above (level 66 code). Open simulator assumptions, each not checked in game: you can't use other skills while channelling; every breath is Empowered (the no-Power-Charge column covers the other case); every attack hits the boss; the 10 Rage/s loss doesn't apply during a Rage-draining channel.
+- **Not checked:** how the Atlas nodes connect (take the next node if one isn't reachable); the cost of monster elemental resistance mods; trade prices; tier gates. Maxroll's waystone and atlas pages are Early Access (Feb 2025) and were not used for 1.0 numbers.
