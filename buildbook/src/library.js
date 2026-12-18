@@ -170,12 +170,12 @@ window.LIBRARY = {
         { from: 60, to: 78, title: "Early maps", do: [
             "Resistances first (level 66, in a map: fire 70, cold 75, lightning 55; that is PoB total minus 75 on every element, so cold has no spare). Tree: Shaman + Fire Resistance + 2 Lightning Resistance (4 points: +8 fire, +3 cold, +13 lightning, 0% damage, PoB) gets 78 / 78 / 68. Pay with Radial Force and Scales of the Wyvern if points are short (0% PoB). The last 7 lightning from gear: the belt (Mind Lock has only chaos) or a ring. Don't swap the Desert runes to Storm: fire drops below 75.",
             "3rd trial (Passive Point, then The Unseen Path) as soon as you can: it opens 16 locked nodes (Calculated Hunter, Comradery, Hidden Forms, Everlasting Bloom). Until then take the open nodes: Swift Claw, 2 Area Damage, 3 Critical Damage, Barbaric Strength (+23%, PoB).",
-            "Eternal Rage needs 100 Spirit. Grisst has 60 = King in the Mists (Act 1, +30) + Ignagduk (Act 3, +30); the missing +40 is the Gemcrust Skull from the optional Act 5 quest The Blighted (Heart of the Blight, Blighted Crypt, area level 58; 1.0 has no Interludes; source, not checked in game). PoB's quest data still says Lythara / Interlude 3 (pre-1.0, GOTCHAS #89). Rend with Rage II refills Rage until then.",
+            "Eternal Rage: skip it for now. It reserves all 100 Spirit (Herald of Ash and Lingering Illusion out) for +0% boss uptime (Roar already fills Rage) and +5% without Roar (PoB level 66, fight simulator). The +40 Spirit (Gemcrust Skull, optional Act 5 quest The Blighted) leaves 40 free for another 30-Spirit skill.",
             "Run waystones at your level; don't push tiers until resistances are capped in a map (advice, not a PoB number).",
             "4th trial (Passive Point, then Entwined Realities): take Unforgiving (+4 max Rage).",
             "Yoke of Suffering amulet when you can afford it (about +24% damage). Skip Crown of Eyes."],
           press: "Flame Breath", supports: "Concentrated Area, Rageforged II, Elemental Armament II, Deliberation (PoB level 60, fight simulator: 37,884 vs 31,614 with Burgeon II, which PoB can't measure). Rend: Rage II, Concentrated Area, Immolate (Close Combat II at 64). Oil Barrage: Concentrated Area, Immolate, Elemental Armament II, Elemental Focus",
-          bar: "Ferocious Roar, Rend, Oil Barrage, Cross Slash, Freezing Mark (Eternal Rage at 100 Spirit)",
+          bar: "Ferocious Roar, Rend, Oil Barrage, Cross Slash, Freezing Mark, Herald of Ash, Lingering Illusion (keep them: Eternal Rage would replace both for +0% on bosses, +5% without Roar; PoB level 66, fight simulator)",
           passives: "Open nodes first (Build Planner order). Locked nodes after the 3rd trial. Unforgiving after Entwined Realities.",
           gear: "Resistances to 75% at the -60% penalty. Yoke of Suffering." },
         { from: 79, to: 100, title: "Maps: final weapon", do: [
