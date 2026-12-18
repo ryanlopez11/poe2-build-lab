@@ -210,6 +210,10 @@ node tools/svg2png.js out/<slug>/tree.svg out/<slug>/tree.png
 ```
 Planner entries saying "already have" draw as grey ticks; "Locked until X (trial N)" adds an orange dot. Put the PNG in `buildbook/site/files/<slug>/` (name it "... passive tree in order.png" so the Play view picks it up), plus a half-size `web-tree.webp` in the same folder; plus a half-size webp for the inline guide image (`![caption](files/...)`, only `files/` paths render).
 
+Player asks "where is node X?": `bin/lab lua/resnodes.lua ... --paths --json=...` (or any node ids) then
+`python3 tools/pathimage.py --tree out/<slug>/tree.json --build <char>.xml --nodes id1,id2,... --radius 650 --out x.svg`
+draws a close-up with the taken nodes in gold and the planned ones numbered (use `--radius 2600` for a wider "where" view).
+
 ### 11. Deliverables per build
 
 Put in `builds/<slug>/`: `profile.json`, `filter.json`, `planner.json`, the `.build` file, the final `pob-code.txt`, and a `README.md` with the
@@ -274,7 +278,7 @@ setup.sh, versions.lock, patches/   pinned, patched PoB headless
 bin/lab                             runs a lab script under the pinned LuaJIT
 lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
 lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua stagesupports.lua grouptoggle.lua dumpgamedata.lua resview.lua resquests.lua resnodes.lua fight.lua fightsim.lua
-tools/decode.py snapshot.py multistart.py filter.py check_build.py ninja_extract.js
+tools/decode.py snapshot.py multistart.py filter.py check_build.py pathimage.py ninja_extract.js
 configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
 snapshots/                          committed ladder snapshots
