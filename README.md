@@ -214,6 +214,12 @@ Player asks "where is node X?": `bin/lab lua/resnodes.lua ... --paths --json=...
 `python3 tools/pathimage.py --tree out/<slug>/tree.json --build <char>.xml --nodes id1,id2,... --radius 650 --out x.svg`
 draws a close-up with the taken nodes in gold and the planned ones numbered (use `--radius 2600` for a wider "where" view).
 
+Free Spirit? `bin/lab lua/spiritrank.lua --build=<char>.xml --profile=P.json --free=40 [--addspirit=40]
+[--only="War Banner,..."] [--set="bannerPlanted=true"]` adds each Spirit skill that fits, alone, and ranks it through the
+evaluator (fight simulator included). `--addspirit` covers Spirit PoB's quest list misses (GOTCHAS #89): without it PoB
+over-reserves and every row reads 0%. Buffs that need a config condition (banners: `bannerPlanted`) show 0% until it is set;
+Attrition and Berserk read 0% in PoB 0.25.0 (not modelled).
+
 ### 11. Deliverables per build
 
 Put in `builds/<slug>/`: `profile.json`, `filter.json`, `planner.json`, the `.build` file, the final `pob-code.txt`, and a `README.md` with the
