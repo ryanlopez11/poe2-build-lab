@@ -1,6 +1,6 @@
 # Early mapping plan: more loot from waystones (PoE2 1.0)
 
-2026-12-18 · for Grisst (Flame Breath Oracle, level 66, first maps)
+2026-12-18 (refreshed 09:10 UTC) · for Grisst (Flame Breath Oracle, level 66, Tier 2 maps)
 
 ## Short answer
 
@@ -18,14 +18,26 @@ Tags used below: **data** = read from poe2db's current game data (18 Dec). **sou
 
 ## Where you are
 
-| What | Now | Map target |
+| What | Now (18 Dec) | Next target |
 |---|---|---|
 | Level | 66 | Waystone Tier 1 is area level 65, Tier 6 is area level 70, Tier 11 is area level 75, Tier 15 is area level 79 (data) |
-| Resistance penalty | -60% in maps | Area level 65+ applies -60% (data) |
-| Lightning resistance | ~68% after the tree fixes | **75% before Tier 6** |
-| Chaos resistance | 22% | Raise it when gear offers it. It matters more with "extra chaos damage" waystone mods |
-| Life + ES | 1,264 + 265 | No 1.0 source gives a firm number. One guide's 2,000 life is a red-map target, not a white-map rule (source) |
-| Spirit | 100 | Eternal Rage fits now |
+| Highest waystone | Tier 2 | Tier 5-6 via boss drops and the 3-to-1 bench |
+| Fire / cold / lightning **in a map** | 75 / 75 / 76 (uncapped 78 / 78 / 88) | Done. Fire and cold have only 3 spare: check them on every gear swap |
+| Chaos resistance | 27% | About 40% before Tier 11 |
+| Life + ES | about 1,264 + 265 (lvl 66 code) | No firm 1.0 number. One guide's 2,000 life is a red-map target (source) |
+| Spirit | 100 | Eternal Rage fits |
+| 3rd ascendancy | Sekhemas run failed | Retry after the weapon upgrade |
+| Atlas Master | 1 Hilda point | See Atlas Masters below |
+
+### Do this now
+
+| # | Do this | Why |
+|---|---|---|
+| 1 | **Buy the Cruel Talisman** (% physical damage, flat physical, attack speed), then a ring with fire damage to attacks. Keep fire and cold at 75% in a map after each swap | The weapon is most of your damage. More damage makes the Sekhemas retry and every map safer |
+| 2 | **Spend the Hilda point on Mighty Prey** | More Powerful map bosses, which is where waystones come from. You are short on waystones (Tier 2) |
+| 3 | Run every waystone **with mods** (Transmute + Augment) and **a tablet in the Map Device**. Kill every map boss | Mods and bosses are your waystone supply |
+| 4 | Turn 3 same-tier waystones into 1 of the next tier at the bench; buy from Doryani when short (source) | Climb from Tier 2 to Tier 5 without waiting on drops |
+| 5 | Retry the Sekhemas trial after the Talisman | The 3rd ascendancy unlocks 16 of your passive nodes |
 
 ## The 1.0 endgame route (what unlocks what)
 
@@ -63,6 +75,20 @@ Every node text below is from poe2db's current Atlas data (data). **Not checked:
 | 10 | **Environment of the Exceptional** | Rare tablets with +1 mod, exceptional gear drops, +15% boss waystones | Better tablets | Arbiter of Ash done, Tier 11+ |
 
 Skip for now: the strongbox, shrine, Azmeri spirit and summoning circle nodes (smaller loot, not checked), and any multi-choice option that only raises monster effectiveness. Mutating Monsters and Adaptive Biology make rares tougher; if rares start killing you, refund those two first (not checked).
+
+## Atlas Masters (Hilda, Jado, Doryani)
+
+Each master has a questline (Hilda's Hunting, Jado's Spycraft, Doryani's Science: data). Their abilities sit in tiers T1 to T4 (data); you pick one ability per tier (source guides, not checked). One 1.0 guide says only one master is active at a time and switching is free (source, not checked).
+
+**Hilda T1** (all data):
+
+| Ability | Effect | For Grisst now |
+|---|---|---|
+| **Mighty Prey** | 25% chance to upgrade Map Bosses to Powerful Map Bosses | **Take this now.** Powerful bosses drop more waystones (source), and Overseer tablets drop from them once you have Eons of Domination (data) |
+| Breeding Season | 15% increased Rare Monsters, Rare Monsters have 25% increased chance of Monster Modifiers | Switch to this once waystones stop running out: more rares, more loot |
+| Contagious Carrion | Essences can jump to a Unique Monster | Skip |
+
+**Worth knowing for later** (data): Doryani T1 **Stitch the Flesh** gives "Your Maps have an additional Revival, up to 6", which helps if deaths are costing you maps. Jado T4 **Keen Appraisal** gives 50% increased Exceptional Items. Hilda T3 **Ancient Inscriptions** gives 8% more tablet mod effect per tablet type.
 
 ## Waystone crafting by tier
 
@@ -152,7 +178,7 @@ These gates are our suggestion, not a 1.0 rule (not checked). The one hard rule:
 
 ## What's checked
 
-- **Data (poe2db, read 18 Dec 2026 in the browser pane):** Atlas node texts and requirements, waystone tier to area level, resistance penalty by level, waystone mod list with their loot and waystone bonuses, tablet types and Precursor Tower tablet mods. poe2db's page matches the 1.0 Atlas (Arbiters, Precursor Fortress, 3 points per Arbiter).
+- **Data (poe2db, read 18 Dec 2026 in the browser pane):** Atlas Master abilities, Atlas node texts and requirements, waystone tier to area level, resistance penalty by level, waystone mod list with their loot and waystone bonuses, tablet types and Precursor Tower tablet mods. poe2db's page matches the 1.0 Atlas (Arbiters, Precursor Fortress, 3 points per Arbiter).
 - **Sources (1.0 web guides, not tested in game):** quest route and Doryani and 3-to-1 bench ([Conquest Capped, 1.0 endgame](https://conquestcapped.com/guides/path-of-exile-2/endgame/)); craft per tier, 5-mod stop and 6th-mod revive loss ([dving.net, 1.0 waystone crafting](https://dving.net/guides/poe-2-waystone-crafting-guide)); 75 points from Fortress icon maps, failable Halls, portals ([GetRekt](https://www.getrekt.com/news/poe2-atlas-endgame-explained-1-0/), [Poe-Vault](https://www.poe-vault.com/poe2/news/path-of-exile-2-patch-1-0-rebuilds-the-atlas-tree-and-changes-endgame-progression)); tablet difficulty and Tower use (Maxroll's tips, written for Early Access, kept only where 1.0 data agrees).
 - **PoB / fight simulator:** cooldown mod table above (level 66 code). Open simulator assumptions, each not checked in game: you can't use other skills while channelling; every breath is Empowered (the no-Power-Charge column covers the other case); every attack hits the boss; the 10 Rage/s loss doesn't apply during a Rage-draining channel.
 - **Not checked:** how the Atlas nodes connect (take the next node if one isn't reachable); the cost of monster elemental resistance mods; trade prices; tier gates. Maxroll's waystone and atlas pages are Early Access (Feb 2025) and were not used for 1.0 numbers.
