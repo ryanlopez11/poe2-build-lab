@@ -1,5 +1,5 @@
 {
- "name": "friend level 41 view (gear card, made by tools/refresh_gear.py)",
+ "name": "friend level 42 view (gear card, made by tools/refresh_gear.py)",
  "skills": [
   "Explosive Grenade",
   "Incendiary Shot"
@@ -11,23 +11,23 @@
  "config": {
   "questAct 4Eye of HinekoraSilent Hall": {
    "value": false,
-   "why": "level 41: quest usually done around level 50 (typical, not checked)"
+   "why": "level 42: quest usually done around level 50 (typical, not checked)"
   },
   "questInterlude 2Khari CrossingMolten Shrine": {
    "value": false,
-   "why": "level 41: quest usually done around level 57 (typical, not checked)"
+   "why": "level 42: quest usually done around level 57 (typical, not checked)"
   },
   "questInterlude 3Kriar VillageLythara": {
    "value": false,
-   "why": "level 41: quest usually done around level 60 (typical, not checked)"
+   "why": "level 42: quest usually done around level 60 (typical, not checked)"
   },
   "enemyIsBoss": {
    "value": "None",
    "why": "leveling view: normal monsters near the character's level"
   },
   "enemyLevel": {
-   "value": 43,
-   "why": "level 41 character, monsters around level 43"
+   "value": 44,
+   "why": "level 42 character, monsters around level 44"
   },
   "resistancePenalty": {
    "value": 0,
