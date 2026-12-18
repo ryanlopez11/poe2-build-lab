@@ -54,6 +54,7 @@ do
 	local start
 	for _, n in pairs(spec.allocNodes) do if n.ascendancyName and n.type == "AscendClassStart" then start = n end end
 	local chosen = { [start and start.id or -1] = true }
+	local paid = 0
 	for i, name in ipairs(orderData.ascendancyByTrial or {}) do
 		local pick, fallback, nextName = nil, nil, orderData.ascendancyByTrial[i + 1]
 		local rank = -1
@@ -78,15 +79,21 @@ do
 				for _, l in ipairs(pick.linked) do if chosen[l.id] then linked = true end end
 				if not linked then bad("ascendancy node %s is not connected to an earlier pick", name) end
 			end
-			trialOf[pick.id] = math.floor((i + 1) / 2) chosen[pick.id] = true ascSeq[#ascSeq + 1] = pick
+			-- free nodes cost no ascendancy point: a multiple-choice option (Master at Arms' Karui Artefacts comes
+			-- with Traditions of Combat) and the Weapon Masteries Manifold Master hands out (GOTCHAS #90)
+			local free = pick.isMultipleChoiceOption or (pick.dn or ""):find("^Weapon Mastery:")
+			if not free then paid = paid + 1 end
+			trialOf[pick.id] = math.max(1, math.floor((paid + 1) / 2)) chosen[pick.id] = true ascSeq[#ascSeq + 1] = pick
 		end
 	end
 	local n = 0 for _ in pairs(ascNodes) do n = n + 1 end
 	if n ~= #ascSeq then bad("ascendancy plan has %d nodes, final tree has %d", #ascSeq, n) end
 end
 
--- PoB's level estimate for a number of points spent (Build.lua EstimatePlayerProgress)
+-- PoB's level estimate for a number of points spent (Build.lua EstimatePlayerProgress: weapon-set quest points
+-- count as spent; true when they are spent as soon as the quest gives them, see the weapon-set block below)
 local acts = build.acts
+if A.debug then for i, a in ipairs(acts) do lab.say("  act %d level %d questPoints %d", i, a.level, a.questPoints) end end
 local function levelFor(used, w1, w2)
 	local shared = math.min(w1, w2) -- two weapon sets: a point spent in both sets costs one
 	local act, level = 0, 1
@@ -156,6 +163,46 @@ do
 	end
 	seq = early
 	for _, s in ipairs(late) do seq[#seq + 1] = s end
+end
+
+-- weapon-set nodes as soon as they can be taken (GOTCHAS #91). Weapon-set points come from quests, and PoB's level
+-- estimate counts them as spent when the quest gives them; pointorder's value-per-point order can leave weapon-set
+-- nodes waiting until the normal path passes by, so the normal points get labelled too early. A weapon-set node goes
+-- right after the first point that connects it, once the quests by that level have given a point for its set.
+-- planner.json "singleWeaponSet": true (the build only ever holds weapon set 1): weapon-set points are just extra
+-- points spent in set 1 on the next numbers, so nothing moves and no node is marked as a weapon-set point.
+do
+	local function wsAvail(level)
+		local q = 0
+		for _, a in ipairs(acts) do if a.level <= level then q = math.max(q, a.questPoints) end end
+		return q
+	end
+	local normal, pending, out, have, wsUsed = 0, {}, {}, { [classStart.id] = true }, { 0, 0 }
+	local function movable(s) return not plan.singleWeaponSet and (s.ws == 1 or s.ws == 2) and s.src ~= "have" and not gatedBy[s.id] end
+	local function flush()
+		local again = true
+		while again do
+			again = false
+			for i, s in ipairs(pending) do
+				local linked = false
+				for _, l in ipairs(s.node.linked) do if have[l.id] then linked = true break end end
+				if linked and wsUsed[s.ws] < wsAvail(normal + 1) then
+					wsUsed[s.ws] = wsUsed[s.ws] + 1 out[#out + 1] = s have[s.id] = true
+					table.remove(pending, i) again = true break
+				end
+			end
+		end
+	end
+	for _, s in ipairs(seq) do
+		if movable(s) then pending[#pending + 1] = s
+		else
+			out[#out + 1] = s have[s.id] = true
+			if not (s.ws == 1 or s.ws == 2) then normal = normal + 1 end
+		end
+		flush()
+	end
+	for _, s in ipairs(pending) do out[#out + 1] = s end
+	seq = out
 end
 
 -- connectivity: each node must touch the class start or an earlier node
@@ -228,6 +275,7 @@ for i, s in ipairs(seq) do
 	else
 		text = string.format("<b>{Point %d}<grey>{, about level %d.}%s", i, L, why ~= "" and ("<orange>{" .. why .. "}") or "")
 	end
+	if plan.singleWeaponSet then s.ws = 0 end -- one-weapon build: weapon-set points work as normal points (GOTCHAS #91)
 	if s.ws == 1 or s.ws == 2 then text = text .. string.format("\n<grey>{Weapon set %d point.}", s.ws) end
 	passives[#passives + 1] = { id = s.node.stringId, level_interval = { L, 100 }, weapon_set = (s.ws ~= 0) and s.ws or nil, additional_text = text }
 end

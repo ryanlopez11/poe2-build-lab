@@ -1,0 +1,39 @@
+{
+ "name": "Meatloaf Cyclone, level 62 stage (act boss)",
+ "skills": [
+  "Cyclone"
+ ],
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "enemyIsBoss": {
+   "value": "Boss",
+   "why": "campaign act boss: where a new player gets stuck, and single-target is what supports change most"
+  },
+  "enemyLevel": {
+   "value": 64,
+   "why": "level 62 character, area level about 64"
+  },
+  "resistancePenalty": {
+   "value": 0,
+   "why": "campaign: penalty not modelled; resistances tracked separately"
+  }
+ },
+ "notes": "Stage view for support ranking and the fight simulator, built by tools/stagebuild.py from builds/meatloaf-cyclone/stages.json. Not a ranking config.",
+ "mechanics": {
+  "rage": "channel"
+ },
+ "fight": {
+  "skills": [
+   "Cyclone",
+   "Engage",
+   "Charged Slash",
+   "Bloodied Blade"
+  ],
+  "channel": "Cyclone",
+  "seconds": 60,
+  "why": "Boss bar: Cyclone plus the attacks that can carry a Rage support. Skills the stage lacks are skipped."
+ }
+}

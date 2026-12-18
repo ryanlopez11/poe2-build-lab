@@ -1,0 +1,675 @@
+{
+  "name":"Meatloaf (Cyclone Duelist)",
+  "author":"Ryan's build lab",
+  "description":"Duelist to Master at Arms. Bloodied Blade until 21, then hold Cyclone with a two-hand sword. Rage I on Cyclone keeps Rage full. Passives are numbered in the order to take them; hover a node for its point number and rough level. You only use weapon set 1: spend weapon set points on the next numbers with the tree switched to set 1. Levels are Path of Building estimates.",
+  "ascendancy":"Duelist1",
+  "passives":[{
+      "id":"projectiles18",
+      "level_interval":[2,100],
+      "additional_text":"<b>{Point 1}<grey>{, about level 2.}"
+    },{
+      "id":"projectiles19",
+      "level_interval":[3,100],
+      "additional_text":"<b>{Point 2}<grey>{, about level 3.}"
+    },{
+      "id":"projectiles20",
+      "level_interval":[4,100],
+      "additional_text":"<b>{Point 3}<grey>{, about level 4.}"
+    },{
+      "id":"projectiles21_",
+      "level_interval":[5,100],
+      "additional_text":"<b>{Point 4}<grey>{, about level 5.}"
+    },{
+      "id":"duelist_mercenary_notable2",
+      "level_interval":[6,100],
+      "additional_text":"<b>{Point 5}<grey>{, about level 6.}"
+    },{
+      "id":"attack_speed2_",
+      "level_interval":[7,100],
+      "additional_text":"<b>{Point 6}<grey>{, about level 7.}"
+    },{
+      "id":"attack_speed1",
+      "level_interval":[8,100],
+      "additional_text":"<b>{Point 7}<grey>{, about level 8.}"
+    },{
+      "id":"attack_speed14",
+      "level_interval":[9,100],
+      "additional_text":"<b>{Point 8}<grey>{, about level 9.}"
+    },{
+      "id":"projectiles7",
+      "level_interval":[10,100],
+      "additional_text":"<b>{Point 9}<grey>{, about level 10.}"
+    },{
+      "id":"projectiles6__",
+      "level_interval":[11,100],
+      "additional_text":"<b>{Point 10}<grey>{, about level 11.}"
+    },{
+      "id":"projectiles28_",
+      "level_interval":[12,100],
+      "additional_text":"<b>{Point 11}<grey>{, about level 12.}"
+    },{
+      "id":"projectiles4__",
+      "level_interval":[12,100],
+      "additional_text":"<b>{Point 12}<grey>{, about level 12.}"
+    },{
+      "id":"dexterity30_",
+      "level_interval":[12,100],
+      "additional_text":"<b>{Point 13}<grey>{, about level 12.}"
+    },{
+      "id":"strength37",
+      "level_interval":[12,100],
+      "additional_text":"<b>{Point 14}<grey>{, about level 12.}"
+    },{
+      "id":"strength36",
+      "level_interval":[12,100],
+      "additional_text":"<b>{Point 15}<grey>{, about level 12.}"
+    },{
+      "id":"two_handed7",
+      "level_interval":[13,100],
+      "additional_text":"<b>{Point 16}<grey>{, about level 13.}"
+    },{
+      "id":"two_handed5_",
+      "level_interval":[14,100],
+      "additional_text":"<b>{Point 17}<grey>{, about level 14.}"
+    },{
+      "id":"two_handed6",
+      "level_interval":[15,100],
+      "additional_text":"<b>{Point 18}<grey>{, about level 15.}"
+    },{
+      "id":"two_handed20",
+      "level_interval":[16,100],
+      "additional_text":"<b>{Point 19}<grey>{, about level 16.}"
+    },{
+      "id":"two_handed17",
+      "level_interval":[17,100],
+      "additional_text":"<b>{Point 20}<grey>{, about level 17.}"
+    },{
+      "id":"two_handed18",
+      "level_interval":[18,100],
+      "additional_text":"<b>{Point 21}<grey>{, about level 18.}"
+    },{
+      "id":"two_handed15",
+      "level_interval":[19,100],
+      "additional_text":"<b>{Point 22}<grey>{, about level 19.}"
+    },{
+      "id":"strength38",
+      "level_interval":[20,100],
+      "additional_text":"<b>{Point 23}<grey>{, about level 20.}"
+    },{
+      "id":"strength39_",
+      "level_interval":[21,100],
+      "additional_text":"<b>{Point 24}<grey>{, about level 21.}"
+    },{
+      "id":"armour_break28",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Point 25}<grey>{, about level 22.}"
+    },{
+      "id":"armour_break29",
+      "level_interval":[23,100],
+      "additional_text":"<b>{Point 26}<grey>{, about level 23.}"
+    },{
+      "id":"armour_break37",
+      "level_interval":[24,100],
+      "additional_text":"<b>{Point 27}<grey>{, about level 24.}"
+    },{
+      "id":"jewel_slot1986",
+      "level_interval":[25,100],
+      "additional_text":"<b>{Point 28}<grey>{, about level 25.}"
+    },{
+      "id":"armour_and_evasion4",
+      "level_interval":[26,100],
+      "additional_text":"<b>{Point 29}<grey>{, about level 26.}"
+    },{
+      "id":"armour_and_evasion13",
+      "level_interval":[27,100],
+      "additional_text":"<b>{Point 30}<grey>{, about level 27.}"
+    },{
+      "id":"strength40_",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 31}<grey>{, about level 28.}"
+    },{
+      "id":"strength50",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 32}<grey>{, about level 28.}"
+    },{
+      "id":"strength79",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 33}<grey>{, about level 28.}"
+    },{
+      "id":"strength76",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 34}<grey>{, about level 28.}"
+    },{
+      "id":"attributes18",
+      "level_interval":[28,100],
+      "additional_text":"<b>{Point 35}<grey>{, about level 28.}"
+    },{
+      "id":"attributes17_",
+      "level_interval":[29,100],
+      "additional_text":"<b>{Point 36}<grey>{, about level 29.}"
+    },{
+      "id":"rage3",
+      "level_interval":[30,100],
+      "additional_text":"<b>{Point 37}<grey>{, about level 30.}"
+    },{
+      "id":"rage2",
+      "level_interval":[31,100],
+      "additional_text":"<b>{Point 38}<grey>{, about level 31.}"
+    },{
+      "id":"rage1",
+      "level_interval":[32,100],
+      "additional_text":"<b>{Point 39}<grey>{, about level 32.}"
+    },{
+      "id":"rage6",
+      "level_interval":[33,100],
+      "additional_text":"<b>{Point 40}<grey>{, about level 33.}"
+    },{
+      "id":"attack_speed28",
+      "level_interval":[34,100],
+      "additional_text":"<b>{Point 41}<grey>{, about level 34.}"
+    },{
+      "id":"attack_speed29",
+      "level_interval":[35,100],
+      "additional_text":"<b>{Point 42}<grey>{, about level 35.}"
+    },{
+      "id":"attack_speed4",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Point 43}<grey>{, about level 36.}"
+    },{
+      "id":"attack_speed33",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Point 44}<grey>{, about level 36.}"
+    },{
+      "id":"fire56",
+      "level_interval":[37,100],
+      "additional_text":"<b>{Point 45}<grey>{, about level 37.}"
+    },{
+      "id":"fire55",
+      "level_interval":[38,100],
+      "additional_text":"<b>{Point 46}<grey>{, about level 38.}"
+    },{
+      "id":"fire57",
+      "level_interval":[39,100],
+      "additional_text":"<b>{Point 47}<grey>{, about level 39.}"
+    },{
+      "id":"duelist105",
+      "level_interval":[40,100],
+      "additional_text":"<b>{Point 48}<grey>{, about level 40.}"
+    },{
+      "id":"duelist93",
+      "level_interval":[41,100],
+      "additional_text":"<b>{Point 49}<grey>{, about level 41.}"
+    },{
+      "id":"duelist74",
+      "level_interval":[42,100],
+      "additional_text":"<b>{Point 50}<grey>{, about level 42.}"
+    },{
+      "id":"duelist76",
+      "level_interval":[43,100],
+      "additional_text":"<b>{Point 51}<grey>{, about level 43.}"
+    },{
+      "id":"attack_speed13_",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 52}<grey>{, about level 44.}"
+    },{
+      "id":"duelist77",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 53}<grey>{, about level 44.}"
+    },{
+      "id":"attributes85",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 54}<grey>{, about level 44.}"
+    },{
+      "id":"vampire6",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 55}<grey>{, about level 44.}"
+    },{
+      "id":"vampire13",
+      "level_interval":[44,100],
+      "additional_text":"<b>{Point 56}<grey>{, about level 44.}"
+    },{
+      "id":"vampire19",
+      "level_interval":[45,100],
+      "additional_text":"<b>{Point 57}<grey>{, about level 45.}"
+    },{
+      "id":"duelist52",
+      "level_interval":[46,100],
+      "additional_text":"<b>{Point 58}<grey>{, about level 46.}"
+    },{
+      "id":"strength71",
+      "level_interval":[47,100],
+      "additional_text":"<b>{Point 59}<grey>{, about level 47.}"
+    },{
+      "id":"attributes6",
+      "level_interval":[48,100],
+      "additional_text":"<b>{Point 60}<grey>{, about level 48.}"
+    },{
+      "id":"armour47",
+      "level_interval":[49,100],
+      "additional_text":"<b>{Point 61}<grey>{, about level 49.}"
+    },{
+      "id":"armour46",
+      "level_interval":[50,100],
+      "additional_text":"<b>{Point 62}<grey>{, about level 50.}"
+    },{
+      "id":"armour48",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 63}<grey>{, about level 51.}"
+    },{
+      "id":"armour49",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 64}<grey>{, about level 51.}"
+    },{
+      "id":"strength70",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 65}<grey>{, about level 51.}"
+    },{
+      "id":"strength69",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 66}<grey>{, about level 51.}"
+    },{
+      "id":"attributes71",
+      "level_interval":[51,100],
+      "additional_text":"<b>{Point 67}<grey>{, about level 51.}"
+    },{
+      "id":"strength67",
+      "level_interval":[52,100],
+      "additional_text":"<b>{Point 68}<grey>{, about level 52.}"
+    },{
+      "id":"strength68",
+      "level_interval":[53,100],
+      "additional_text":"<b>{Point 69}<grey>{, about level 53.}"
+    },{
+      "id":"slow_attacks2_",
+      "level_interval":[54,100],
+      "additional_text":"<b>{Point 70}<grey>{, about level 54.}"
+    },{
+      "id":"slow_attacks3",
+      "level_interval":[55,100],
+      "additional_text":"<b>{Point 71}<grey>{, about level 55.}"
+    },{
+      "id":"slow_attacks5",
+      "level_interval":[56,100],
+      "additional_text":"<b>{Point 72}<grey>{, about level 56.}"
+    },{
+      "id":"slow_attacks10",
+      "level_interval":[57,100],
+      "additional_text":"<b>{Point 73}<grey>{, about level 57.}"
+    },{
+      "id":"glory17_",
+      "level_interval":[58,100],
+      "additional_text":"<b>{Point 74}<grey>{, about level 58.}"
+    },{
+      "id":"armour42",
+      "level_interval":[59,100],
+      "additional_text":"<b>{Point 75}<grey>{, about level 59.}"
+    },{
+      "id":"two_handed14",
+      "level_interval":[60,100],
+      "additional_text":"<b>{Point 76}<grey>{, about level 60.}"
+    },{
+      "id":"duelist97",
+      "level_interval":[61,100],
+      "additional_text":"<b>{Point 77}<grey>{, about level 61.}"
+    },{
+      "id":"duelist111",
+      "level_interval":[62,100],
+      "additional_text":"<b>{Point 78}<grey>{, about level 62.}"
+    },{
+      "id":"duelist39",
+      "level_interval":[63,100],
+      "additional_text":"<b>{Point 79}<grey>{, about level 63.}"
+    },{
+      "id":"duelist98",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 80}<grey>{, about level 64.}"
+    },{
+      "id":"duelist41",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 81}<grey>{, about level 64.}"
+    },{
+      "id":"duelist107",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 82}<grey>{, about level 64.}"
+    },{
+      "id":"duelist108",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 83}<grey>{, about level 64.}"
+    },{
+      "id":"attributes7",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 84}<grey>{, about level 64.}"
+    },{
+      "id":"sword1",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 85}<grey>{, about level 64.}"
+    },{
+      "id":"sword7_",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 86}<grey>{, about level 64.}"
+    },{
+      "id":"sword8",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 87}<grey>{, about level 64.}"
+    },{
+      "id":"sword11_",
+      "level_interval":[64,100],
+      "additional_text":"<b>{Point 88}<grey>{, about level 64.}"
+    },{
+      "id":"jewel_slot1974",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Point 89}<grey>{, about level 65.}"
+    },{
+      "id":"sword4",
+      "level_interval":[66,100],
+      "additional_text":"<b>{Point 90}<grey>{, about level 66.}"
+    },{
+      "id":"sword13",
+      "level_interval":[67,100],
+      "additional_text":"<b>{Point 91}<grey>{, about level 67.}"
+    },{
+      "id":"sword5",
+      "level_interval":[68,100],
+      "additional_text":"<b>{Point 92}<grey>{, about level 68.}"
+    },{
+      "id":"strength83",
+      "level_interval":[69,100],
+      "additional_text":"<b>{Point 93}<grey>{, about level 69.}"
+    },{
+      "id":"strength81",
+      "level_interval":[70,100],
+      "additional_text":"<b>{Point 94}<grey>{, about level 70.}"
+    },{
+      "id":"dexterity77",
+      "level_interval":[71,100],
+      "additional_text":"<b>{Point 95}<grey>{, about level 71.}"
+    },{
+      "id":"attributes8_",
+      "level_interval":[72,100],
+      "additional_text":"<b>{Point 96}<grey>{, about level 72.}"
+    },{
+      "id":"boss_slaying2_",
+      "level_interval":[73,100],
+      "additional_text":"<b>{Point 97}<grey>{, about level 73.}"
+    },{
+      "id":"boss_slaying7",
+      "level_interval":[74,100],
+      "additional_text":"<b>{Point 98}<grey>{, about level 74.}"
+    },{
+      "id":"boss_slaying4",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Point 99}<grey>{, about level 75.}"
+    },{
+      "id":"boss_slaying10",
+      "level_interval":[76,100],
+      "additional_text":"<b>{Point 100}<grey>{, about level 76.}"
+    },{
+      "id":"boss_slaying5",
+      "level_interval":[77,100],
+      "additional_text":"<b>{Point 101}<grey>{, about level 77.}"
+    },{
+      "id":"boss_slaying3",
+      "level_interval":[78,100],
+      "additional_text":"<b>{Point 102}<grey>{, about level 78.}"
+    },{
+      "id":"boss_slaying6",
+      "level_interval":[79,100],
+      "additional_text":"<b>{Point 103}<grey>{, about level 79.}"
+    },{
+      "id":"attack_speed42",
+      "level_interval":[80,100],
+      "additional_text":"<b>{Point 104}<grey>{, about level 80.}"
+    },{
+      "id":"attack_speed41",
+      "level_interval":[81,100],
+      "additional_text":"<b>{Point 105}<grey>{, about level 81.}"
+    },{
+      "id":"attack_speed44",
+      "level_interval":[82,100],
+      "additional_text":"<b>{Point 106}<grey>{, about level 82.}"
+    },{
+      "id":"attack_speed38",
+      "level_interval":[83,100],
+      "additional_text":"<b>{Point 107}<grey>{, about level 83.}"
+    },{
+      "id":"attack_speed43",
+      "level_interval":[84,100],
+      "additional_text":"<b>{Point 108}<grey>{, about level 84.}"
+    },{
+      "id":"attack_speed35",
+      "level_interval":[85,100],
+      "additional_text":"<b>{Point 109}<grey>{, about level 85.}"
+    },{
+      "id":"armour_break17",
+      "level_interval":[86,100],
+      "additional_text":"<b>{Point 110}<grey>{, about level 86.}"
+    },{
+      "id":"armour_break18",
+      "level_interval":[87,100],
+      "additional_text":"<b>{Point 111}<grey>{, about level 87.}"
+    },{
+      "id":"armour_break19",
+      "level_interval":[88,100],
+      "additional_text":"<b>{Point 112}<grey>{, about level 88.}"
+    },{
+      "id":"passive_keystone_iron_reflexes_",
+      "level_interval":[89,100],
+      "additional_text":"<b>{Point 113}<grey>{, about level 89.}"
+    },{
+      "id":"life_leech5_",
+      "level_interval":[90,100],
+      "additional_text":"<b>{Point 114}<grey>{, about level 90.}"
+    },{
+      "id":"life_leech3",
+      "level_interval":[91,100],
+      "additional_text":"<b>{Point 115}<grey>{, about level 91.}"
+    },{
+      "id":"life_leech14",
+      "level_interval":[92,100],
+      "additional_text":"<b>{Point 116}<grey>{, about level 92.}"
+    },{
+      "id":"area_attacks15",
+      "level_interval":[93,100],
+      "additional_text":"<b>{Point 117}<grey>{, about level 93.}"
+    },{
+      "id":"area_attacks10",
+      "level_interval":[94,100],
+      "additional_text":"<b>{Point 118}<grey>{, about level 94.}"
+    },{
+      "id":"area_attacks16_",
+      "level_interval":[95,100],
+      "additional_text":"<b>{Point 119}<grey>{, about level 95.}"
+    },{
+      "id":"area_attacks31",
+      "level_interval":[96,100],
+      "additional_text":"<b>{Point 120}<grey>{, about level 96.}"
+    },{
+      "id":"jewel_slot1995",
+      "level_interval":[97,100],
+      "additional_text":"<b>{Point 121}<grey>{, about level 97.}"
+    },{
+      "id":"AscendancyDuelist1Style1Choice1Small2",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Armour and Evasion, then Pit Fighter.}"
+    },{
+      "id":"AscendancyDuelist1StyleSelection1",
+      "level_interval":[22,100],
+      "additional_text":"<b>{Ascendancy trial 1}<grey>{ (about level 22). Take Armour and Evasion, then Pit Fighter.}"
+    },{
+      "id":"AscendancyDuelist1Style1Choice1Small3",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Ascendancy trial 2}<grey>{ (about level 36). Take Passive Points, then Manifold Master, then Weapon Mastery: Conviction.}"
+    },{
+      "id":"AscendancyDuelist1ThreeWeaponSetsNode_",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Ascendancy trial 2}<grey>{ (about level 36). Take Passive Points, then Manifold Master, then Weapon Mastery: Conviction.}"
+    },{
+      "id":"AscendancyDuelist1Style3Choice3Notable3",
+      "level_interval":[36,100],
+      "additional_text":"<b>{Ascendancy trial 2}<grey>{ (about level 36). Take Passive Points, then Manifold Master, then Weapon Mastery: Conviction.}"
+    },{
+      "id":"AscendancyDuelist1Style1Choice2Small2",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Ascendancy trial 3}<grey>{ (about level 65). Take Armour and Evasion, then Abundance.}"
+    },{
+      "id":"AscendancyDuelist1Style3Choice2Notable3",
+      "level_interval":[65,100],
+      "additional_text":"<b>{Ascendancy trial 3}<grey>{ (about level 65). Take Armour and Evasion, then Abundance.}"
+    },{
+      "id":"AscendancyDuelist1Style1Choice2Small1",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 75). Take Attack Damage, then Traditions of Combat, then Karui Artefacts.}"
+    },{
+      "id":"AscendancyDuelist1StyleSelection3",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 75). Take Attack Damage, then Traditions of Combat, then Karui Artefacts.}"
+    },{
+      "id":"AscendancyDuelist1Style3Choice3Notable1",
+      "level_interval":[75,100],
+      "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 75). Take Attack Damage, then Traditions of Combat, then Karui Artefacts.}"
+    }],
+  "skills":[{
+      "id":"Metadata/Items/Gems/SkillGemBloodiedBlade",
+      "level_interval":[1,21],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval":[1,21],
+          "additional_text":"1st"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemRage",
+          "level_interval":[1,21],
+          "additional_text":"2nd: Rage makes every attack stronger"
+        }],
+      "additional_text":"Your attack until 21. Add supports in the order listed."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemCyclone",
+      "level_interval":[22,100],
+      "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemRage",
+          "level_interval":[22,100],
+          "additional_text":"1st, always: keeps Rage full while you spin"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemChaosInfusion",
+          "level_interval":[22,39],
+          "additional_text":"2nd, tier 3 (Fire Attunement until you find one). Remove it at 40"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval":[22,79],
+          "additional_text":"3rd, tier 4"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemBrutalityThree",
+          "level_interval":[40,100],
+          "additional_text":"tier 5, from 40"
+        },{
+          "id":"Metadata/Items/Gem/SupportGemHeft",
+          "level_interval":[40,100],
+          "additional_text":"tier 5, from 40"
+        },{
+          "id":"Metadata/Items/Gems/SupportGemCloseCombatTwo",
+          "level_interval":[40,100],
+          "additional_text":"tier 5, from 40"
+        },{
+          "id":"Metadata/Items/Gem/SupportGemRageforgedTwo",
+          "level_interval":[80,100],
+          "additional_text":"tier 5, endgame: replaces Rapid Attacks II"
+        }],
+      "additional_text":"Hold to spin. Your only damage button from 22. Supports in the order listed; swap as you find higher tiers."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemHeraldOfBlood",
+      "level_interval":[10,100],
+      "additional_text":"Spirit buff: enemies you kill explode. Map clear only; no single-target value in PoB."
+    },{
+      "id":"Metadata/Items/Gem/SkillGemBerserk",
+      "level_interval":[58,100],
+      "additional_text":"Spirit buff, tier 14: stronger Rage, +20% damage in PoB at full Rage. Costs life while Rage is not falling."
+    }],
+  "inventory_slots":[{
+      "inventory_id":"Amulet1",
+      "level_interval":[80,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Rapture Locket\nSolar Amulet}}\n\n<rgb(184, 218, 241)>{Allocates Bestial Rage}\n<rgb(136, 136, 255)>{+13 to Spirit}\n<rgb(162, 145, 96)>{+154 to maximum Life}\n<rgb(162, 145, 96)>{+20% to Maximum Quality}\n<rgb(136, 136, 255)>{49% increased Armour}\n<rgb(136, 136, 255)>{+4 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{+21% to Chaos Resistance}\n<rgb(136, 136, 255)>{+18% to all Elemental Resistances}"
+    },{
+      "inventory_id":"Belt1",
+      "unique_name":"Mageblood",
+      "level_interval":[80,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Mageblood\nUtility Belt}}\n\n<rgb(136, 136, 255)>{Has 2 Charm Slots}\n<rgb(136, 136, 255)>{20% of Flask Recovery applied Instantly}\n<rgb(136, 136, 255)>{Legacy of Granite}\n<rgb(136, 136, 255)>{Legacy of Sulphur}\n<rgb(136, 136, 255)>{Legacy of Basalt}\n<rgb(136, 136, 255)>{Legacy of Bismuth}\n<rgb(136, 136, 255)>{All Mage's Legacies have 47% increased effect per duplicate Mage's Legacy you have}"
+    },{
+      "inventory_id":"BodyArmour1",
+      "unique_name":"Morior Invictus",
+      "level_interval":[80,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Morior Invictus\nGrand Regalia}}\n\n<rgb(184, 218, 241)>{+360 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +80 to maximum Life}\n<rgb(184, 218, 241)>{5% increased maximum Life}\n<rgb(184, 218, 241)>{Bonded: +80 to maximum Mana}\n<rgb(136, 136, 255)>{367% increased Armour, Evasion and Energy Shield}\n<rgb(136, 136, 255)>{+11 to Spirit per Socket filled}\n<rgb(136, 136, 255)>{+7 to all Attributes per Socket filled}\n<rgb(136, 136, 255)>{+55 to maximum Life per Socket filled}"
+    },{
+      "inventory_id":"Boots1",
+      "level_interval":[80,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Pandemonium Urge\nTasalian Greaves}}\n\n<rgb(184, 218, 241)>{+13% to Chaos Resistance}\n<rgb(136, 136, 255)>{98% increased Armour}\n<rgb(136, 136, 255)>{+33 to Strength}\n<rgb(136, 136, 255)>{+44% to Fire Resistance}\n<rgb(136, 136, 255)>{+44% to Cold Resistance}\n<rgb(136, 136, 255)>{35% increased Movement Speed}\n<rgb(184, 218, 241)>{+115 to maximum Life}"
+    },{
+      "inventory_id":"Flask1",
+      "level_interval":[80,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(136, 136, 255)>{<b>{Full-bodied Ultimate Life Flask of the Plentiful}}\n\n<rgb(136, 136, 255)>{54% increased Amount Recovered}\n<rgb(136, 136, 255)>{40% increased maximum Charges}"
+    },{
+      "inventory_id":"Flask1",
+      "slot_x":2,
+      "unique_name":"For Utopia",
+      "level_interval":[80,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{For Utopia\nStone Charm}}\n\n<rgb(136, 136, 255)>{Used when you become Stunned}\n<rgb(136, 136, 255)>{Defend with 200% of Armour during effect}"
+    },{
+      "inventory_id":"Flask1",
+      "slot_x":4,
+      "unique_name":"The Fall of the Axe",
+      "level_interval":[80,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{The Fall of the Axe\nSilver Charm}}\n\n<rgb(136, 136, 255)>{Used when you are affected by a Slow}\n<rgb(136, 136, 255)>{Grants Onslaught during effect}"
+    },{
+      "inventory_id":"Flask1",
+      "slot_x":3,
+      "unique_name":"Nascent Hope",
+      "level_interval":[80,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Nascent Hope\nThawing Charm}}\n\n<rgb(136, 136, 255)>{Used when you become Frozen}\n<rgb(136, 136, 255)>{25% Chance to gain a charge when you kill an enemy}\n<rgb(136, 136, 255)>{Energy Shield Recharge starts on use}"
+    },{
+      "inventory_id":"Gloves1",
+      "level_interval":[80,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Soul Grasp\nMassive Mitts}}\n\n<rgb(184, 218, 241)>{8% increased Attack Speed}\n<rgb(184, 218, 241)>{Bonded: 20% reduced Slowing Potency of Debuffs on You}\n<rgb(136, 136, 255)>{46% increased Armour}\n<rgb(136, 136, 255)>{Adds 15 to 28 Physical Damage to Attacks}\n<rgb(136, 136, 255)>{15% increased Attack Speed}\n<rgb(136, 136, 255)>{+23% to Chaos Resistance}\n<rgb(136, 136, 255)>{+36% of Armour also applies to Elemental Damage}\n<rgb(136, 136, 255)>{+49 to Armour}"
+    },{
+      "inventory_id":"Helm1",
+      "unique_name":"Blood Price",
+      "level_interval":[51,100],
+      "additional_text":"Blood Price (about 9 Chaos, level 51): skills cost life instead of mana, so you never run out of mana while spinning."
+    },{
+      "inventory_id":"Helm1",
+      "unique_name":"Blood Price",
+      "level_interval":[80,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Blood Price\nFierce Greathelm}}\n\n<rgb(184, 218, 241)>{+13% to Chaos Resistance}\n<rgb(136, 136, 255)>{97% increased Armour}\n<rgb(136, 136, 255)>{+192 to maximum Life}\n<rgb(136, 136, 255)>{Attacks gain added Physical damage equal to 19% of their Life Cost}\n<rgb(136, 136, 255)>{Enemies in your Presence have at least 10% of Life Reserved}\n<rgb(136, 136, 255)>{Blood Magic}\n<rgb(136, 136, 255)>{Extra blood}"
+    },{
+      "inventory_id":"Offhand3",
+      "unique_name":"Greentusk",
+      "level_interval":[80,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Greentusk\nSanctuary Sword}}\n\n<rgb(136, 136, 255)>{Parried lasts for an additional +2 seconds}\n<rgb(136, 136, 255)>{Adds 8 to 19 Physical Damage}\n<rgb(136, 136, 255)>{11% increased Attack Speed}\n<rgb(136, 136, 255)>{+20 to Dexterity}\n<rgb(136, 136, 255)>{Engage applies Parried on Hit while in Off-hand}\n<rgb(136, 136, 255)>{Hits do not remove the Parried Debuff while in your Main Hand}\n<rgb(136, 136, 255)>{All Hits count as Consuming the Parried Debuff while in your Main Hand}"
+    },{
+      "inventory_id":"Ring1",
+      "level_interval":[22,100],
+      "additional_text":"Adds Physical Damage to Attacks, life, resistances. One ring with Leech (life leech after Blood Price)."
+    },{
+      "inventory_id":"Ring1",
+      "level_interval":[80,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Foe Circle\nAmethyst Ring}}\n\n<rgb(136, 136, 255)>{+13% to Chaos Resistance}\n<rgb(136, 136, 255)>{Adds 22 to 32 Physical Damage to Attacks}\n<rgb(136, 136, 255)>{Adds 1 to 46 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+16% to all Elemental Resistances}\n<rgb(136, 136, 255)>{Leech 8.59% of Physical Attack Damage as Life}\n<rgb(136, 136, 255)>{+122 to maximum Life}\n<rgb(184, 218, 241)>{17% increased Rarity of Items found}"
+    },{
+      "inventory_id":"Ring2",
+      "level_interval":[80,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Entropy Gyre\nPrismatic Ring}}\n\n<rgb(136, 136, 255)>{+10% to all Elemental Resistances}\n<rgb(136, 136, 255)>{Adds 21 to 36 Physical Damage to Attacks}\n<rgb(136, 136, 255)>{Adds 1 to 38 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+126 to maximum Life}\n<rgb(136, 136, 255)>{+15% to all Elemental Resistances}\n<rgb(136, 136, 255)>{+45% to Lightning Resistance}\n<rgb(136, 136, 255)>{Leech 7.42% of Physical Attack Damage as Mana}"
+    },{
+      "inventory_id":"Weapon1",
+      "level_interval":[1,21],
+      "additional_text":"Any sword. From about 5, a two-hand sword (Bastard Sword, Vampiric Longsword) with the most physical damage."
+    },{
+      "inventory_id":"Weapon1",
+      "level_interval":[22,79],
+      "additional_text":"Two-hand sword: % increased Physical Damage, Adds Physical Damage, Attack Speed, +Level of all Melee Skills. Cyclone needs a two-hand sword (or two swords)."
+    },{
+      "inventory_id":"Weapon1",
+      "level_interval":[80,100],
+      "additional_text":"<gold>{<b>{Endgame target}}<grey>{ (top player's item: aim for these mods, lower rolls are fine)}\n<rgb(255, 255, 119)>{<b>{Hypnotic Sever\nHoly Longsword}}\n\n<rgb(184, 218, 241)>{40% increased Physical Damage}\n<rgb(184, 218, 241)>{Bonded: 40% increased effect of Fully Broken Armour}\n<rgb(136, 136, 255)>{Purifies on Killing Blow}\n<rgb(136, 136, 255)>{Grants Skill: Level 20 Blood Pool}\n<rgb(162, 145, 96)>{Your Sand Disks are Vampiric}\n<rgb(162, 145, 96)>{Trigger Blood Pool when your Sand Disks expire}\n<rgb(162, 145, 96)>{25% increased Attack Speed}\n<rgb(136, 136, 255)>{51% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 47 to 76 Physical Damage}\n<rgb(136, 136, 255)>{+112 to Accuracy Rating}\n<rgb(136, 136, 255)>{+5 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{131% increased Physical Damage}"
+    },{
+      "inventory_id":"Weapon3",
+      "unique_name":"Greentusk",
+      "level_interval":[80,100],
+      "additional_text":"<unique>{<b>{Endgame target (unique)}}\n<rgb(175, 96, 37)>{<b>{Greentusk\nSanctuary Sword}}\n\n<rgb(136, 136, 255)>{Parried lasts for an additional +1 second}\n<rgb(136, 136, 255)>{Adds 8 to 17 Physical Damage}\n<rgb(136, 136, 255)>{11% increased Attack Speed}\n<rgb(136, 136, 255)>{+19 to Dexterity}\n<rgb(136, 136, 255)>{Engage applies Parried on Hit while in Off-hand}\n<rgb(136, 136, 255)>{Hits do not remove the Parried Debuff while in your Main Hand}\n<rgb(136, 136, 255)>{All Hits count as Consuming the Parried Debuff while in your Main Hand}"
+    }]
+}
