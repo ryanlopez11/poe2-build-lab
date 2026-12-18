@@ -127,8 +127,8 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 |  | 58 | Cut **Eternal Rage** |
 |  | 59 | **Voll's Protector** (body armour). Power Charges on crit from now on |
 | **3rd trial** | After level 60 (not reached at 60 in Act 5, Ryan in game; exact level not checked) | Passive Point, then **The Unseen Path**. Only then take the locked nodes: Comradery, Calculated Hunter, Hidden Forms, Everlasting Bloom |
-| Interlude 3 | ~60 | Kill Lythara for +40 Spirit |
-| **Early maps** | 60 | Resistances to 75% at the endgame penalty (-60%), read in a map: Shaman + Fire Resistance (2 points, +8 fire, PoB 0% damage), plus Lightning Resistance if lightning is short. Lythara (Interlude 3) for +40 Spirit (Eternal Rage). Flame Breath: Concentrated Area, Rageforged II, Elemental Armament II, Deliberation (PoB, fight simulator, +20% vs Burgeon II which PoB can't measure). Oil Barrage: Concentrated Area, Immolate, Elemental Armament II, Elemental Focus. Rend: Rage II, Concentrated Area, Immolate |
+| Act 5 (optional) | ~58 | Quest **The Blighted** (Blighted Crypt): Gemcrust Skull, +40 Spirit. 1.0 has no Interludes (source, not checked in game) |
+| **Early maps** | 60 | Resistances to 75% at the endgame penalty (-60%), read in a map: Shaman + Fire Resistance (2 points, +8 fire, PoB 0% damage), plus Lightning Resistance if lightning is short. The Blighted (Act 5, Blighted Crypt) for +40 Spirit (Eternal Rage). Flame Breath: Concentrated Area, Rageforged II, Elemental Armament II, Deliberation (PoB, fight simulator, +20% vs Burgeon II which PoB can't measure). Oil Barrage: Concentrated Area, Immolate, Elemental Armament II, Elemental Focus. Rend: Rage II, Concentrated Area, Immolate |
 | **4th trial** | Early maps, ~60-75 | Passive Point, then **Entwined Realities**. Take Unforgiving (+4 max Rage) |
 | Maps | 79 | A **Maji Talisman** base becomes wearable (100 Str, 67 Int) |
 

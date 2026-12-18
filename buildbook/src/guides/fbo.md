@@ -48,7 +48,7 @@ You level as a Rend wyvern and switch your main button to Flame Breath at level 
 | Act 4 | Rend: Rage I, Concentrated Area, Rapid Attacks II | The old guide warns Tivakai's grappling hook is bugged in wyvern form: swap the Talisman off for it (not re-checked) |
 | Level 52 | **Flame Breath** (Elemental Armament II, Burgeon II, Momentum, Rageforged II) | The switch. Rend with Rage I refills Rage between breaths; Ferocious Roar for a burst until Eternal Rage at 58 |
 | Level 58 | **Eternal Rage** | More Rage, longer breaths |
-| Interludes | Freezing Mark, Voltaic Mark (Prolonged Duration II, Charged Mark) | Third Oracle trial: The Unseen Path unlocks the Oracle-only tree nodes |
+| After the campaign (0.x had Interludes here) | Freezing Mark, Voltaic Mark (Prolonged Duration II, Charged Mark) | Third Oracle trial: The Unseen Path unlocks the Oracle-only tree nodes |
 
 Skill gem tier to level: tier 3 = 6, 5 = 14, 7 = 22, 9 = 31, 13 = 52, 14 = 58. Support tiers (I to V) are shown in the gemcutting window. Each act lowers your resistances (Act 2 -10% down to -60% in the endgame). Cold is usually the gap, so fill it from open suffixes.
 
@@ -61,7 +61,7 @@ Some of this guide's tree, gear and Spirit can't be taken on a fresh character. 
 | **16 Oracle-only tree nodes**: Comradery and its 3 small nodes, Calculated Hunter and 3 Critical Damage nodes, Hidden Forms and Shapeshifted Elemental Damage, Everlasting Bloom and 5 duration nodes | Ascendancy notable **The Unseen Path** (3rd Oracle trial) | After level 60 (Grisst was 60 in Act 5 without it, in game; exact level not checked) |
 | **Unforgiving** | **Entwined Realities** (4th trial). It has no path from the tree otherwise | Early maps |
 | Weapon-set notables (marked WS in the route) | Weapon-set points, 2 per quest: Crowbell and Una's Lute (Act 1), Kabala and The Final Letter (Act 2), Mighty Silverfist and Blood Sacrifice (Act 3), Blind Beast and Hinekora (Act 4), Oswin, Clearing the Way, Abominable Yeti (Interludes), Siege of Oriath (Epilogue). 24 in total | Spread over the campaign |
-| Spirit for Herald of Ash, Eternal Rage, Lingering Illusion | King in the Mists +30 (Act 1), Ignagduk +30 (Act 3), Lythara +40 (Interlude 3). The endgame Talisman's +30 Spirit rune | Act 1 to Interludes |
+| Spirit for Herald of Ash, Eternal Rage, Lingering Illusion | King in the Mists +30 (Act 1), Ignagduk +30 (Act 3), Gemcrust Skull +40 (optional Act 5 quest The Blighted; 1.0 has no Interludes, source). The endgame Talisman's +30 Spirit rune | Act 1 to Interludes |
 | Empowered breaths without Devour or Wing Blast | **Voll's Protector**: "25% chance to gain a Power Charge on Critical Hit". Requires level 59 | Before it, get Power Charges from Devour or Wing Blast before each breath |
 | The reference Talisman's base, Maji Talisman | Level 79, 100 Str, 67 Int | Use any Talisman you can wield until then |
 | Other reference gear | Plated Vestments 59, Bulwark Greaves 65, Signet Cuffs 61, Jade Tiara 50, Prismatic Ring 35, Sapphire Ring 12, Ornate Belt 31, Chiming Staff 25, Bloodstone Amulet 18, Kaom's Heart 67 | Base level requirements (PoB). A rare's mods can raise its requirement |
@@ -75,7 +75,7 @@ Each trial gives 2 Oracle points. Two of the eight are plain Passive Points that
 |---|---|---|---|
 | 1. Trial of the Sekhemas | ~22 (Act 2) | Critical Damage Bonus on You, then **The Lesser Harm** | Enemy crits and hits against you are Unlucky. Defence |
 | 2. Trial of Chaos | ~36 (Act 3) | Critical Hit Chance, then **Forced Outcome** | Inevitable Critical Hits. The largest single damage node (+17% score) |
-| 3. Third trial | Interludes, ~50-60 | Passive Point, then **The Unseen Path** | Unlocks the 16 Oracle-only tree nodes, including Comradery |
+| 3. Third trial | After level 60 (Grisst: 60 in Act 5 without it) | Passive Point, then **The Unseen Path** | Unlocks the 16 Oracle-only tree nodes, including Comradery |
 | 4. Fourth trial | Early maps, ~60-75 | Passive Point, then **Entwined Realities** | Lets you take Unforgiving (+4 max Rage) near Unwavering Stance without a path |
 
 The trial levels come from the old guide and are typical, not fixed. The order matters: The Unseen Path before Entwined Realities, because the 16 nodes it opens are worth far more than Unforgiving.

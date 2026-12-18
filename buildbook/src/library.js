@@ -74,7 +74,7 @@ window.LIBRARY = {
   quests: [
     { id: "q-kim", group: "Spirit", label: "King in the Mists (Act 1)", gives: "+30 Spirit" },
     { id: "q-ign", group: "Spirit", label: "Ignagduk (Act 3)", gives: "+30 Spirit" },
-    { id: "q-lyt", group: "Spirit", label: "Lythara (Interlude 3)", gives: "+40 Spirit" },
+    { id: "q-lyt", group: "Spirit", label: "The Blighted (Act 5, Blighted Crypt): Gemcrust Skull", gives: "+40 Spirit" },
     { id: "w-crow", group: "Weapon-set points", label: "Crowbell (Act 1)", gives: "+2 weapon-set points" },
     { id: "w-una", group: "Weapon-set points", label: "Una's Lute (Act 1)", gives: "+2 weapon-set points" },
     { id: "w-kab", group: "Weapon-set points", label: "Kabala (Act 2)", gives: "+2 weapon-set points" },
@@ -83,9 +83,9 @@ window.LIBRARY = {
     { id: "w-blood", group: "Weapon-set points", label: "Blood Sacrifice (Act 3)", gives: "+2 weapon-set points" },
     { id: "w-beast", group: "Weapon-set points", label: "Blind Beast (Act 4)", gives: "+2 weapon-set points" },
     { id: "w-hine", group: "Weapon-set points", label: "Hinekora (Act 4)", gives: "+2 weapon-set points" },
-    { id: "w-oswin", group: "Weapon-set points", label: "Oswin (Interludes)", gives: "+2 weapon-set points" },
-    { id: "w-clear", group: "Weapon-set points", label: "Clearing the Way (Interludes)", gives: "+2 weapon-set points" },
-    { id: "w-yeti", group: "Weapon-set points", label: "Abominable Yeti (Interludes)", gives: "+2 weapon-set points" },
+    { id: "w-oswin", group: "Weapon-set points", label: "Oswin (Interludes in 0.x; not checked for 1.0)", gives: "+2 weapon-set points" },
+    { id: "w-clear", group: "Weapon-set points", label: "Clearing the Way (Interludes in 0.x; not checked for 1.0)", gives: "+2 weapon-set points" },
+    { id: "w-yeti", group: "Weapon-set points", label: "Abominable Yeti (Interludes in 0.x; not checked for 1.0)", gives: "+2 weapon-set points" },
     { id: "w-oriath", group: "Weapon-set points", label: "Siege of Oriath (Epilogue)", gives: "+2 weapon-set points" }
   ],
 
@@ -160,7 +160,7 @@ window.LIBRARY = {
           gear: "Talisman. Any staff in weapon set 2 (for Freezing Mark).",
           play: "Bosses: swap to the staff, Mark, swap back. Get a Power Charge. Bosses: Ferocious Roar (Raging Cry) for full Rage, breathe until Rage runs out, Roar again, breathe again (Ryan, in game). Roar's 8 s cooldown and Flame Breath's 6 s both start on use, so after an 11 s breath both are ready. Packs without Roar: Rend (Rage II) to refill. Maps: Oil Barrage and Rend for packs, Flame Breath for rares and bosses." },
         { from: 58, to: 59, title: "Eternal Rage and Voll's Protector", do: [
-            "58: cut Eternal Rage (tier 14), but it reserves 100 Spirit (PoB): with Herald of Ash (30) you need 130. Until then Rend with Rage II is your Rage refill, and it is faster (about 8.7 Rage/s vs 3.5/s from a level 14 Eternal Rage, PoB). Spirit: Lythara quest in Interlude 3 (+40), Spirit on gear.",
+            "58: cut Eternal Rage (tier 14), but it reserves 100 Spirit (PoB): with Herald of Ash (30) you need 130. Until then Rend with Rage II is your Rage refill, and it is faster (about 8.7 Rage/s vs 3.5/s from a level 14 Eternal Rage, PoB). Spirit: the optional Act 5 quest The Blighted (Gemcrust Skull, +40; source, not checked in game), Spirit on gear.",
             "59: wear Voll's Protector. Power Charges on crit from now on.",
             "Comradery, Calculated Hunter, Hidden Forms and Everlasting Bloom stay locked until the 3rd trial (The Unseen Path), which comes after 60 (Ryan: not reached at 60 in Act 5). Take the unlocked nodes first."],
           press: "Flame Breath", supports: "Elemental Armament II, Rapid Attacks II, Rageforged II, Burgeon II, Momentum",
@@ -170,7 +170,7 @@ window.LIBRARY = {
         { from: 60, to: 78, title: "Early maps", do: [
             "Resistances first (level 66, in a map: fire 70, cold 75, lightning 55; that is PoB total minus 75 on every element, so cold has no spare). Tree: Shaman + Fire Resistance + 2 Lightning Resistance (4 points: +8 fire, +3 cold, +13 lightning, 0% damage, PoB) gets 78 / 78 / 68. Pay with Radial Force and Scales of the Wyvern if points are short (0% PoB). The last 7 lightning from gear: the belt (Mind Lock has only chaos) or a ring. Don't swap the Desert runes to Storm: fire drops below 75.",
             "3rd trial (Passive Point, then The Unseen Path) as soon as you can: it opens 16 locked nodes (Calculated Hunter, Comradery, Hidden Forms, Everlasting Bloom). Until then take the open nodes: Swift Claw, 2 Area Damage, 3 Critical Damage, Barbaric Strength (+23%, PoB).",
-            "Eternal Rage needs 100 Spirit. Grisst has 60 = King in the Mists (Act 1, +30) + Ignagduk (Act 3, +30); the missing one is Lythara, Kriar Village, Interlude 3 (+40, PoB quest data). Rend with Rage II refills Rage until then.",
+            "Eternal Rage needs 100 Spirit. Grisst has 60 = King in the Mists (Act 1, +30) + Ignagduk (Act 3, +30); the missing +40 is the Gemcrust Skull from the optional Act 5 quest The Blighted (Heart of the Blight, Blighted Crypt, area level 58; 1.0 has no Interludes; source, not checked in game). PoB's quest data still says Lythara / Interlude 3 (pre-1.0, GOTCHAS #89). Rend with Rage II refills Rage until then.",
             "Run waystones at your level; don't push tiers until resistances are capped in a map (advice, not a PoB number).",
             "4th trial (Passive Point, then Entwined Realities): take Unforgiving (+4 max Rage).",
             "Yoke of Suffering amulet when you can afford it (about +24% damage). Skip Crown of Eyes."],
