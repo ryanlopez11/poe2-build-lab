@@ -29,16 +29,18 @@ Tags used below: **data** = read from poe2db's current game data (18 Dec). **sou
 
 ## The 1.0 endgame route (what unlocks what)
 
-The Atlas tree only has 75 points, and they come from **maps with icons inside the Precursor Fortress and from quest steps**, not from normal maps (patch notes, as quoted by GetRekt and Poe-Vault). So the fastest way to more loot is pushing this route, not grinding white maps.
+The Atlas tree only has 75 points. They come from **maps with icons inside the Precursor Fortress and from quest steps**, not from normal maps (patch notes, as quoted by GetRekt and Poe-Vault). Pushing the route below gives more loot than grinding white maps.
+
+**Correction (18 Dec):** an earlier version of this page said to "take the Burning Monolith quest". There is no quest by that name in the game data. The Burning Monolith is the **Arbiter of Ash's boss arena**, opened with three Crisis Fragments, one each from a Copper, Iron and Stone Citadel (poe2db; Ryan saw no such quest in game). Follow your quest log under the map device instead. Its main endgame quest is "Legacy of the Precursors" (data).
 
 | Step | What you do | What it gives |
 |---|---|---|
-| 1 | Run maps from the Ziggurat Refuge (centre of the Atlas). Clear the first Precursor Tower you reach | Reveals a large area; the first Tower also reveals the Fortress (source) |
-| 2 | Burning Monolith: take the quest for the two Gateways | Unlocks the Gateway step (source) |
-| 3 | Western and Eastern Gateway, then each Enigma Chamber | Gateway bosses drop several waystones. **Gateway done = the "70+ area" Atlas nodes below start working** (data) |
-| 4 | Arbiter of Ash (unlimited attempts) | Opens the Fortress centre (source) |
+| 1 | Run maps out from the Ziggurat Refuge. Clear the Precursor Towers you reach | Reveals the area; the first Tower also reveals the Fortress (source). The "Precursor Towers" quest gives an Irradiated tablet (data) |
+| 2 | Clear the **Eastern or Western Gateway** when your quest log or Atlas shows one | **The "70+ area" Atlas nodes below start working** (data). Where the Gateways sit and what opens them: not checked |
+| 3 | Find a Copper, Iron and Stone Citadel (Faridun, Ezomyte and Vaal cities) and kill each boss for its Crisis Fragment | The three fragments open the Burning Monolith (data) |
+| 4 | Arbiter of Ash in the Burning Monolith | Opens the Fortress centre (source). **The "Burning Monolith" Atlas nodes start working** (data) |
 | 5 | Patriarch Halls and Matriarch Halls | **One death fails these.** Run them only when you rarely die (patch notes) |
-| 6 | Arbiter of Divinity (unlimited attempts) | Ends the storyline. Points for the Atlas tree (data: 3 per Arbiter kill) |
+| 6 | Arbiter of Divinity | Ends the storyline. 3 Atlas points per Arbiter kill (data) |
 | 7 | Icon maps in the Fortress | More points until the 75 are spent (source) |
 
 Each death costs one portal. Lose them all and the map's extra objectives are gone (source).
@@ -58,7 +60,7 @@ Every node text below is from poe2db's current Atlas data (data). **Not checked:
 | 7 | **Adaptive Biology** | Same as Mutating Monsters (a second copy) | Same | Gateway done, Tier 6+ |
 | 8 | **The Journey Ahead** | Pick one: +10% pack size, or rarity. **Don't pick** +25% monster effectiveness | Pick pack size: more monsters to kill and Flame Breath hits many (not checked) | Gateway done, Tier 6+ |
 | 9 | **Nemesis Rising** | Pick one: +75% chance of an extra rare in rare packs, or +15% rarity from rares | Pick the extra rare (not checked) | Gateway done, Tier 6+ |
-| 10 | **Environment of the Exceptional** | Rare tablets with +1 mod, exceptional gear drops, +15% boss waystones | Better tablets | Burning Monolith done, Tier 11+ |
+| 10 | **Environment of the Exceptional** | Rare tablets with +1 mod, exceptional gear drops, +15% boss waystones | Better tablets | Arbiter of Ash done, Tier 11+ |
 
 Skip for now: the strongbox, shrine, Azmeri spirit and summoning circle nodes (smaller loot, not checked), and any multi-choice option that only raises monster effectiveness. Mutating Monsters and Adaptive Biology make rares tougher; if rares start killing you, refund those two first (not checked).
 
@@ -137,7 +139,7 @@ These gates are our suggestion, not a 1.0 rule (not checked). The one hard rule:
 | Session | Do this |
 |---|---|
 | 1 | Finish capping lightning resistance (see your road map: Shaman cluster, lightning nodes, belt/ring). Run Tier 1-5 waystones with Transmute + Augment. Clear the first Tower and slot its tablet |
-| 2 | Push the route: Burning Monolith, both Gateways. Spend points 1-5 from the Atlas table |
+| 2 | Follow the quest log: Towers, then a Gateway. Spend points 1-5 from the Atlas table |
 | 3 | From Tier 6: Alchemy every waystone, avoid the bad mods, take Mutating Monsters and Adaptive Biology, buy 2-3 waystone-quantity tablets |
 
 ## What's checked
