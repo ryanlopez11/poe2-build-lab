@@ -3,7 +3,9 @@
 # Made 2026-12-19 for Grisst (level 74, Tier 6+ maps) by poe2-build-lab; source builds/grisst/filter/
 # Base filter: NeverSink 4-VERY-STRICT VERSION 1.0.1a. Check https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases
 # What this file does on top of NeverSink Very Strict:
-#   - plain rares are hidden (NeverSink Very Strict); high unidentified-tier rares still show (NeverSink)
+#   - every rare that is not one of Grisst's bases is hidden unless its unidentified tier is 4-5
+#     (rule inserted above NeverSink section 0800; NeverSink Very Strict alone still showed its T1 bases,
+#     e.g. Wolfskin Mantle / Galvanic Wand, Ryan's screenshot 2026-12-19)
 #   - shows only rares Grisst can use: talismans (good bases), rings with cold/lightning/all res implicits,
 #     all amulets and belts (his amulet, belt and Topaz ring have little or no life)
 #   - keeps a few things Very Strict hides: Artificer's/Regal/Alchemy shards, Scrolls of Wisdom, gold piles 250+
@@ -1065,6 +1067,19 @@ Show # %D6 $type->endgame->normalcraft->economy $tier->group3t2 !itemproperty_be
 	PlayAlertSound 3 300
 	PlayEffect Yellow
 	MinimapIcon 1 Yellow Diamond
+
+#==============================================================================
+# GRISST LAYER (inserted into NeverSink): hide every other rare with unidentified tier 0-3.
+# NeverSink's exotic bases, overquality / extra-socket items (sections above) still show;
+# tier 4-5 rares still show (NeverSink section 0800 below). Grisst's own bases were shown at the top.
+Hide
+	Rarity Rare
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	UnidentifiedItemTier <= 3
+	Sockets 0
+	Quality 0
+	AreaLevel >= 65
+	SetFontSize 18
 
 #===============================================================================================================
 # [[0800]] High Unidentified Mod Tier

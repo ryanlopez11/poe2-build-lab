@@ -12,6 +12,7 @@ Made 2026-12-19 because Ryan found most map drops worthless (he had been running
 | Artificer's / Regal / Alchemy shards, Scrolls of Wisdom, gold 250+ | Very Strict hides them |
 
 Every gear rule has `UnidentifiedItemTier <= 3`, so tier 4-5 rares fall through to NeverSink's louder high-tier rules.
+A Hide rule inserted above NeverSink section [[0800]] hides every other rare with unidentified tier 0-3 (no sockets, no quality); Very Strict alone still showed its T1 bases (GOTCHAS #94). The layer file holds only the top part; the Hide lives in the full .filter.
 Everything else (currency, waystones, Baryas 60+, Ultimatums 75+, relics, uniques, high unid-tier rares) is NeverSink's.
 
 Regenerate on a new NeverSink: clone NeverSink-Filter-for-PoE2 (docs/filters.md), then
