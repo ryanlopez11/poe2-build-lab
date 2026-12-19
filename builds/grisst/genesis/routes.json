@@ -1,0 +1,46 @@
+{
+ "about": "Grisst's Genesis Tree routes (PoE2 1.0). Node ids/links from snapshots/genesis-tree/layout-1.0.txt (poe2db 1.0 data). Check + draw: python3 tools/genesisroute.py",
+ "wombs": {
+  "amulet": {"womb": 32459, "title": "Amulet womb (Ornate Wombgifts)", "route": [
+   [8289, "Modifier Level", "mods min level 20"],
+   [45356, "Prefix Modifier Values", "prefixes roll 3x, keep best"],
+   [16419, "Prefix Modifier Level", "prefixes min level 30"],
+   [17630, "Full of Vigor", "always a Life or Mana mod"],
+   [14644, "Form or Focus", "pick LIFE: always a Life mod"],
+   [26595, "Additional Item Chance", "10% chance of a 2nd amulet"],
+   [28890, "Life Modifier Level", "life mod min level 55"],
+   [9079, "Suffix Modifier Values", "suffixes roll 3x, keep best"],
+   [49941, "Suffix Modifier Level", "suffixes min level 30"],
+   [51963, "Resistance Modifier Level", "res mods min level 40"],
+   [29672, "Scarred Flesh", "always a resistance mod"],
+   [60502, "Additional Item Chance", "10% chance of a 2nd amulet"],
+   [64529, "Imbue the Body", "pick COLD: always cold res"],
+   [20527, "Cold Resistance Modifier Level", "cold res min level 60"],
+   [54932, "Fire Resistance Modifier Level", "fire res min level 60"]],
+   "avoid": [[40692, "Disarmed", "no attack mods"], [3029, "Lament No More", "an empty prefix"], [57997, "Empty Feeling", "an empty suffix"], [9487, "Ground Smooth", "no crit mods"]]},
+  "ring": {"womb": 37651, "title": "Ring womb (Signet Wombgifts)", "route": [
+   [64869, "Modifier Level", "mods min level 20"],
+   [56198, "Otherworldly Clutch", "10% Breach Ring (on the way)"],
+   [14050, "Modifier Level", "mods min level 30"],
+   [60021, "Resource Modifier Level", "life/mana mods min level 40"],
+   [26951, "Resistance Modifier Level", "res mods min level 40"],
+   [18569, "Additional Item Chance", "10% chance of a 2nd ring"],
+   [19095, "Engorged", "pick VITALIC: 10% chance, 4-6% max life"],
+   [60382, "Additional Item Chance", "10% chance of a 2nd ring"],
+   [640, "Modifier Values", "mods roll 3x, keep best"],
+   [5299, "Damage Modifier Level", "damage mods min level 40"]],
+   "avoid": [[2945, "Elude the Storm", "bans a resistance element"], [39819, "Selective Sustenance", "can ban Life"], [25475, "Sever Inexperience", "bans an attribute"], [46997, "Whimpering Echos", "an empty mod"]]},
+  "belt": {"womb": 57610, "title": "Belt womb (Banded Wombgifts)", "route": [
+   [9827, "Modifier Level", "mods min level 20"],
+   [5985, "Modifier Values", "mods roll 3x, keep best"],
+   [33779, "Modifier Level", "mods min level 30"],
+   [37112, "Resource Modifier Level", "life/mana mods min level 40"],
+   [62172, "Resistance Modifier Level", "res mods min level 40"],
+   [8977, "Additional Item Chance", "10% chance of a 2nd belt"],
+   [12075, "Additional Item Chance", "10% chance of a 2nd belt"],
+   [6569, "Modifier Values", "mods roll 3x, keep best"],
+   [20486, "Additional Item Chance", "10% chance of a 2nd belt"],
+   [59650, "Severed Veins", "pick: no Charm mods"]],
+   "avoid": [[59852, "Unfeeling", "bans a resistance element"], [13596, "Husk", "can ban Life"], [42537, "Hollow Wailing", "an empty mod"]]}
+ }
+}
