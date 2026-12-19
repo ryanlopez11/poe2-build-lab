@@ -1,6 +1,8 @@
 -- resnodes.lua: passive nodes with resistance within --maxdist points of the current tree, and the
 -- damage each costs if you refund your least valuable nodes to pay for it.
--- Usage: bin/lab lua/resnodes.lua --build=FILE --profile=P.json [--maxdist=3] [--skill="Flame Breath"]
+-- Usage: bin/lab lua/resnodes.lua --build=FILE --profile=P.json [--maxdist=3] [--skill="Flame Breath"] [--paths] [--json=out.json]
+-- --paths: print each path (taken node it starts from, then the nodes to take, with ids); --json: rows with node ids
+-- (draw them with tools/pathimage.py so the player can find them on the tree).
 local lab = require("lab")
 local A = lab.args()
 local profile = lab.loadProfile(A.profile)
@@ -26,7 +28,12 @@ for id, n in pairs(spec.nodes) do
       rows[#rows + 1] = { name = n.dn, txt = txt, dist = n.pathDist,
         f = o.FireResistTotal - base.FireResistTotal, c = o.ColdResistTotal - base.ColdResistTotal,
         l = o.LightningResistTotal - base.LightningResistTotal, ch = o.ChaosResistTotal - base.ChaosResistTotal,
-        d = (dps(o) / b - 1) * 100 }
+        d = (dps(o) / b - 1) * 100, path = {} }
+      local r = rows[#rows]
+      -- n.path runs from the target back to the first unallocated node; the taken neighbour is where it starts
+      for i = #n.path, 1, -1 do local p = n.path[i] r.path[#r.path + 1] = { id = p.id, name = p.dn } end
+      local first = n.path[#n.path]
+      for _, l in ipairs(first.linked) do if l.alloc then r.from = { id = l.id, name = l.dn } break end end
     end
   end
 end
@@ -34,7 +41,12 @@ table.sort(rows, function(x, y) return (x.f + x.c + x.l) / x.dist > (y.f + y.c +
 lab.say("\nRESISTANCE NODES within %d points (gain if you take the whole path)", maxd)
 for _, r in ipairs(rows) do
   lab.say("%-28s %d pt  f%+d c%+d l%+d ch%+d  dmg %+.1f%%  [%s]", r.name, r.dist, r.f, r.c, r.l, r.ch, r.d, r.txt)
+  if A.paths then
+    local t = {} for _, p in ipairs(r.path) do t[#t + 1] = string.format("%s (%d)", p.name, p.id) end
+    lab.say("      from %s (%d): %s", r.from and r.from.name or "?", r.from and r.from.id or 0, table.concat(t, " -> "))
+  end
 end
+if A.json then lab.write(A.json, lab.json({ rows = rows })) end
 -- 2. cheapest allocated nodes to refund (leaf nodes only: removing them does not cut the tree)
 local cost = {}
 for id, n in pairs(spec.nodes) do
