@@ -1,0 +1,121 @@
+#==============================================================================
+# FLAME BREATH ORACLE (GRISST) - MAPPING STRICT, build layer
+# Made 2026-12-19 for Grisst (level 74, Tier 6+ maps) by poe2-build-lab; source builds/grisst/filter/
+# Base filter: NeverSink 4-VERY-STRICT VERSION 1.0.1a. Check https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases
+# What this file does on top of NeverSink Very Strict:
+#   - plain rares are hidden (NeverSink Very Strict); high unidentified-tier rares still show (NeverSink)
+#   - shows only rares Grisst can use: talismans (good bases), rings with cold/lightning/all res implicits,
+#     all amulets and belts (his amulet, belt and Topaz ring have little or no life)
+#   - keeps a few things Very Strict hides: Artificer's/Regal/Alchemy shards, Scrolls of Wisdom, gold piles 250+
+# Sounds: build drops use alert sounds 12, 13, 14; NeverSink uses 1-6.
+# Rares drop unidentified, so a filter can't see their mods; it can only pick the bases worth identifying.
+#==============================================================================
+# Build uniques by base (Voll's Protector, Yoke of Suffering, Defiance of Destiny, Arvil's Wheel)
+Show
+	Rarity Unique
+	BaseType == "Bloodstone Amulet" "Hardwood Targe" "Jade Amulet" "Plated Vestments"
+	SetFontSize 45
+	SetTextColor 175 96 37 255
+	SetBorderColor 255 0 255 255
+	SetBackgroundColor 60 0 80 255
+	PlayAlertSound 12 300
+	PlayEffect Pink
+	MinimapIcon 0 Pink Star
+
+# Unique talismans (Grisst's weapon type)
+Show
+	Rarity Unique
+	Class == "Talismans"
+	SetFontSize 45
+	SetTextColor 175 96 37 255
+	SetBorderColor 255 0 255 255
+	SetBackgroundColor 60 0 80 255
+	PlayAlertSound 12 300
+	PlayEffect Pink
+	MinimapIcon 0 Pink Star
+
+# Rare talismans, bases PoB-ranked for Grisst on 2026-12-18 (same mods: Spiny > Cruel > Condemned; Ashbark = Corpse Bane fire base; Wildwood = Forbidden Remnant)
+Show
+	Rarity Rare
+	BaseType == "Ashbark Talisman" "Condemned Talisman" "Cruel Talisman" "Spiny Talisman" "Wildwood Talisman"
+	UnidentifiedItemTier <= 3
+	AreaLevel >= 65
+	SetFontSize 42
+	SetTextColor 255 255 119 255
+	SetBorderColor 200 0 255 255
+	SetBackgroundColor 40 0 60 255
+	PlayAlertSound 13 300
+	PlayEffect Purple Temp
+	MinimapIcon 1 Purple Diamond
+
+# Rare talismans with high base damage, NOT PoB-ranked (need level 75-79)
+Show
+	Rarity Rare
+	BaseType == "Alpha Talisman" "Fungal Talisman" "Jade Talisman" "Maji Talisman"
+	UnidentifiedItemTier <= 3
+	AreaLevel >= 65
+	SetFontSize 38
+	SetTextColor 255 255 119 255
+	SetBorderColor 150 0 200 255
+	SetBackgroundColor 25 0 40 230
+	MinimapIcon 2 Purple Circle
+
+# Rare rings with cold / lightning / all-res implicits (base_items: Sapphire 20-30 cold, Topaz 20-30 light, Prismatic 7-10 all, Two-Stone 12-16 two res)
+Show
+	Rarity Rare
+	BaseType == "Prismatic Ring" "Sapphire Ring" "Topaz Ring" "Two-Stone Ring"
+	UnidentifiedItemTier <= 3
+	AreaLevel >= 65
+	SetFontSize 42
+	SetTextColor 255 255 119 255
+	SetBorderColor 200 0 255 255
+	SetBackgroundColor 40 0 60 255
+	PlayAlertSound 13 300
+	PlayEffect Purple Temp
+	MinimapIcon 1 Purple Diamond
+
+# Rare amulets: Grisst's amulet has +22 life only, any amulet can roll life + res
+Show
+	Rarity Rare
+	Class == "Amulets"
+	UnidentifiedItemTier <= 3
+	AreaLevel >= 65
+	SetFontSize 38
+	SetTextColor 255 255 119 255
+	SetBorderColor 150 0 200 255
+	SetBackgroundColor 25 0 40 230
+	PlayAlertSound 14 250
+	MinimapIcon 2 Purple Circle
+
+# Rare belts: Grisst's belt has no life, any belt can roll life + res
+Show
+	Rarity Rare
+	Class == "Belts"
+	UnidentifiedItemTier <= 3
+	AreaLevel >= 65
+	SetFontSize 38
+	SetTextColor 255 255 119 255
+	SetBorderColor 150 0 200 255
+	SetBackgroundColor 25 0 40 230
+	PlayAlertSound 14 250
+	MinimapIcon 2 Purple Circle
+
+# Shards and scrolls NeverSink Very Strict hides: small, no sound
+Show
+	Class == "Stackable Currency"
+	BaseType == "Artificer's Shard" "Regal Shard" "Alchemy Shard" "Scroll of Wisdom"
+	AreaLevel >= 65
+	SetFontSize 32
+	SetTextColor 170 158 130 255
+
+# Gold piles 250+ (Very Strict hides piles under 650 in maps): small, no sound
+Show
+	BaseType == "Gold"
+	StackSize >= 250
+	AreaLevel >= 65
+	SetFontSize 32
+
+#==============================================================================
+# END OF FLAME BREATH ORACLE (GRISST) MAPPING STRICT BUILD LAYER - NeverSink's filter starts below
+#==============================================================================
+
