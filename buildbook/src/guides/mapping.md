@@ -1,6 +1,6 @@
 # Early mapping plan: more loot from waystones (PoE2 1.0)
 
-2026-12-18 · for Grisst (Flame Breath Oracle, level 66, first maps)
+2026-12-18 (refreshed 09:10 UTC) · for Grisst (Flame Breath Oracle, level 66, Tier 2 maps)
 
 ## Short answer
 
@@ -12,33 +12,47 @@ Tags used below: **data** = read from poe2db's current game data (18 Dec). **sou
 |---|---|---|---|
 | Waystone modifiers | Each mod adds 7-10% pack size, 10-16% rarity or about 20% more rare monsters, plus 10-25% more waystones (data) | 1 orb per mod, more danger | **Now**, magic waystones; rare from Tier 6 |
 | Atlas passives | Up to +75% rare monsters, +10% boss waystones per node, extra Rogue Exiles (data) | Points come from Fortress icon maps and quests (source) | **As points arrive**, order below |
-| Tablets in Towers | One tablet affects every map in range, 10 uses (data) | Tablets drop from towers, Rogue Exiles; cheap on trade | **Every tower you clear** |
+| Tablets in the Map Device | Each tablet adds its mechanic to the map you open with it; 10 uses (data) | Tablets drop from towers, Rogue Exiles; cheap on trade | **Every map, once you have them** |
 | Waystone tier | Higher area level: better item levels and bigger drops | Harder monsters | **After resistances are capped**, gates below |
 | Item rarity on your gear | More rare drops | Takes a gear slot's affix | **Skip for now**: damage and resistances first (not checked) |
 
 ## Where you are
 
-| What | Now | Map target |
+| What | Now (18 Dec) | Next target |
 |---|---|---|
 | Level | 66 | Waystone Tier 1 is area level 65, Tier 6 is area level 70, Tier 11 is area level 75, Tier 15 is area level 79 (data) |
-| Resistance penalty | -60% in maps | Area level 65+ applies -60% (data) |
-| Lightning resistance | ~68% after the tree fixes | **75% before Tier 6** |
-| Chaos resistance | 22% | Raise it when gear offers it. It matters more with "extra chaos damage" waystone mods |
-| Life + ES | 1,264 + 265 | No 1.0 source gives a firm number. One guide's 2,000 life is a red-map target, not a white-map rule (source) |
-| Spirit | 100 | Eternal Rage fits now |
+| Highest waystone | Tier 2 | Tier 5-6 via boss drops and the 3-to-1 bench |
+| Fire / cold / lightning **in a map** | 75 / 75 / 76 (uncapped 78 / 78 / 88) | Done. Fire and cold have only 3 spare: check them on every gear swap |
+| Chaos resistance | 27% | About 40% before Tier 11 |
+| Life + ES | about 1,264 + 265 (lvl 66 code) | No firm 1.0 number. One guide's 2,000 life is a red-map target (source) |
+| Spirit | 100 | Eternal Rage fits |
+| 3rd ascendancy | Sekhemas run failed | Retry after the weapon upgrade |
+| Atlas Master | 1 Hilda point | See Atlas Masters below |
+
+### Do this now
+
+| # | Do this | Why |
+|---|---|---|
+| 1 | **Buy the Cruel Talisman** (% physical damage, flat physical, attack speed), then a ring with fire damage to attacks. Keep fire and cold at 75% in a map after each swap | The weapon is most of your damage. More damage makes the Sekhemas retry and every map safer |
+| 2 | **Spend the Hilda point on Mighty Prey** | More Powerful map bosses, which is where waystones come from. You are short on waystones (Tier 2) |
+| 3 | Run every waystone **with mods** (Transmute + Augment) and **a tablet in the Map Device**. Kill every map boss | Mods and bosses are your waystone supply |
+| 4 | Turn 3 same-tier waystones into 1 of the next tier at the bench; buy from Doryani when short (source) | Climb from Tier 2 to Tier 5 without waiting on drops |
+| 5 | Retry the Sekhemas trial after the Talisman | The 3rd ascendancy unlocks 16 of your passive nodes |
 
 ## The 1.0 endgame route (what unlocks what)
 
-The Atlas tree only has 75 points, and they come from **maps with icons inside the Precursor Fortress and from quest steps**, not from normal maps (patch notes, as quoted by GetRekt and Poe-Vault). So the fastest way to more loot is pushing this route, not grinding white maps.
+The Atlas tree only has 75 points. They come from **maps with icons inside the Precursor Fortress and from quest steps**, not from normal maps (patch notes, as quoted by GetRekt and Poe-Vault). Pushing the route below gives more loot than grinding white maps.
+
+**Correction (18 Dec):** an earlier version of this page said to "take the Burning Monolith quest". There is no quest by that name in the game data. The Burning Monolith is the **Arbiter of Ash's boss arena**, opened with three Crisis Fragments, one each from a Copper, Iron and Stone Citadel (poe2db; Ryan saw no such quest in game). Follow your quest log under the map device instead. Its main endgame quest is "Legacy of the Precursors" (data).
 
 | Step | What you do | What it gives |
 |---|---|---|
-| 1 | Run maps from the Ziggurat Refuge (centre of the Atlas). Clear the first Precursor Tower you reach | Reveals a large area; the first Tower also reveals the Fortress (source) |
-| 2 | Burning Monolith: take the quest for the two Gateways | Unlocks the Gateway step (source) |
-| 3 | Western and Eastern Gateway, then each Enigma Chamber | Gateway bosses drop several waystones. **Gateway done = the "70+ area" Atlas nodes below start working** (data) |
-| 4 | Arbiter of Ash (unlimited attempts) | Opens the Fortress centre (source) |
+| 1 | Run maps out from the Ziggurat Refuge. Clear the Precursor Towers you reach | Reveals the area; the first Tower also reveals the Fortress (source). The "Precursor Towers" quest gives an Irradiated tablet (data) |
+| 2 | Clear the **Eastern or Western Gateway** when your quest log or Atlas shows one | **The "70+ area" Atlas nodes below start working** (data). Where the Gateways sit and what opens them: not checked |
+| 3 | Find a Copper, Iron and Stone Citadel (Faridun, Ezomyte and Vaal cities) and kill each boss for its Crisis Fragment | The three fragments open the Burning Monolith (data) |
+| 4 | Arbiter of Ash in the Burning Monolith | Opens the Fortress centre (source). **The "Burning Monolith" Atlas nodes start working** (data) |
 | 5 | Patriarch Halls and Matriarch Halls | **One death fails these.** Run them only when you rarely die (patch notes) |
-| 6 | Arbiter of Divinity (unlimited attempts) | Ends the storyline. Points for the Atlas tree (data: 3 per Arbiter kill) |
+| 6 | Arbiter of Divinity | Ends the storyline. 3 Atlas points per Arbiter kill (data) |
 | 7 | Icon maps in the Fortress | More points until the 75 are spent (source) |
 
 Each death costs one portal. Lose them all and the map's extra objectives are gone (source).
@@ -58,9 +72,23 @@ Every node text below is from poe2db's current Atlas data (data). **Not checked:
 | 7 | **Adaptive Biology** | Same as Mutating Monsters (a second copy) | Same | Gateway done, Tier 6+ |
 | 8 | **The Journey Ahead** | Pick one: +10% pack size, or rarity. **Don't pick** +25% monster effectiveness | Pick pack size: more monsters to kill and Flame Breath hits many (not checked) | Gateway done, Tier 6+ |
 | 9 | **Nemesis Rising** | Pick one: +75% chance of an extra rare in rare packs, or +15% rarity from rares | Pick the extra rare (not checked) | Gateway done, Tier 6+ |
-| 10 | **Environment of the Exceptional** | Rare tablets with +1 mod, exceptional gear drops, +15% boss waystones | Better tablets | Burning Monolith done, Tier 11+ |
+| 10 | **Environment of the Exceptional** | Rare tablets with +1 mod, exceptional gear drops, +15% boss waystones | Better tablets | Arbiter of Ash done, Tier 11+ |
 
 Skip for now: the strongbox, shrine, Azmeri spirit and summoning circle nodes (smaller loot, not checked), and any multi-choice option that only raises monster effectiveness. Mutating Monsters and Adaptive Biology make rares tougher; if rares start killing you, refund those two first (not checked).
+
+## Atlas Masters (Hilda, Jado, Doryani)
+
+Each master has a questline (Hilda's Hunting, Jado's Spycraft, Doryani's Science: data). Their abilities sit in tiers T1 to T4 (data); you pick one ability per tier (source guides, not checked). One 1.0 guide says only one master is active at a time and switching is free (source, not checked).
+
+**Hilda T1** (all data):
+
+| Ability | Effect | For Grisst now |
+|---|---|---|
+| **Mighty Prey** | 25% chance to upgrade Map Bosses to Powerful Map Bosses | **Take this now.** Powerful bosses drop more waystones (source), and Overseer tablets drop from them once you have Eons of Domination (data) |
+| Breeding Season | 15% increased Rare Monsters, Rare Monsters have 25% increased chance of Monster Modifiers | Switch to this once waystones stop running out: more rares, more loot |
+| Contagious Carrion | Essences can jump to a Unique Monster | Skip |
+
+**Worth knowing for later** (data): Doryani T1 **Stitch the Flesh** gives "Your Maps have an additional Revival, up to 6", which helps if deaths are costing you maps. Jado T4 **Keen Appraisal** gives 50% increased Exceptional Items. Hilda T3 **Ancient Inscriptions** gives 8% more tablet mod effect per tablet type.
 
 ## Waystone crafting by tier
 
@@ -104,11 +132,19 @@ Rotation stays the same: Ferocious Roar to 30 Rage, then breathe. Empowered brea
 
 ## Towers and tablets
 
-A Precursor Tower map reveals the area around it and gives a tablet when you activate the beacon after the boss. Put a tablet in the Tower and it adds its mechanic to the maps in range; most tablets have 10 uses (data).
+**Correction (18 Dec):** an earlier version said to put tablets in Towers. That was the Early Access system, changed in patch 0.3.1 ([PC Gamer](https://www.pcgamer.com/games/rpg/path-of-exile-2-is-making-a-surprise-atlas-overhaul-next-week-to-liberate-its-players-from-tower-tyranny)). In 1.0, tablets go **in the Map Device next to the waystone**, and affect that one map (poe2db: "used in the Map Device"; Conquest Capped 1.0).
+
+| Rule | Detail |
+|---|---|
+| Slots | Waystone with 0-2 mods: 1 tablet. 3-5 mods: 2 tablets. 6+ mods: 3 tablets (source) |
+| Uses | Normal tablets: 10 uses, one per map. Unique tablets: 5, except unique Irradiated and Abyss tablets: 1 (data + source) |
+| Not allowed | Unique maps, maps already opened (source) |
+| Towers | Still worth clearing: they reveal the area and give a tablet (data) |
 
 | Tablet | Adds | For Grisst |
 |---|---|---|
 | **Breach** | An Otherworldly Breach | Most loot per map, and Flame Breath clears packs. Deadly at low resistances (source) |
+| **Abyss** | Abysses (pits that spawn packs) | Abyssal bones and Desecrated currency for crafting or selling. Packs come to you; good for a channel build (not checked) |
 | **Ritual** | Ritual altars | Good loot, high difficulty (source) |
 | **Overseer** | Empowers the map boss | Powerful bosses drop more and higher waystones. Needs Eons of Domination to drop (data) |
 | Expedition | An Expedition | Low difficulty, currency and crafting (source) |
@@ -119,7 +155,7 @@ A Precursor Tower map reveals the area around it and gives a tablet when you act
 
 How to use them:
 1. Clear each Tower with your **worst** spare waystone. The Tower is for the reveal and the tablet, not loot (source).
-2. Slot tablets right away, before you run the maps around that Tower (source).
+2. Put a tablet in the Map Device with every waystone. A 3-mod waystone takes two tablets.
 3. Start with one tablet at a time. Stacking tablets on a 5-6 mod waystone multiplies the danger (source).
 
 ## When to push to a higher tier
@@ -136,13 +172,13 @@ These gates are our suggestion, not a 1.0 rule (not checked). The one hard rule:
 
 | Session | Do this |
 |---|---|
-| 1 | Finish capping lightning resistance (see your road map: Shaman cluster, lightning nodes, belt/ring). Run Tier 1-5 waystones with Transmute + Augment. Clear the first Tower and slot its tablet |
-| 2 | Push the route: Burning Monolith, both Gateways. Spend points 1-5 from the Atlas table |
-| 3 | From Tier 6: Alchemy every waystone, avoid the bad mods, take Mutating Monsters and Adaptive Biology, buy 2-3 waystone-quantity tablets |
+| 1 | Finish capping lightning resistance (see your road map: Shaman cluster, lightning nodes, belt/ring). Run Tier 1-5 waystones with Transmute + Augment. Clear the first Tower and use its tablet in your next map |
+| 2 | Follow the quest log: Towers, then a Gateway. Spend points 1-5 from the Atlas table |
+| 3 | From Tier 6: Alchemy every waystone, avoid the bad mods, take Mutating Monsters and Adaptive Biology, buy 2-3 waystone-quantity tablets and put one in the Map Device with every waystone |
 
 ## What's checked
 
-- **Data (poe2db, read 18 Dec 2026 in the browser pane):** Atlas node texts and requirements, waystone tier to area level, resistance penalty by level, waystone mod list with their loot and waystone bonuses, tablet types and Precursor Tower tablet mods. poe2db's page matches the 1.0 Atlas (Arbiters, Precursor Fortress, 3 points per Arbiter).
+- **Data (poe2db, read 18 Dec 2026 in the browser pane):** Atlas Master abilities, Atlas node texts and requirements, waystone tier to area level, resistance penalty by level, waystone mod list with their loot and waystone bonuses, tablet types and Precursor Tower tablet mods. poe2db's page matches the 1.0 Atlas (Arbiters, Precursor Fortress, 3 points per Arbiter).
 - **Sources (1.0 web guides, not tested in game):** quest route and Doryani and 3-to-1 bench ([Conquest Capped, 1.0 endgame](https://conquestcapped.com/guides/path-of-exile-2/endgame/)); craft per tier, 5-mod stop and 6th-mod revive loss ([dving.net, 1.0 waystone crafting](https://dving.net/guides/poe-2-waystone-crafting-guide)); 75 points from Fortress icon maps, failable Halls, portals ([GetRekt](https://www.getrekt.com/news/poe2-atlas-endgame-explained-1-0/), [Poe-Vault](https://www.poe-vault.com/poe2/news/path-of-exile-2-patch-1-0-rebuilds-the-atlas-tree-and-changes-endgame-progression)); tablet difficulty and Tower use (Maxroll's tips, written for Early Access, kept only where 1.0 data agrees).
 - **PoB / fight simulator:** cooldown mod table above (level 66 code). Open simulator assumptions, each not checked in game: you can't use other skills while channelling; every breath is Empowered (the no-Power-Charge column covers the other case); every attack hits the boss; the 10 Rage/s loss doesn't apply during a Rage-draining channel.
 - **Not checked:** how the Atlas nodes connect (take the next node if one isn't reachable); the cost of monster elemental resistance mods; trade prices; tier gates. Maxroll's waystone and atlas pages are Early Access (Feb 2025) and were not used for 1.0 numbers.
