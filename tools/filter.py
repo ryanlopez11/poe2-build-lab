@@ -238,7 +238,27 @@ def generate_strict(spec, body):
     if i < 0:
         sys.exit("NeverSink strict base has no section [[0800]] High Unidentified Mod Tier; check the new version")
     j = body.rfind("\n#====", 0, i) + 1
-    return out, body[:j] + hide + body[j:]
+    body = body[:j] + hide + body[j:]
+    if st.get("hideLowUniques", True):
+        body = hide_low_uniques(body, {u["base"] for u in uniques} | set(st.get("keepUniqueBases", [])))
+    return out, body
+
+
+def hide_low_uniques(body, keep):
+    """Hide NeverSink's lowest unique tier ($tier->hideable) in maps (Ryan, 2026-12-19: Foxshade showed; trade floor 1 Ex).
+    Inserted right above that rule, so NeverSink's exceptions above it (corrupted + enchanted, extra sockets,
+    over-quality, multi-unique bases, T1-T3) still show. Build uniques show from the layer at the top;
+    strict.keepUniqueBases lists low-tier bases whose unique still sells (trade-checked)."""
+    k = body.find("$tier->hideable !uniques_c")
+    if k < 0:
+        sys.exit("NeverSink strict base has no $tier->hideable unique rule; check the new version")
+    k = body.rfind("\n", 0, k) + 1
+    m = re.search(r'\n\tBaseType == (.*)\n', body[k:])
+    bases = [b for b in re.findall(r'"([^"]+)"', m.group(1)) if b not in keep]
+    rule = ("# BUILD STRICT HIDE: NeverSink's lowest unique tier (trade floor ~1 Exalted; build uniques kept above)\n"
+            "Hide\n\tRarity Unique\n\tCorrupted False\n\tSockets 0\n\tQuality 0\n"
+            f"\tBaseType == {q(bases)}\n\tAreaLevel >= 65\n\tSetFontSize 18\n\n")
+    return body[:k] + rule + body[k:]
 
 
 def verify(paths):
