@@ -64,3 +64,38 @@ every filter we had stopped loading. Now:
 - Refresh the name list after a patch: `git clone --depth 1 https://github.com/repoe-fork/poe2`, then
   `python3 tools/filtercheck.py --update-from poe2/data --version <game version> --date <YYYY-MM-DD>`,
   and drop overrides the new snapshot already covers. RePoE lags patches by hours to a day.
+
+## Strict mapping (4th file, standard since 2026-12-19)
+
+Ryan's order for maps: **1) rares the build can use, loudest; 2) rares that can sell; 3) currency and the rest.**
+Everything else is hidden, including normal/magic crafting bases that don't suit the build. Made first for Grisst
+(builds/grisst/filter/) after he found most map drops worthless. The leveling file is not strict.
+
+| Layer | Rule | Source |
+|---|---|---|
+| UPGRADE (tier A, sound 12) | `strict.upgrades[]`: rare bases/classes that can beat the worn item | `lua/basetest.lua` per slot + the worn item's weak points |
+| CRAFT BASE (tier D, no sound) | `strict.craftBases[]`: normal/magic bases worth crafting on, `ItemLevel >= minItemLevel` (70) | `lua/basetest.lua`, no attribute shortfall |
+| extras | Artificer's / Regal / Alchemy shards, Scrolls of Wisdom, gold 250+ | Very Strict hides them |
+| hide (inside NeverSink, above [[0800]]) | every other normal/magic/rare gear with `UnidentifiedItemTier <= hideTierMax`, no sockets, no quality | GOTCHAS #94 |
+| sellable (NeverSink [[0800]]) | tier `hideTierMax+1`+ on NeverSink's valuable bases, 4-5 on any base | NeverSink's judgement; check real drops on trade |
+| rest | currency, waystones, Baryas, Ultimatums, relics, uniques, exotic bases | NeverSink Very Strict |
+
+```json
+"stages": ["strict"],            // optional; default = the 3 stage files, plus strict when a strict block exists
+"strict": {
+  "hideTierMax": 2,
+  "upgrades":   [ { "why": "...PoB number...", "match": { "BaseType": ["Vitalic Ring"] }, "tier": "A" } ],
+  "craftBases": [ { "why": "...", "bases": ["Plate Belt"], "minItemLevel": 70 } ],
+  "extras": true,
+  "file": "optional output name"
+}
+```
+
+`lua/basetest.lua` puts each BARE base (implicits at mid roll) in the slot. Resistance implicits show 0% when the
+character's resistances are capped: their value is the suffix they free, so keep the res bases the slot needs by
+reason, not by PoB number. Weapon bases must be compared with `--mods` (the same good roll on every base), because %
+damage mods scale with base damage (GOTCHAS #95).
+
+Sell cutoff: unidentified rares are almost never listed on trade (trade2 has an `unidentified_tier` filter, but
+there is nothing to price), so price a batch of identified drops and move `hideTierMax` if the tier-3 ones are junk.
+The base needs `filters/neversink/NeverSink-4-VERY-STRICT-<version>.filter` next to the Regular one.
