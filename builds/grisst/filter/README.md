@@ -15,7 +15,7 @@ Ryan's priority (2026-12-19): 1) rares Grisst can use, 2) rares that can sell, 3
 | 3 | Currency, waystones, Baryas 60+, Ultimatums 75+, relics, uniques, exotic bases | NeverSink Very Strict |
 | extra | Artificer's / Regal / Alchemy shards, Scrolls of Wisdom, gold 250+ | Very Strict hides them |
 
-Hidden: every other rare with unidentified tier 0-2 and no sockets/quality (GOTCHAS #94).
+Hidden: every other normal, magic or rare item with unidentified tier 0-2 and no sockets/quality (GOTCHAS #94). Normal/magic added 2026-12-19 after Ryan's 3-map batch: Plate Belt, Cinquedea, magic Trarthan Cannon, magic Utility Belt all showed via NeverSink crafting-base rules and price at ~1 Exalted or less.
 
 Regenerate on a new NeverSink: the python in this commit's history builds it (layer + NeverSink body with the Hide
 inserted before the `#====` line above `# [[0800]] High Unidentified Mod Tier`), then run `python3 tools/filtercheck.py`.

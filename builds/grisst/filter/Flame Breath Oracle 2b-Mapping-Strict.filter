@@ -6,7 +6,7 @@
 #   1) this layer: pink star + beam + sound 12 (talismans, res rings, amulets, belts); purple for unranked talismans
 #   2) NeverSink's unidentified-tier rules: tier 3+ on its valuable bases, 4-5 on any base (its styles)
 #   3) everything else is NeverSink Very Strict (currency, waystones, Baryas 60+, Ultimatums 75+, relics, uniques)
-#   Hidden: every other rare with unidentified tier 0-2 (rule inserted above NeverSink section [[0800]]).
+#   Hidden: every other normal/magic/rare item with unidentified tier 0-2 (rule inserted above NeverSink section [[0800]]).
 # Sounds: build drops use alert sounds 12, 13; NeverSink uses 1-6.
 # Rares drop unidentified, so a filter can't see their mods; it can only pick the bases worth identifying.
 #==============================================================================
@@ -1066,12 +1066,13 @@ Show # %D6 $type->endgame->normalcraft->economy $tier->group3t2 !itemproperty_be
 	MinimapIcon 1 Yellow Diamond
 
 #==============================================================================
-# GRISST LAYER (inserted into NeverSink): hide every other rare with unidentified tier 0-2.
+# GRISST LAYER (inserted into NeverSink): hide every other normal/magic/rare item with unidentified tier 0-2.
 # Above: NeverSink's exotic bases and overquality / extra-socket items still show.
 # Below: NeverSink section 0800 shows tier 3+ on its valuable bases and tier 4-5 on any base (the sellable ones).
-# Why: Very Strict alone shows all rares on its T1 bases (rr t1_other) and tier 2 (ut gear2a); GOTCHAS #94.
+# Why: Very Strict alone shows all rares on its T1 bases (rr t1_other) and tier 2 (ut gear2a), and normal/magic
+# crafting bases (Plate Belt, Cinquedea, magic Trarthan Cannon: all ~1 Exalted or less on trade 2026-12-19); GOTCHAS #94.
 Hide
-	Rarity Rare
+	Rarity Normal Magic Rare
 	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
 	UnidentifiedItemTier <= 2
 	Sockets 0
