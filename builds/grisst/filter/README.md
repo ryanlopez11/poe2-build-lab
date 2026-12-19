@@ -1,20 +1,22 @@
 # Grisst mapping filter (strict)
 
-`Flame Breath Oracle 2b-Mapping-Strict.filter` = `mapping-strict-layer.filter` + NeverSink **4-VERY-STRICT** 1.0.1a.
-Made 2026-12-19 because Ryan found most map drops worthless (he had been running the Gemling filter by mistake).
+`Flame Breath Oracle 2b-Mapping-Strict.filter` = `mapping-strict-layer.filter` + NeverSink **4-VERY-STRICT** 1.0.1a
+with one Hide rule inserted above NeverSink section [[0800]]. Made 2026-12-19 (Ryan had been mapping with the Gemling filter).
 
-| Shown by the build layer | Why |
-|---|---|
-| Rare Spiny / Cruel / Condemned / Ashbark / Wildwood talismans (tier B) | PoB base ranking 2026-12-18 (same mods) and the Corpse Bane / Forbidden Remnant checks |
-| Rare Alpha / Fungal / Jade / Maji talismans (tier C, no sound) | high base damage, **not** PoB-ranked |
-| Rare Sapphire / Topaz / Prismatic / Two-Stone rings (tier B) | cold / lightning / all-res implicits (RePoE base_items) |
-| All rare amulets and belts (tier C, no sound) | his amulet (+22 life) and belt (0 life) are the weak slots (lvl 73 code) |
-| Artificer's / Regal / Alchemy shards, Scrolls of Wisdom, gold 250+ | Very Strict hides them |
+Ryan's priority (2026-12-19): 1) rares Grisst can use, 2) rares that can sell, 3) currency and the rest.
 
-Every gear rule has `UnidentifiedItemTier <= 3`, so tier 4-5 rares fall through to NeverSink's louder high-tier rules.
-A Hide rule inserted above NeverSink section [[0800]] hides every other rare with unidentified tier 0-3 (no sockets, no quality); Very Strict alone still showed its T1 bases (GOTCHAS #94). The layer file holds only the top part; the Hide lives in the full .filter.
-Everything else (currency, waystones, Baryas 60+, Ultimatums 75+, relics, uniques, high unid-tier rares) is NeverSink's.
+| Priority | Shown | Source |
+|---|---|---|
+| 1 (pink star, beam, sound 12) | Rare Spiny / Cruel / Condemned / Ashbark / Wildwood talismans | PoB base ranking 2026-12-18 + Corpse Bane / Forbidden Remnant checks |
+| 1 | Rare Sapphire / Topaz / Prismatic / Two-Stone rings | cold / lightning / all-res implicits (RePoE base_items) |
+| 1 | All rare amulets and belts | his weak slots: amulet +22 life, belt 0 life (lvl 73 code) |
+| 1b (purple, sound 13) | Rare Alpha / Fungal / Jade / Maji talismans | high base damage, NOT PoB-ranked |
+| 2 | Rares with unidentified tier 3+ on NeverSink's T1/T2 bases and jewellery, tier 4-5 on any base | NeverSink section 0800 (its sell judgement, not trade-checked) |
+| 3 | Currency, waystones, Baryas 60+, Ultimatums 75+, relics, uniques, exotic bases | NeverSink Very Strict |
+| extra | Artificer's / Regal / Alchemy shards, Scrolls of Wisdom, gold 250+ | Very Strict hides them |
 
-Regenerate on a new NeverSink: clone NeverSink-Filter-for-PoE2 (docs/filters.md), then
-`cat mapping-strict-layer.filter "NeverSink's filter 2 - 4-VERY-STRICT.filter"` (CRLF line ends) and run
-`python3 tools/filtercheck.py` on the result. Not wired into tools/filter.py (it takes the Regular base).
+Hidden: every other rare with unidentified tier 0-2 and no sockets/quality (GOTCHAS #94).
+
+Regenerate on a new NeverSink: the python in this commit's history builds it (layer + NeverSink body with the Hide
+inserted before the `#====` line above `# [[0800]] High Unidentified Mod Tier`), then run `python3 tools/filtercheck.py`.
+Not wired into tools/filter.py (it takes the Regular base).
