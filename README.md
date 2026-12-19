@@ -220,7 +220,11 @@ bin/lab lua/treedump.lua --build=<pob-code.txt or .xml> --out=out/<slug>/tree.js
 python3 tools/treeimage.py --tree out/<slug>/tree.json --build "<file>.build" --title "..." --subtitle "..." --out out/<slug>/tree.svg
 node tools/svg2png.js out/<slug>/tree.svg out/<slug>/tree.png
 ```
+
 Planner entries saying "already have" draw as grey ticks; "Locked until X (trial N)" adds an orange dot. Put the PNG in `buildbook/site/files/<slug>/` (name it "... passive tree in order.png" so the Play view picks it up), plus a half-size `web-tree.webp` in the same folder; plus a half-size webp for the inline guide image (`![caption](files/...)`, only `files/` paths render).
+
+
+Genesis Tree (Breach) routes: `python3 tools/genesisroute.py [builds/<slug>/genesis/routes.json] [out/genesis]` checks each route step links to the womb or an earlier step (layout from poe2db 1.0, `snapshots/genesis-tree/layout-1.0.txt`) and draws one SVG per womb; render with `node tools/svg2png.js` (GOTCHAS #94).
 
 ### 11. Deliverables per build
 
