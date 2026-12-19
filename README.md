@@ -179,6 +179,19 @@ Regular. Every file is checked for item names the game doesn't know (`tools/filt
 a new NeverSink release only needs `python3 tools/filter.py --rebase <files>`. Details and the
 `filter.json` format: [docs/filters.md](docs/filters.md).
 
+**Strict mapping filter (4th file, standard since 2026-12-19, Ryan's ask):** add a `strict` block to `filter.json`
+and the tool also writes `<Name> 2b-Mapping-Strict.filter` on NeverSink VERY-STRICT: build upgrades loudest, sellable
+rares next (unidentified-tier cutoff), currency etc., PoB-picked crafting bases, everything else hidden. Pick the
+upgrade and crafting bases with PoB, per slot, on the build's code:
+
+```bash
+bin/lab lua/basetest.lua --build=<code.xml> --profile=<profile.json> --type=Ring --slot="Ring 2" --out=out/bases/ring.json
+bin/lab lua/basetest.lua ... --type=Talisman --slot="Weapon 1" --mods=out/bases/talmods.txt   # weapons: same good roll on every base
+```
+
+The leveling file stays as it is (campaign drops are upgrades by themselves; strict hiding is for maps).
+Rebase does not work on the strict file (a hide rule sits inside NeverSink's part): regenerate it. docs/filters.md.
+
 ### 9. In-game Build Planner file (.build)
 
 PoE2's official Build Planner (PC, since patch 0.5) shows a plan on the passive tree, gems and gear slots. Format:
@@ -224,7 +237,7 @@ node tools/svg2png.js out/<slug>/tree.svg out/<slug>/tree.png
 Planner entries saying "already have" draw as grey ticks; "Locked until X (trial N)" adds an orange dot. Put the PNG in `buildbook/site/files/<slug>/` (name it "... passive tree in order.png" so the Play view picks it up), plus a half-size `web-tree.webp` in the same folder; plus a half-size webp for the inline guide image (`![caption](files/...)`, only `files/` paths render).
 
 
-Genesis Tree (Breach) routes: `python3 tools/genesisroute.py [builds/<slug>/genesis/routes.json] [out/genesis]` checks each route step links to the womb or an earlier step (layout from poe2db 1.0, `snapshots/genesis-tree/layout-1.0.txt`) and draws one SVG per womb; render with `node tools/svg2png.js` (GOTCHAS #94).
+Genesis Tree (Breach) routes: `python3 tools/genesisroute.py [builds/<slug>/genesis/routes.json] [out/genesis]` checks each route step links to the womb or an earlier step (layout from poe2db 1.0, `snapshots/genesis-tree/layout-1.0.txt`) and draws one SVG per womb; render with `node tools/svg2png.js` (GOTCHAS #96).
 
 ### 11. Deliverables per build
 
