@@ -9,10 +9,14 @@ the build block):
   <Name> 1-Leveling.filter     campaign: build weapons and armour type shown, off-build normal/magic hidden
   <Name> 2-EarlyMaps.filter    maps at area level 65+: rares of build bases at a usable item level
   <Name> 3-Endgame.filter      only rares that can roll the tiers the gear check says matter
+  <Name> 2b-Mapping-Strict.filter  (when filter.json has a "strict" block) mapping filter on NeverSink
+                               VERY-STRICT: build upgrades loudest, sellable rares (unidentified tier cutoff),
+                               PoB-picked crafting bases, everything else hidden. docs/filters.md "Strict mapping".
 
 Inputs: the build's filter.json (format in docs/filters.md), the gear-check JSON it points to
 (lua/gearcheck.lua --out), and out/bases.json (bin/lab lua/dumpbases.lua). The NeverSink file
-is filters/neversink/*.filter by default; its VERSION line is recorded in every output.
+is filters/neversink/*REGULAR*.filter by default (*VERY-STRICT* for the strict file); its VERSION line is
+recorded in every output.
 Every written file goes through tools/filtercheck.py; a name the game does not know is an error,
 because the game refuses the whole filter at the first one (GOTCHAS #88).
 
@@ -185,6 +189,58 @@ def generate(spec, gear, bases, stage):
     return out, weapon_classes, armour_tags
 
 
+STRICT_HIDE_CLASSES = ["Amulets", "Belts", "Body Armours", "Boots", "Bows", "Bucklers", "Crest Shields", "Crossbows",
+                       "Daggers", "Foci", "Gloves", "Helmets", "One Hand Maces", "One Hand Swords", "Quarterstaves",
+                       "Quivers", "Rings", "Sceptres", "Spears", "Staves", "Talismans", "Traps", "Two Hand Maces",
+                       "Two Hand Swords", "Wands"]
+STRICT_MARKER = "# BUILD STRICT HIDE (inserted into NeverSink by tools/filter.py)"
+
+
+def conds_of(match):
+    return [f"{k} == {q(v)}" if isinstance(v, list) else f"{k} {v}" for k, v in match.items()]
+
+
+def generate_strict(spec, body):
+    """Strict mapping filter (Ryan's order, 2026-12-19): 1) build upgrades, 2) sellable rares, 3) currency etc.
+    Returns (layer, body with the hide rule inserted)."""
+    st = spec["strict"]
+    out = []
+    uniques = spec.get("uniques", [])
+    if uniques:
+        out.append(block("A", "Build uniques (by base): " + ", ".join(u["name"] for u in uniques),
+                         ["Rarity Unique", f"BaseType == {q(u['base'] for u in uniques)}"]))
+    if spec.get("weaponClasses"):
+        out.append(block("A", "Unique build weapons", ["Rarity Unique", f"Class == {q(spec['weaponClasses'])}"]))
+    for u in st.get("upgrades", []):   # 1) rares the build can use; no unidentified-tier guard (they always win)
+        conds = ["Rarity Rare"] + conds_of(u["match"]) + ["AreaLevel >= 65"]
+        out.append(block(u.get("tier", "A"), "UPGRADE: " + u["why"], conds, sound=u.get("sound", True)))
+    for c in st.get("craftBases", []):  # crafting bases PoB picked for the build (lua/basetest.lua)
+        conds = ["Rarity Normal Magic", f"BaseType == {q(c['bases'])}", f"ItemLevel >= {c.get('minItemLevel', 70)}",
+                 "AreaLevel >= 65"]
+        out.append(block("D", "CRAFT BASE: " + c["why"], conds, sound=False))
+    if st.get("extras", True):
+        out.append("# Shards and scrolls NeverSink Very Strict hides: small, no sound\nShow\n"
+                   '\tClass == "Stackable Currency"\n'
+                   '\tBaseType == "Artificer\'s Shard" "Regal Shard" "Alchemy Shard" "Scroll of Wisdom"\n'
+                   "\tAreaLevel >= 65\n\tSetFontSize 32\n\tSetTextColor 170 158 130 255\n")
+        out.append("# Gold piles 250+ (Very Strict hides piles under 650 in maps): small, no sound\nShow\n"
+                   '\tBaseType == "Gold"\n\tStackSize >= 250\n\tAreaLevel >= 65\n\tSetFontSize 32\n')
+    tmax = st.get("hideTierMax", 2)
+    hide = (f"#{'=' * 78}\n{STRICT_MARKER}\n"
+            f"# Hides every other normal/magic/rare gear item with unidentified tier 0-{tmax}.\n"
+            "# Above it: NeverSink's exotic bases and overquality / extra-socket items still show.\n"
+            f"# Below it: NeverSink section 0800 shows tier {tmax + 1}+ on its valuable bases and 4-5 on any base (sellable).\n"
+            "# Why: Very Strict alone still shows all rares on its T1 bases and normal/magic crafting bases (GOTCHAS #94).\n"
+            "Hide\n\tRarity Normal Magic Rare\n"
+            f"\tClass == {q(STRICT_HIDE_CLASSES)}\n\tUnidentifiedItemTier <= {tmax}\n"
+            "\tSockets 0\n\tQuality 0\n\tAreaLevel >= 65\n\tSetFontSize 18\n\n")
+    i = body.find("# [[0800]] High Unidentified Mod Tier\n#====")
+    if i < 0:
+        sys.exit("NeverSink strict base has no section [[0800]] High Unidentified Mod Tier; check the new version")
+    j = body.rfind("\n#====", 0, i) + 1
+    return out, body[:j] + hide + body[j:]
+
+
 def verify(paths):
     """Run filtercheck on written files; exit non-zero if the game would refuse any of them."""
     names, removed, ver = filtercheck.load_names()
@@ -203,6 +259,9 @@ def rebase(paths, ns):
     body, ver, typ = neversink_body(ns)
     for fn in paths:
         text = open(fn, encoding="utf-8-sig").read().replace("\r\n", "\n")
+        if STRICT_MARKER in text or "GRISST LAYER" in text:
+            sys.exit(f"{fn} is a strict mapping filter (a hide rule sits inside NeverSink's part): regenerate it "
+                     "from its filter.json instead of --rebase")
         i = text.find("# NeverSink's Indepth Loot Filter")
         if i < 0:
             sys.exit(f"{fn}: no NeverSink part found")
@@ -224,7 +283,8 @@ def main():
     p.add_argument("--bases", default=os.path.join(ROOT, "out", "bases.json"))
     p.add_argument("--outdir")
     a = p.parse_args()
-    ns = a.neversink or (sorted(glob.glob(os.path.join(ROOT, "filters", "neversink", "*.filter"))) or [None])[-1]
+    ns = a.neversink or (sorted(glob.glob(os.path.join(ROOT, "filters", "neversink", "*REGULAR*.filter"))) or [None])[-1]
+    ns_strict = (sorted(glob.glob(os.path.join(ROOT, "filters", "neversink", "*VERY-STRICT*.filter"))) or [None])[-1]
     if not ns:
         sys.exit("no NeverSink filter found; put one in filters/neversink/ or pass --neversink")
     if a.rebase:
@@ -234,9 +294,12 @@ def main():
     spec_dir = os.path.dirname(os.path.abspath(a.spec))
     spec = json.load(open(a.spec, encoding="utf-8"))
     body, ver, typ = neversink_body(ns)
-    if not os.path.exists(a.bases):
-        sys.exit(f"{a.bases} missing: run  bin/lab lua/dumpbases.lua --out={a.bases}")
-    bases = json.load(open(a.bases, encoding="utf-8"))["bases"]
+    stages = spec.get("stages", ["leveling", "earlymaps", "endgame"])
+    bases = []
+    if any(s_ != "strict" for s_ in stages):
+        if not os.path.exists(a.bases):
+            sys.exit(f"{a.bases} missing: run  bin/lab lua/dumpbases.lua --out={a.bases}")
+        bases = json.load(open(a.bases, encoding="utf-8"))["bases"]
     gear = None
     if spec.get("gear"):
         gp = os.path.join(ROOT, spec["gear"]) if not os.path.isabs(spec["gear"]) else spec["gear"]
@@ -249,6 +312,8 @@ def main():
     today = datetime.date.today().isoformat()
     written = []
     for n, (stage, label) in enumerate([("leveling", "Leveling"), ("earlymaps", "EarlyMaps"), ("endgame", "Endgame")], 1):
+        if stage not in stages:
+            continue
         blocks, wc, at = generate(spec, gear, bases, stage)
         head = [
             "#" + "=" * 78,
@@ -266,6 +331,29 @@ def main():
         fn = os.path.join(outdir, f"{spec['name']} {n}-{label}.filter")
         open(fn, "w", encoding="utf-8", newline="\r\n").write(text)
         print(f"wrote {fn}  ({len(blocks)} build rules, NeverSink {ver})")
+        written.append(fn)
+    if spec.get("strict") and "strict" in stages + (["strict"] if "stages" not in spec else []):
+        if not ns_strict:
+            sys.exit("strict block needs filters/neversink/NeverSink-4-VERY-STRICT-<version>.filter")
+        sbody, sver, styp = neversink_body(ns_strict)
+        blocks, sbody = generate_strict(spec, sbody)
+        st = spec["strict"]
+        head = [
+            "#" + "=" * 78,
+            f"# {spec['name'].upper()} - STRICT MAPPING filter (maps, area level 65+)",
+            f"# Generated {today} by poe2-build-lab tools/filter.py from {os.path.relpath(a.spec, ROOT)}",
+            f"# Base filter: NeverSink {styp} VERSION {sver}. Check https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases",
+            "# Priority: 1) rares the build can use (UPGRADE, loudest)  2) rares that can sell (NeverSink unidentified-tier",
+            f"#   rules, tier {st.get('hideTierMax', 2) + 1}+ on its valuable bases)  3) currency, waystones, keys, relics, uniques (NeverSink).",
+            "#   CRAFT BASE = normal/magic bases PoB picked for crafting this build. Everything else is hidden.",
+            "# Rares drop unidentified, so a filter can't see their mods; it only picks the bases worth identifying.",
+            f"# Sounds: build drops use alert sounds {', '.join(str(v[0]) for v in SOUNDS.values())}; NeverSink uses 1-6.",
+            "#" + "=" * 78, "",
+        ]
+        foot = ["#" + "=" * 78, f"# END OF {spec['name'].upper()} STRICT BUILD LAYER - NeverSink's filter starts below", "#" + "=" * 78, "", ""]
+        fn = os.path.join(outdir, st.get("file", f"{spec['name']} 2b-Mapping-Strict.filter"))
+        open(fn, "w", encoding="utf-8", newline="\r\n").write("\n".join(head) + "\n".join(blocks) + "\n" + "\n".join(foot) + sbody)
+        print(f"wrote {fn}  ({len(blocks)} build rules, NeverSink {styp} {sver})")
         written.append(fn)
     verify(written)
 
