@@ -12,6 +12,7 @@ const DL = {
   fbo: F(fbo, ['Flame Breath Oracle 1-Leveling.filter', 'Flame Breath Oracle 2-EarlyMaps.filter', 'Flame Breath Oracle 3-Endgame.filter', 'flame-breath-oracle-pob-code.txt']),
   grisst: F(fbo, ['Flame Breath Oracle (Grisst).build', 'Flame Breath Oracle 1-Leveling.filter', 'fbo-target-tree-pob-code.txt', 'Grisst passive tree in order.png']),
   mapping: F(fbo, ['Flame Breath Oracle 2-EarlyMaps.filter']),
+  genesis: F(fbo, ['genesis-amulet.png', 'genesis-ring.png', 'genesis-belt.png']),
   wyvern: [],
   gemling: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Flameblast Gemling 2-EarlyMaps.filter', 'Flameblast Gemling 3-Endgame.filter', 'flameblast-gemling-pob-code (optimised tree).txt', 'flameblast-gemling-pob-code (ladder player tree).txt', 'Gemling passive tree in order.png']),
   friend: F(gem, ['Flameblast Ignite Gemling.build', 'Flameblast Gemling 1-Leveling.filter', 'Gemling passive tree in order.png']),

@@ -233,6 +233,7 @@ bin/lab lua/treedump.lua --build=<pob-code.txt or .xml> --out=out/<slug>/tree.js
 python3 tools/treeimage.py --tree out/<slug>/tree.json --build "<file>.build" --title "..." --subtitle "..." --out out/<slug>/tree.svg
 node tools/svg2png.js out/<slug>/tree.svg out/<slug>/tree.png
 ```
+
 Planner entries saying "already have" draw as grey ticks; "Locked until X (trial N)" adds an orange dot. Put the PNG in `buildbook/site/files/<slug>/` (name it "... passive tree in order.png" so the Play view picks it up), plus a half-size `web-tree.webp` in the same folder; plus a half-size webp for the inline guide image (`![caption](files/...)`, only `files/` paths render).
 
 Player asks "where is node X?": `bin/lab lua/resnodes.lua ... --paths --json=...` (or any node ids) then
@@ -244,6 +245,8 @@ Free Spirit? `bin/lab lua/spiritrank.lua --build=<char>.xml --profile=P.json --f
 evaluator (fight simulator included). `--addspirit` covers Spirit PoB's quest list misses (GOTCHAS #93): without it PoB
 over-reserves and every row reads 0%. Buffs that need a config condition (banners: `bannerPlanted`) show 0% until it is set;
 Attrition and Berserk read 0% in PoB 0.25.0 (not modelled).
+
+Genesis Tree (Breach) routes: `python3 tools/genesisroute.py [builds/<slug>/genesis/routes.json] [out/genesis]` checks each route step links to the womb or an earlier step (layout from poe2db 1.0, `snapshots/genesis-tree/layout-1.0.txt`) and draws one SVG per womb; render with `node tools/svg2png.js` (GOTCHAS #96).
 
 ### 11. Deliverables per build
 
