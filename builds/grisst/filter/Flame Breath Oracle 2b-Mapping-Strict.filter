@@ -1,6 +1,6 @@
 #==============================================================================
 # FLAME BREATH ORACLE - STRICT MAPPING filter (maps, area level 65+)
-# Generated 2026-12-19 by poe2-build-lab tools/filter.py from builds/grisst/filter/filter.json
+# Generated 2026-12-20 by poe2-build-lab tools/filter.py from builds/grisst/filter/filter.json
 # Base filter: NeverSink 4-VERY-STRICT VERSION 1.0.1a. Check https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases
 # Priority: 1) rares the build can use (UPGRADE, loudest)  2) rares that can sell (NeverSink unidentified-tier
 #   rules, tier 3+ on its valuable bases)  3) currency, waystones, keys, relics, uniques (NeverSink).
