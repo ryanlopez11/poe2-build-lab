@@ -1,6 +1,6 @@
 #==============================================================================
 # FLAME BREATH ORACLE - STRICT MAPPING filter (maps, area level 65+)
-# Generated 2026-12-19 by poe2-build-lab tools/filter.py from builds/grisst/filter/filter.json
+# Generated 2026-12-20 by poe2-build-lab tools/filter.py from builds/grisst/filter/filter.json
 # Base filter: NeverSink 4-VERY-STRICT VERSION 1.0.1a. Check https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases
 # Priority: 1) rares the build can use (UPGRADE, loudest)  2) rares that can sell (NeverSink unidentified-tier
 #   rules, tier 3+ on its valuable bases)  3) currency, waystones, keys, relics, uniques (NeverSink).
@@ -4494,6 +4494,16 @@ Show # %H5 $type->uniques $tier->t3 !uniques_b
 #------------------------------------
 #   [2906] Tier 4 uniques
 #------------------------------------
+
+# BUILD STRICT HIDE: NeverSink's lowest unique tier (trade floor ~1 Exalted; build uniques kept above)
+Hide
+	Rarity Unique
+	Corrupted False
+	Sockets 0
+	Quality 0
+	BaseType == "Acrid Wand" "Aged Cuffs" "Ashen Staff" "Attuned Wand" "Beaded Circlet" "Blazon Crest Shield" "Blunt Quiver" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Chain Mail" "Changeling Talisman" "Cloaked Mail" "Covered Sabatons" "Cowled Helm" "Crescent Targe" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Dyad Crossbow" "Elementalist Robe" "Elite Greathelm" "Embossed Boots" "Engraved Focus" "Familial Talisman" "Feathered Robe" "Felled Greatclub" "Fire Quiver" "Firm Bracers" "Forge Maul" "Gelid Staff" "Gothic Quarterstaff" "Guarded Helm" "Hewn Mask" "Hexer's Robe" "Horned Crown" "Hunting Spear" "Intricate Gloves" "Ironhead Spear" "Jingling Crest Shield" "Kalguuran Cuffs" "Kalguuran Forgehammer" "Keth Raiment" "Knight Armour" "Laced Boots" "Leather Buckler" "Lizardscale Boots" "Long Quarterstaff" "Lumbering Talisman" "Makeshift Crossbow" "Nettle Talisman" "Omen Sceptre" "Ornate Buckler" "Painted Tower Shield" "Plate Gauntlets" "Plated Buckler" "Quilted Vest" "Rattling Sceptre" "Recurve Bow" "Ridged Buckler" "Ringmail Gauntlets" "Rogue Armour" "Rough Greaves" "Rusted Cuirass" "Rusted Greathelm" "Scout's Vest" "Shabby Hood" "Shielded Helm" "Sigil Crest Shield" "Silk Slippers" "Slim Mace" "Soldier Greathelm" "Spiked Buckler" "Splintered Tower Shield" "Steel Plate" "Steelpoint Quarterstaff" "Stitched Gloves" "Straw Sandals" "Studded Greatclub" "Suede Bracers" "Temple Maul" "Tense Crossbow" "Threaded Shoes" "Tideseer Mantle" "Tonal Focus" "Twig Circlet" "Twig Focus" "Veiled Mask" "Vicious Talisman" "Voltaic Staff" "War Spear" "Warden Bow" "Warpick" "Wicker Tiara" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Quarterstaff" "Zealot Bow"
+	AreaLevel >= 65
+	SetFontSize 18
 
 Show # %H4 $type->uniques $tier->hideable !uniques_c
 	Rarity Unique
