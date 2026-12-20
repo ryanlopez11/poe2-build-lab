@@ -1,36 +1,140 @@
 {
   "name": "Flame Breath Oracle",
-  "stages": ["strict"],
-  "weaponClasses": ["Talismans"],
+  "stages": [
+    "strict"
+  ],
+  "weaponClasses": [
+    "Talismans"
+  ],
   "uniques": [
-    { "name": "Voll's Protector", "base": "Plated Vestments" },
-    { "name": "Yoke of Suffering", "base": "Bloodstone Amulet" },
-    { "name": "Defiance of Destiny", "base": "Jade Amulet" },
-    { "name": "Arvil's Wheel", "base": "Hardwood Targe" }
+    {
+      "name": "Voll's Protector",
+      "base": "Plated Vestments"
+    },
+    {
+      "name": "Yoke of Suffering",
+      "base": "Bloodstone Amulet"
+    },
+    {
+      "name": "Defiance of Destiny",
+      "base": "Jade Amulet"
+    },
+    {
+      "name": "Arvil's Wheel",
+      "base": "Hardwood Targe"
+    }
   ],
   "strict": {
     "_source": "Grisst lvl 73 code (repo builds/grisst/lvl73 on branch claude/project-thread-e4z9js), profile builds/grisst/profile-53boss.json, lua/basetest.lua 2026-12-19",
     "hideTierMax": 2,
     "upgrades": [
-      { "why": "rings: Vitalic (4-6% life, PoB -0.4% vs best), Kinetic (flat phys, PoB best), Amethyst (chaos res); Sapphire / Topaz / Two-Stone / Prismatic carry the cold + lightning res his Topaz ring gives now (res is capped in PoB, so the value is a freed suffix)",
-        "match": { "BaseType": ["Vitalic Ring", "Kinetic Ring", "Amethyst Ring", "Sapphire Ring", "Topaz Ring", "Two-Stone Ring", "Prismatic Ring"] } },
-      { "why": "amulets: his amulet has +22 life only; any amulet can roll life + res",
-        "match": { "Class": ["Amulets"] } },
-      { "why": "belts: his belt has no life; any belt can roll life + res",
-        "match": { "Class": ["Belts"] } },
-      { "why": "talismans with the highest PoB score for the same good roll (120% phys, 25-40 phys, 60-100 fire, 15% AS): Fungal -14%, Alpha -17%, Thunder -14%, Spiny -17%, Wildwood -19% vs his Maji Pelt. Only a top roll beats Maji Pelt",
-        "match": { "BaseType": ["Fungal Talisman", "Alpha Talisman", "Thunder Talisman", "Spiny Talisman", "Wildwood Talisman"] },
-        "tier": "B" }
+      {
+        "why": "rings: Vitalic (4-6% life, PoB -0.4% vs best), Kinetic (flat phys, PoB best), Amethyst (chaos res); Sapphire / Topaz / Two-Stone / Prismatic carry the cold + lightning res his Topaz ring gives now (res is capped in PoB, so the value is a freed suffix)",
+        "match": {
+          "BaseType": [
+            "Vitalic Ring",
+            "Kinetic Ring",
+            "Amethyst Ring",
+            "Sapphire Ring",
+            "Topaz Ring",
+            "Two-Stone Ring",
+            "Prismatic Ring"
+          ]
+        }
+      },
+      {
+        "why": "amulets: his amulet has +22 life only; any amulet can roll life + res",
+        "match": {
+          "Class": [
+            "Amulets"
+          ]
+        }
+      },
+      {
+        "why": "belts: his belt has no life; any belt can roll life + res",
+        "match": {
+          "Class": [
+            "Belts"
+          ]
+        }
+      },
+      {
+        "why": "talismans with the highest PoB score for the same good roll (120% phys, 25-40 phys, 60-100 fire, 15% AS): Fungal -14%, Alpha -17%, Thunder -14%, Spiny -17%, Wildwood -19% vs his Maji Pelt. Only a top roll beats Maji Pelt",
+        "match": {
+          "BaseType": [
+            "Fungal Talisman",
+            "Alpha Talisman",
+            "Thunder Talisman",
+            "Spiny Talisman",
+            "Wildwood Talisman"
+          ]
+        },
+        "tier": "B"
+      }
     ],
     "craftBases": [
-      { "why": "rings to craft on: same bases as the ring upgrades",
-        "bases": ["Vitalic Ring", "Kinetic Ring", "Amethyst Ring", "Sapphire Ring", "Topaz Ring", "Two-Stone Ring", "Prismatic Ring"] },
-      { "why": "amulets: Lunar (ES, PoB best), Bloodstone (life, -0.3%), Amber (Str, -0.6%), Stellar (attributes, -0.9%); the rest -1.2%",
-        "bases": ["Lunar Amulet", "Bloodstone Amulet", "Amber Amulet", "Stellar Amulet"] },
-      { "why": "belts: Forking (lightning to attacks, PoB best), Plate (armour, -1.5%), Sinew (Str, -1.8%); the rest -2.8%",
-        "bases": ["Forking Belt", "Plate Belt", "Sinew Belt"] },
-      { "why": "str/int armour he can wear (no attribute shortfall), highest PoB per slot among ground-drop bases; base choice is worth ~1% here, mods matter more",
-        "bases": ["Cryptic Crown", "Divine Crown", "Adherent Cuffs", "Gleaming Cuffs", "Cryptic Leggings", "Warlock Leggings"] }
-    ]
+      {
+        "why": "rings to craft on: same bases as the ring upgrades",
+        "bases": [
+          "Vitalic Ring",
+          "Kinetic Ring",
+          "Amethyst Ring",
+          "Sapphire Ring",
+          "Topaz Ring",
+          "Two-Stone Ring",
+          "Prismatic Ring"
+        ]
+      },
+      {
+        "why": "amulets: Lunar (ES, PoB best), Bloodstone (life, -0.3%), Amber (Str, -0.6%), Stellar (attributes, -0.9%); the rest -1.2%",
+        "bases": [
+          "Lunar Amulet",
+          "Bloodstone Amulet",
+          "Amber Amulet",
+          "Stellar Amulet"
+        ]
+      },
+      {
+        "why": "belts: Forking (lightning to attacks, PoB best), Plate (armour, -1.5%), Sinew (Str, -1.8%); the rest -2.8%",
+        "bases": [
+          "Forking Belt",
+          "Plate Belt",
+          "Sinew Belt"
+        ]
+      },
+      {
+        "why": "str/int armour he can wear (no attribute shortfall), highest PoB per slot among ground-drop bases; base choice is worth ~1% here, mods matter more",
+        "bases": [
+          "Cryptic Crown",
+          "Divine Crown",
+          "Adherent Cuffs",
+          "Gleaming Cuffs",
+          "Cryptic Leggings",
+          "Warlock Leggings"
+        ]
+      }
+    ],
+    "keepUniqueBases": [
+      "Ancient Visor",
+      "Assassin Garb",
+      "Cleric Vestments",
+      "Crumbling Maul",
+      "Feathered Tiara",
+      "Flanged Mace",
+      "Fur Plate",
+      "Hardwood Spear",
+      "Oak Greathammer",
+      "Pyrophyte Staff",
+      "Toxic Quiver",
+      "Visored Helm",
+      "Votive Raiment",
+      "Effigial Tower Shield",
+      "Linen Wraps",
+      "Raider Plate",
+      "Smithing Hammer",
+      "Vagabond Armour",
+      "Velour Shoes"
+    ],
+    "keepUniqueBasesWhy": "Trade check 2026-12-19 (online, sorted by price): 20th-cheapest listing asks >= 1 Chaos, or 0 listings (no data, kept). The other 102 NeverSink low-tier bases ask <= ~6 Exalted at the 20th listing (Foxshade: 1,203 listed, 1 Ex)."
   }
 }

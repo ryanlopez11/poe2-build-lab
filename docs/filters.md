@@ -78,7 +78,8 @@ Everything else is hidden, including normal/magic crafting bases that don't suit
 | extras | Artificer's / Regal / Alchemy shards, Scrolls of Wisdom, gold 250+ | Very Strict hides them |
 | hide (inside NeverSink, above [[0800]]) | every other normal/magic/rare gear with `UnidentifiedItemTier <= hideTierMax`, no sockets, no quality | GOTCHAS #94 |
 | sellable (NeverSink [[0800]]) | tier `hideTierMax+1`+ on NeverSink's valuable bases, 4-5 on any base | NeverSink's judgement; check real drops on trade |
-| rest | currency, waystones, Baryas, Ultimatums, relics, uniques, exotic bases | NeverSink Very Strict |
+| low uniques hide (above NeverSink's `$tier->hideable` rule) | NeverSink's lowest unique tier, except build uniques and `keepUniqueBases`; corrupted / socketed / quality uniques still show | GOTCHAS #97; trade check per base |
+| rest | currency, waystones, Baryas, Ultimatums, relics, uniques T1-T3, exotic bases | NeverSink Very Strict |
 
 ```json
 "stages": ["strict"],            // optional; default = the 3 stage files, plus strict when a strict block exists
@@ -87,6 +88,8 @@ Everything else is hidden, including normal/magic crafting bases that don't suit
   "upgrades":   [ { "why": "...PoB number...", "match": { "BaseType": ["Vitalic Ring"] }, "tier": "A" } ],
   "craftBases": [ { "why": "...", "bases": ["Plate Belt"], "minItemLevel": 70 } ],
   "extras": true,
+  "hideLowUniques": true,      // default true
+  "keepUniqueBases": ["Assassin Garb"],  // low-tier bases whose unique still sells (trade-checked)
   "file": "optional output name"
 }
 ```
@@ -98,4 +101,9 @@ damage mods scale with base damage (GOTCHAS #95).
 
 Sell cutoff: unidentified rares are almost never listed on trade (trade2 has an `unidentified_tier` filter, but
 there is nothing to price), so price a batch of identified drops and move `hideTierMax` if the tier-3 ones are junk.
+Low uniques: NeverSink's lowest unique tier mixes junk (Foxshade: 1,203 listed at 1 Exalted) with a few that sell
+(Cospri's Will, 5-10 Chaos). Price every base of that tier on trade (search `type` + rarity unique, sorted by price)
+and list the ones whose 20th-cheapest listing asks >= 1 Chaos, or that have no listings, in `keepUniqueBases`.
+Re-check after a NeverSink update (GOTCHAS #97).
+
 The base needs `filters/neversink/NeverSink-4-VERY-STRICT-<version>.filter` next to the Regular one.

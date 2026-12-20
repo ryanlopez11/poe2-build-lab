@@ -1,6 +1,6 @@
 -- resview.lua: resistances (total before cap, capped, max) under a profile.
 -- Usage: bin/lab lua/resview.lua --build=FILE --profile=P.json [--penalty=-30]
--- NOTE (GOTCHAS #92): the totals do not include the act/endgame penalty; subtract it yourself.
+-- NOTE (GOTCHAS #98): the totals do not include the act/endgame penalty; subtract it yourself.
 local lab = require("lab")
 local A = lab.args()
 local profile = lab.loadProfile(A.profile)

@@ -242,7 +242,7 @@ draws a close-up with the taken nodes in gold and the planned ones numbered (use
 
 Free Spirit? `bin/lab lua/spiritrank.lua --build=<char>.xml --profile=P.json --free=40 [--addspirit=40]
 [--only="War Banner,..."] [--set="bannerPlanted=true"]` adds each Spirit skill that fits, alone, and ranks it through the
-evaluator (fight simulator included). `--addspirit` covers Spirit PoB's quest list misses (GOTCHAS #93): without it PoB
+evaluator (fight simulator included). `--addspirit` covers Spirit PoB's quest list misses (GOTCHAS #99): without it PoB
 over-reserves and every row reads 0%. Buffs that need a config condition (banners: `bannerPlanted`) show 0% until it is set;
 Attrition and Berserk read 0% in PoB 0.25.0 (not modelled).
 
