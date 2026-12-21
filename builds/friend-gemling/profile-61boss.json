@@ -1,0 +1,32 @@
+{
+ "name": "friend level 61 boss view",
+ "skills": [
+  "Flameblast"
+ ],
+ "mechanics": {
+  "releaseStages": 10
+ },
+ "defense": {
+  "metric": "blend",
+  "weight": 0.5
+ },
+ "config": {
+  "enemyLevel": {
+   "value": 65,
+   "why": "level 61 character, late campaign / early maps, area ~62-68"
+  },
+  "enemyIsBoss": {
+   "value": "Boss",
+   "why": "ring choice is about bosses/rares where Flameblast is used"
+  },
+  "conditionEnemyIgnited": {
+   "value": true,
+   "why": "a full-channel release ignites 100% and re-releases inside the 4.3 s burn"
+  },
+  "multiplierWitheredStackCount": {
+   "value": 10,
+   "why": "Withering Presence is on his bar (with Prolonged Duration II) and the boss stands in it; 10 = the cap, same as the guide's standard profile (not checked in game for his level)"
+  }
+ },
+ "notes": "Not a ranking config: compares the friend's crossbow skills with Flameblast at level 54."
+}
