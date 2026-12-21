@@ -1,6 +1,6 @@
 #==============================================================================
 # FLAME BREATH ORACLE - STRICT MAPPING filter (maps, area level 65+)
-# Generated 2026-12-20 by poe2-build-lab tools/filter.py from builds/grisst/filter/filter.json
+# Generated 2026-12-21 by poe2-build-lab tools/filter.py from builds/grisst/filter/filter.json
 # Base filter: NeverSink 4-VERY-STRICT VERSION 1.0.1a. Check https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases
 # Priority: 1) rares the build can use (UPGRADE, loudest)  2) rares that can sell (NeverSink unidentified-tier
 #   rules, tier 3+ on its valuable bases)  3) currency, waystones, keys, relics, uniques (NeverSink).
@@ -2111,8 +2111,11 @@ Show # %D4 $type->endgame->salvagable $tier->quality2armorany !itemproperty_salv
 	Rarity Normal Magic
 	Class == "Body Armours" "Boots" "Bucklers" "Crest Shields" "Foci" "Gloves" "Helmets" "Targes" "Tower Shields"
 	AreaLevel >= 65
-	SetFontSize 38
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 Show # %D4 $type->endgame->salvagable $tier->quality2flask !itemproperty_salvage1
 	Quality >= 10
@@ -2120,8 +2123,11 @@ Show # %D4 $type->endgame->salvagable $tier->quality2flask !itemproperty_salvage
 	Rarity Normal Magic
 	Class == "Charms" "Life Flasks" "Mana Flasks"
 	AreaLevel >= 65
-	SetFontSize 38
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 # Single Quality Currencies
 
@@ -2149,8 +2155,11 @@ Show # %D4 $type->endgame->salvagable $tier->qualityarmorany !itemproperty_salva
 	Rarity Normal Magic
 	Class == "Body Armours" "Boots" "Bucklers" "Crest Shields" "Foci" "Gloves" "Helmets" "Targes" "Tower Shields"
 	AreaLevel >= 65
-	SetFontSize 35
-	SetBorderColor 127 127 127
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 Show # %D4 $type->endgame->salvagable $tier->qualityflask !itemproperty_salvage2
 	Quality >= 1
@@ -2158,8 +2167,11 @@ Show # %D4 $type->endgame->salvagable $tier->qualityflask !itemproperty_salvage2
 	Rarity Normal Magic
 	Class == "Charms" "Life Flasks" "Mana Flasks"
 	AreaLevel >= 65
-	SetFontSize 35
-	SetBorderColor 127 127 127
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 # Artificer Scraps
 
@@ -2484,8 +2496,11 @@ Show # %D4 $type->rare->salvagable $tier->quality2armorany !itemproperty_salvage
 	ItemLevel >= 65
 	Rarity Rare
 	Class == "Body Armours" "Boots" "Bucklers" "Crest Shields" "Foci" "Gloves" "Helmets" "Targes" "Tower Shields"
-	SetFontSize 38
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 # Single Quality Currencies
 
@@ -2510,8 +2525,11 @@ Show # %D4 $type->rare->salvagable $tier->qualityarmorany !itemproperty_salvage2
 	ItemLevel >= 65
 	Rarity Rare
 	Class == "Body Armours" "Boots" "Bucklers" "Crest Shields" "Foci" "Gloves" "Helmets" "Targes" "Tower Shields"
-	SetFontSize 35
-	SetBorderColor 127 127 127
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 # Artificer Scraps
 
@@ -4783,32 +4801,44 @@ Show # %D4 $type->leveling->salvagable $tier->quality2martialany !itemproperty_s
 	Rarity Normal Magic
 	Class == "Bows" "Crossbows" "Daggers" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Spears" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
 	AreaLevel <= 64
-	SetFontSize 40
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 Show # %D4 $type->leveling->salvagable $tier->quality2casterany !itemproperty_salvagelvl1
 	Quality >= 10
 	Rarity Normal Magic
 	Class == "Sceptres" "Staves" "Wands"
 	AreaLevel <= 64
-	SetFontSize 40
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 Show # %D4 $type->leveling->salvagable $tier->quality2armorany !itemproperty_salvagelvl1
 	Quality >= 10
 	Rarity Normal Magic
 	Class == "Body Armours" "Boots" "Bucklers" "Crest Shields" "Foci" "Gloves" "Helmets" "Targes" "Tower Shields"
 	AreaLevel <= 64
-	SetFontSize 40
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 Show # %D5 $type->leveling->salvagable $tier->quality2flask !itemproperty_salvagelvl1
 	Quality >= 10
 	Rarity Normal Magic
 	Class == "Charms" "Life Flasks" "Mana Flasks"
 	AreaLevel <= 64
-	SetFontSize 40
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 # Single Quality Currencies
 
@@ -4817,32 +4847,44 @@ Show # %D4 $type->leveling->salvagable $tier->qualitymartialany !itemproperty_sa
 	Rarity Normal Magic
 	Class == "Bows" "Crossbows" "Daggers" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Spears" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
 	AreaLevel <= 64
-	SetFontSize 40
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 Show # %D4 $type->leveling->salvagable $tier->qualitycasterany !itemproperty_salvagelvl1
 	Quality >= 1
 	Rarity Normal Magic
 	Class == "Sceptres" "Staves" "Wands"
 	AreaLevel <= 64
-	SetFontSize 40
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 Show # %D4 $type->leveling->salvagable $tier->qualityarmorany !itemproperty_salvagelvl1
 	Quality >= 1
 	Rarity Normal Magic
 	Class == "Body Armours" "Boots" "Bucklers" "Crest Shields" "Foci" "Gloves" "Helmets" "Targes" "Tower Shields"
 	AreaLevel <= 64
-	SetFontSize 40
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 Show # %D4 $type->leveling->salvagable $tier->qualityflask !itemproperty_salvagelvl1
 	Quality >= 1
 	Rarity Normal Magic
 	Class == "Charms" "Life Flasks" "Mana Flasks"
 	AreaLevel <= 64
-	SetFontSize 40
-	SetBorderColor 180 180 180
+	SetFontSize 36
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 120 130 140 255
+	MinimapIcon 2 Grey Cross
 
 # Artificer Scraps
 
