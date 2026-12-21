@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build ascendClassName="Gemling Legionnaire" characterLevelAutoMode="false" className="Mercenary" level="48" mainSocketGroup="2" targetVersion="0_1" viewMode="IMPORT">
-		<Buffs buffList="Ice Bite, Sigil of Power, Virtuous Barrier" combatList="" curseList="Frost Bomb, Oil Grenade"/>
+	<Build ascendClassName="Gemling Legionnaire" characterLevelAutoMode="false" className="Mercenary" level="58" mainSocketGroup="1" targetVersion="0_1" viewMode="IMPORT">
+		<Buffs buffList="Cannibalism I, Sigil of Power, Virtuous Barrier" combatList="" curseList="Frost Bomb, Oil Grenade"/>
 		<TimelessData devotionVariant1="1" devotionVariant2="1" searchList="" searchListFallback=""/>
 	</Build>
 	<Items activeItemSet="1" showStatDifferences="true" weaponSet="1">
@@ -22,16 +22,25 @@ Notable Passive Skills in Radius also grant Hazards have 3% Surpassing Chance to
 			<ModRange id="3" range="0.5"/>
 		</Item>
 		<Item id="2">
-			Rarity: MAGIC
-Ruby Charm of the Apprentice
-Unique ID: 47c5eb32bf94f6c7cb9010eaef6007d1faa5a0cf5a7f22712d3556cd6230544a
-Item Level: 12
-Quality: 0
-LevelReq: 5
+			Rarity: UNIQUE
+Blackflame
+Amethyst Ring
+Unique ID: 0c76690ba8dbb8829855c0e30993ba44f520d729e65f6b1389c3ac623365a094
+Item Level: 79
+LevelReq: 20
 Implicits: 1
-Used when you take Fire damage from a Hit
-17% reduced Charges per use
++7% to Chaos Resistance
+29% increased Mana Regeneration Rate
+Ignite you inflict deals Chaos Damage instead of Fire Damage
+82% increased Ignite Magnitude
+75% reduced Ignite Duration on Enemies
+Withered you inflict also increases Fire Hit Damage Taken
+Withered does not expire on Enemies Ignited by you
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
 		</Item>
 		<Item id="3">
 			Rarity: RARE
@@ -56,29 +65,6 @@ Has 2 Charm Slots
 			<ModRange id="6" range="0.5"/>
 		</Item>
 		<Item id="4">
-			Rarity: RARE
-Viper Heart
-Solar Amulet
-Unique ID: 7fe6c5adbef5b403d7b899b644b23afe3a7f68b4383f11c8ef7bfb6ec9419cc3
-Item Level: 44
-LevelReq: 35
-Implicits: 1
-+10 to Spirit
-20% increased Evasion Rating
-+55 to maximum Mana
-+41 to Spirit
-+16 to all Attributes
-+13 to Strength
-+22 to Dexterity
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-			<ModRange id="4" range="0.5"/>
-			<ModRange id="5" range="0.5"/>
-			<ModRange id="6" range="0.5"/>
-			<ModRange id="7" range="0.5"/>
-		</Item>
-		<Item id="5">
 			Rarity: NORMAL
 Amethyst Charm
 Unique ID: 9f62b30df7f2eb8236e0ffbfcd84fa05ecd3aa2f3e16885ce457429a2cd4fd20
@@ -88,17 +74,21 @@ LevelReq: 40
 Implicits: 1
 Used when you take Chaos damage from a Hit
 		</Item>
-		<Item id="6">
+		<Item id="5">
 			Rarity: MAGIC
-Gargantuan Mana Flask of the Doctor
-Unique ID: ff0926e1f8172ce5b33e86fd3e3d48e09de4bfc8300833f940f9511b07b2cad5
-Item Level: 40
+Investigator&apos;s Ruby Charm of the Distiller
+Unique ID: 55502ed084a7547ab2183c408ec5dfc6b9d7670b5f0afe21fa4d18bfc103dde2
+Item Level: 52
 Quality: 0
-LevelReq: 40
-Implicits: 0
-30% Chance to gain a charge when you kill an enemy
+LevelReq: 39
+Implicits: 1
+Used when you take Fire damage from a Hit
+18% increased Duration
+26% reduced Charges per use
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
 		</Item>
-		<Item id="7">
+		<Item id="6">
 			Rarity: RARE
 Phoenix Nail
 Topaz Ring
@@ -117,12 +107,37 @@ Adds 1 to 4 Lightning damage to Attacks
 			<ModRange id="4" range="0.5"/>
 			<ModRange id="5" range="0.5"/>
 		</Item>
+		<Item id="7">
+			Rarity: RARE
+Torment Bane
+Chiming Staff
+Unique ID: 763891fa222dc08ac9d225561c2a09fa0a23d6e0146b16ca7cd591da71bac01c
+Item Level: 52
+Quality: 0
+LevelReq: 25
+Implicits: 1
+Grants Skill: Level 13 Sigil of Power
+42% more Spell Damage
++163 to maximum Mana
++1 to Level of all Chaos Spell Skills
+15% increased Cast Speed
+30% increased Mana Regeneration Rate
+5% increased Light Radius
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
 		<Item id="8">
 			Rarity: RARE
-Morbid Shelter
-Visored Helm
+Blood Star
+Runeforged Visored Helm
 Armour: 174
 Evasion: 147
+Runic Ward: 35
 Unique ID: 494cea6f89f74e1d533b738e1fca58dd01a1aa75cc20e5523bbc27ae20384f87
 Item Level: 40
 Quality: 0
@@ -150,25 +165,72 @@ Implicits: 3
 		</Item>
 		<Item id="9">
 			Rarity: RARE
-Armageddon Bane
-Chiming Staff
-Unique ID: d95aa33162dbac006d60d523d9b874d4d40f7005c586bb6f3feca1cc114e7211
-Item Level: 39
-Quality: 0
-LevelReq: 25
+Horror Charm
+Jade Amulet
+Unique ID: 5c1f8d841d2dba7259cf3888212646e87180bf3724cbb6d044648209256e069d
+Item Level: 52
+LevelReq: 37
 Implicits: 1
-Grants Skill: Level 10 Sigil of Power
-+2 to Level of all Fire Spell Skills
-18% increased Critical Spell Damage Bonus
-+17 to Intelligence
-Gain 9 Mana per enemy killed
++12 to Dexterity
+32% increased Armour
+26% increased Evasion Rating
++39 to maximum Life
++13% to Cold Resistance
++10% to Lightning Resistance
+15.6 Life Regeneration per second
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
 			<ModRange id="3" range="0.5"/>
 			<ModRange id="4" range="0.5"/>
 			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
 		</Item>
 		<Item id="10">
+			Rarity: MAGIC
+Substantial Transcendent Mana Flask of the Verdant
+Unique ID: 04354d99f218d216752bf8b3a3e6bef2f049fa093d73f8a4f5474199b756cf1d
+Item Level: 50
+Quality: 0
+LevelReq: 50
+Implicits: 0
+Gains 0.20 Charges per Second
+65% increased Amount Recovered
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+		</Item>
+		<Item id="11">
+			Rarity: RARE
+Vortex Core
+Blackfire Crossbow
+Unique ID: 60cd8e0f751c713c2721078b3d5529c3602326b8dba5cce55473996543e87762
+Item Level: 48
+Quality: 12
+Sockets: S S
+Rune: Lesser Desert Rune
+Rune: Iron Rune
+LevelReq: 45
+Implicits: 5
+{enchant}{rune}16% increased Physical Damage
+{enchant}{rune}Adds 4 to 6 Fire Damage
+{enchant}{rune}Bonded: 30% increased Ignite Magnitude
+{enchant}{rune}Bonded: 20% increased effect of Fully Broken Armour
+20% more Ignite duration
+Adds 14 to 27 Physical Damage
+Adds 32 to 50 Fire Damage
++26 to Accuracy Rating
++11% to Critical Damage Bonus
++8 to Dexterity
+Leeches 5.54% of Physical Damage as Mana
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+			<ModRange id="8" range="0.5"/>
+			<ModRange id="9" range="0.5"/>
+			<ModRange id="10" range="0.5"/>
+			<ModRange id="11" range="0.5"/>
+		</Item>
+		<Item id="12">
 			Rarity: RARE
 Oblivion Hoof
 Studded Boots
@@ -196,37 +258,36 @@ Implicits: 3
 			<ModRange id="8" range="0.5"/>
 			<ModRange id="9" range="0.5"/>
 		</Item>
-		<Item id="11">
-			Rarity: MAGIC
-Gargantuan Life Flask of the Doctor
-Unique ID: bb86067fca1c22956baeff41cb492bb7073e7a04bfc9a854d160450a1da0c526
-Item Level: 40
-Quality: 0
-LevelReq: 40
-Implicits: 0
-26% Chance to gain a charge when you kill an enemy
-		</Item>
-		<Item id="12">
+		<Item id="13">
 			Rarity: RARE
 Vortex Jack
 Ironclad Vestments
-Armour: 212
-Energy Shield: 65
+Armour: 243
+Energy Shield: 75
 Unique ID: 525c20de6e2e6d0bb8c86806e1cef2da209060fbf51cc48e61e8ed8741bda8bd
 Item Level: 39
 Quality: 0
+Sockets: S S
+Rune: Greater Desert Rune
+Rune: Greater Storm Rune
 LevelReq: 33
-Implicits: 0
-42% increased Armour and Energy Shield
+Implicits: 4
+{enchant}{rune}Bonded: +40 to maximum Life
+{enchant}{rune}Bonded: +40 to maximum Mana
+{enchant}{rune}+18% to Fire Resistance
+{enchant}{rune}+18% to Lightning Resistance
+63% increased Armour and Energy Shield
++78 to maximum Life
 +25% to Fire Resistance
 +30% of Armour also applies to Elemental Damage
 3.7 Life Regeneration per second
-			<ModRange id="1" range="0.5"/>
-			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+			<ModRange id="8" range="0.5"/>
+			<ModRange id="9" range="0.5"/>
 		</Item>
-		<Item id="13">
+		<Item id="14">
 			Rarity: UNIQUE
 Valako&apos;s Roar
 Topaz Charm
@@ -240,53 +301,18 @@ Used when you take Lightning damage from a Hit
 Grants a Frenzy Charge on use
 			<ModRange id="3" range="0.5"/>
 		</Item>
-		<Item id="14">
-			Rarity: RARE
-Ghoul Core
-Blackfire Crossbow
-Unique ID: 07091bad7ae68cf6d023a742282ca500c9907351a77f79478f6d2f359d42ea91
-Item Level: 45
-Quality: 5
-Sockets: S S
-Rune: Lesser Desert Rune
-Rune: Lesser Desert Rune
-LevelReq: 45
-Implicits: 3
-{enchant}{rune}Adds 8 to 12 Fire Damage
-{enchant}{rune}Bonded: 60% increased Ignite Magnitude
-20% more Ignite duration
-{fractured}Leeches 7.08% of Physical Damage as Life
-Adds 11 to 18 Physical Damage
-Adds 1 to 18 Lightning Damage
-79% increased Elemental Damage with Attacks
-+2 to Level of all Projectile Skills
-Gain 4 Mana per enemy killed
-			<ModRange id="3" range="0.5"/>
-			<ModRange id="4" range="0.5"/>
-			<ModRange id="5" range="0.5"/>
-			<ModRange id="6" range="0.5"/>
-			<ModRange id="7" range="0.5"/>
-			<ModRange id="8" range="0.5"/>
-			<ModRange id="9" range="0.5"/>
-		</Item>
 		<Item id="15">
-			Rarity: RARE
-Tempest Twirl
-Ruby Ring
-Unique ID: 3bf792230bbb55c115af73add71b617dd95d46405ccd73e6e8a0bbd0261dc127
-Item Level: 49
-LevelReq: 35
-Implicits: 1
-+30% to Fire Resistance
-+38 to maximum Mana
-+24 to Strength
-+15 to Dexterity
-+13% to Fire Resistance
+			Rarity: MAGIC
+Substantial Transcendent Life Flask of the Practitioner
+Unique ID: 0a84f5fcfb7f1c6d5263d7b406b800ad0592d8c087651e40e7b39f687039fd39
+Item Level: 51
+Quality: 0
+LevelReq: 50
+Implicits: 0
+63% increased Amount Recovered
+18% reduced Charges per use
 			<ModRange id="1" range="0.5"/>
 			<ModRange id="2" range="0.5"/>
-			<ModRange id="3" range="0.5"/>
-			<ModRange id="4" range="0.5"/>
-			<ModRange id="5" range="0.5"/>
 		</Item>
 		<Item id="16">
 			Rarity: RARE
@@ -304,6 +330,7 @@ Implicits: 3
 {enchant}{rune}Bonded: +20 to maximum Mana
 {enchant}{rune}+10% to Cold Resistance
 {fractured}Adds 12 to 20 Fire damage to Attacks
+Adds 1 to 3 Physical Damage to Attacks
 +60 to maximum Life
 +17 to Dexterity
 +9% to Fire Resistance
@@ -313,28 +340,29 @@ Gain 18 Life per enemy killed
 			<ModRange id="6" range="0.5"/>
 			<ModRange id="7" range="0.5"/>
 			<ModRange id="8" range="0.5"/>
+			<ModRange id="9" range="0.5"/>
 		</Item>
 		<ItemSet id="1" title="Default" weaponSet="1">
-			<Slot itemId="14" itemPbURL="" name="Weapon 1"/>
-			<Slot itemId="9" itemPbURL="" name="Weapon 1 Swap"/>
+			<Slot itemId="7" itemPbURL="" name="Weapon 1"/>
+			<Slot itemId="11" itemPbURL="" name="Weapon 1 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
 			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
 			<Slot itemId="8" itemPbURL="" name="Helmet"/>
-			<Slot itemId="12" itemPbURL="" name="Body Armour"/>
+			<Slot itemId="13" itemPbURL="" name="Body Armour"/>
 			<Slot itemId="16" itemPbURL="" name="Gloves"/>
-			<Slot itemId="10" itemPbURL="" name="Boots"/>
-			<Slot itemId="4" itemPbURL="" name="Amulet"/>
-			<Slot itemId="7" itemPbURL="" name="Ring 1"/>
-			<Slot itemId="15" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="12" itemPbURL="" name="Boots"/>
+			<Slot itemId="9" itemPbURL="" name="Amulet"/>
+			<Slot itemId="6" itemPbURL="" name="Ring 1"/>
+			<Slot itemId="2" itemPbURL="" name="Ring 2"/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
 			<Slot itemId="3" itemPbURL="" name="Belt"/>
-			<Slot itemId="2" itemPbURL="" name="Charm 1"/>
-			<Slot itemId="5" itemPbURL="" name="Charm 2"/>
-			<Slot itemId="13" itemPbURL="" name="Charm 3"/>
-			<Slot itemId="11" itemPbURL="" name="Flask 1"/>
-			<Slot itemId="6" itemPbURL="" name="Flask 2"/>
+			<Slot itemId="5" itemPbURL="" name="Charm 1"/>
+			<Slot itemId="4" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="14" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="15" itemPbURL="" name="Flask 1"/>
+			<Slot itemId="10" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Leg 1"/>
@@ -349,26 +377,30 @@ Gain 18 Life per enemy killed
 	</Items>
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
 		<SkillSet id="1">
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Default Attack">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemPlayerDefaultCrossbow" level="12" nameSpec="Crossbow Shot" quality="0" skillId="MeleeCrossbowPlayer" variantId="PlayerDefaultCrossbow"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemScattershot" level="1" nameSpec="Multishot I" quality="0" skillId="SupportMultishotPlayer" variantId="MultishotSupport"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMartialTempo" level="1" nameSpec="Rapid Attacks I" quality="0" skillId="SupportRapidAttacksPlayer" variantId="RapidAttacksSupport"/>
-			</Skill>
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:11641">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemAscendancyVirtuousBarrier" level="12" nameSpec="Virtuous Barrier" quality="0" skillId="VirtuousBarrierPlayer" variantId="AscendancyGemlingVirtuousBarrier"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemAscendancyVirtuousBarrier" level="14" nameSpec="Virtuous Barrier" quality="0" skillId="VirtuousBarrierPlayer" variantId="AscendancyGemlingVirtuousBarrier"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="false" set2="true" set3="false" slot="Weapon 1 Swap" source="Item:9:Armageddon Bane, Chiming Staff">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSigilOfPower" level="10" nameSpec="Sigil of Power" quality="0" skillId="SigilOfPowerPlayer" variantId="SigilOfPower"/>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:7:Torment Bane, Chiming Staff">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSigilOfPower" level="13" nameSpec="Sigil of Power" quality="0" skillId="SigilOfPowerPlayer" variantId="SigilOfPower"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemInspiration" level="1" nameSpec="Efficiency I" quality="0" skillId="SupportEfficiencyPlayer" variantId="EfficiencySupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPersistence" level="1" nameSpec="Prolonged Duration I" quality="0" skillId="ProlongedDurationSupportPlayer" variantId="ProlongedDurationSupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemIncendiaryShot" level="11" nameSpec="Incendiary Shot" quality="5" skillId="IncendiaryShotAmmoPlayer" variantId="IncendiaryShot"/>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="false" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemIncendiaryShot" level="12" nameSpec="Incendiary Shot" quality="5" skillId="IncendiaryShotAmmoPlayer" variantId="IncendiaryShot"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" variantId="AddedFireDamageSupport"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPrimalArmamentTwo" level="1" nameSpec="Elemental Armament II" quality="0" skillId="SupportElementalArmamentPlayerTwo" variantId="ElementalArmamentSupportTwo"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMartialTempoTwo" level="1" nameSpec="Rapid Attacks II" quality="0" skillId="SupportRapidAttacksPlayerTwo" variantId="RapidAttacksSupportTwo"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemDoubleBarrelTwo" level="1" nameSpec="Double Barrel II" quality="0" skillId="SupportDoubleBarrelPlayerTwo" variantId="DoubleBarrelSupportTwo"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemOilGrenade" level="12" nameSpec="Oil Grenade" quality="0" skillId="OilGrenadePlayer" variantId="OilGrenade"/>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemFlameblast" level="13" nameSpec="Flameblast" quality="0" skillId="FlameblastPlayer" variantId="Flameblast"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemSearingFlameTwo" level="1" nameSpec="Searing Flame II" quality="0" skillId="SupportDeadlyIgnitesPlayerTwo" variantId="DeadlyIgnitesSupportTwo"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemConsideredCasting" level="1" nameSpec="Considered Casting" quality="0" skillId="SupportConsideredCastingPlayer" variantId="ConsideredCastingSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemControlledDestruction" level="1" nameSpec="Controlled Destruction" quality="0" skillId="SupportControlledDestructionPlayer" variantId="ControlledDestructionSupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="false" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemOilGrenade" level="13" nameSpec="Oil Grenade" quality="0" skillId="OilGrenadePlayer" variantId="OilGrenade"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" variantId="AddedFireDamageSupport"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemIngenuityTwo" level="1" nameSpec="Cooldown Recovery II" quality="0" skillId="SupportCooldownRecoveryPlayerTwo" variantId="CooldownRecoverySupportTwo"/>
@@ -376,46 +408,40 @@ Gain 18 Life per enemy killed
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemFrostBomb" level="9" nameSpec="Frost Bomb" quality="0" skillId="FrostBombPlayer" variantId="FrostBomb"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemFlashGrenade" level="3" nameSpec="Flash Grenade" quality="0" skillId="FlashGrenadePlayer" variantId="FlashGrenade"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemScattershot" level="1" nameSpec="Multishot I" quality="0" skillId="SupportMultishotPlayer" variantId="MultishotSupport"/>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="false" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemExplosiveGrenade" level="12" nameSpec="Explosive Grenade" quality="0" skillId="ExplosiveGrenadePlayer" variantId="ExplosiveGrenade"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" variantId="AddedFireDamageSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemIngenuity" level="1" nameSpec="Cooldown Recovery I" quality="0" skillId="SupportCooldownRecoveryPlayer" variantId="CooldownRecoverySupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="false" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemGasGrenade" level="12" nameSpec="Gas Grenade" quality="0" skillId="ToxicGrenadePlayer" variantId="ToxicGrenade"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" variantId="AddedFireDamageSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemIngenuity" level="1" nameSpec="Cooldown Recovery I" quality="0" skillId="SupportCooldownRecoveryPlayer" variantId="CooldownRecoverySupport"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="true" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemWitheringPresence" level="11" nameSpec="Withering Presence" quality="0" skillId="WitheringPresencePlayer" variantId="WitheringPresence"/>
+				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemWitheringPresence" level="13" nameSpec="Withering Presence" quality="0" skillId="WitheringPresencePlayer" variantId="WitheringPresence"/>
 				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPersistenceTwo" level="1" nameSpec="Prolonged Duration II" quality="0" skillId="ProlongedDurationSupportPlayerTwo" variantId="ProlongedDurationSupportTwo"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemCannibalism" level="1" nameSpec="Cannibalism I" quality="0" skillId="SupportCannibalismPlayer" variantId="CannibalismSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemChaosMastery" level="1" nameSpec="Chaos Mastery" quality="0" skillId="SupportChaosMasteryPlayer" variantId="ChaosMasterySupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemExplosiveGrenade" level="11" nameSpec="Explosive Grenade" quality="0" skillId="ExplosiveGrenadePlayer" variantId="ExplosiveGrenade"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" variantId="AddedFireDamageSupport"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemIngenuity" level="1" nameSpec="Cooldown Recovery I" quality="0" skillId="SupportCooldownRecoveryPlayer" variantId="CooldownRecoverySupport"/>
-			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemFragmentationRounds" level="3" nameSpec="Fragmentation Rounds" quality="0" skillId="FragmentationRoundsAmmoPlayer" variantId="FragmentationRounds"/>
-			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemPermafrostBolts" level="3" nameSpec="Permafrost Bolts" quality="0" skillId="PermafrostBoltsAmmoPlayer" variantId="PermafrostBolts"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemIceBite" level="1" nameSpec="Ice Bite I" quality="0" skillId="SupportIceBitePlayer" variantId="IceBiteSupport"/>
-			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="true">
-				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemGasGrenade" level="11" nameSpec="Gas Grenade" quality="0" skillId="ToxicGrenadePlayer" variantId="ToxicGrenade"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" variantId="AddedFireDamageSupport"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
-				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemIngenuity" level="1" nameSpec="Cooldown Recovery I" quality="0" skillId="SupportCooldownRecoveryPlayer" variantId="CooldownRecoverySupport"/>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="nil" mainActiveSkillCalcs="nil" set1="false" set2="true" set3="false" slot="Weapon 1 Swap" source="Default Attack">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemPlayerDefaultCrossbow" level="14" nameSpec="Crossbow Shot" quality="0" skillId="MeleeCrossbowPlayer" variantId="PlayerDefaultCrossbow"/>
 			</Skill>
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="3" ascendancyInternalId="Mercenary3" classId="9" classInternalId="9" masteryEffects="" nodes="55,1773,2200,2847,4525,6660,7526,7741,8510,9796,11641,12245,12293,13030,14343,14429,17702,17717,18923,20952,21572,21755,24367,24922,26952,27262,28876,33838,34201,34882,35689,36298,36325,39050,40918,42500,45248,45272,48635,49110,49657,50986,51048,51213,52125,52746,54148,54282,54417,54746,55449,55536,55802,56608,56978,58713,58814,59661,59881,59915,60735,61976,62310,63526,64747" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="3" ascendancyInternalId="Mercenary3" classId="9" classInternalId="9" masteryEffects="" nodes="55,1773,2200,2847,4525,6660,7526,7741,8493,8510,9796,10273,11641,12245,12293,13030,14343,14429,16618,17702,17717,18923,20952,21111,21572,21755,21762,24367,24511,24922,26952,27262,28175,28823,28876,33838,34201,34882,35689,36298,36325,38463,39050,40918,42500,45248,45272,48635,49110,49657,49696,50986,51048,51213,52125,52746,54099,54148,54282,54417,54746,55449,55536,55802,56608,56978,58713,58814,59303,59661,59881,59915,60085,60735,61976,62310,63526,64471,64747" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgkDPwA3Bu0ImAsfEa0aBB1mHj0hPiZELXkv1TAFMuY4BzhdRSZFNUnrUdhURFT7Xy9hWmlIan5wzIQuhZmIQotpjcqN5ZiKn9amBLDAsNi9-7_WwfnHaMgNy53OCtOE1ArUkdXa2JnZ-t0g3pLlWeW-6Q3p6eoL7T_yGPNm-Cb86wAA
+				https://www.pathofexile.com/passive-skill-tree/AAAABgkDTQA3Bu0ImAsfEa0aBB1mHj0hLSE-JkQoIS15L9UwBTLmOAc4XUDqRSZFNUnrUdhSd1REVPtVAl8vX79hWmlIan5uD3CXcMyELoWZiEKLaY3KjeWWP5iKn9amBLDAsNi9-7_WwfnCIMdoyA3Lnc4K01PThNQK1JHV2tiZ2frdIN6S5Vnlvuen6Q3p6eoL6rXtP_IY82b4JvvX_OsAAA==
 			</URL>
-			<WeaponSet1 nodes="55,8510,13030"/>
+			<WeaponSet1 nodes="55,8510,9796,12245,12293,13030,17717,26952,36325,52746,54148,55449,58713,59661,62310"/>
 			<Sockets>
 				<Socket itemId="1" nodeId="60735"/>
 			</Sockets>
 			<Overrides>
-				<AttributeOverride dexNodes="21755,49657,54282,54417,55802,56608,58814,63526" intNodes="2847,7526,7741,17702,18923,20952,24922,34201,42500,48635,51048,52125,59881" strNodes="56978,61976"/>
+				<AttributeOverride dexNodes="21755,49657,54282,54417,55802,56608,58814,63526" intNodes="2847,7526,7741,8493,17702,18923,20952,24922,34201,42500,48635,51048,52125,54099,59881,64471" strNodes="21762,28175,38463,56978,61976"/>
 			</Overrides>
 		</Spec>
 	</Tree>

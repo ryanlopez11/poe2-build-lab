@@ -236,6 +236,15 @@ node tools/svg2png.js out/<slug>/tree.svg out/<slug>/tree.png
 
 Planner entries saying "already have" draw as grey ticks; "Locked until X (trial N)" adds an orange dot. Put the PNG in `buildbook/site/files/<slug>/` (name it "... passive tree in order.png" so the Play view picks it up), plus a half-size `web-tree.webp` in the same folder; plus a half-size webp for the inline guide image (`![caption](files/...)`, only `files/` paths render).
 
+Player asks "where is node X?": `bin/lab lua/resnodes.lua ... --paths --json=...` (or any node ids) then
+`python3 tools/pathimage.py --tree out/<slug>/tree.json --build <char>.xml --nodes id1,id2,... --radius 650 --out x.svg`
+draws a close-up with the taken nodes in gold and the planned ones numbered (use `--radius 2600` for a wider "where" view).
+
+Free Spirit? `bin/lab lua/spiritrank.lua --build=<char>.xml --profile=P.json --free=40 [--addspirit=40]
+[--only="War Banner,..."] [--set="bannerPlanted=true"]` adds each Spirit skill that fits, alone, and ranks it through the
+evaluator (fight simulator included). `--addspirit` covers Spirit PoB's quest list misses (GOTCHAS #99): without it PoB
+over-reserves and every row reads 0%. Buffs that need a config condition (banners: `bannerPlanted`) show 0% until it is set;
+Attrition and Berserk read 0% in PoB 0.25.0 (not modelled).
 
 Genesis Tree (Breach) routes: `python3 tools/genesisroute.py [builds/<slug>/genesis/routes.json] [out/genesis]` checks each route step links to the womb or an earlier step (layout from poe2db 1.0, `snapshots/genesis-tree/layout-1.0.txt`) and draws one SVG per womb; render with `node tools/svg2png.js` (GOTCHAS #96).
 
@@ -303,7 +312,7 @@ setup.sh, versions.lock, patches/   pinned, patched PoB headless
 bin/lab                             runs a lab script under the pinned LuaJIT
 lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
 lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua stagesupports.lua grouptoggle.lua dumpgamedata.lua resview.lua resquests.lua resnodes.lua fight.lua fightsim.lua
-tools/decode.py snapshot.py multistart.py filter.py check_build.py ninja_extract.js
+tools/decode.py snapshot.py multistart.py filter.py check_build.py pathimage.py ninja_extract.js
 configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
 snapshots/                          committed ladder snapshots
@@ -341,7 +350,7 @@ use another skill's types, so those support checks are warnings, not errors.
 `stagesupports.lua` strips the skill's supports, scores each compatible support gem of tier 1..`--tier` alone, keeps
 the `--top` best and tries every `--slots`-sized set. It prints every profile skill, because Rage (and other global
 effects) raise all attacks. Tier-0 gems are skipped (GOTCHAS #51). `--exclude` is for supports PoB can't judge fairly
-(usage conditions, flask charges, triggered bolts): name them in the guide as not measured.
+(usage conditions, flask charges, triggered bolts): name them in the guide as not measured. `--keep="Rage II"` holds a support in every set for a reason single-skill DPS can't see (Rage II on Rend refills Flame Breath's Rage, fight simulator); exclude Rageforged there, since it spends the Rage Flame Breath needs.
 
 ### 14b. Fight simulator (rotation, uptime, Rage)
 
