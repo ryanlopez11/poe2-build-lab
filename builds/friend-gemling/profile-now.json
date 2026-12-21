@@ -1,28 +1,24 @@
 {
- "name": "friend level 54 view (gear card, made by tools/refresh_gear.py)",
+ "name": "friend level 58 view (gear card, made by tools/refresh_gear.py)",
  "skills": [
-  "Virtuous Barrier"
+  "Flameblast"
  ],
  "defense": {
   "metric": "blend",
   "weight": 0.5
  },
  "config": {
-  "questInterlude 2Khari CrossingMolten Shrine": {
-   "value": false,
-   "why": "level 54: quest usually done around level 57 (typical, not checked)"
-  },
   "questInterlude 3Kriar VillageLythara": {
    "value": false,
-   "why": "level 54: quest usually done around level 60 (typical, not checked)"
+   "why": "level 58: quest usually done around level 60 (typical, not checked)"
   },
   "enemyIsBoss": {
    "value": "None",
    "why": "leveling view: normal monsters near the character's level"
   },
   "enemyLevel": {
-   "value": 56,
-   "why": "level 54 character, monsters around level 56"
+   "value": 60,
+   "why": "level 58 character, monsters around level 60"
   },
   "resistancePenalty": {
    "value": 0,
