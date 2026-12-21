@@ -37,3 +37,10 @@ On any poe2db.tw page, run JS that fetches each URL, draws it on a canvas at the
 `canvas.toDataURL('image/webp', 0.75)` for all of them in one object. A result over ~100 KB is saved to a file
 in the container; decode the base64 from that file. Never retype base64. Art is GGG's; the footer says the
 site is fan-made and not affiliated.
+
+## Gear road map card (Play view)
+
+`src/buy/<character id>.md` (optional): a "what to buy next" card shown near the bottom of that
+character's Play view, rendered with the guide markdown renderer. Put PoB numbers from the
+character's current code and instant-buyout trade links (`?q=` JSON, status `securable`) in it,
+tag every claim, and run `python3 tools/guidecheck.py src/buy/<id>.md` before publishing.
