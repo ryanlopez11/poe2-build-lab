@@ -241,7 +241,29 @@ def generate_strict(spec, body):
     body = body[:j] + hide + body[j:]
     if st.get("hideLowUniques", True):
         body = hide_low_uniques(body, {u["base"] for u in uniques} | set(st.get("keepUniqueBases", [])))
+    if st.get("salvageStyle", True):
+        body = style_salvage(body)
     return out, body
+
+
+# One look for "salvage this, don't sell or equip" (Ryan, 2026-12-21): black text on a slate-grey "scrap metal"
+# background, grey cross on the minimap. No other rule in the strict file uses that background or icon (checked on the
+# 1.0.1a base). Not orange: orange/brown is NeverSink's unique colour. Not blue/teal: magic items and sellable rares.
+SALVAGE_STYLE = ["SetFontSize 36", "SetTextColor 0 0 0 255", "SetBorderColor 0 0 0 255",
+                 "SetBackgroundColor 120 130 140 255", "MinimapIcon 2 Grey Cross"]
+
+
+def style_salvage(body):
+    """Give every active NeverSink salvage rule ($type->...->salvagable: quality armour, flasks, charms) the
+    SALVAGE_STYLE look, so salvage drops can't be mistaken for upgrades or sellable rares."""
+    def fix(m):
+        lines = [l for l in m.group(0).rstrip("\n").split("\n")
+                 if not re.match(r"\t(SetFontSize|SetTextColor|SetBorderColor|SetBackgroundColor|MinimapIcon)\b", l)]
+        return "\n".join(lines + ["\t" + s_ for s_ in SALVAGE_STYLE]) + "\n"
+    body, n = re.subn(r"^Show [^\n]*\$type->[a-z]+->salvagable[^\n]*\n(?:\t[^\n]*\n)*", fix, body, flags=re.M)
+    if not n:
+        sys.exit("NeverSink strict base has no salvagable rules; check the new version")
+    return body
 
 
 def hide_low_uniques(body, keep):
