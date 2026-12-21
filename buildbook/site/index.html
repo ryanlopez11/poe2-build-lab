@@ -335,6 +335,7 @@ function play(){
         <div class="card" id="unlocks"></div>
         <div class="card"><h3>Open</h3><div class="links" id="links"></div><div id="files" style="margin-top:12px"></div></div></div>
     </div>
+    <div class="card md" id="buy"></div>
     <div class="sec">All stages</div><div class="tl" id="tl"></div>`;
   $('#minus').onclick = () => setLevel(level() - 1);
   $('#plus').onclick = () => setLevel(level() + 1);
@@ -370,6 +371,7 @@ function renderPlay(){
   renderGems(c, s);
   renderUnlocks(c);
   renderShop(c, l);
+  renderBuy(c);
   renderTree(c, l);
   renderYou();
   renderCmp();
@@ -746,6 +748,11 @@ function runCmp(){
   });
   cmpRes = { cid: c.id, it, type, rows, pick: null }; cmpSel = null; cmpLast = { cid: c.id, text, html: '' };
   drawCmp();
+}
+function renderBuy(c){
+  const el = $('#buy'); if (!c.buy){ el.style.display = 'none'; return; }
+  el.style.display = '';
+  el.innerHTML = `<h3>Gear road map <small>what to buy next, in order</small></h3>` + renderMd(c.buy).html;
 }
 function renderShop(c, l){
   const el = $('#shop'); if (!c.shop){ el.style.display = 'none'; return; }
