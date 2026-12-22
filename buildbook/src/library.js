@@ -2,7 +2,7 @@
    To add a character road map: add an entry to LIBRARY.characters (stages are level ranges).
    Images live in img/ (class_<class>.webp, asc_<ascendancy>.webp, skill_<skill>.webp). */
 window.LIBRARY = {
-  updated: "2026-12-14",
+  updated: "2026-12-22",
 
   classes: {
     druid:     { name: "Druid",     img: "img/class_druid.webp" },
@@ -29,7 +29,7 @@ window.LIBRARY = {
 
   guides: [
     { id: "fbo", type: "Guide", title: "Flame Breath Oracle: Complete Guide", build: "Flame Breath Oracle",
-      asc: "oracle", skill: "img/skill_flamebreath.webp", forWho: "Ryan", date: "2026-12-13", note: "Current version (updated Dec 2026)",
+      asc: "oracle", skill: "img/skill_flamebreath.webp", forWho: "Ryan", date: "2026-12-22", note: "Current version (updated Dec 2026)",
       url: "https://claude.ai/artifact/RkvE28pTVdgW4hGFDmVHKL",
       files: ["filters/flame-breath-oracle/Flame Breath Oracle 1-Leveling.filter",
               "filters/flame-breath-oracle/Flame Breath Oracle 2-EarlyMaps.filter",
@@ -37,7 +37,7 @@ window.LIBRARY = {
               "flame-breath-oracle-pob-code.txt",
               "buildplanner/Flame Breath Oracle (Grisst).build"] },
     { id: "grisst", type: "Road map", title: "Grisst: Flame Breath Oracle road map (from level 14)", build: "Flame Breath Oracle",
-      asc: "oracle", skill: "img/skill_rend.webp", forWho: "Grisst (Ryan)", date: "2026-12-13",
+      asc: "oracle", skill: "img/skill_rend.webp", forWho: "Grisst (Ryan)", date: "2026-12-22",
       url: "https://claude.ai/artifact/4J1B1yqpJY3GeQdiyfgqSm",
       files: ["buildplanner/Flame Breath Oracle (Grisst).build", "grisst/fbo-target-tree-pob-code.txt",
               "filters/flame-breath-oracle/Flame Breath Oracle 1-Leveling.filter"] },
@@ -55,7 +55,7 @@ window.LIBRARY = {
       url: "https://claude.ai/artifact/WDgV9fPwui13SubjnMQyJy",
       files: ["Flame Breath Oracle 1.0 (NeverSink Regular).filter"] },
     { id: "gemling", type: "Guide", title: "Flameblast Ignite Gemling: Complete Guide", build: "Flameblast Ignite Gemling",
-      asc: "gemling", skill: "img/skill_flameblast.webp", forWho: "Friend", date: "2026-12-13",
+      asc: "gemling", skill: "img/skill_flameblast.webp", forWho: "Friend", date: "2026-12-22",
       url: "https://claude.ai/artifact/ErkbjJGp6n6xPH6HzUZxPd",
       files: ["filters/flameblast-gemling/Flameblast Gemling 1-Leveling.filter",
               "filters/flameblast-gemling/Flameblast Gemling 2-EarlyMaps.filter",
@@ -64,14 +64,14 @@ window.LIBRARY = {
               "builds/flameblast-gemling/flameblast-gemling-pob-code (ladder player tree).txt",
               "buildplanner/Flameblast Ignite Gemling.build"] },
     { id: "friend", type: "Road map", title: "Flameblast Gemling road map (from level 13)", build: "Flameblast Ignite Gemling",
-      asc: "gemling", skill: "img/skill_flameblast.webp", forWho: "Friend", date: "2026-12-13",
+      asc: "gemling", skill: "img/skill_flameblast.webp", forWho: "Friend", date: "2026-12-22",
       url: "https://claude.ai/artifact/GuPATKicQ6rnr5pceGR3eR",
       files: ["buildplanner/Flameblast Ignite Gemling.build", "filters/flameblast-gemling/Flameblast Gemling 1-Leveling.filter"] },
     { id: "spiritwalker", type: "Road map", title: "Minion Army Spirit Walker road map (from level 33)", build: "Minion Army Spirit Walker (Maxroll)",
-      asc: "spiritwalker", skill: "img/skill_wildprotector.webp", forWho: "Friend", date: "2026-12-14",
+      asc: "spiritwalker", skill: "img/skill_wildprotector.webp", forWho: "Friend", date: "2026-12-22",
       note: "Follows Maxroll's guide by Helm Breaker, checked against his character" },
     { id: "meatloaf", type: "Guide", title: "The Meatloaf Guide: Cyclone Duelist", build: "Cyclone Master at Arms",
-      asc: "masteratarms", skill: "img/class_duelist.webp", forWho: "Friend (new to ARPGs)", date: "2026-12-18",
+      asc: "masteratarms", skill: "img/class_duelist.webp", forWho: "Friend (new to ARPGs)", date: "2026-12-22",
       note: "Hold one button and spin. Level 1 to endgame, budget path included" },
     { id: "tactician", type: "Guide", title: "Tactician Leveling Guide (PoE2)", build: "Crossbow Tactician",
       asc: "tactician", skill: "img/skill_galvanic.webp", forWho: "Friend", date: "2026-12-13", note: "Easy leveling guide",
