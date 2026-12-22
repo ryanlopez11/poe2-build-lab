@@ -272,27 +272,29 @@ node buildbook/build.mjs
 `gearcard.py` also saves per-stat weights (% per point, from the same run). When the player imports a newer code in the
 app, items that changed are valued with those weights: linear estimates, median error ~2%, 90% within ~11% on the
 friend's level-18 gear (2026-12-14). They drift after a new weapon or ~10 levels; refresh from a new code then.
-`statweights.lua` + `--weights` add the **Compare an item** box (Play view): the player pastes an item copied in game
-(Ctrl+C) and gets ~% damage / toughness and resistance changes vs the worn item, armour and jewellery only (weapons
-point to PoB's Items > Create custom). Checked with `lua/cmptest.lua` (exact PoB swaps): GOTCHAS #69.
-Since 2026-12-14 it is the full-width **Compare gear** card at the top of the Play view: a slot board of the worn
-items (tap one to see what each line is worth), auto-compare on paste, one verdict with an overall % (same weighting
-as the lab score: damage x toughness^0.25), damage / toughness / resistance tiles, and the worn and new item side by
-side. Rings are compared against both; a resistance drop below 75% (from the Your stats card) turns the verdict amber.
+`statweights.lua` + `--weights` give the per-line values in the **Your gear** card (Play view): a slot board of the worn
+items (tap one to see what each line is worth) and, for a pasted item, the worn and new item side by side. Checked with
+`lua/cmptest.lua` (exact PoB swaps): GOTCHAS #69. The verdict itself comes from Live numbers (13c). Only without a
+character code, or when the browser engine can't start, the card shows its own estimate (armour and jewellery only; same
+weighting as the lab score: damage x toughness^0.25; amber when a resistance would drop below 75%).
 
-### 13b. Build Book buttons (one-button refresh and exact item check)
-The Compare gear card has a folded "Keep the numbers up to date" box. **Refresh my numbers** opens a prefilled GitHub
-issue `Refresh gear: <character id>` with the stored PoB code (copied to the clipboard when it is too long for a URL);
-**Check in Path of Building** opens `Check item: <character id>` with the pasted item text. `.github/workflows/lab-button.yml`
-runs on issues the repo owner opens: `tools/refresh_gear.py` (code -> now-lvl.xml + a leveling profile made from the
-code's level -> steps 13's gearcheck / statweights / gearcard -> build.mjs, commit to main, then dispatches pages.yml,
-since a GITHUB_TOKEN push doesn't trigger it) or `tools/check_item.py` (`lua/itemtest.lua`: exact PoB swap of the pasted
-item, weapons included, verdict posted as a comment). Which skills are scored at which level: `buildbook/src/refresh.json`.
-Who may press them: the repo owner for every character, plus the GitHub logins in that character's `users` list in
+### 13b. The one paste box, and "Measure again"
+**There is one place to paste, the "Paste here" card on the Play view (`takePaste` in `buildbook/site/index.html`).** It takes a
+character code or an item copied in game and works out which; Ctrl+V anywhere on the page does the same. A code becomes that
+character for the whole page (it switches character when needed) and starts Live numbers; an item is tried in Live numbers
+and the answer shows under the box. An item pasted before any code is held and checked once the code arrives. Don't add a
+second paste field to another card: hand the text to `takePaste`. Test: `tests/paste/run.sh` (needs Playwright, else skipped).
+
+**Measure again** (Your gear card) redoes the upgrade ideas and line values: it opens a prefilled GitHub issue
+`Refresh gear: <character id>` with the stored code. `.github/workflows/lab-button.yml` runs `tools/refresh_gear.py` (code ->
+now-lvl.xml + a leveling profile made from the code's level -> steps 13's gearcheck / statweights / gearcard -> build.mjs,
+commit to main, then publishes the site). Which skills are scored at which level: `buildbook/src/refresh.json`.
+Who may press it: the repo owner for every character, plus the GitHub logins in that character's `users` list in
 `refresh.json` (a friend gets only their own character; anyone else gets a "not on the list" reply). To add a friend,
-put their login in `users` and merge. Results come back into the app: after a button press it polls the public
-issues API (no token, 20 s interval, stops after 12 min) for its issue and reads the bot reply's hidden
-`<!--BB {json} -->` block (`check_item.py` writes it), shown at the top of the Compare gear card. The automatic profile's quest levels are typical values, not checked per character. Locally:
+put their login in `users` and merge. The app then polls the public issues API (no token, 20 s interval, stops after
+12 min) and says when the numbers are ready. The automatic profile's quest levels are typical values, not checked per
+character. The same workflow still answers an issue `Check item: <character id>` with an exact swap (`tools/check_item.py`,
+`lua/itemtest.lua`); the app no longer opens those, since Live numbers does it in the browser. Locally:
 ```
 python3 tools/refresh_gear.py --char grisst --code code.txt
 python3 tools/check_item.py --char grisst --item item.txt
@@ -309,7 +311,7 @@ code out. Numbers are the lab's own (`tests/engine/run.sh` compares every one of
 | `engine/src/host.c`, `prelude.lua`, `api.lua` | C host, LuaJIT look-alike, and the questions the page can ask (load, tryChange, apply, undo, measure, ...) |
 | `engine/patches/`, `engine/versions.lock` | pinned Lua fork + the LuaJIT syntax PoB uses |
 | `buildbook/site/engine/` | the built files the site serves; `bbengine.js` is the page's API (documented at its top) |
-| `buildbook/site/live.js` | the card; fires `bb:snapshot` on `document` with `{before, after, notes, problems}` |
+| `buildbook/site/live.js` | the card; fires `bb:snapshot` on `document` with `{before, after, notes, problems, itemSlot, verdict}` |
 | `buildbook/site/stats.js` | the pictures in that card (hit slider + life globe, resistances, damage, healing, gem levels), drawn from the before/after snapshots |
 | `buildbook/src/engine.json` | which lab profile scores each character |
 
