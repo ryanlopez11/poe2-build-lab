@@ -45,12 +45,19 @@ const guides = L.guides.filter(g => !g.old).map(g => {
   const { url, files, ...rest } = g;
   return { ...rest, files: DL[g.id], body: md(g.id) };
 });
+// Live numbers card: which ranking profile each character is scored with (src/engine.json)
+const ENG = JSON.parse(fs.readFileSync('src/engine.json', 'utf8'));
+const engine = id => {
+  if (!ENG[id]) return null;
+  const { name, skills, mechanics, defense, config, fight } = JSON.parse(fs.readFileSync('../' + ENG[id].profile, 'utf8'));
+  return { name, skills, mechanics, defense, config, fight, show: ENG[id].show };
+};
 const characters = L.characters.map(c => {
   const planner = DL[c.roadmap][0], tree = DL[c.roadmap].find(f => /passive tree in order/.test(f.name));
   // [point, level] pairs from the planner file, so the Play view can say "you're about up to point N"
   const pts = JSON.parse(fs.readFileSync('site/' + decodeURIComponent(planner.url), 'utf8')).passives
     .map(p => (p.additional_text || '').match(/Point (\d+)\D+level (\d+)/)).filter(Boolean).map(m => [+m[1], +m[2]]);
-  return { ...c, planner, filter: DL[c.roadmap][1],
+  return { ...c, engine: engine(c.id), planner, filter: DL[c.roadmap][1],
     tree: tree ? { full: tree.url, web: tree.url.replace(/[^/]+$/, 'web-tree.webp'), pts } : null,
     // Gear upgrades card: tools/gearcard.py output, if this character has one
     gear: fs.existsSync(`src/gear/${c.id}.json`) ? JSON.parse(fs.readFileSync(`src/gear/${c.id}.json`, 'utf8')) : null,

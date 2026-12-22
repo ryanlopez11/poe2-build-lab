@@ -43,13 +43,64 @@ header .wrap{display:flex;align-items:center;gap:14px;height:60px}
 
 .gList{list-style:none;margin:6px 0 0;padding:0}.gList li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
 .gList li:not(:has(.gSlot)){grid-template-columns:minmax(0,1fr) auto}.gSlot{color:var(--dim);font-size:14px;min-width:5.5em}.gPct{color:var(--gold);white-space:nowrap;font-size:15px}
-.gList li.gRest{display:block;color:var(--dim);font-size:14px}.gTag{grid-column:1/-1;color:var(--dim);font-size:13px}.gTag.warn{color:var(--ember)}.gBox{margin-top:12px}.cUp{color:#7fd48a}.cDn{color:var(--ember)}#cmp details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--gold)}.gHd{margin-bottom:4px}
+.gList li.gRest{display:block;color:var(--dim);font-size:14px}.gTag{grid-column:1/-1;color:var(--dim);font-size:13px}.gTag.warn{color:var(--ember)}.gBox{margin-top:12px}.cUp{color:#7fd48a}.cDn{color:var(--ember)}#cmp details summary,#paste details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--gold)}.gHd{margin-bottom:4px}
 @media(max-width:600px){.gList li{grid-template-columns:minmax(0,1fr) auto}.gSlot{grid-column:1/-1}}#gear details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--gold)}
 .treeNote{margin:4px 0 0;color:var(--dim)}.treeNote b{color:var(--text,#f1e3c8)}#tree .pic{margin:10px 0 0}
 .zoom{position:relative;overflow:hidden;margin-top:10px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:zoom-in;background:#120f0d;aspect-ratio:3/2}.zoom.zoomed{cursor:grab}.zoom:active.zoomed{cursor:grabbing}
 .zoom img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
 .zbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.zbar .btn{min-width:44px;text-align:center}.zbar small{color:var(--dim)}
 .pic{margin:16px 0}.pic img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.pic figcaption{color:var(--dim);font-size:14px;margin-top:6px}
+/* stats screen (stats.js) */
+#bbStats{--bsPhysical:#b5a994;--bsChaos:#9a62ac;--bsFire:#b9573f;--bsCold:#4a8cc0;--bsLightning:#a2983a;--bsUp:#8fbf93;--bsDn:#dd9482;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#bbStats section{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}#bbStats h4{font:400 23px/1.15 Marcellus,Georgia,serif;margin:0}#bbStats p{margin:4px 0 14px;color:var(--dim);font-size:15px;line-height:1.45}#bbStats p b{color:var(--ink)}
+#bbStats .wide,.bsHero,.bsNote{grid-column:1/-1}.bsHero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,.8fr);gap:8px 30px;align-items:center}
+.bsRow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;width:100%;min-height:50px;padding:0;border:0;border-radius:8px;background:none;text-align:left;align-items:center}
+.bsRow[aria-pressed=true]{background:linear-gradient(90deg,#2d241d,transparent)}.bsRow[aria-pressed=true] .bsN,.bsRow:hover .bsN{color:var(--gold)}
+.bsN{font-weight:600;font-size:15px;line-height:1.3;padding-left:8px}.bsN small{display:block;font-weight:400;font-size:13px;color:var(--dim)}.dead .bsN small{color:var(--bsDn)}.dead .bsBar{opacity:.4}
+.bsTr{position:relative;display:block;height:22px}.bsBar{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:#a98a55}.bsV{position:absolute;top:50%;transform:translateY(-50%);padding-left:8px;font-size:15px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bsGh{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)}
+.bsPlot{position:relative}.bsOver{position:absolute;inset:0 0 0 108px;pointer-events:none}.bsOver i{position:absolute;top:0;bottom:-24px;width:1px;background:var(--gold)}
+.bsSl{padding-left:108px}#live .bsSl input{-webkit-appearance:none;appearance:none;display:block;width:calc(100% + 24px);margin:0 -12px;height:44px;padding:0;background:none;border:0}
+.bsSl input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#4a3c2e}.bsSl input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--gold);border:5px solid var(--panel2);box-shadow:0 0 0 1px var(--gold)}
+.bsSl input::-moz-range-track{height:4px;border-radius:2px;background:#4a3c2e}.bsSl input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);border:5px solid var(--panel2);box-shadow:0 0 0 1px var(--gold)}
+.bsSl label{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:14px}
+.bsGlobe{text-align:center}.bsGlobe svg{display:block;width:min(100%,270px);margin:0 auto}#bsLiq{transition:transform .35s}#bsEs{transition:stroke-dashoffset .35s}
+#bsNum{fill:var(--ink);font:600 44px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#1d0807;stroke-width:5}#bsSub{fill:var(--ink);font-size:16px;paint-order:stroke;stroke:#1d0807;stroke-width:4}
+#bbStats .bsVd{font-size:20px;font-weight:600;line-height:1.25;color:var(--ink);margin:8px 0 2px}#bbStats .bsVd.no{color:var(--bsDn)}#bbStats #bsWhy{margin:0}
+.bsTubes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}.bsTube .g{position:relative;height:170px;width:min(60px,100%);margin:0 auto 8px;background:#0f0c0b;border:1px solid var(--line);border-radius:6px 6px 12px 12px;overflow:hidden}
+.bsTube .g>*{position:absolute;left:0;right:0}.bsTube i{bottom:0}.bsTube .sp{background-image:repeating-linear-gradient(135deg,transparent 0 4px,#0009 4px 7px)}.bsTube u{border-top:2px solid var(--ink)}.bsTube s{border-top:2px dashed var(--ink)}
+.bsTube b{display:block;font-size:19px;font-weight:600;line-height:1.2}.bsTube em{display:block;font-style:normal;font-size:14px;color:var(--dim)}.bsTube em.bad{color:var(--bsDn)}
+.bsSk{margin:12px 0}.bsSk>div:first-child{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}.bsSk b{font-weight:600;font-variant-numeric:tabular-nums}.bsSk em{font-style:normal}.bsSk em.up{color:var(--bsUp)}.bsSk em.dn{color:var(--bsDn)}.bsSk .bsTr{height:16px}
+#bbStats .bsOf{margin:20px 0 8px;color:var(--ink)}.bsMix{display:flex;gap:2px;height:18px}.bsMix i{border-radius:3px}.bsKey{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:14px}.bsKey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.bsTl{position:relative}#bsHeal{display:block;width:100%;height:210px}#bsHeal text{fill:var(--dim);font-size:13px}#bsHeal .gr{stroke:var(--line)}#bsHeal .fill{fill:#a5382d;opacity:.16}#bsHeal path.now{fill:none;stroke:#c2604f;stroke-width:2.5}#bsHeal .old{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5;opacity:.75}#bsHeal .xh{stroke:var(--gold);opacity:0}
+#bsTip{display:none;position:absolute;top:0;pointer-events:none;background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:4px 10px;font-size:14px;white-space:nowrap}
+.bsGems{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:4px 28px}.bsGem{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:54px;font-size:15px}.bsGem small{display:block;color:var(--dim);font-size:13px}.pips{display:flex;gap:2px}.pips i{flex:1;height:14px;border-radius:2px;background:#80683f}.pips .miss{background:none;border:1px solid #6b5a45}
+#bbStats .bsNote{margin:0}#bbStats{margin-top:18px}.lvWork>div:first-child{max-height:520px;overflow:auto}#live details[data-lv=all]{margin-top:8px}
+@media(max-width:820px){#bbStats,.bsHero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#bbStats section{padding:14px 12px}.bsRow{grid-template-columns:74px minmax(0,1fr);gap:8px}.bsN{padding-left:2px;font-size:14px}.bsV{font-size:13px;padding-left:4px}.bsOver{left:82px}.bsSl{padding-left:82px}.bsGems{grid-template-columns:minmax(0,1fr)}.bsGem{grid-template-columns:96px minmax(0,1fr) auto;gap:8px}}
+@media(prefers-reduced-motion:reduce){#bsLiq,#bsEs{transition:none}}
+/* live numbers (live.js) */
+.lvTop{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.lvG{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}.lvG.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lvT{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.lvT small{color:var(--dim);font-size:13px}.lvT b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.lvT em{font-style:normal;font-size:13px;color:var(--dim)}.lvT s{opacity:.7;margin-left:4px}
+.lvT.up{border-color:#4f8a57}.lvT.dn{border-color:var(--ember)}.lvT.up em{color:#7fd48a}.lvT.dn em{color:#ff9a6b}
+.lvBar{display:block;height:6px;border-radius:3px;background:#0d0b0a;overflow:hidden;margin:4px 0 2px}.lvBar u{display:block;height:100%;background:var(--gold)}
+.rFire .lvBar u{background:#e8682c}.rCold .lvBar u{background:#5aa7e0}.rLightning .lvBar u{background:#e6c84a}
+.lvWork{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}.lvSide{position:sticky;top:76px}
+.lvChips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.lvC{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel2);text-align:left}.lvC[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#live textarea{width:100%;min-height:110px}#live input{width:100%;min-height:44px;font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+#live summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--gold)}#live b.up,#live small.up{color:#7fd48a}#live b.dn{color:#ff9a6b}
+.lvL{list-style:none;margin:6px 0 0;padding:0}.lvL li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.lvL small{display:block;color:var(--dim);font-size:13px}.lvL small.lvTag{display:inline;color:var(--gold)}.lvL .btn{flex:none}
+.lvGems{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.lvGrp{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;align-content:start}#live .lvS input{background:var(--panel);font-size:15px}
+.lvA{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between}.lvA small{flex-basis:100%;color:var(--dim);font-size:13px}
+.lvStep{display:inline-flex;align-items:center;gap:6px}.lvStep button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:20px;line-height:1}.lvStep span{min-width:2ch;text-align:center;font-weight:700}
+.lvTry{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel2)}.lvTry.up{border-color:#4f8a57}.lvTry.dn{border-color:var(--ember)}.lvTry.mix{border-color:var(--gold)}
+.lvV{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.lvV>b{font-size:22px;flex-basis:100%}.lvTry ul{list-style:none;padding:0;margin:10px 0}.lvTry li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}.lvTry li button{width:44px;height:44px;border:0;background:none;color:var(--dim)}
+.lvQ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;width:100%}#live .lvQ input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--ember)}.lvQ.lvL{columns:2;column-gap:24px}.lvQ li{break-inside:avoid}@media(max-width:700px){.lvQ.lvL{columns:1}}
+.lvBusy{color:var(--gold);margin:0 0 6px;min-height:1.5em}.btn:disabled,.lvC:disabled{opacity:.45;cursor:default}
+@media(max-width:820px){.lvWork{grid-template-columns:minmax(0,1fr)}.lvSide{position:static;order:-1}}
+@media(max-width:560px){.lvG,.lvG.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lvT b{font-size:21px}}
 /* play */
 .shop{margin-bottom:18px}.shop h3 small{font-weight:400;color:var(--dim);font-size:13px;margin-left:6px}
 .sq{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);opacity:.6}
@@ -140,14 +191,14 @@ input[type=range]{width:100%;accent-color:var(--ember);height:32px;margin:8px 0 
 /* import */
 .labBox{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:-4px 0 14px;flex-wrap:wrap}
 .labBox small{display:block;color:var(--dim);font-size:13px}.labBox.done{display:block;position:relative}.labBox.done .verdict{margin-right:44px}.labX{position:absolute;right:10px;top:10px;min-width:36px;padding:4px 10px}.labBox:not(.done) .labX{position:static}
-.labT{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.labT th{color:var(--dim);font-weight:400;text-align:right}.labT td{border-top:1px solid var(--line);padding:5px 0;text-align:right}.labT td:first-child,.labT th:first-child{text-align:left}.labT td.up{color:#7fd48a}.labT td.dn{color:#ff8a70}
 .spin{display:inline-block;width:10px;height:10px;border:2px solid var(--gold);border-right-color:transparent;border-radius:50%;margin-right:6px;animation:sp 1s linear infinite;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}
-.gBar{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.gBar{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 14px}
 .gBarRow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gBarRow small{display:block;color:var(--dim);font-size:13px}.gBarRow .links{margin:0}
-.warnTxt{color:var(--ember)}#gBar textarea{margin-top:10px}.gearIn{margin-top:10px}.gearIn details summary,#labHow summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--gold)}
+.warnTxt{color:var(--ember)}.gearIn{margin-top:10px}.gearIn details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;color:var(--gold)}
 .cmpCard{margin-bottom:18px}.cWrap{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:820px){.cWrap{grid-template-columns:minmax(0,1fr)}}
-.cmpCard textarea{min-height:70px}
+#paste{margin-bottom:18px;border-color:var(--gold)}#paste textarea{min-height:76px;margin-top:12px}.pWho{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.pWho small{display:block;color:var(--dim);font-size:13px}
+.pKinds{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:10px;font-size:14px;color:var(--dim)}.pKinds b{color:var(--ink);display:block}.pV{color:var(--ink)}.pV>b:first-child{display:block;font-size:22px}.pV.up>b:first-child{color:#7fd48a}.pV.dn>b:first-child{color:#ff8a70}.pV.mix>b:first-child{color:var(--gold)}#live{scroll-margin-top:76px;margin-bottom:18px}@media(max-width:600px){.pKinds{grid-template-columns:1fr}}
 .doll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(64px,auto));gap:6px;margin-top:12px}
 .dTile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:1px;overflow:hidden;position:relative}
 .dTile:hover{border-color:var(--dim)}.dTile.sel{outline:2px solid var(--gold);outline-offset:1px}
@@ -235,6 +286,9 @@ footer{color:var(--dim);font-size:13px;padding:30px 0 40px;border-top:1px solid 
 <footer class="wrap">Fan-made, not affiliated with or endorsed by Grinding Gear Games. Class, ascendancy and skill art © Grinding Gear Games, via poe2db. Loot filters are built on NeverSink's filter. Levels are typical, not fixed. <span id="ver"></span></footer>
 <div class="toast" id="toast"></div>
 
+<script src="engine/bbengine.js"></script>
+<script src="stats.js"></script>
+<script src="live.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -324,12 +378,13 @@ function play(){
         <input type="range" id="range" min="1" max="100" aria-label="Level">
         <h1 class="stageTitle" id="stageTitle"></h1><div class="meta" id="stageMeta"></div></div></div>
     <div class="card shop" id="shop"></div>
+    <div class="card imp" id="paste"></div>
+    <div class="card imp" id="live"></div>
     <div class="card imp cmpCard" id="cmp"></div>
     <div class="grid">
       <div class="side"><div class="card"><h3>Do this now</h3><ol class="do" id="do"></ol><dl class="rows" id="rows"></dl></div>
         <div class="card" id="tree"></div></div>
       <div class="side"><div class="card" id="gems"></div><div class="card next" id="next"></div>
-        <div class="card imp" id="you"></div>
         <div class="card" id="stats"></div>
         <div class="card"><h3>Always</h3><ul class="always" id="always"></ul></div>
         <div class="card" id="unlocks"></div>
@@ -373,7 +428,8 @@ function renderPlay(){
   renderShop(c, l);
   renderBuy(c);
   renderTree(c, l);
-  renderYou();
+  renderPaste(c);
+  renderLive();
   renderCmp();
   renderGear();
   renderStats();
@@ -463,7 +519,7 @@ function renderGear(){
   el.innerHTML = `<details data-k="gearideas" style="margin-top:6px"><summary>Upgrade ideas: what to look for on each slot</summary>
     <p class="meta" style="margin-top:0">Checked at level ${g.level} · ${esc(g.date)}. Path of Building numbers for ${esc(g.skills.join(' + ') || 'the main skill')}, average rolls. Damage and toughness are separate. Cap resistances first anyway: the Stats card shows what you're missing.</p>
     <div class="sec">Best upgrade per slot</div><ul class="gList">${top}</ul>
-    ${mine && g.slots.some(changed) ? `<p class="meta">* You changed this item since the check. Its numbers below are estimates (usually within ~10%). Send a fresh code to reset them.</p>` : ''}
+    ${mine && g.slots.some(changed) ? `<p class="meta">* You changed this item since the check. Its numbers below are estimates (usually within ~10%). Press Measure again below to get real numbers.</p>` : ''}
     <details data-k="gearall" style="margin-top:8px"><summary>Every slot: what your mods are worth, best additions</summary>${g.slots.map(slotBox).join('')}</details></details>`;
 }
 /* ---------- compare an item (armour and jewellery; tools/gearcard.py --weights data) ---------- */
@@ -471,8 +527,7 @@ const CLS = { rings: 'Ring', amulets: 'Amulet', belts: 'Belt', helmets: 'Helmet'
   'body armours': 'Body Armour', shields: 'Weapon 2', bucklers: 'Weapon 2', foci: 'Weapon 2', quivers: 'Weapon 2' };
 const ARMT = new Set(['Helmet', 'Gloves', 'Boots', 'Body Armour', 'Shield', 'Focus', 'Buckler']);
 const LOCALDEF = /^(\+?[\d.]+ to (armour|evasion rating|maximum energy shield)|[\d.]+% increased (armour|evasion rating|energy shield|armour and evasion|armour and energy shield|evasion and energy shield|armour, evasion and energy shield)( rating)?)$/i;
-const PB_STEPS = `<ol><li>In game, hover the item and press <b>Ctrl+C</b>.</li><li>In Path of Building, go to <b>Items</b> › <b>Create custom</b>, paste it and click <b>Create</b>.</li><li>Hover the new item. The tooltip shows the change in DPS, life and resistances if you equipped it, compared with what you're wearing.</li></ol>`;
-let cmpLast = { cid: '', text: '', html: '' };
+let cmpLast = { cid: '', html: '' };
 function parseGameItem(text){
   const L = text.replace(/\r/g, '').split('\n').map(l => l.trim());
   const cls = (L.find(l => /^Item Class:/i.test(l)) || '').replace(/^Item Class:\s*/i, '').toLowerCase();
@@ -543,7 +598,7 @@ function wornFor(c, sl){
   if (imp && (!chk || !imp.name.includes(chk.name.split(',')[0]))){
     const dfn = ARMT.has(type) ? importedDefences(imp) : { ar: 0, ev: 0, es: 0 };
     return { name: imp.name, rarity: imp.rarity, type, mods: imp.mods, ar: dfn ? dfn.ar : 0, ev: dfn ? dfn.ev : 0, es: dfn ? dfn.es : 0,
-      note: dfn ? 'from your latest import' : `from your latest import; its Armour/Evasion/ES isn't known, so defences are left out of this comparison`, nodef: !dfn };
+      note: dfn ? 'from your code' : `from your code; its Armour/Evasion/ES isn't known, so defences are left out of this comparison`, nodef: !dfn };
   }
   if (chk) return { ...chk, rarity: gs ? gs.rarity : '', type: chk.type || type };
   if (gs) return { name: gs.item, rarity: gs.rarity, type, mods: gs.existing.map(e => e.mod), ar: 0, ev: 0, es: 0, weapon: /Weapon/.test(sl) };
@@ -563,39 +618,30 @@ async function slimCode(raw){
   let bin = ''; for (let i = 0; i < out.length; i += 0x8000) bin += String.fromCharCode.apply(null, out.subarray(i, i + 0x8000));
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
-async function labButton(kind){
-  const c = C(), note = kind === 'refresh' ? $('#gBarNote') : $('#labNote');
-  const say = h => { if (note) note.innerHTML = h; };
-  if (kind === 'refresh'){
-    let code = store.get('pobraw:' + c.id, '');
-    const win = code ? window.open('', '_blank') : null;           // open now, while the click still counts (popup blockers)
-    if (code) try { code = await slimCode(code); } catch (e) {}   // fits in the link, so nothing needs pasting on GitHub
-    const open = u => { if (win && !win.closed) win.location.href = u; else window.open(u, '_blank'); };
-    if (!code) return say('Press <b>Paste new PoB code</b> and paste your code first, then press this again.');
-    const head = '<!-- Press Create (bottom right). Results are posted here in about 3 minutes. -->\n';
-    if (code.length < 7000){ open(issueUrl(`Refresh gear: ${c.id}`, head + code)); labWatch('refresh', 'Refresh numbers'); return say('Press <b>Create</b> on the GitHub page that opened, then come back here.'); }
-    const go = () => { open(issueUrl(`Refresh gear: ${c.id}`, head + '\n')); labWatch('refresh', 'Refresh numbers'); say('Your code is copied. On the GitHub page: click in the big box, press <b>Ctrl+V</b>, then <b>Create</b>, then come back here.'); };
-    if (navigator.clipboard) navigator.clipboard.writeText(code).then(go, () => say("Couldn't copy the code. Copy it from Path of Building, then try again."));
-    else say("Your browser blocked copying. Copy the code from Path of Building and paste it on the page that opens.");
-    return;
-  }
-  const text = ($('#cmpIn') ? $('#cmpIn').value : '').trim();
-  if (!/^Item Class:/m.test(text)) return say('Paste the item into the box above first (hover it in game, Ctrl+C).');
-  window.open(issueUrl(`Check item: ${c.id}`, '<!-- Press Create (bottom right). The answer is posted here in about 3 minutes. -->\n' + text), '_blank');
-  labWatch('item', parseGameItem(text).name || 'this item');
-  say('Press <b>Create</b> on the GitHub page that opened, then come back here: the answer shows up in this card.');
+async function refreshGear(){
+  const c = C(), say = h => { $('#gBarNote').innerHTML = h; };
+  let code = store.get('pobraw:' + c.id, '');
+  if (!code) return say('Paste your character\'s code at the top of the page first, then press this again.');
+  const win = window.open('', '_blank');           // open now, while the click still counts (popup blockers)
+  try { code = await slimCode(code); } catch (e) {}   // fits in the link, so nothing needs pasting on GitHub
+  const open = u => { if (win && !win.closed) win.location.href = u; else window.open(u, '_blank'); };
+  const head = '<!-- Press Create (bottom right). Results are posted here in about 3 minutes. -->\n';
+  if (code.length < 7000){ open(issueUrl(`Refresh gear: ${c.id}`, head + code)); labWatch('Measuring your gear'); return say('Press <b>Create</b> on the GitHub page that opened, then come back here.'); }
+  const go = () => { open(issueUrl(`Refresh gear: ${c.id}`, head + '\n')); labWatch('Measuring your gear'); say('Your code is copied. On the GitHub page: click in the big box, press <b>Ctrl+V</b>, then <b>Create</b>, then come back here.'); };
+  if (navigator.clipboard) navigator.clipboard.writeText(code).then(go, () => say("Couldn't copy the code. Press Copy code in Live numbers, then try again."));
+  else say('Your browser blocked copying. Press Copy code in Live numbers and paste it on the GitHub page.');
 }
 /* results come back here: poll the public repo's issues (no token; 60 calls/hour per IP, ~30 per job at most) */
 const API = 'https://api.github.com/repos/ryanlopez11/poe2-build-lab';
 let labT = 0;
-function labWatch(kind, label){ store.set('labjob:' + C().id, { kind, label, t: Date.now(), status: 'Waiting for you to press Create on GitHub…' }); clearTimeout(labT); drawLab(); labT = setTimeout(pollLab, 15000); }
+function labWatch(label){ store.set('labjob:' + C().id, { kind: 'refresh', label, t: Date.now(), status: 'Waiting for you to press Create on GitHub…' }); clearTimeout(labT); drawLab(); labT = setTimeout(pollLab, 15000); }
 async function pollLab(){
   const c = C(), job = store.get('labjob:' + c.id, null); clearTimeout(labT);
   if (!job || job.done) return;
   const save = () => { store.set('labjob:' + c.id, job); if (C().id === c.id) drawLab(); };
   if (Date.now() - job.t > 12 * 60e3){ job.done = { kind: 'error', text: "No answer after 12 minutes. Open the GitHub page to see what happened." }; return save(); }
   try {
-    const want = (job.kind === 'refresh' ? 'Refresh gear: ' : 'Check item: ') + c.id;
+    const want = 'Refresh gear: ' + c.id;
     const list = await (await fetch(`${API}/issues?state=all&sort=created&direction=desc&per_page=10`, { cache: "no-store" })).json();
     const iss = Array.isArray(list) && list.find(i => i.title === want && Date.parse(i.created_at) >= job.t - 120e3);
     if (iss){ job.url = iss.html_url; job.status = 'Running in Path of Building… about 3 minutes'; }
@@ -620,67 +666,55 @@ function drawLab(){
   const x = `<button class="btn labX" id="labX" aria-label="Close">×</button>`;
   if (!job.done){ el.innerHTML = `<div class="labBox"><div><b>${esc(job.label)}</b><small><span class="spin"></span>${esc(job.status || '')}${link}</small></div>${x}</div>`; return; }
   const d = job.done;
-  if (d.kind === 'item'){
-    const cls = d.score >= 1 ? 'up' : d.score <= -1 ? 'dn' : 'eq';
-    el.innerHTML = `<div class="labBox done">${x}<div class="verdict ${cls}"><div><small>Exact check · ${esc(d.name)} vs your ${esc(d.slot)} (${esc(d.worn || 'empty')})</small><b>${esc(d.word)}</b></div><div class="vBig">${d.score >= 0 ? '+' : '−'}${Math.abs(d.score).toFixed(1)}%<small>overall</small></div></div>
-      <table class="labT"><tr><th></th><th>Now</th><th>With it</th><th>Change</th></tr>${d.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="${r[4] > 0 ? 'up' : r[4] < 0 ? 'dn' : ''}">${esc(r[3])}</td></tr>`).join('')}</table>
-      ${d.notes.map(n => `<p class="meta">${mdLite(n)}</p>`).join('')}<p class="meta">Path of Building, level ${esc(d.level)} code · ${esc(job.at || '')}${link}</p></div>`;
-  } else if (d.kind === 'refresh'){
+  if (d.kind === 'refresh'){
     el.innerHTML = `<div class="labBox done">${x}<div><b>New numbers are ready</b><small>${mdLite(d.text.split('\n')[0])}${link}</small></div><div class="links"><button class="btn primary" id="labReload">Reload the app</button></div></div>`;
   } else el.innerHTML = `<div class="labBox done">${x}<div><b>${esc(job.label)}: that didn't work</b><small>${mdLite(d.text.split('\n').filter(l => l && !/^```/.test(l)).slice(0, 3).join(' · '))}${link}</small></div></div>`;
 }
 
-const LAB_HOWTO = c => { const g = c.gear, me = store.get('pob:' + c.id, null), lv = me && me.level;
-  const stale = lv && g && lv >= g.level + 8;
-  return `<details data-k="labhow" style="margin-top:6px"><summary>How updating works</summary>
-  <ol><li><b>Every gear change:</b> in Path of Building, re-import your character, then <b>Import/Export Build › Generate › Copy</b>. Press <b>Paste new PoB code</b> at the top of this card and paste. The slot board shows your new items straight away.</li>
-  <li><b>After a new weapon, a new main skill, or about every 10 levels:</b> press <b>Refresh numbers</b>, then <b>Create</b> on the GitHub page that opens. About 3 minutes later the app has fresh numbers (reopen it).</li>
-  <li><b>A weapon, or an exact answer for any item:</b> paste the item, press <b>Exact check in PoB</b>, then <b>Create</b>, and come back. The result shows up at the top of this card in about 3 minutes (it is also on the GitHub page).</li></ol>
-  <div class="sec" style="margin-top:8px">Pressing the GitHub buttons yourself</div>
-  <ol><li>Make a free GitHub account at <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> and stay signed in on this browser.</li>
-  <li>Send Ryan your GitHub username and which character is yours. He adds you once; you can then refresh and check items for that character only.</li>
-  <li>After that, <b>Refresh numbers</b> and <b>Exact check in PoB</b> work for you: press <b>Create</b> on the page that opens and come back here. The answer shows up at the top of this card.</li></ol></details>`; };
 function renderCmp(){
   const c = C(), el = $('#cmp'); if (!el) return;
   const g = c.gear; if (!g || !g.cmp){ el.style.display = 'none'; return; }
   el.style.display = '';
-  if (el.dataset.cid !== c.id){                                                 // shell once per character, so typing keeps focus
+  if (el.dataset.cid !== c.id){
     el.dataset.cid = c.id;
-    el.innerHTML = `<h3>Compare gear <small>paste an item · see if it's better</small></h3>
-      <div class="gBar" id="gBar"></div><div id="labRes"></div>
-      <div class="cWrap"><div><textarea id="cmpIn" placeholder="In game: hover the item, press Ctrl+C, then paste here (Ctrl+V)" aria-label="Item text from the game"></textarea>
-        <div class="links" style="margin-top:8px"><button class="btn" id="cmpClr">Clear</button><button class="btn" id="labItem" title="Exact Path of Building check on GitHub, about 3 minutes. Works for weapons.">Exact check in PoB</button></div>
-        <p class="meta" id="labNote" style="margin:4px 0 0"></p>
-        <div class="doll" id="doll"></div></div><div id="cmpOut"></div></div>
-      <div id="gear" class="gearIn"></div>
-      <div id="labHow"></div>
-      <details data-k="cmpwpn" style="margin-top:6px"><summary>Weapons by hand in Path of Building</summary><p class="meta">Quickest is <b>Exact check in PoB</b> above. By hand:</p>${PB_STEPS}</details>`;
-    $('#cmpIn').value = cmpLast.cid === c.id ? cmpLast.text : '';
+    el.innerHTML = `<h3>Your gear <small>tap a slot to see what each line on it is worth</small></h3><p class="meta" id="gFrom" style="margin-top:0"></p>
+      <div class="cWrap"><div class="doll" id="doll"></div><div id="cmpOut"></div></div>
+      <div id="gear" class="gearIn"></div><div class="gBar" id="gBar"></div><div id="labRes"></div>`;
   }
-  $('#labHow').innerHTML = LAB_HOWTO(c);
-  renderGBar(c);
-  drawLab(); const jb = store.get('labjob:' + c.id, null); if (jb && !jb.done && !labT) labT = setTimeout(pollLab, 1000);
+  const me = store.get('pob:' + c.id, null), lv = g.level, stale = me && me.level >= lv + 8;
+  $('#gFrom').textContent = me ? '' : `Gear from the last check at level ${lv}. Paste your character above to see your own.`;
+  $('#gBar').innerHTML = `<div class="gBarRow"><div><b>Upgrade ideas and line values: measured at level ${lv}</b>
+      <small>${esc(g.date)}${stale ? ' · <span class="warnTxt">out of date for your level</span>' : ''} · worth redoing after a new weapon or main skill, or about every 10 levels</small></div>
+    <button class="btn" id="labRefresh">Measure again</button></div>
+    <p class="meta" id="gBarNote" style="margin:4px 0 0">Opens a public GitHub page with your character's code filled in: press Create there, and the new numbers are here about 3 minutes later. Needs a free GitHub account that Ryan has added.</p>`;
+  const job = store.get('labjob:' + c.id, null); if (job && job.kind !== 'refresh') store.set('labjob:' + c.id, null);
+  drawLab(); if (job && job.kind === 'refresh' && !job.done && !labT) labT = setTimeout(pollLab, 1000);
   drawCmp();
 }
-function renderGBar(c){
-  const el = $('#gBar'); if (!el) return;
-  const me = store.get('pob:' + c.id, null), g = c.gear, open = el.dataset.open === '1';
-  const stale = me && g && me.level >= g.level + 8;
-  el.innerHTML = `<div class="gBarRow"><div><b>${me ? `Your gear: level ${me.level}, code from ${esc(me.at)}` : 'Your gear: from the last check'}</b>
-      <small>Numbers from level ${g.level} (${esc(g.date)})${stale ? ' · <span class="warnTxt">refresh recommended</span>' : ''}</small></div>
-    <div class="links"><button class="btn${open ? '' : ' primary'}" id="gCode">${open ? 'Cancel' : 'Paste new PoB code'}</button><button class="btn${stale ? ' primary' : ''}" id="labRefresh" title="Full Path of Building run on GitHub, about 3 minutes">Refresh numbers</button></div></div>
-    ${open ? `<textarea id="gCodeIn" placeholder="Path of Building: Import/Export Build › Generate › Copy, then paste here. It imports by itself." aria-label="Path of Building code"></textarea><div class="err" id="gCodeErr"></div>` : ''}<p class="meta" id="gBarNote" style="margin:4px 0 0"></p>`;
-  if (open) $('#gCodeIn').focus();
-}
+// Live numbers gives the exact answer for a pasted item; the estimate below is the stand-in when it can't (no code yet, or the engine didn't start)
+let liveFailed = false;
+const exact = c => !!(c.engine && store.get('pobraw:' + c.id, '') && !liveFailed);
+document.addEventListener('bb:failed', () => { liveFailed = true; if (view !== 'play') return;
+  if (cmpRes) pasteSay('Live numbers couldn\'t start here, so there is an estimate under Your gear.', true);
+  drawCmp(); });
+document.addEventListener('bb:snapshot', e => {
+  liveFailed = false;
+  const sl = e.detail.itemSlot, v = e.detail.verdict; if (sl === undefined) return;       // null = the item is no longer being tried
+  if (sl) pasteSay(`<span class="pV ${v.cls}"><b>${esc(v.word)}</b> ${esc(v.name)} in ${esc(v.slot)}${v.items > 1 ? ', together with your other changes' : ''}: damage <b>${v.damage}</b>, toughness <b>${v.toughness}</b></span>${(e.detail.problems || []).map(p => `<br><span class="warnTxt">${esc(p)}</span>`).join('')}<br><a href="#play" data-to="live">See everything it changes, or keep it</a>`);
+  else pasteSay(esc(e.detail.error || ''), true);
+  if (!cmpRes) return;
+  if (sl && cmpRes.rows.some(x => x.sl === sl)) cmpRes.pick = sl; else cmpRes = null;
+  drawCmp();
+});
 function drawCmp(){
-  const c = C(), g = c.gear;
+  const c = C(), g = c.gear, sure = exact(c); if (!g || !g.cmp || !$('#doll')) return;
   const r = cmpRes && cmpRes.cid === c.id ? cmpRes : null;
   const hit = r ? Object.fromEntries(r.rows.map(x => [x.sl, x])) : {};
   const best = r && r.rows.length ? (r.rows.find(x => x.sl === r.pick) || r.rows.reduce((a, b) => (b.o > a.o ? b : a))) : null;
   const sel = r && best ? best.sl : cmpSel;
   const tile = ([sl, lab, area]) => {
     const w = wornFor(c, sl); if (!w && sl === 'Weapon 2') return '';
-    const h = hit[sl], cls = h ? (h.o >= 1 ? 'up' : h.o <= -1 ? 'dn' : 'eq') : '';
+    const h = sure ? null : hit[sl], cls = h ? (h.o >= 1 ? 'up' : h.o <= -1 ? 'dn' : 'eq') : '';
     return `<button class="dTile ${cls}${sl === sel ? ' sel' : ''}" data-slot="${esc(sl)}" style="grid-area:${area}">
       <span class="dLab">${esc(lab)}</span><span class="dName ${RCOL[(w && w.rarity || '').toUpperCase()] || ''}">${w ? esc(w.name.split(',')[0]) : 'empty'}</span>
       ${h ? `<span class="dChip">${sgn(h.o, 0)}%</span>` : ''}</button>`;
@@ -705,35 +739,32 @@ function drawCmp(){
       const n = itemValue(g, r.type, r.it.mods, 0, 0, 0).skip.length ? 'The new item' : ''; return [a, n].filter(Boolean).join(' and '); };
     const word = b.o >= 1 ? (lowRes.length ? ['warnv', `Upgrade, if you fix ${lowRes.map(([k]) => k).join(' and ')} res`] : ['up', 'Upgrade']) : b.o <= -1 ? ['dn', 'Downgrade'] : ['eq', 'About the same'];
     const other = r.rows.length > 1 ? r.rows.find(x => x !== b) : null;
-    body = `<div class="verdict ${word[0]}"><div><small>${esc(r.it.name || r.it.cls)} vs ${b.empty ? `empty ${esc(b.sl)}` : `your ${esc(b.sl)}`}</small>
+    const est = `<div class="verdict ${word[0]}"><div><small>Estimate · ${esc(r.it.name || r.it.cls)} vs ${b.empty ? `empty ${esc(b.sl)}` : `your ${esc(b.sl)}`}</small>
         <b>${word[1]}</b></div><div class="vBig">${sgn(b.o)}%<small>overall</small></div></div>
       <div class="vSplit"><div class="rCell${b.d >= 0.05 ? ' up' : b.d <= -0.05 ? ' dn' : ''}"><small>Damage</small><b>${sgn(b.d)}%</b></div>
         <div class="rCell${b.t >= 0.05 ? ' up' : b.t <= -0.05 ? ' dn' : ''}"><small>Toughness</small><b>${sgn(b.t)}%</b></div>${resCells}</div>
       ${lowRes.length ? `<p class="err">Careful: ${lowRes.map(([k, sk]) => known(sk) ? `${k} resistance drops to ${st[sk] + Math.round(b.res[k])}%` : `you lose ${Math.abs(Math.round(b.res[k]))}% ${k} resistance`).join(', ')}. Below 75% you take a lot more damage than this estimate shows, so only swap if another piece makes it up.${lowRes.some(([, sk]) => !known(sk)) ? ' Type your resistances in the Your stats card for an exact check.' : ''}</p>` : ''}
-      ${unk(b) ? `<p class="err">${esc(unk(b))} has lines marked ? that this estimate can't value (often a unique's special effect). If the build relies on them, check this swap in Path of Building.</p>` : ''}
-      ${other ? `<p class="meta">Against your other ring (${esc(other.w ? other.w.name.split(',')[0] : 'empty')}): ${sgn(other.o)}% overall. ${r.pick ? 'Tap the other ring to switch.' : `Replace the ${esc(b.sl)}.`}</p>` : ''}
-      <div class="sbs"><div><div class="sbsH">Wearing now <small>${b.empty ? 'empty slot' : esc(w.name)}</small></div><ul class="vList">${b.empty ? '' : lineList(w.mods, w.type, w.nodef ? 0 : w.ar, w.nodef ? 0 : w.ev, w.nodef ? 0 : w.es)}</ul>${w && w.note ? `<p class="meta">${esc(w.note)}</p>` : ''}</div>
+      ${unk(b) ? `<p class="err">${esc(unk(b))} has lines marked ? that this estimate can't value (often a unique's special effect). Paste your character's code for the exact answer.</p>` : ''}
+      ${other ? `<p class="meta">Against your other ring (${esc(other.w ? other.w.name.split(',')[0] : 'empty')}): ${sgn(other.o)}% overall. ${r.pick ? 'Tap the other ring to switch.' : `Replace the ${esc(b.sl)}.`}</p>` : ''}`;
+    body = `${sure ? '' : est}<div class="sbs"><div><div class="sbsH">Wearing now <small>${b.empty ? 'empty slot' : esc(w.name)}</small></div><ul class="vList">${b.empty ? '' : lineList(w.mods, w.type, w.nodef ? 0 : w.ar, w.nodef ? 0 : w.ev, w.nodef ? 0 : w.es)}</ul>${w && w.note ? `<p class="meta">${esc(w.note)}</p>` : ''}</div>
         <div><div class="sbsH new">New item <small>${esc(r.it.name || r.it.cls)}</small></div><ul class="vList">${lineList(r.it.mods, r.type, b.nodef ? 0 : r.it.ar, b.nodef ? 0 : r.it.ev, b.nodef ? 0 : r.it.es)}</ul></div></div>
-      <p class="meta">≈ estimate from Path of Building weights at level ${g.cmp.level} (${esc(g.date)}). Usually within ~1.5 points of Path of Building, up to ~6 near resistance caps. "0" = the line does nothing for this build, "?" = the estimate can't value it. Check level and attribute requirements yourself.</p>`;
+      <p class="meta">${sure ? 'Each line is an estimate of what it adds; the verdict in Live numbers above is the exact one.' : 'This is an estimate, usually within ~1.5 points of Path of Building, up to ~6 near resistance caps. Paste your character\'s code for the exact answer.'} "0" = no extra damage or toughness when it was measured (a resistance already at its cap, for example), "?" = the estimate can't value it.</p>`;
   } else if (cmpSel){
     const w = wornFor(c, cmpSel);
     body = !w ? `<p class="meta">Nothing worn in this slot.</p>` : w.weapon
-      ? `<div class="sbsH">Wearing now <small>${esc(w.name)}</small></div><p class="meta">Weapons aren't estimated here: a weapon changes your skill's base damage, which a quick estimate gets wrong. Use Path of Building:</p>${PB_STEPS}`
+      ? `<div class="sbsH">Wearing now <small>${esc(w.name)}</small></div><p class="meta">A weapon's lines can't be valued one by one, because they change your skill's base damage. Paste a new weapon at the top to compare the two.</p>`
       : `<div class="sbsH">Wearing now <small>${esc(w.name)}</small></div><ul class="vList">${lineList(w.mods, w.type, w.nodef ? 0 : w.ar, w.nodef ? 0 : w.ev, w.nodef ? 0 : w.es)}</ul>
-        <p class="meta">What each line is worth to you now (≈ % overall). Paste an item above to compare.</p>`;
-  } else body = `<p class="meta">Tap a slot to see what each line on it is worth, or paste an item to compare.</p>`;
+        <p class="meta">What each line is worth to you now (≈ % overall).</p>`;
+  } else body = `<p class="meta">Tap a slot. When you paste an item at the top, the two items show up here side by side.</p>`;
   $('#doll').innerHTML = DOLL.map(tile).join('');
   $('#cmpOut').innerHTML = cmpLast.cid === c.id && cmpLast.html ? cmpLast.html : body;
 }
-function runCmp(){
-  const c = C(), g = c.gear, text = $('#cmpIn').value;
-  const msg = html => { cmpRes = null; cmpLast = { cid: c.id, text, html }; drawCmp(); };
-  if (!text.trim()){ cmpRes = null; cmpLast = { cid: c.id, text: '', html: '' }; drawCmp(); return; }
+function runCmp(text){
+  const c = C(), g = c.gear; if (!g || !g.cmp) return;
+  const msg = html => { cmpRes = null; cmpSel = null; cmpLast = { cid: c.id, html: exact(c) ? '' : html }; drawCmp(); };
   const it = parseGameItem(text);
-  if (!it.cls) return msg(`<p class="err">That doesn't look like item text from the game. Hover the item in game, press <b>Ctrl+C</b>, then paste here.</p>`);
-  if (it.weapon) return msg(`<p class="meta"><b>Weapons aren't estimated here</b>: a weapon changes your skill's base damage, which a quick estimate gets wrong. Get the exact answer from Path of Building:</p><div class="links"><button class="btn primary" id="labItem2">Check in Path of Building</button></div><p class="meta">Opens GitHub: press <b>Create</b>, then come back. The result shows up at the top of this card in about 3 minutes.</p>`);
-  if (!it.slot) return msg(`<p class="err">This box compares armour and jewellery (${esc(it.cls)} isn't one). For anything else use Path of Building.</p>`);
-  if (it.unid) return msg(`<p class="err">This item is unidentified. Identify it first (Scroll of Wisdom), then copy it again.</p>`);
+  if (it.weapon) return msg(`<p class="meta"><b>Weapons need your character.</b> Paste its code in the box at the top and this weapon is checked right away.</p>`);
+  if (!it.slot) return msg(`<p class="err">Only armour and jewellery can be compared without your character's code. Paste the code at the top first.</p>`);
   const slots = it.slot === 'Ring' ? ['Ring 1', 'Ring 2'] : [it.slot];
   const type = it.slot === 'Weapon 2' ? ({ shields: 'Shield', bucklers: 'Buckler', foci: 'Focus', quivers: 'Quiver' })[it.cls] : it.slot.replace(/ \d$/, '');
   const nres = resOf(it.mods);
@@ -746,7 +777,7 @@ function runCmp(){
     const d = nv.d - ov.d, t = nv.t - ov.t;
     return { sl, w, nodef: !!w.nodef, d, t, o: overall(d, t), res };
   });
-  cmpRes = { cid: c.id, it, type, rows, pick: null }; cmpSel = null; cmpLast = { cid: c.id, text, html: '' };
+  cmpRes = { cid: c.id, it, type, rows, pick: null }; cmpSel = null; cmpLast = { cid: c.id, html: '' };
   drawCmp();
 }
 function renderBuy(c){
@@ -758,7 +789,7 @@ function renderShop(c, l){
   const el = $('#shop'); if (!c.shop){ el.style.display = 'none'; return; }
   el.style.display = '';
   const cur = c.shop.findIndex(x => l <= x.to);
-  el.innerHTML = `<h3>Shop search <small>paste into the search box at the bottom of a vendor window</small></h3>` +
+  el.innerHTML = `<h3>Shop search <small>copy one, then paste it in the game, in the search box of a vendor window</small></h3>` +
     c.shop.map((x, i) => `<div class="sq${i === cur ? ' on' : ''}"><span class="sl">${esc(x.label)}</span><code>${esc(x.q)}</code><button class="btn copy" data-q="${esc(x.q)}">Copy</button><small>${esc(x.what)}</small></div>`).join('');
 }
 const ticks = c => new Set(store.get('ticks:' + c.id, []));
@@ -768,10 +799,13 @@ function renderGems(c, s){
   const el = $('#gems'), plan = stageGems(s), t = ticks(c), me = store.get('pob:' + c.id, null);
   const fromPob = n => me && me.groups.some(g => [...g.skills, ...g.supports].some(m => m === n || base(m) === base(n)));
   const off = offs(c), got = plan.filter(n => t.has(n) || (fromPob(n) && !off.has(n))).length;
+  const extra = me ? [...new Set(me.groups.flatMap(g => g.skills))].filter(n => !plan.some(p => base(p) === base(n))) : [];
   el.innerHTML = `<h3>Gems for this stage <small>${got} of ${plan.length}</small></h3>` + (plan.length ? `<ul class="ticks">${plan.map(n => {
       const pob = fromPob(n), on = t.has(n) || (pob && !off.has(n));
-      return `<li><label><input type="checkbox" data-gem="${esc(n)}" data-pob="${pob ? 1 : 0}"${on ? ' checked' : ''}> ${esc(n)} <small>${D.gems[n] ? 'support' : 'skill'}${pob ? (off.has(n) ? ' · unticked by you (PoB has it)' : ' · from your PoB import') : ''}</small></label></li>`; }).join('')}</ul>`
-    : '<p class="meta">No gems named for this stage.</p>') + `<div class="meta">Tick each one as you cut or find it. You can change any tick, including ones from a PoB import. Saved on this device.</div>`;
+      return `<li><label><input type="checkbox" data-gem="${esc(n)}" data-pob="${pob ? 1 : 0}"${on ? ' checked' : ''}> ${esc(n)} <small>${D.gems[n] ? 'support' : 'skill'}${pob ? (off.has(n) ? ' · unticked by you (your code has it)' : ' · from your code') : ''}</small></label></li>`; }).join('')}</ul>`
+    : '<p class="meta">No gems named for this stage.</p>') + `<div class="meta">Tick each one as you cut or find it. You can change any tick, including ones from your code. Saved on this device.</div>`
+    + (extra.length ? `<div class="sec" style="margin-top:12px">On your bar but not in this stage</div><p class="meta" style="margin:0">${extra.map(esc).join(', ')}. Fine to keep if it helps you.</p>` : '')
+    + (me ? `<details data-k="groups" style="margin-top:10px"><summary>Your skill groups (${me.groups.length})</summary>${me.groups.map(g => `<div class="grp"><b>${esc(g.skills.join(', '))}</b>${g.supports.length ? ' · ' + esc(g.supports.join(', ')) : ''}</div>`).join('')}</details>` : '');
 }
 const openUnl = new Set();   // folded lists stay open when a tick re-renders the page
 function renderUnlocks(c){
@@ -798,19 +832,21 @@ document.addEventListener('change', e => {
 function setLevel(l){ store.set('lvl:' + C().id, Math.max(1, Math.min(100, l))); renderPlay(); }
 
 
-/* ---------- import from Path of Building ---------- */
-const HOWTO = `<details id="howto"><summary>How to get your Path of Building code</summary>
-  <p><b>From the game (most up to date):</b></p>
+/* ---------- the one paste box: a character code or an item ---------- */
+const HOWTO = `<details data-k="howto"><summary>How to get your character's code</summary>
+  <p><b>Easiest, no program needed:</b></p>
+  <ol><li>Open <a href="https://poe.ninja/account" target="_blank" rel="noopener">poe.ninja/account</a> and sign in with your Path of Exile account. The sign-in happens on the official Path of Exile site.</li>
+    <li>Open your character there. If it isn't listed, use <b>Add your character</b>.</li>
+    <li>Copy the box <b>Import Code for Path of Building</b> and paste it here.</li></ol>
+  <p class="meta">poe.ninja is a fan site and shows your character as it was at its last update. Your code is saved on this device only.</p>
+  <details data-k="howtopob"><summary>With the Path of Building program (most up to date)</summary>
   <ol>
-    <li>Open <b>Path of Building Community (PoE2)</b>. Click <b>New</b> (a fresh build each time is safest), then the <b>Import/Export Build</b> tab.</li>
-    <li>In the <b>Character Import</b> box, sign in with your Path of Exile account when asked (it opens your web browser once; after that it says <i>Character list successfully retrieved</i>).</li>
-    <li>Pick the <b>League</b> (Conquerors of Wraeclast) and your <b>character</b> from the two drop-downs.</li>
-    <li>Click <b>Passive Tree and Jewels</b>, then <b>Items and Skills</b>, once each. Keep <b>Delete jewels</b>, <b>Delete skills</b> and <b>Delete equipment</b> ticked: without them, importing again adds a second copy of everything and your stats come out doubled.</li>
-    <li>In the <b>Build Sharing</b> box, click <b>Generate</b>, then <b>Copy</b>. Use Copy, not Share: Share makes a website link this app can't read.</li>
-    <li>Paste it in the box above and click <b>Import</b>.</li>
-  </ol>
-  <p><b>Already have the build open in Path of Building?</b> Import/Export Build › Build Sharing › Generate › Copy, then paste here.</p>
-  <p>Do it again whenever you level up or change skills. Nothing is sent anywhere: the code is read in your browser and saved only on this computer.</p>
+    <li>Open <b>Path of Building Community (PoE2)</b>. Click <b>New</b>, then the <b>Import/Export Build</b> tab.</li>
+    <li>In the <b>Character Import</b> box, sign in with your Path of Exile account when asked.</li>
+    <li>Pick the <b>League</b> (Conquerors of Wraeclast) and your <b>character</b>.</li>
+    <li>Click <b>Passive Tree and Jewels</b>, then <b>Items and Skills</b>, once each. Keep <b>Delete jewels</b>, <b>Delete skills</b> and <b>Delete equipment</b> ticked, or everything is added twice.</li>
+    <li>In the <b>Build Sharing</b> box, click <b>Generate</b>, then <b>Copy</b> (not Share: that makes a link this app can't read), and paste it here.</li>
+  </ol></details>
 </details>`;
 
 async function decodePob(text){
@@ -877,55 +913,74 @@ function routeFor(ch){
   return D.characters.findIndex(c => { const a = asc(c.asc); return ch.asc ? a.name === ch.asc : D.classes[a.cls].name === ch.cls; });
 }
 
-function renderYou(){
-  const c = C(), me = store.get('pob:' + c.id, null), el = $('#you');
-  if (!el) return;
-  const box = `<textarea id="pobIn" placeholder="Paste your Path of Building code here" aria-label="Path of Building code"></textarea>
-    <div class="links" style="margin-top:10px"><button class="btn primary" id="pobGo">Import</button>${me ? '<button class="btn" id="pobCancel">Cancel</button>' : ''}</div><div class="err" id="pobErr"></div>${HOWTO}`;
-  if (!me || el.dataset.edit === '1'){
-    el.innerHTML = `<h3>Your character</h3>${me ? '' : '<p style="margin-top:0">Import your character from Path of Building. The app sets your level and checks your skills against this stage.</p>'}${box}`;
-    if (!me) $('#howto').open = true;
-    return;
+function renderPaste(c){
+  const el = $('#paste'), me = store.get('pob:' + c.id, null);
+  if (!$('#box')) el.innerHTML = `<h3>Paste here <small>your character or an item, the page works out which</small></h3>
+    <div id="pWho"></div>
+    <textarea id="box" placeholder="Press Ctrl+V anywhere on this page" aria-label="Paste a character code or an item"></textarea>
+    <div id="pMsg" role="status"></div>
+    <div class="pKinds"><div><b>Your character</b>Paste its code when you level up or change gear. The whole page follows it.</div>
+      <div><b>An item you found</b>In game, hover it and press Ctrl+C, then paste. You see at once if it beats what you're wearing. Weapons too.</div></div>
+    ${HOWTO}`;
+  if (el.dataset.cid !== c.id){ el.dataset.cid = c.id; pasteSay(''); }
+  $('#pWho').innerHTML = !me ? `<b>No character pasted for ${esc(c.name)} yet.</b>` : `<div class="pWho"><div><b>Level ${me.level} ${esc(me.cls)}${me.asc ? ' · ' + esc(me.asc) : ''}</b><small>Saved ${esc(me.at)}${level() !== me.level ? ` · the page is showing level ${level()}` : ''}</small></div><button class="btn" id="pobDel">Forget</button></div>
+    ${me.dupes ? `<div class="err">This code has ${me.dupes} skill group${me.dupes > 1 ? 's' : ''} in it twice, so its Spirit and damage are off. In Path of Building, start a <b>New</b> build and import again with <b>Delete skills</b> and <b>Delete equipment</b> ticked.</div>` : ''}
+    ${me.nodes <= 1 && me.groups.length ? `<div class="err">This code has your skills but no passive tree. In Path of Building's Character Import, click <b>Passive Tree and Jewels</b> as well as <b>Items and Skills</b>, then Generate and Copy again.</div>` : ''}`;
+}
+const pasteSay = (html, bad) => { const m = $('#pMsg'); if (m) m.innerHTML = html ? `<p class="${bad ? 'err' : 'meta'}">${html}</p>` : ''; };
+const pasteKind = t => /^\s*(Item Class|Rarity):/m.test(t) ? 'item' : /^\s*https?:\/\/\S+\s*$/.test(t) ? 'link' : /^[\w+/=\s-]{100,}$/.test(t) ? 'code' : '';
+let heldItem = null;          // { cid, text }: an item pasted before the character; checked once the code arrives
+async function takePaste(text){
+  const kind = pasteKind(text), clear = () => { const b = $('#box'); if (b && b.value === text) b.value = ''; };
+  if (kind === 'item'){ if (takeItem(text)) clear(); }
+  else if (kind === 'code'){
+    pasteSay('Reading your character…');
+    try { await takeCode(text); clear(); } catch (e) { pasteSay(esc(e.message), true); }
   }
-  const s = c.stages[stageAt(c, level())];
-  const plan = namesIn([s.press, s.supports, s.bar].join(' , '));
-  const mine = me.groups.flatMap(g => [...g.skills, ...g.supports]);
-  const tk = ticks(c), tOff = offs(c), has = n => tk.has(n) || (!tOff.has(n) && mine.some(m => m === n || base(m) === base(n)));
-  const extra = [...new Set(me.groups.flatMap(g => g.skills))].filter(n => !plan.some(p => base(p) === base(n)));
-  const a = me.asc || 'no ascendancy yet';
-  const off = me.nodes <= 1 ? '' : (() => { const i = routeFor(me); return i >= 0 && i !== ci ? D.characters[i].name : ''; })();
-  el.innerHTML = `<h3>Your character</h3>
-    <div style="font-weight:700">Level ${me.level} ${esc(me.cls)} · ${esc(a)}</div><div class="meta" style="margin-top:0">Imported ${esc(me.at)}${level() !== me.level ? ` · showing level ${level()}` : ''}</div>
-    ${me.dupes ? `<div class="err">Your Path of Building build has ${me.dupes} skill group${me.dupes > 1 ? 's' : ''} in it twice, so its Spirit and DPS numbers are off (the app ignores the copies). Fix: in Path of Building, start a <b>New</b> build and import again with <b>Delete skills</b> and <b>Delete equipment</b> ticked.</div>` : ''}
-    ${me.nodes <= 1 && me.groups.length ? `<div class="err">This code has your skills but no passive tree (Path of Building shows a level 1 ${esc(me.cls)}). In Character Import, click <b>Passive Tree and Jewels</b> as well as <b>Items and Skills</b>, then Generate and Copy again.</div>` : ''}
-    ${off ? `<div class="err">This character looks like a ${esc(me.asc || me.cls)}. This road map is for ${esc(asc(c.asc).name)}.</div>` : ''}
-    <div class="stats"><div class="stat">Life<b>${me.life}</b></div>${me.es ? `<div class="stat">Energy Shield<b>${me.es}</b></div>` : ''}<div class="stat">Str / Dex / Int<b>${me.str ?? '?'} / ${me.dex ?? '?'} / ${me.int ?? '?'}</b></div><div class="stat">Passives<b>${me.nodes}</b></div></div>
-    <div class="sec" style="margin-top:12px">This stage's gems</div>
-    <ul class="chk">${plan.map(n => `<li class="${has(n) ? 'ok' : 'no'}">${esc(n)} <small>${D.gems[n] ? 'support' : 'skill'}${has(n) ? '' : ' · missing'}</small></li>`).join('') || '<li class="ex">No gems named for this stage</li>'}</ul>
-    ${extra.length ? `<div class="sec" style="margin-top:12px">On your bar but not in this stage</div><ul class="chk">${extra.map(n => `<li class="ex">${esc(n)}</li>`).join('')}</ul><div class="meta">Fine to keep if it helps you, but the road map doesn't use it here.</div>` : ''}
-    <details data-k="groups" style="margin-top:10px"><summary>Your skill groups (${me.groups.length})</summary>${me.groups.map(g => `<div class="grp"><b>${esc(g.skills.join(', '))}</b>${g.supports.length ? ' · ' + esc(g.supports.join(', ')) : ''}</div>`).join('')}</details>
-    <div class="links" style="margin-top:12px"><button class="btn" id="pobNew">Update from Path of Building</button><button class="btn" id="pobDel">Forget</button></div>`;
+  else if (kind === 'link') pasteSay("That's a link. Copy the code itself: in Path of Building use Generate, then Copy (not Share).", true);
+  else pasteSay("That isn't a character code or an item. For an item: hover it in game, press <b>Ctrl+C</b>, then paste here.", true);
 }
-
-async function importPob(src = 'pobIn', errId = 'pobErr'){
-  const err = $('#' + errId); err.textContent = '';
-  const txt = $('#' + src).value;
-  if (!txt.trim()){ err.textContent = 'Paste the code first.'; return; }
+function takeItem(text){
+  const c = C(), it = parseGameItem(text);
+  if (it.unid){ pasteSay('This item is unidentified. Identify it first, then copy it again.', true); return false; }
+  const name = esc(it.name || 'The item');
+  heldItem = null; runCmp(text);
+  if (exact(c)){ pasteSay(`Checking ${name}…`); BBLive.tryItem(text); return true; }
+  if (!store.get('pobraw:' + c.id, '')) heldItem = { cid: c.id, text };
+  pasteSay(heldItem ? `${name} is saved. Paste your character's code next and it is checked right away.${c.gear && c.gear.cmp ? ' Until then there is an estimate under Your gear.' : ''}` : `${name}: Live numbers couldn't start here, so there is an estimate under Your gear.`, !heldItem);
+  return true;
+}
+async function takeCode(text){
   let me;
-  try { me = await decodePob(txt); } catch (e) { err.textContent = e.message && !/atob|decod|invalid/i.test(e.message) ? e.message : 'That code could not be read. Copy it again from Path of Building (Import/Export Build › Generate › Copy).'; return; }
-  const i = routeFor(me);
-  if (i >= 0 && i !== ci){ ci = i; store.set('char', ci); }
-  store.set('pob:' + C().id, me); store.set('pobraw:' + C().id, txt.replace(/\s+/g, ''));
-  const st = store.get('stats:' + C().id, {});
-  for (const k of ['life', 'es', 'str', 'dex', 'int']) if (me[k] != null && !(k === 'es' && !me[k])) st[k] = me[k];
-  st.at = new Date().toLocaleDateString(); store.set('stats:' + C().id, st);
-  store.set('lvl:' + C().id, Math.max(1, Math.min(100, me.level)));
-  $('#you').dataset.edit = '';
-  if ($('#gBar')) $('#gBar').dataset.open = '';
+  try { me = await decodePob(text); } catch (e) { throw new Error('That code could not be read. Copy all of it and try again.'); }
+  const i = routeFor(me), who = me.asc || me.cls;
+  if (i < 0) throw new Error(`There is no character for a ${who} in this app yet, so nothing was changed.`);
+  const moved = i !== ci; if (moved){ ci = i; store.set('char', ci); }
+  const c = C();
+  store.set('pobpasted:' + c.id, text.replace(/\s+/g, '')); keepCode(c, me, text);
+  cmpRes = null; cmpLast = { cid: '', html: '' }; liveFailed = false;
   renderPlay();
-  toast(`Imported level ${me.level} ${me.asc || me.cls}`);
+  toast(`${moved ? `Switched to ${c.name}: level` : 'Level'} ${me.level} ${who} loaded`);
+  pasteSay('Your character is loaded. Paste an item any time to check it.');
+  if (heldItem && heldItem.cid === c.id) takeItem(heldItem.text); else BBLive.start();
 }
 
+// live.js draws the card. A change kept there becomes this character's code, so the whole page follows it.
+function renderLive(){
+  const c = C(), me = store.get('pob:' + c.id, null);
+  BBLive.render($('#live'), { char: c, code: store.get('pobraw:' + c.id, ''), level: me ? me.level : level(), gems: D.gems, esc, toast,
+    quests: () => store.get('quests:' + c.id, {}), saveQuests: q => store.set('quests:' + c.id, q),
+    original: () => store.get('pobpasted:' + c.id, ''),
+    saveCode: async code => { if (code === store.get('pobraw:' + c.id, '')) return;
+      const at = store.get('lvl:' + c.id, null); keepCode(c, await decodePob(code), code); if (at != null) store.set('lvl:' + c.id, at); if (C() === c) renderPlay(); } });
+}
+function keepCode(c, me, code){
+  store.set('pob:' + c.id, me); store.set('pobraw:' + c.id, code.replace(/\s+/g, ''));
+  const st = store.get('stats:' + c.id, {});
+  for (const k of ['life', 'es', 'str', 'dex', 'int']) if (me[k] != null && !(k === 'es' && !me[k])) st[k] = me[k];
+  st.at = new Date().toLocaleDateString(); store.set('stats:' + c.id, st);
+  store.set('lvl:' + c.id, Math.max(1, Math.min(100, me.level)));
+}
 /* ---------- manual stats ---------- */
 const STATS = [['life','Life'],['es','Energy Shield'],['fire','Fire res %'],['cold','Cold res %'],['light','Lightning res %'],['chaos','Chaos res %'],['str','Strength'],['dex','Dexterity'],['int','Intelligence']];
 function statState(c, k, v){
@@ -941,7 +996,7 @@ function statState(c, k, v){
 function renderStats(){
   const c = C(), el = $('#stats'); if (!el) return;
   const st = store.get('stats:' + c.id, {});
-  el.innerHTML = `<h3>Your stats</h3><p class="meta" style="margin-top:0">Type what your character sheet shows (press C in game). Saved on this computer. Path of Building imports fill life, ES and attributes.</p>
+  el.innerHTML = `<h3>Your stats</h3><p class="meta" style="margin-top:0">Type what your character sheet shows (press C in game). Saved on this computer. Pasting your character fills life, ES and attributes.</p>
     <div class="sgrid">${STATS.map(([k, n]) => { const s = statState(c, k, st[k]);
       return `<div class="sbox ${s.cls}" data-k="${k}" title="${esc(s.why || '')}"><label for="st-${k}">${n}</label><input id="st-${k}" type="number" inputmode="numeric" step="1" value="${st[k] ?? ''}" placeholder="–"><small>${esc(s.note)}</small></div>`; }).join('')}</div>
     ${st.at ? `<div class="meta">Last changed ${esc(st.at)}</div>` : ''}`;
@@ -955,9 +1010,14 @@ function saveStat(inp){
   box.className = 'sbox ' + s.cls; box.title = s.why || ''; box.querySelector('small').textContent = s.note;
 }
 document.addEventListener('input', e => { if (e.target.matches('.sbox input')) saveStat(e.target); });
-let cmpT = 0, codeT = 0;
-document.addEventListener('input', e => { if (e.target.id === 'gCodeIn'){ clearTimeout(codeT); codeT = setTimeout(() => importPob('gCodeIn', 'gCodeErr'), 300); } });
-document.addEventListener('input', e => { if (e.target.id === 'cmpIn'){ clearTimeout(cmpT); cmpT = setTimeout(runCmp, 250); } });
+let boxT = 0;
+document.addEventListener('input', e => { if (e.target.id === 'box'){ clearTimeout(boxT); const t = e.target.value; if (t.trim()) boxT = setTimeout(() => takePaste(t), 250); else pasteSay(''); } });
+// Ctrl+V anywhere on the Play page: only text that is clearly a code or an item
+document.addEventListener('paste', e => {
+  if (view !== 'play' || e.target.closest?.('input, textarea')) return;
+  const t = e.clipboardData.getData('text'); if (!pasteKind(t)) return;
+  e.preventDefault(); takePaste(t);
+});
 
 /* ---------- library ---------- */
 let filt = 'all';
@@ -1033,21 +1093,15 @@ document.addEventListener('click', e => {
     if (navigator.clipboard) navigator.clipboard.writeText(q).then(done, legacy); else legacy(); return; }
   const ch = t.closest('.char'); if (ch){ ci = +ch.dataset.i; store.set('char', ci); renderPlay(); return; }
   const st = t.closest('#tl button'); if (st){ const s = C().stages[+st.dataset.s]; setLevel(s.from === 1 ? Math.min(C().startLevel, s.to) : s.from); return; }
-  if (t.id === 'pobGo'){ importPob(); return; }
-  if (t.id === 'labRefresh'){ labButton('refresh'); return; }
+  if (t.id === 'labRefresh'){ refreshGear(); return; }
   if (t.id === 'labX'){ clearTimeout(labT); labT = 0; store.set('labjob:' + C().id, null); drawLab(); return; }
   if (t.id === 'labReload'){ store.set('labjob:' + C().id, null); location.reload(); return; }
-  if (t.id === 'gCode'){ const b = $('#gBar'); b.dataset.open = b.dataset.open === '1' ? '' : '1'; renderGBar(C()); return; }
-  if (t.id === 'labItem' || t.id === 'labItem2'){ labButton('item'); return; }
-  if (t.id === 'cmpClr'){ $('#cmpIn').value = ''; cmpRes = null; cmpSel = null; cmpLast = { cid: C().id, text: '', html: '' }; drawCmp(); $('#cmpIn').focus(); return; }
   const dt = t.closest('.dTile');
   if (dt){ const sl = dt.dataset.slot;
-    if (cmpRes && cmpRes.cid === C().id && cmpRes.rows.some(x => x.sl === sl)) cmpRes.pick = sl;     // switch which ring is compared
-    else { cmpSel = sl; cmpRes = null; $('#cmpIn').value = ''; cmpLast = { cid: C().id, text: '', html: '' }; }
+    if (!exact(C()) && cmpRes && cmpRes.cid === C().id && cmpRes.rows.some(x => x.sl === sl)) cmpRes.pick = sl;     // switch which ring is compared
+    else { cmpSel = sl; cmpRes = null; cmpLast = { cid: C().id, html: '' }; }
     drawCmp(); return; }
-  if (t.id === 'pobNew'){ $('#you').dataset.edit = '1'; renderYou(); $('#pobIn').focus(); return; }
-  if (t.id === 'pobCancel'){ $('#you').dataset.edit = ''; renderYou(); return; }
-  if (t.id === 'pobDel'){ store.set('pob:' + C().id, null); renderYou(); return; }
+  if (t.id === 'pobDel'){ for (const k of ['pob:', 'pobraw:', 'pobpasted:']) store.set(k + C().id, k === 'pob:' ? null : ''); renderPlay(); return; }
   if (t.id === 'peek'){ const s = C().stages[stageAt(C(), level()) + 1]; if (s) setLevel(s.from); return; }
   const chip = t.closest('.chip'); if (chip){ filt = chip.dataset.f; renderLib(); return; }
   const to = t.closest('[data-to]'); if (to){ e.preventDefault(); document.getElementById(to.dataset.to)?.scrollIntoView(); }

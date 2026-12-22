@@ -1,0 +1,7 @@
+{
+ "_doc": "Live numbers card (site/live.js). Per Build Book character: the lab profile its numbers use, and other skills to show a DPS for ('show' skills don't count towards the verdict).",
+ "grisst": { "profile": "builds/flame-breath-oracle/profile.json", "show": ["Rend", "Oil Barrage"] },
+ "friend": { "profile": "builds/flameblast-gemling/profile.json", "show": [] },
+ "spiritwalker": { "profile": "builds/spirit-walker-friend/profile.json", "show": [] },
+ "meatloaf": { "profile": "builds/meatloaf-cyclone/profile.json", "show": [] }
+}

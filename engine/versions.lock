@@ -1,0 +1,8 @@
+# Pinned pieces of the browser engine (engine/build.sh reads this). Path of Building itself is pinned in ../versions.lock.
+# Lua 5.2 with LuaJIT's compound assignments (MIT, by the pob-web author); patches/ adds the rest of LuaJIT's syntax
+LUA_REPO=https://github.com/atty303/lua.git
+LUA_COMMIT=afbf5f5b136e2a2d27db066dfac2fc3551618018
+ZLIB_REPO=https://github.com/madler/zlib.git
+ZLIB_TAG=v1.3.1
+EMSDK_REPO=https://github.com/emscripten-core/emsdk.git
+EMSDK_VERSION=7.0.5
