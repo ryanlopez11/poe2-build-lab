@@ -1,5 +1,5 @@
 // Build Book service worker: works offline, picks up new versions automatically.
-const V = '20261222T0410';
+const V = '20261222T0521';
 const CACHE = 'bb-' + V;
 const ENGINE = 'bb-engine';   // Path of Building files (5 MB): kept across site updates, replaced only when their ?v= changes
 const SHELL = ['./', './index.html', './live.js', './stats.js', './engine/bbengine.js', './engine/pack.json', './content.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
