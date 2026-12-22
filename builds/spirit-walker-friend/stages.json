@@ -1,0 +1,126 @@
+{
+ "plan": {
+  "final": "late.xml",
+  "planner": "../../buildbook/site/files/minion-spirit-walker/Minion Army Spirit Walker (friend).build",
+  "profile": "profile.json",
+  "gear": {
+   "armour": "dex_int",
+   "weapons": {
+    "Weapon 1": "Sceptre",
+    "Weapon 2": "Shield"
+   }
+  }
+ },
+ "35": {
+  "skills": [
+   [
+    "Wild Protector",
+    "Feeding Frenzy II",
+    "Hulking Minions",
+    "Chaos Attunement",
+    "Rapid Attacks II"
+   ],
+   [
+    "Pain Offering",
+    "Meat Shield I",
+    "Danse Macabre"
+   ],
+   [
+    "Skeletal Warrior",
+    "Last Gasp"
+   ],
+   [
+    "Skeletal Sniper",
+    "Last Gasp"
+   ],
+   [
+    "Despair"
+   ]
+  ],
+  "main": "Wild Protector"
+ },
+ "45": {
+  "skills": [
+   [
+    "Wild Protector",
+    "Feeding Frenzy II",
+    "Hulking Minions",
+    "Chaos Attunement",
+    "Rapid Attacks II"
+   ],
+   [
+    "Pain Offering",
+    "Meat Shield I",
+    "Danse Macabre"
+   ],
+   [
+    "Skeletal Warrior",
+    "Last Gasp"
+   ],
+   [
+    "Skeletal Sniper",
+    "Last Gasp"
+   ],
+   [
+    "Despair"
+   ]
+  ],
+  "main": "Wild Protector"
+ },
+ "58": {
+  "skills": [
+   [
+    "Wild Protector",
+    "Feeding Frenzy II",
+    "Hulking Minions",
+    "Chaos Attunement",
+    "Rapid Attacks II"
+   ],
+   [
+    "Pain Offering",
+    "Meat Shield I",
+    "Danse Macabre"
+   ],
+   [
+    "Skeletal Warrior",
+    "Last Gasp"
+   ],
+   [
+    "Skeletal Sniper",
+    "Last Gasp"
+   ],
+   [
+    "Despair"
+   ]
+  ],
+  "main": "Wild Protector"
+ },
+ "70": {
+  "skills": [
+   [
+    "Wild Protector",
+    "Feeding Frenzy II",
+    "Hulking Minions",
+    "Chaos Attunement",
+    "Rapid Attacks II"
+   ],
+   [
+    "Pain Offering",
+    "Meat Shield I",
+    "Danse Macabre"
+   ],
+   [
+    "Skeletal Warrior",
+    "Last Gasp"
+   ],
+   [
+    "Skeletal Sniper",
+    "Last Gasp"
+   ],
+   [
+    "Despair"
+   ]
+  ],
+  "main": "Wild Protector"
+ }
+}

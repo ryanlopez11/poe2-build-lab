@@ -414,14 +414,14 @@ window.LIBRARY = {
             "Cut a level-22 uncut skill gem into Cyclone. Drop Bloodied Blade. Hold Cyclone.",
             "Spin in bursts and use a mana flask: Cyclone costs more mana than you regenerate (PoB: 18/s vs 5/s at 22).",
             "2nd trial (~36): Passive Points, then Manifold Master; pick Weapon Mastery: Conviction."],
-          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II (tier 2), Heavy Swing (tier 4; Chaos Attunement until found). PoB at 22, keeping full area",
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II (tier 2), Heavy Swing (tier 4; Chaos Attunement until found). PoB at 22, keeping full area. Out of mana on bosses? Mana Leech (tier 2) in the last socket (PoB)",
           bar: "Herald of Blood", passives: "Points 25-46: Cruel Methods (27), jewel (28), Backup Plan (30), Battle Trance (40, +8 max Rage), Mass Hysteria (44).",
           gear: "Mana leech or mana regeneration on a ring. Resistances." },
         { from: 40, to: 57, title: "Tier 5 supports", do: [
             "Add Heft (tier 5) as the 4th Cyclone support: Rage I, Brutality II, Heavy Swing, Heft. Keep Brutality II: Pure Brutality is worse (PoB 0.27).",
             "From 51: Blood Price helmet (~9 Chaos) only with a life leech ring; watch your life bar while spinning.",
             "Fire resistance before Act 3's end, all three at 75% before maps."],
-          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II, Heavy Swing, Heft (PoB at 40, keeping full area)",
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II, Heavy Swing, Heft (PoB at 40, keeping full area). Out of mana on bosses? Mana Leech (tier 2) in the last socket (PoB)",
           bar: "Herald of Blood", passives: "Points 47-72: Blazing Arms (47), Greatsword (point 58), Tempered Defences (64).",
           gear: "Two-handed sword with physical damage and attack speed. Strength on gear (about 103 by 62)." },
         { from: 58, to: 79, title: "3rd trial, maps, maybe Berserk", do: [
@@ -429,7 +429,7 @@ window.LIBRARY = {
             "62: Close Combat II as the 5th Cyclone support.",
             "3rd trial (after 60): Armour and Evasion, then Abundance. 4th trial (~75): Attack Damage, then Traditions of Combat, pick Karui Artefacts.",
             "Switch to the Meatloaf Cyclone 2-EarlyMaps filter in maps."],
-          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II, Heavy Swing, Heft, Close Combat II (PoB at 62, keeping full area). Berserk, Herald of Blood: none",
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II, Heavy Swing, Heft, Close Combat II (PoB at 62, keeping full area). Out of mana on bosses? Mana Leech (tier 2) in the last socket (PoB). Berserk, Herald of Blood: none",
           bar: "Herald of Blood (Berserk once you have leech)", passives: "Points 73-101: Crushing Verdict (73), Colossal Weapon (76), Perpetual Motion (79), Battle Dance (81), jewel (89), Giantslayer (100).",
           gear: "Weapon with +3 to Level of all Melee Skills, then an amulet with the same." },
         { from: 80, to: 100, title: "Endgame", do: [

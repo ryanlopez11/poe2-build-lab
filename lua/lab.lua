@@ -208,6 +208,34 @@ function lab.loadProfile(path)
 	return p
 end
 
+-- Leveling view of a profile: the act boss a level-N character meets, with that act's resistance penalty and only
+-- the quest rewards of finished acts. Fills in only what the profile doesn't set itself. Area levels per act are
+-- PoB's (Data/WorldAreas.lua, 1.0); a reward counts once its act is done, so a real character can be slightly ahead.
+lab.ACT_END = { 15, 32, 45, 53, 60, 64 }
+function lab.actAt(level)
+	for act, last in ipairs(lab.ACT_END) do if level <= last then return act end end
+	return 7
+end
+function lab.stageView(profile, level)
+	local act = lab.actAt(level)
+	local function default(var, value, why) profile.config[var] = profile.config[var] or { value = value, why = why } end
+	if act <= 6 then
+		default("enemyIsBoss", "Boss", "campaign act boss")
+		default("resistancePenalty", -10 * (act - 1), "PoB's penalty for act " .. act)
+	end
+	default("enemyLevel", math.min(level + 2, 82), "a boss two levels above the character")
+	if type(profile.quests) ~= "string" then
+		profile.quests = profile.quests or {}
+		for name, q in pairs(lab.readJSON(lab.ROOT .. "/configs/standard.json").quests) do
+			local a = tonumber((q.from or ""):match("^Act (%d)"))
+			if a and a >= act and q.take and profile.quests[name] == nil then
+				profile.quests[name] = { value = false, why = "act " .. a .. " is not finished at level " .. level }
+			end
+		end
+	end
+	return act
+end
+
 -- Channel-and-release skills that PoB shows as "average damage per release" (showAverage). The lab sets the
 -- gem's own stage count (PoB's "Stages" box, 1 by default) and scores
 -- DPS = hit per release / (channel time + end animation) + sustained DoT (GOTCHAS #39, #102).

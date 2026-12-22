@@ -1,4 +1,15 @@
 {
+ "plan": {
+  "final": "meatloaf-final.xml",
+  "planner": "Meatloaf Cyclone Duelist.build",
+  "profile": "profile.json",
+  "gear": {
+   "armour": "str",
+   "weapons": {
+    "Weapon 1": "Two Hand Sword"
+   }
+  }
+ },
  "12": {
   "items": {
    "Weapon 1": "Rarity: RARE\nStage Edge\nVampiric Longsword\nItem Level: 14\nImplicits: 0\n40% increased Physical Damage\nAdds 3 to 6 Physical Damage",
@@ -33,7 +44,11 @@
     "Sword Slash"
    ]
   ],
-  "main": "Bloodied Blade"
+  "main": "Bloodied Blade",
+  "profile": "profile-12.json",
+  "score": [
+   "Bloodied Blade"
+  ]
  },
  "22": {
   "items": {

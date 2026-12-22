@@ -327,6 +327,25 @@ out/                                generated (git-ignored)
 
 Never edit or add game files. Filters are the only thing that goes into the game folder, and Ryan places them.
 
+## 14a. Can a normal player play every stage? (`stagecheck.py`)
+
+```bash
+python3 tools/stagecheck.py builds/<slug>            # typical self-found gear; report in out/<slug>/stages-typical.md
+python3 tools/stagecheck.py builds/<slug> --gear thin --only 22,40
+bin/lab lua/stagecheck.lua --build=CODE.txt --profile=P.json --skills="Rend" --gear=own   # a real character's code
+tests/stagecheck/run.sh
+```
+
+Every stage of `builds/<slug>/stages.json` is rebuilt at its level, dressed by `lua/stagegear.lua` in rares a player
+would have found by then (3 useful mods, one tier below the best, average rolls), limited to the sockets and support
+tiers real characters had (`configs/player.json`), and put against that act's boss with only the quest rewards of
+finished acts (`lab.stageView`). It reports damage, toughness, healing, mana, attributes, Spirit and resistances, plays the
+old skill at the new level where the main skill changes (SWITCH), and compares with Grisst at the same level.
+
+`stages.json` needs a `"plan"` (final code, planner file, profile, gear kinds; see `--help`). Write one for every new guide.
+Gear fit on 11 real codes (22 Dec 2026, `tests/stagecheck/gearfit.lua`): median damage 1.2x, life 1.13x, EHP 1.11x the real
+character. Unique-dependent stages read low unless the unique is in `"items"`. No flasks, charms or runes are counted.
+
 ## 14. Guide fact check and per-stage support ranking
 
 Run before publishing any guide, road map, Play-view entry or planner file (GUIDE-WORKFLOW step 15c).

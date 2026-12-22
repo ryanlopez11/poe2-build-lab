@@ -58,6 +58,16 @@ Every skill gem starts with 2 support sockets. A Lesser Jeweller's Orb adds a 3r
 
 You only ever add to this list; the one swap is Rageforged II at 80. **Don't upgrade Brutality II to Pure Brutality:** it removes all fire, cold, lightning and chaos damage from the skill (gem text), and it scored lower at every stage in PoB.
 
+**Keeps running out of mana? Use Mana Leech (tier 2).** With gear a new player really finds, Cyclone empties its mana in 10 to 16 seconds at every level (PoB). **Mana Leech** in place of your last support fixes it for about a fifth of the damage:
+
+| Level | Without Mana Leech | With Mana Leech |
+|---|---|---|
+| 22 (2 sockets) | Rage I, Brutality II: 431 DPS, empty in 10 s | Rage I, Mana Leech: 338 DPS, empty in 70 s |
+| 40 (3 sockets) | + Heavy Swing: 1,923 DPS, empty in 14 s | Rage I, Brutality II, Mana Leech: 1,540 DPS, never empty |
+| 62 (4 sockets) | + Heft: 10,312 DPS, empty in 16 s | Rage I, Brutality II, Heavy Swing, Mana Leech: 8,234 DPS, never empty |
+
+This counts one mana regeneration mod on a ring and no flask, against a boss (PoB, realistic-gear check, 22 Dec; not checked in game). Swap it back out when your mana holds without it.
+
 **Bosses only: Concentrated Area (tier 1).** It gives 30% more damage and 50% less area (gem text). Swapped in for Heavy Swing at 22 and 80, Heft at 40 or Close Combat II at 62, it adds 6 to 11% damage (PoB). We left it out because you clear packs by walking through them and half the area hurts that. Fine if you want to swap it in for a hard boss.
 
 **How these were picked (PoB 0.27, 22 Dec).** For each skill and stage, every support you can cut at that level was tried alone, then every set from the best ones (`stagesupports.lua`), on a level 12, 22, 40 and 62 version of this build with rare gear for that level.
@@ -214,7 +224,7 @@ Hold Cyclone and walk through packs. Herald of Blood helps clear (ladder players
 
 ### Staying alive
 
-- **Mana while leveling (PoB).** Spinning costs mana faster than you regenerate it: at level 22, 18 mana per second against 5 regenerated (132 mana = about 10 s of spinning); at level 62, 61 against 12. Spin in bursts between packs, keep a **mana flask** on 1 and press it, and pick mana leech or mana regeneration on rings. Perpetual Motion (point 79) makes channelling 25% cheaper.
+- **Mana while leveling (PoB).** Spinning costs mana faster than you regenerate it: at level 22, 18 mana per second against 5 regenerated (132 mana = about 10 s of spinning); at level 62, 61 against 12. Spin in bursts between packs, keep a **mana flask** on 1 and press it, and pick mana leech or mana regeneration on rings. Still empty on bosses? Put the **Mana Leech** support in your last Cyclone socket (table under the gem plan). Perpetual Motion (point 79) makes channelling 25% cheaper.
 - **Berserk (from 58) drains your life while you spin** (corrected 22 Dec; this guide used to say "always on"). It takes 0.1% of maximum life per Rage every second while you aren't losing Rage (gem text), and Cyclone never lets Rage drop. At full Rage that is 4.3% per second: 58 of 1,357 life at level 62, 102 of 2,375 on budget gear at 100 (PoB). With no leech or regeneration, nonstop spinning kills you in about 23 seconds. It is worth +17% damage at 62 and +19% on budget gear (PoB), which is not worth dying for. **Leave it off until your life stays level while you hold Cyclone on a rare or boss.** Life leech on a ring and life regeneration are what fix it.
 - **Blood Price (from 51) moves the mana cost to life** (76 life per second on budget gear: PoB). PoB shows budget leech at 34 to 40 per second, short of that, so on budget gear life drains while you spin: about 42 per second without Berserk, 143 with it. **Never use Blood Price and Berserk together on budget gear.** The finished build sustains both (leech up to 259 per second against 145 cost and 45 net drain: PoB). Wear Blood Price once you have a life leech ring, and watch your life bar the first time. If it drains, go back to a normal helmet. **Not checked in game.**
 - Keep fire, cold and lightning resistance at 75%.
@@ -251,6 +261,7 @@ All numbers come from Path of Building 0.27.0 (22 Dec) run headless on a standar
 | Tree | Optimised from that character (multistart, on PoB 0.25): 326,286 DPS on 0.27, same toughness; + Conviction mastery and best supports: 355,009. The tree search was not re-run on 0.27 |
 | Supports | Every stage ranked in PoB (tables above) |
 | Fight simulator | Hold Cyclone at every stage; finished fight DPS 356,149 |
+| Realistic gear | Levels 12, 22, 40 and 62 re-played in self-found rares with the sockets a real player has (`tools/stagecheck.py`): damage is 20 to 45% of what Ryan's Druid had at those levels, and mana is the weak spot (fix above) |
 | Lock checks | Cyclone tier 7 (22), two-handed sword; supports tier 1–5; Herald of Blood tier 4 (10); Berserk tier 14 (58); Blood Price level 51; trials 22 / 36 / after 60 / ~75; no ascendancy-locked tree nodes (all PoB) |
 
 **Not yet checked in game:**

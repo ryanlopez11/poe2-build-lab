@@ -33,10 +33,11 @@ def load_gems():
         b = m.group(2)
         name = re.search(r'\bname = "([^"]+)"', b).group(1)
         ge = re.search(r'grantedEffectId = "([^"]+)"', b)
+        gid = re.search(r'gameId = "([^"]+)"', b)  # the id PoB's XML uses; the table key can differ (Rend)
         var = re.search(r'variantId = "([^"]+)"', b)
         if name in gems and not m.group(1).startswith("Metadata/Items/Gems/"):
             continue
-        gems[name] = {"id": m.group(1), "skillId": ge and ge.group(1), "variantId": var and var.group(1),
+        gems[name] = {"id": gid.group(1) if gid else m.group(1), "skillId": ge and ge.group(1), "variantId": var and var.group(1),
                       "support": "Support" in m.group(1)}
     return gems
 

@@ -1,0 +1,146 @@
+{
+ "plan": {
+  "final": "../flame-breath-oracle/optimized-pob-code.txt",
+  "planner": "Flame Breath Oracle (Grisst).build",
+  "profile": "../flame-breath-oracle/profile.json",
+  "gear": {
+   "armour": "str_int",
+   "weapons": {
+    "Weapon 1": "Talisman"
+   }
+  }
+ },
+ "14": {
+  "profile": "profile-leveling.json",
+  "skills": [
+   [
+    "Rend",
+    "Rage I",
+    "Concentrated Area"
+   ]
+  ],
+  "main": "Rend"
+ },
+ "22": {
+  "profile": "profile-leveling.json",
+  "skills": [
+   [
+    "Rend",
+    "Rage I",
+    "Concentrated Area",
+    "Elemental Armament II"
+   ]
+  ],
+  "main": "Rend"
+ },
+ "33": {
+  "profile": "profile-leveling.json",
+  "skills": [
+   [
+    "Oil Barrage",
+    "Concentrated Area",
+    "Rapid Attacks I",
+    "Elemental Armament II"
+   ],
+   [
+    "Rend",
+    "Rage I",
+    "Concentrated Area",
+    "Rapid Attacks II"
+   ]
+  ],
+  "main": "Oil Barrage"
+ },
+ "48": {
+  "profile": "profile-leveling.json",
+  "skills": [
+   [
+    "Oil Barrage",
+    "Concentrated Area",
+    "Cold Attunement",
+    "Rapid Attacks II"
+   ],
+   [
+    "Rend",
+    "Rage I",
+    "Concentrated Area",
+    "Rapid Attacks II"
+   ]
+  ],
+  "main": "Oil Barrage"
+ },
+ "52": {
+  "skills": [
+   [
+    "Flame Breath",
+    "Concentrated Area",
+    "Elemental Armament II",
+    "Burgeon II",
+    "Rageforged I",
+    "Deliberation"
+   ],
+   [
+    "Rend",
+    "Rage I",
+    "Concentrated Area",
+    "Rapid Attacks II"
+   ],
+   [
+    "Ferocious Roar",
+    "Raging Cry"
+   ]
+  ],
+  "main": "Flame Breath"
+ },
+ "60": {
+  "skills": [
+   [
+    "Flame Breath",
+    "Concentrated Area",
+    "Rageforged II",
+    "Elemental Armament II",
+    "Deliberation"
+   ],
+   [
+    "Rend",
+    "Rage II",
+    "Concentrated Area",
+    "Immolate"
+   ],
+   [
+    "Ferocious Roar",
+    "Raging Cry"
+   ],
+   [
+    "Herald of Ash"
+   ]
+  ],
+  "main": "Flame Breath"
+ },
+ "80": {
+  "skills": [
+   [
+    "Flame Breath",
+    "Concentrated Area",
+    "Rageforged II",
+    "Elemental Armament II",
+    "Deliberation",
+    "Burgeon II"
+   ],
+   [
+    "Rend",
+    "Rage II",
+    "Concentrated Area",
+    "Immolate"
+   ],
+   [
+    "Ferocious Roar",
+    "Raging Cry"
+   ],
+   [
+    "Herald of Ash"
+   ]
+  ],
+  "main": "Flame Breath"
+ }
+}

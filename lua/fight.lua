@@ -126,7 +126,9 @@ function F.describe(profile, names)
 		local ty = skillTypes(g)
 		local o0, o1 = at[x.name][0], at[x.name][Rmax]
 		local gem = g.gemList[1]
-		local lv = gem.gemData.grantedEffect.levels[gem.level] or {}
+		-- item-granted skills (a Talisman's Rend) carry no gemData until PoB has processed the item's group
+		local ge = gem.gemData and gem.gemData.grantedEffect
+		local lv = ge and ge.levels[gem.level] or {}
 		-- a "channel" here is a Rage-costing channel (Flame Breath); other channelled skills (Oil Barrage)
 		-- are treated as attacks at PoB's use rate
 		local rageCostPM = lv.cost and lv.cost.RagePerMinute or 0
