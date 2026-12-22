@@ -20,7 +20,7 @@ lab.say("%s %.0f DPS; res f/c/l/ch %d/%d/%d/%d (totals, no penalty in profile)",
 -- 1. resistance nodes in reach
 local rows = {}
 for id, n in pairs(spec.nodes) do
-  if not n.alloc and n.pathDist and n.pathDist <= maxd and not n.ascendancyName and n.sd then
+  if not n.alloc and not lab.isQuest(n) and n.pathDist and n.pathDist <= maxd and not n.ascendancyName and n.sd then
     local txt = table.concat(n.sd, " / ")
     if txt:match("Resistance") then
       local add = {} for _, p in ipairs(n.path or {}) do add[p] = true end
@@ -50,7 +50,7 @@ if A.json then lab.write(A.json, lab.json({ rows = rows })) end
 -- 2. cheapest allocated nodes to refund (leaf nodes only: removing them does not cut the tree)
 local cost = {}
 for id, n in pairs(spec.nodes) do
-  if n.alloc and not n.ascendancyName and n.type ~= "ClassStart" and n.type ~= "AscendClassStart" then
+  if n.alloc and not lab.isQuest(n) and not n.ascendancyName and n.type ~= "ClassStart" and n.type ~= "AscendClassStart" then
     local leaf = (#(n.depends or {}) <= 1)
     if leaf then
       local o = calc({ removeNodes = { [n] = true } }, false, nil, false)

@@ -67,10 +67,16 @@ for name, item in pairs(main.uniqueDB.list or {}) do
 end
 table.sort(uniques, function(a, b) return a.name < b.name end)
 local quests = {}
-for _, q in ipairs(data.questRewards or {}) do
-	quests[#quests + 1] = { info = q.Info, act = q.Act, area = q.Area, description = q.Description,
-		stat = q.Stat, options = q.Options }
+local from = lab.readJSON(lab.ROOT .. "/configs/standard.json").quests
+for _, n in pairs(build.spec.tree.nodes) do
+	if lab.isQuest(n) then
+		local opts
+		for _, o in ipairs(n.options or {}) do opts = opts or {} opts[#opts + 1] = table.concat(o.sd or {}, " / ") end
+		quests[#quests + 1] = { name = n.dn, from = from[n.dn] and from[n.dn].from, stat = not opts and table.concat(n.sd, " / ") or nil, options = opts }
+	end
 end
+table.sort(quests, function(a, b) return a.name < b.name end)
+os.execute("mkdir -p \"" .. lab.ROOT .. "/out\"")
 lab.write(A.out or (lab.ROOT .. "/out/gamedata.json"), lab.json({ pob = lab.versions().POB_COMMIT,
 	gems = gems, bases = bases, uniques = uniques, quests = quests }))
 lab.say("wrote %d gems, %d bases, %d uniques, %d quest rewards", #gems, #bases, #uniques, #quests)

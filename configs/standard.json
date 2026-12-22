@@ -1,17 +1,88 @@
 {
-  "description": "Standard fight used to compare builds. Every config input is reset to Path of Building's default (enemy = Guardian/Pinnacle boss, endgame resistance penalty, no conditions, no charges, no buffs), quest rewards are switched on, choice rewards are set below, then each build profile may switch on only what it can justify, with a reason.",
-  "version": 1,
-  "questChoices": {
-    "questAct 2Valley of the TitansMedallion": "30% increased Charm Charges Gained",
-    "questAct 3Venom CryptsVenom Draught": "30% increased Elemental Ailment Threshold",
-    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
-    "questAct 4Halls Of The DeadTawhoa's Test": "+5% to Lightning Resistance",
-    "questAct 4Halls Of The DeadTasalio's Test": "+5% to Cold Resistance",
-    "questAct 4Halls Of The DeadNgamahu's Test": "+5% to Fire Resistance",
-    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Life Recovery from Flasks",
-    "questInterlude 2QimahSeven Pillars": "+5% to all Elemental Resistances"
+  "description": "Standard fight used to compare builds. Every config input is reset to Path of Building's default (enemy = Guardian/Pinnacle boss, endgame resistance penalty, no conditions, no charges, no buffs), the campaign quest rewards are taken as listed in 'quests', then each build profile may switch on only what it can justify, with a reason.",
+  "version": 2,
+  "quests": {
+    "Head of the Winter Wolf": {
+      "take": true,
+      "from": "Act 1, Beira"
+    },
+    "Gembloom Skull": {
+      "take": true,
+      "from": "Act 1, King In The Mists"
+    },
+    "Candlemass' Essence": {
+      "take": true,
+      "from": "Act 1, Candlemass"
+    },
+    "Clan Relics": {
+      "take": "Kabala Clan Relic",
+      "from": "Act 2, Medallion"
+    },
+    "Sisters of Garukhan": {
+      "take": true,
+      "from": "Act 2, Sisters of Garukhan Shrine"
+    },
+    "Gemrot Skull": {
+      "take": true,
+      "from": "Act 3, Ignagduk"
+    },
+    "Venom Draught": {
+      "take": "Venom Draught of the Veil",
+      "from": "Act 3, Venom Draught"
+    },
+    "The Flame Core": {
+      "take": true,
+      "from": "Act 3, Blackjaw"
+    },
+    "Eye of Hinekora": {
+      "take": true,
+      "from": "Act 4, Silent Hall"
+    },
+    "Karui Lesson": {
+      "take": "Kaom's Lesson",
+      "from": "Act 4, Tribal Medicine"
+    },
+    "Tattoo of Tawhoa": {
+      "take": "Lightning Tattoo of Tawhoa",
+      "from": "Act 4, Tawhoa's Test"
+    },
+    "Tattoo of Tasalio": {
+      "take": "Cold Tattoo of Tasalio",
+      "from": "Act 4, Tasalio's Test"
+    },
+    "Tattoo of Ngamahu": {
+      "take": "Fire Tattoo of Ngamahu",
+      "from": "Act 4, Ngamahu's Test"
+    },
+    "Goddess of Justice": {
+      "take": "30% increased Life Recovery from Flasks",
+      "from": "Act 4, Goddess of Justice"
+    },
+    "Mysterious Vial": {
+      "take": true,
+      "from": "Act 5, Mysterious Vial"
+    },
+    "Gemcrust Skull": {
+      "take": true,
+      "from": "Act 5, The Blighted"
+    },
+    "Vorana's Boon": {
+      "take": false,
+      "from": "Endgame, Expedition logbook quest"
+    },
+    "Uhtred's Boon": {
+      "take": false,
+      "from": "Endgame, Expedition logbook quest"
+    },
+    "Medved's Boon": {
+      "take": false,
+      "from": "Endgame, Expedition logbook quest"
+    }
   },
   "set": {
-    "enemyIsBoss": { "value": "Pinnacle", "why": "compare against a pinnacle boss (PoB default, stated so it never drifts)" }
+    "enemyIsBoss": {
+      "value": "Pinnacle",
+      "why": "compare against a pinnacle boss (PoB default, stated so it never drifts)"
+    }
   }
 }

@@ -21,7 +21,7 @@
       "why": "Flame Breath crits several times a second while channelling"
     }
   },
-  "notes": "Rage and channel uptime come from the fight simulator (lua/fight.lua, profile.fight). Chill is NOT assumed: nothing in the build applies it reliably to bosses (sweep shows +16% if it did).",
+  "notes": "Rage and channel uptime come from the fight simulator (lua/fight.lua, profile.fight). Chill is NOT assumed: nothing in the build applies it reliably to bosses (sweep shows +16% if it did). Blazing Critical (own checkbox since PoB 0.27) is NOT ticked: it sits on Rend and lasts 5 s after a Rend crit, so it covers only the start of each breath (+8.0% while up; always on before 0.27).",
   "fight": {
     "skills": [
       "Flame Breath",

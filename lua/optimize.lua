@@ -78,7 +78,7 @@ else
 		setup(A.build)
 		if build.spec.curAscendClassName ~= donorName then lab.log("WARN donor ascendancy " .. tostring(donorName) .. " differs from base") end
 		build.spec:RestoreUndoState(donor)
-		build.spec:BuildAllDependsAndPaths()
+		lab.applyQuests(profile) -- the donor's tree brings its own quest rewards
 		lab.frames(3)
 		lab.say("DONOR tree from %s: main=%d ws=%s (base main=%d ws=%s)", A["tree-from"], mainCount(), wsSig(), guards.main, guards.ws)
 	end
@@ -99,7 +99,7 @@ local function cur() return evalOv({}) end
 ---------------------------------------------------------------- tree moves
 local BAD = state and state.bad or {}
 local function swappable(n)
-	return n.alloc and n.type ~= "Socket" and n.type ~= "Keystone" and not n.isJewelSocket and not n.containJewelSocket
+	return n.alloc and not lab.isQuest(n) and n.type ~= "Socket" and n.type ~= "Keystone" and not n.isJewelSocket and not n.containJewelSocket
 		and not n.ascendancyName and n.type ~= "ClassStart" and n.type ~= "AscendClassStart" and (n.allocMode or 0) == 0
 end
 
@@ -136,7 +136,7 @@ local function fill(budget)
 		local base = cur()
 		local best, bestG
 		for id, n in pairs(build.spec.nodes) do
-			if not n.alloc and not BAD[tostring(id)] and n.path and #n.path > 0 and #n.path <= left
+			if not n.alloc and not lab.isQuest(n) and not BAD[tostring(id)] and n.path and #n.path > 0 and #n.path <= left
 				and n.modKey ~= "" and not n.ascendancyName and n.type ~= "ClassStart" and n.type ~= "AscendClassStart"
 				and not n.isMultipleChoiceOption then
 				-- a path through an already-allocated (weapon-set) node would convert it to a main

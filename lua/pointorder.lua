@@ -37,7 +37,7 @@ local ascName = {}
 for id, n in pairs(spec.allocNodes) do
 	if n.ascendancyName then
 		if n.type ~= "AscendClassStart" then asc[#asc + 1] = n ascName[n.id] = n.dn end
-	elseif n.type ~= "ClassStart" then
+	elseif n.type ~= "ClassStart" and not lab.isQuest(n) then
 		-- weapon-set nodes are ordered too (main nodes can sit behind them); they are labelled
 		final[id] = true
 		if (n.allocMode or 0) ~= 0 then ws[#ws + 1] = n wsMode[id] = n.allocMode end
@@ -63,7 +63,8 @@ local keepState = { classId = undo.classId, ascendClassId = undo.ascendClassId, 
 	hashList = {}, weaponSets = {}, hashOverrides = {}, masteryEffects = {}, treeVersion = undo.treeVersion }
 -- keep class start and the ascendancy (Oracle's Entwined Realities etc. change what can be allocated)
 for id, n in pairs(spec.allocNodes) do
-	if n.type == "ClassStart" or n.ascendancyName then keepState.hashList[#keepState.hashList + 1] = id end
+	if lab.isQuest(n) then keepState.hashOverrides[id] = undo.hashOverrides[id] end
+	if n.type == "ClassStart" or n.ascendancyName or lab.isQuest(n) then keepState.hashList[#keepState.hashList + 1] = id end
 end
 spec:RestoreUndoState(keepState)
 spec:BuildAllDependsAndPaths()

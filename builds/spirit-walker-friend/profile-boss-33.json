@@ -1,47 +1,49 @@
 {
- "name": "Spirit Walker friend, level 33-34 boss view (support ranking)",
- "skills": [
-  "Wild Protector",
-  "Skeletal Sniper",
-  "Skeletal Warrior"
- ],
- "defense": {
-  "metric": "blend",
-  "weight": 0.5
- },
- "config": {
-  "questAct 3Azak BogIgnagduk": {
-   "value": false,
-   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  "name": "Spirit Walker friend, level 33-34 boss view (support ranking)",
+  "skills": [
+    "Wild Protector",
+    "Skeletal Sniper",
+    "Skeletal Warrior"
+  ],
+  "defense": {
+    "metric": "blend",
+    "weight": 0.5
   },
-  "questAct 3Jiquani's MachinariumBlackjaw": {
-   "value": false,
-   "why": "level 33 (Act 3): quest not reached or not confirmed done"
+  "config": {
+    "enemyIsBoss": {
+      "value": "Boss",
+      "why": "boss fight: single target, where support choice is measurable (pack clear like Minion Splash is not)"
+    },
+    "enemyLevel": {
+      "value": 35,
+      "why": "leveling view: level 33 character, Act 3 monsters around area level 33-37"
+    },
+    "resistancePenalty": {
+      "value": 0,
+      "why": "leveling view: PoE2 1.0 applies no resistance penalty before Act 4 (assumption, same as the Gemling friend)"
+    }
   },
-  "questAct 4Eye of HinekoraSilent Hall": {
-   "value": false,
-   "why": "level 33 (Act 3): quest not reached or not confirmed done"
-  },
-  "questInterlude 2Khari CrossingMolten Shrine": {
-   "value": false,
-   "why": "level 33 (Act 3): quest not reached or not confirmed done"
-  },
-  "questInterlude 3Kriar VillageLythara": {
-   "value": false,
-   "why": "level 33 (Act 3): quest not reached or not confirmed done"
-  },
-  "enemyIsBoss": {
-   "value": "Boss",
-   "why": "boss fight: single target, where support choice is measurable (pack clear like Minion Splash is not)"
-  },
-  "enemyLevel": {
-   "value": 35,
-   "why": "leveling view: level 33 character, Act 3 monsters around area level 33-37"
-  },
-  "resistancePenalty": {
-   "value": 0,
-   "why": "leveling view: PoE2 1.0 applies no resistance penalty before Act 4 (assumption, same as the Gemling friend)"
+  "notes": "Support ranking only. Score = geometric mean of the three minion DPS x toughness; read per-skill numbers too.",
+  "quests": {
+    "Gemrot Skull": {
+      "value": false,
+      "why": "level 33 (Act 3): quest not reached or not confirmed done"
+    },
+    "The Flame Core": {
+      "value": false,
+      "why": "level 33 (Act 3): quest not reached or not confirmed done"
+    },
+    "Eye of Hinekora": {
+      "value": false,
+      "why": "level 33 (Act 3): quest not reached or not confirmed done"
+    },
+    "Mysterious Vial": {
+      "value": false,
+      "why": "level 33 (Act 3): quest not reached or not confirmed done"
+    },
+    "Gemcrust Skull": {
+      "value": false,
+      "why": "level 33 (Act 3): quest not reached or not confirmed done"
+    }
   }
- },
- "notes": "Support ranking only. Score = geometric mean of the three minion DPS x toughness; read per-skill numbers too."
 }

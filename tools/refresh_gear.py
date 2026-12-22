@@ -14,9 +14,12 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from decode import decode  # noqa: E402
 
 # campaign quests a leveling character has usually NOT done below this level (rewards: res, life, Spirit)
-QUESTS = [("questAct 2Spires of DesharSisters of Garukhan Shrine", 28), ("questAct 3Azak BogIgnagduk", 38),
-          ("questAct 3Jiquani's MachinariumBlackjaw", 40), ("questAct 4Eye of HinekoraSilent Hall", 50),
-          ("questInterlude 2Khari CrossingMolten Shrine", 57), ("questInterlude 3Kriar VillageLythara", 60)]
+QUESTS = [("Sisters of Garukhan", 28), ("Gemrot Skull", 38),
+          ("The Flame Core", 40), ("Eye of Hinekora", 50),
+          ("Mysterious Vial", 57), ("Gemcrust Skull", 60)]
+
+# tree node ids of the campaign rewards every finished campaign has some of (PoB 0.27 TreeData, isQuestReward)
+QUEST_NODES = {"34570", "46213", "17386", "49308", "14354", "49123", "9654", "48343", "55625"}
 
 
 def run(cmd, cwd=ROOT):
@@ -47,6 +50,7 @@ def main():
     if level <= 1 or not spec or spec.group(1).count(',') < 1:
         sys.exit('This code has no passive tree (level 1, one node). In Path of Building, import the character with '
                  '"Passive Tree and Jewels" ticked, then export again (GOTCHAS #66).')
+    has_quests = bool(QUEST_NODES & set(spec.group(1).split(',')))
     gems = set(re.findall(r'nameSpec="([^"]+)"', xml))
     want = next(s['use'] for s in C['skills'] if level <= s['to'])
     skills = [s for s in want if s in gems]
@@ -59,9 +63,11 @@ def main():
     profile = {
         "name": f"{A.char} level {level} view (gear card, made by tools/refresh_gear.py)",
         "skills": skills, "defense": {"metric": "blend", "weight": 0.5},
+        # PoB 0.27+ codes list the quest rewards the character really has; older codes don't, so guess by level
+        "quests": "from code" if has_quests else {
+            q: {"value": False, "why": f"level {level}: quest usually done around level {lv} (typical, not checked)"}
+            for q, lv in QUESTS if level < lv},
         "config": {
-            **{q: {"value": False, "why": f"level {level}: quest usually done around level {lv} (typical, not checked)"}
-               for q, lv in QUESTS if level < lv},
             "enemyIsBoss": {"value": "None", "why": "leveling view: normal monsters near the character's level"},
             "enemyLevel": {"value": min(level + 2, 83), "why": f"level {level} character, monsters around level {min(level + 2, 83)}"},
             **({"resistancePenalty": {"value": 0, "why": "campaign: penalty not modelled; resistances are tracked on the Stats card"}} if level < 65 else {}),
