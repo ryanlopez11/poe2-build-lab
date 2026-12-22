@@ -1,16 +1,16 @@
 # Flameblast Ignite Gemling: Complete Guide (PoE2 1.0)
 
-2026-12-13 ·
+2026-12-22 · Numbers re-checked on Path of Building 0.27. The advice holds; the full channel is slower with Doedre's Tenure than we said
 
 ## At a glance
 
-Flameblast Ignite Gemling is the strongest Mercenary build we found on the 1.0 ladder. You channel Flameblast for about 2 seconds, release a huge fire explosion, and the explosion leaves a burn (Ignite) that does most of the damage. It is a boss killer first and a map clearer second.
+Flameblast Ignite Gemling is the strongest Mercenary build we found on the 1.0 ladder. You channel Flameblast for 2 to 3 seconds, release a huge fire explosion, and the explosion leaves a burn (Ignite) that does most of the damage. It is a boss killer first and a map clearer second.
 
 |  | Value | What it means |
 |---|---|---|
 | Rank | #1 of 16 top Mercenary builds | Re-scored under one fair test setup, not the players' own numbers |
-| Damage, top player's gear | 7.6 million DPS | Optimised passive tree, single boss |
-| Damage, cheap gear | about 1.5 million DPS | No expensive staff or amulet mods; still about 4× the #2 build |
+| Damage, top player's gear | 8.7 million DPS | Optimised passive tree, single boss |
+| Damage, cheap gear | about 1.7 million DPS | No expensive staff or amulet mods. The other Mercenary builds were not re-scored on 0.27 |
 | Toughness (EHP) | 7,700 (optimised tree) / 9,100 (ladder tree) | Low. Play carefully around big boss slams |
 | Biggest single hit you survive | about 3,400 | Chaos damage is your weak spot |
 | Popularity | 24% of all Gemlings, about 760 characters | A real trend, not one player |
@@ -19,19 +19,19 @@ Flameblast Ignite Gemling is the strongest Mercenary build we found on the 1.0 l
 
 **Is it worth playing?** Yes for a new player who can wait until level 52 for the main skill. The two uniques that make the build work cost under 1 Divine together. The expensive parts (a +5 Fire staff and a +3 Spell amulet) multiply the damage, but the build is already top-tier without them.
 
-**One honest caveat.** Path of Building cannot show Flameblast's real damage: it scores every release as if you had not channelled at all. The numbers here come from our own model of a full 10-stage channel. When you first get Flameblast, check the in-game tooltip at full channel against the numbers in the last section.
+**One honest caveat.** Path of Building 0.27 can set Flameblast's stages (set the **Stages** box on the gem to 10), but it still doesn't know that one release takes a whole channel. The numbers here come from our own model of that. When you first get Flameblast, check the in-game tooltip at full channel against the numbers in the last section.
 
 ## How the build works
 
 Every release of Flameblast does two things: a big fire hit, and an Ignite that burns the enemy. The Ignite is about 97% of your damage, so almost everything in the build makes the burn stronger.
 
-- **Channel to 10 stages, then let go.** Each stage makes the explosion bigger and stronger. A full channel takes about 1.9 seconds.
+- **Channel to 10 stages, then let go.** Each stage makes the explosion bigger and stronger. A full channel takes about 1.7 seconds on the finished gear, or 2.7 with Doedre's Tenure (PoB adds the gloves' +0.1 seconds to each of the 10 stages; not checked in game).
 - **Blackflame ring** turns your Ignite into chaos damage and gives +118% Ignite magnitude. Bosses resist chaos far less than fire.
 - **Withering Presence** (a Spirit aura) stacks Withered on enemies. Blackflame stops Withered from wearing off on burning enemies, so it reaches 10 stacks and keeps raising the damage they take.
 - **Gemling ascendancy: Advanced Thaumaturgy** gives each skill an extra effect from gem quality. It is worth more than double damage. It sits behind Essence of Virtue, so it comes with your second ascendancy trial.
 - **Weapon swap: crossbow.** Your second weapon set is a crossbow for Oil Grenade (enemies take more fire damage), Artillery Ballista and Rapid Shot. You also level with this crossbow.
 
-The burn lasts about 2.8 seconds and a full channel-and-release takes about 2.5, so a boss is never without it if you keep channelling.
+The burn lasts about 2.8 seconds. A full channel-and-release takes about 3.3 with Doedre's Tenure, so the boss is without it for about half a second each cycle (already counted in the numbers). Without the gloves it is 2.3 and the burn never drops.
 
 ## Gem plan by level
 
@@ -62,7 +62,7 @@ Every skill gem starts with 2 support sockets. A Lesser Jeweller's Orb adds a 3r
 | **Frost Bomb** | 1 | None needed. Its job is the Exposure debuff, not its own damage |  |  |  |
 | **Withering Presence** | 22 | None needed before 52. Its Withered makes enemies take more chaos damage, and your damage is fire until Blackflame turns Ignite into chaos (not measured in PoB) |  |  |  |
 
-**How these were picked (PoB, 16 Dec).** For each skill, every support you can cut at that stage was tried alone, then every 2-, 3- and 4-support set from the best 9. Done three times: on a real level 13 Mercenary (tiers 1-3), the same friend at level 22 (tiers 1-4), and that level 22 character set to level 40 with Oil Grenade added (tiers 1-5; a projection, not a real level 40 character). The order held at every stage, except the swaps written in the table.
+**How these were picked (PoB, 16 Dec; re-run on PoB 0.27 on 22 Dec with the same result).** For each skill, every support you can cut at that stage was tried alone, then every 2-, 3- and 4-support set from the best 9. Done three times: on a real level 13 Mercenary (tiers 1-3), the same friend at level 22 (tiers 1-4), and that level 22 character set to level 40 with Oil Grenade added (tiers 1-5; a projection, not a real level 40 character). The order held at every stage, except the swaps written in the table.
 
 | Skill | Best set in PoB | vs. the old list |
 |---|---|---|
@@ -83,14 +83,16 @@ You will not have six sockets on day one. Add the supports from the top down: ea
 | Order | Support gem | Tier | Damage it adds | What it does |
 |---|---|---|---|---|
 | 1 | Searing Flame I, then II | 2 / 3 | 27% | Stronger Ignite |
-| 2 | Considered Casting | 2 | 26% | More spell damage, slower cast (fine for a channel) |
+| 2 | Considered Casting | 2 | 20% | More spell damage, slower cast (fine for a channel) |
 | 3 | Concentrated Area | 1 | 23% | Smaller explosion, more damage |
 | 4 | Controlled Destruction | 1 | 17% | More spell damage, no critical hits (you do not need crits) |
-| 5 | Burgeon I, then II | 1 / 4 | 17% | More damage the longer you channel |
+| 5 | Burgeon I, then II | 1 / 4 | 29% (17% without Doedre's) | 20% more damage per second channelled, up to 40% (II) |
+
+**Burgeon II moves to 1st once a full channel takes 2 seconds or longer** (with Doedre's Tenure, or while your cast speed is low). PoB counts whole seconds, so it gives 40% from 2 seconds and 20% below that. If the game counts part seconds, it is good either way (not checked in game).
 
 Do not swap Controlled Destruction for a crit support: the build has an 8% crit chance and gains nothing from crits.
 
-**Checked again 16 Dec (PoB, finished build).** Every tier 1-5 support was tried alone, then every 5-support set from the best 10. This exact set came out on top (7,583,151). Burgeon II, Deliberation and Controlled Destruction are within 0.5% of each other for the 5th slot. One support beat it on paper: **Hourglass** (+8% instead of Burgeon II), but it puts a long cooldown on Flameblast and PoB's number ignores the cooldown, so it is not recommended until someone tests it in game.
+**Checked again 22 Dec (PoB 0.27, finished build).** This set scores 8,690,856. Deliberation instead of Controlled Destruction is within 0.5%. The full search (every tier 1-5 support alone, then every 5-support set from the best 10) was on 16 Dec: one support beat the set on paper, **Hourglass**, but it puts a long cooldown on Flameblast and PoB's number ignores the cooldown, so it is not recommended until someone tests it in game.
 
 ### Other skills in the finished build
 
@@ -166,8 +168,8 @@ Damage comes almost entirely from three items: the staff, the amulet and the Bla
 
 | Slot | What to get | Approx. cost |
 |---|---|---|
-| Ring 1 | **Blackflame** (unique). Do not play the build without it: it halves your damage when missing | ~14 Chaos |
-| Gloves | **Doedre's Tenure** (unique): 100% increased Spell Damage | ~1 Chaos |
+| Ring 1 | **Blackflame** (unique). Do not play the build without it: you lose 39% of your damage | ~14 Chaos |
+| Gloves | **Doedre's Tenure** (unique): 100% increased Spell Damage, but a slower channel. Still +22% damage over rare gloves (PoB). If your resistances aren't at 75%, wear rare gloves with resistances until they are | ~1 Chaos |
 | Staff | A Chiming Staff (the only staff that grants Sigil of Power; needs level 25 and 46 Intelligence). Look for **+Level of all Fire Spell Skills** or **+Level of all Spell Skills**, then cast speed | cheap at +2/+3 |
 | Amulet | **+Level of all Spell Skills** if you can afford it; otherwise life + resistances | varies |
 | Everything else | Life, armour, resistances to 75%, chaos resistance when you can | cheap |
@@ -179,19 +181,20 @@ Optimised tree, standard boss test. Each row removes one more expensive part fro
 
 | Gear | DPS |
 |---|---|
-| Top player's full gear | 7.58M |
-| Staff without its desecrated “72% more Spell Damage” | 4.40M |
-| Staff also without “Gain 50% of Damage as Extra Fire” | 2.98M |
-| Staff at +3 instead of +5 Fire spell levels | 2.24M |
-| Amulet without “+3 to Level of all Spell Skills” (**budget setup**) | 1.46M |
-| Budget setup without Blackflame | 0.76M |
+| Top player's full gear | 8.69M |
+| Staff without its desecrated “72% more Spell Damage” | 5.05M |
+| Staff also without “Gain 50% of Damage as Extra Fire” | 3.42M |
+| Staff at +3 instead of +5 Fire spell levels | 2.56M |
+| Amulet without “+3 to Level of all Spell Skills” (**budget setup**) | 1.66M |
+| Budget setup with rare gloves (life, resistances) instead of Doedre's Tenure | 1.36M, and 7% more toughness |
+| Budget setup without Blackflame | 1.01M |
 
 ### Upgrade order once you have currency
 
 1. Staff: +Fire spell levels (each level is worth a lot), then “Gain % of Damage as Extra Fire”.
-2. Amulet: +3 to Level of all Spell Skills (+35%).
-3. Second ring: +1 to Level of all Spell Skills (+15%), plus fire damage and resistances.
-4. Belt: “increased Spell Damage during any Flask Effect” (+8%).
+2. Amulet: +3 to Level of all Spell Skills (+56%).
+3. Second ring: +1 to Level of all Spell Skills (+16%), plus fire damage and resistances.
+4. Belt: “increased Spell Damage during any Flask Effect” (+5% at a 35% roll).
 5. Chaos resistance on any piece: it is your smallest max hit.
 
 ### The top player's items, for reference
@@ -223,7 +226,7 @@ Not tested in game yet. If nothing lights up, try one word at a time. The box ma
 
 1. Swap to the crossbow and throw **Oil Grenade** on the boss.
 2. Swap back to the staff. Cast **Sigil of Power** under yourself.
-3. Stand in the sigil and **channel Flameblast to full** (about 1.9 seconds), then let go.
+3. Stand in the sigil and **channel Flameblast to full** (2 to 3 seconds), then let go.
 4. Repeat step 3. Re-throw Oil Grenade and re-cast the sigil when they run out.
 5. When the boss winds up a big attack, stop channelling and dodge-roll. The roll casts a free Tornado (Cast on Dodge).
 
@@ -235,6 +238,7 @@ Short channels clear packs fine; you do not need 10 stages on white and blue mon
 
 ### Staying alive
 
+- **Mana:** on the finished gear Flameblast costs 201 mana per second of channelling against 60 regenerated, from a pool of 840 (PoB). That is about two full releases before you need the mana flask. Not checked in game.
 - Toughness is the weak side of this build: 7,700 EHP with the optimised tree.
 - Keep **Virtuous Barrier** up at all times (+17% toughness).
 - Chaos damage is your smallest max hit. Add chaos resistance wherever gear allows.
@@ -259,25 +263,27 @@ Build uniques (Blackflame, Doedre's Tenure, Ngamahu's Chosen) show with a pink b
 
 **PoB codes** (import into Path of Building with Import/Export → Import from code):
 
-- flameblast-gemling-pob-code (optimised tree).txt: the recommended tree, 7.58M DPS / 7,726 EHP.
-- flameblast-gemling-pob-code (ladder player tree).txt: the original level-93 character, 5.22M DPS / 9,118 EHP; safer.
+- flameblast-gemling-pob-code (optimised tree).txt: the recommended tree, 8.69M DPS / 7,726 EHP.
+- flameblast-gemling-pob-code (ladder player tree).txt: the original level-93 character, 5.98M DPS / 9,118 EHP; safer.
 
-In Path of Building, Flameblast will show only about 57k damage, because it ignores channel stages. That is expected (see the next section).
+In Path of Building 0.27, set Flameblast's **Stages** box to 10. The number will still differ from ours, because PoB treats every stage as a separate cast (see the next section).
 
 ## What's checked and what isn't
 
-All numbers come from Path of Building 0.25.0 run headless on a standard boss test (pinnacle boss, quest rewards on, no buffs). The build may assume two things only: the boss is always ignited (Flameblast ignites 100% of the time) and Withered sits at 10 stacks (Blackflame keeps it from expiring).
+All numbers come from Path of Building 0.27.0 (22 Dec) run headless on a standard boss test (pinnacle boss, quest rewards on, no buffs). The build may assume two things only: the boss is always ignited (Flameblast ignites 100% of the time) and Withered sits at 10 stacks (Blackflame keeps it from expiring).
 
 | Tree | DPS | Hit part | Ignite part | EHP | Smallest max hit |
 |---|---|---|---|---|---|
-| Optimised | 7,583,151 | 234,267 | 7,348,884 | 7,726 | 3,387 |
-| Ladder player (OchenDobry, level 93) | 5,218,157 |  |  | 9,118 | 3,380 |
+| Optimised | 8,690,856 | 250,519 | 8,440,337 | 7,726 | 3,387 |
+| Ladder player (OchenDobry, level 93) | 5,978,226 |  |  | 9,118 | 3,380 |
 
-**How the Flameblast number is built.** Path of Building has no setting for Flameblast's stages, so it scores every release at 0 stages. Our model sets 10 stages and divides one release by the full cycle: a 1.86 s channel plus a 0.6 s release. Ignite is sized for one release per burn (about 2.8 s), not the 16 hits Path of Building would assume.
+**How the Flameblast number is built.** Our model sets 10 stages and divides one release by the full cycle: a 2.69 s channel (with Doedre's Tenure) plus a 0.6 s release. Ignite is sized for one release per burn (about 2.8 s), not the 16 hits Path of Building would assume.
+
+**Why it went up from 7.58M (13 Dec).** Nothing in the game changed. The old model scored 11 stages instead of 10, and Path of Building 0.25 ignored the slower casting on Doedre's Tenure. The slower channel costs time, but it also doubles Burgeon II's bonus.
 
 **Not yet checked in game:**
 
-- The 0.6 s release animation and the damage per stage. Check the Flameblast tooltip at full channel against a hit of about 576k (optimised tree, full gear).
+- The 0.6 s release animation, the damage per stage, and whether Doedre's Tenure really slows every stage. Test: time a full channel with and without the gloves. About 1 second longer means PoB is right.
 - Leveling supports: ranked in PoB on a real level 13 and level 22 Mercenary, and a level 40 projection of the same character (16 Dec). The level 40 numbers use level 22 gear. Double Barrel and Streamlined Rounds change how bolts reload; PoB models reload, but that wasn't checked in game. Supports the top player uses on Sigil of Power, Withering Presence, Oil Grenade (endgame) and Cast on Dodge change uptime or area, which PoB doesn't score: copied, not ranked. Support tier timing (when T3 and T4 supports drop) is approximate. Incendiary Shot's pellets are modelled at 3 per shot; the real number isn't measured.
 - The optimised tree was searched with an earlier version of the model. The ranking of nodes should hold, but a re-run could shift a point or two.
 - Prices are poe.ninja values from Dec 13 and move during the league.

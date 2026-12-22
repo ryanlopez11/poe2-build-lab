@@ -173,7 +173,7 @@ window.LIBRARY = {
             "58: cut Eternal Rage (tier 14), but it reserves 100 Spirit (PoB): with Herald of Ash (30) you need 130. Until then Rend with Rage II is your Rage refill, and it is faster (about 8.7 Rage/s vs 3.5/s from a level 14 Eternal Rage, PoB). Spirit: the optional Act 5 quest The Blighted (Gemcrust Skull, +40; source, not checked in game), Spirit on gear.",
             "59: wear Voll's Protector. Power Charges on crit from now on.",
             "Comradery, Calculated Hunter, Hidden Forms and Everlasting Bloom stay locked until the 3rd trial (The Unseen Path), which comes after 60 (Ryan: not reached at 60 in Act 5). Take the unlocked nodes first."],
-          press: "Flame Breath", supports: "Elemental Armament II, Rapid Attacks II, Rageforged II, Burgeon II, Momentum",
+          press: "Flame Breath", supports: "Concentrated Area, Elemental Armament II, Burgeon II, Rageforged I, Deliberation last (ranked at 52; Burgeon II is gem-text maths, not PoB)",
           bar: "Eternal Rage, Rend, Oil Barrage, Cross Slash, Freezing Mark",
           passives: "Before the 3rd trial (PoB, level 60 code): Shapeshifted Skill Speed, Swift Claw, 2 Area Damage, 3 Critical Damage, Barbaric Strength (+23% damage). Mind Over Matter last (halves mana recovery). Locked nodes are last in the Build Planner.",
           gear: "Voll's Protector body. Kaom's Heart is the tankier option (fewer charges)." },
@@ -191,7 +191,7 @@ window.LIBRARY = {
         { from: 79, to: 100, title: "Maps: final weapon", do: [
             "Maji Talisman base becomes wearable at 79 (100 Str, 67 Int).",
             "Switch the loot filter to Flame Breath Oracle 2-EarlyMaps, then 3-Endgame."],
-          press: "Flame Breath", supports: "Elemental Armament II, Rapid Attacks II, Rageforged II, Burgeon II, Momentum",
+          press: "Flame Breath", supports: "Concentrated Area, Rageforged II, Elemental Armament II, Deliberation, then Burgeon II as the 5th (PoB level 82, fight simulator; PoB can't measure Burgeon II, gem text says up to +40%). Don't use Elemental Focus or Immolate if you want Flame Breath to ignite",
           bar: "Eternal Rage, Rend, Oil Barrage, Cross Slash, Freezing Mark",
           passives: "Finish the Build Planner tree.",
           gear: "Maji Talisman. Full gear list in the complete guide." }
@@ -396,17 +396,17 @@ window.LIBRARY = {
                "Weapon set points: switch the tree to set 1 and spend them on the next numbers. Damage suddenly low? Press weapon swap once."],
       stages: [
         { from: 1, to: 9, title: "Act 1: Bloodied Blade", do: [
-            "Socket Bloodied Blade. Supports as you find them: Fire Attunement, then Rage I.",
+            "Socket Bloodied Blade. Supports as you find them: Rage I, then Brutality I (Brutality II when you find it).",
             "Equip a two-handed sword as soon as one drops (the leveling filter highlights them).",
             "Points 1-8 (Guts and Glory at 5)."],
-          press: "Bloodied Blade", supports: "Bloodied Blade: Fire Attunement, Rage I (PoB best at 12)",
+          press: "Bloodied Blade", supports: "Bloodied Blade: Rage I, Brutality I then II (PoB at 12)",
           bar: "Bloodied Blade", passives: "Points 1-8: Guts and Glory (5).",
           gear: "Two-handed sword with the most physical damage. Life and resistances elsewhere." },
         { from: 10, to: 21, title: "Herald and weapon set points", do: [
             "Herald of Blood (tier 4) once King in the Mists gives you 30 Spirit.",
             "Weapon set points from Act 1 quests: switch the tree to set 1, spend them on the next numbers.",
             "Fire and cold resistance on any gear that has it."],
-          press: "Bloodied Blade", supports: "Bloodied Blade: Fire Attunement, Rage I. Herald of Blood: none",
+          press: "Bloodied Blade", supports: "Bloodied Blade: Rage I, Brutality II. Herald of Blood: none",
           bar: "Herald of Blood", passives: "Points 9-24: Armed to the Teeth (11), Overwhelm (21), Curved Weapon (22).",
           gear: "Look for a better two-handed sword every town visit." },
         { from: 22, to: 39, title: "Cyclone and Master at Arms", do: [
@@ -414,29 +414,29 @@ window.LIBRARY = {
             "Cut a level-22 uncut skill gem into Cyclone. Drop Bloodied Blade. Hold Cyclone.",
             "Spin in bursts and use a mana flask: Cyclone costs more mana than you regenerate (PoB: 18/s vs 5/s at 22).",
             "2nd trial (~36): Passive Points, then Manifold Master; pick Weapon Mastery: Conviction."],
-          press: "Hold Cyclone", supports: "Cyclone: Rage I, Chaos Attunement (tier 3; Fire Attunement until found), Rapid Attacks II (tier 4). PoB best at 22",
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II (tier 2), Heavy Swing (tier 4; Chaos Attunement until found). PoB at 22, keeping full area",
           bar: "Herald of Blood", passives: "Points 25-46: Cruel Methods (27), jewel (28), Backup Plan (30), Battle Trance (40, +8 max Rage), Mass Hysteria (44).",
           gear: "Mana leech or mana regeneration on a ring. Resistances." },
         { from: 40, to: 57, title: "Tier 5 supports", do: [
-            "Cyclone supports: Rage I, Pure Brutality, Heft, Close Combat II (remove Chaos Attunement and Rapid Attacks II).",
+            "Add Heft (tier 5) as the 4th Cyclone support: Rage I, Brutality II, Heavy Swing, Heft. Keep Brutality II: Pure Brutality is worse (PoB 0.27).",
             "From 51: Blood Price helmet (~9 Chaos) only with a life leech ring; watch your life bar while spinning.",
             "Fire resistance before Act 3's end, all three at 75% before maps."],
-          press: "Hold Cyclone", supports: "Cyclone: Rage I, Pure Brutality, Heft, Close Combat II (PoB best at 40)",
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II, Heavy Swing, Heft (PoB at 40, keeping full area)",
           bar: "Herald of Blood", passives: "Points 47-72: Blazing Arms (47), Greatsword (point 58), Tempered Defences (64).",
           gear: "Two-handed sword with physical damage and attack speed. Strength on gear (about 103 by 62)." },
-        { from: 58, to: 79, title: "Berserk, 3rd trial, maps", do: [
-            "58: Berserk (tier 14). +19.7% damage (PoB).",
-            "62: Rapid Attacks II back in as the 5th Cyclone support.",
+        { from: 58, to: 79, title: "3rd trial, maps, maybe Berserk", do: [
+            "58: Berserk (tier 14) only if your life stays level while you spin: +17% damage, but it drains 4.3% of your life per second (PoB). On cheap gear leave it off, and never pair it with Blood Price.",
+            "62: Close Combat II as the 5th Cyclone support.",
             "3rd trial (after 60): Armour and Evasion, then Abundance. 4th trial (~75): Attack Damage, then Traditions of Combat, pick Karui Artefacts.",
             "Switch to the Meatloaf Cyclone 2-EarlyMaps filter in maps."],
-          press: "Hold Cyclone", supports: "Cyclone: Rage I, Pure Brutality, Heft, Close Combat II, Rapid Attacks II (PoB best at 62). Berserk, Herald of Blood: none",
-          bar: "Herald of Blood, Berserk", passives: "Points 73-101: Crushing Verdict (73), Colossal Weapon (76), Perpetual Motion (79), Battle Dance (81), jewel (89), Giantslayer (100).",
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II, Heavy Swing, Heft, Close Combat II (PoB at 62, keeping full area). Berserk, Herald of Blood: none",
+          bar: "Herald of Blood (Berserk once you have leech)", passives: "Points 73-101: Crushing Verdict (73), Colossal Weapon (76), Perpetual Motion (79), Battle Dance (81), jewel (89), Giantslayer (100).",
           gear: "Weapon with +3 to Level of all Melee Skills, then an amulet with the same." },
         { from: 80, to: 100, title: "Endgame", do: [
-            "Swap Rapid Attacks II for Rageforged II.",
+            "Swap Close Combat II for Rageforged II.",
             "Upgrade order: weapon, amulet, gloves, then Morior Invictus and the other defensive uniques.",
             "Switch to the 3-Endgame filter in tier 15+ maps."],
-          press: "Hold Cyclone", supports: "Cyclone: Rage I, Pure Brutality, Heft, Close Combat II, Rageforged II (PoB best, finished build)",
+          press: "Hold Cyclone", supports: "Cyclone: Rage I, Brutality II, Heavy Swing, Heft, Rageforged II (PoB, finished build, keeping full area)",
           bar: "Herald of Blood, Berserk", passives: "Points 102-121: Quick Sand, Sand in the Eyes, Passthrough Rounds, Iron Reflexes (113), Voracious, Crushing Judgement, jewel.",
           gear: "Full list in the guide." }
       ] }

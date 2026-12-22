@@ -1,6 +1,6 @@
 # The Meatloaf Guide: Cyclone Duelist (Master at Arms, PoE2 1.0)
 
-2026-12-18 ·
+2026-12-22 · Re-checked on Path of Building 0.27: new support order, and a warning about Berserk
 
 ## At a glance
 
@@ -10,8 +10,8 @@ You hold one button and spin through monsters with a big two-handed sword. It is
 |---|---|---|
 | Skill | Cyclone (tier 7, so level 22: PoB) | Hold the button to spin. You can walk while spinning (PoB: "usable while moving") |
 | Ascendancy | Master at Arms (Duelist) | 28,062 of the 1.0 ladder's Duelists are Master at Arms; Cyclone is the 8.2% using it as main skill (poe.ninja, 18 Dec) |
-| Damage, budget rares | 39,951 DPS | All passives, rare gear only (PoB, standard boss test) |
-| Damage, finished build | 300,693 DPS | Optimised tree, the top player's gear (PoB) |
+| Damage, budget rares | 47,579 DPS | All passives, rare gear only (PoB, standard boss test) |
+| Damage, finished build | 355,009 DPS | Optimised tree, the top player's gear (PoB) |
 | Toughness (EHP) | 6,385 budget / 39,720 finished | Armour build: physical hits hurt less, the finished build is very tanky (PoB) |
 | Difficulty | Easy to play, one thing to watch | Mana (and later life) cost of spinning, see "Staying alive" |
 | Good at | Packs, walking through maps, bosses that stand still | Big area, you move while hitting |
@@ -21,8 +21,8 @@ You hold one button and spin through monsters with a big two-handed sword. It is
 
 ## How the build works
 
-- **Cyclone** spins you in place or while walking, hitting everything around you many times a second (PoB: one hit every 0.19 s at level 22, 0.11 s finished).
-- **Rage:** the **Rage I** support makes every Cyclone hit give 3 Rage (PoB). Rage makes your attacks stronger (PoB sweep: +130% at 30 Rage on the finished build), and the Battle Trance notable raises the cap to 44 (PoB). Spinning keeps it full: average 43 of 44 in a boss fight (fight simulator).
+- **Cyclone** spins you in place or while walking, hitting everything around you many times a second (PoB: one hit every 0.25 s at level 22, 0.12 s finished).
+- **Rage:** the **Rage I** support makes every Cyclone hit give 3 Rage (PoB). Rage makes your attacks stronger (PoB sweep: +130% at 33 Rage on the finished build, +164% at 44), and the Battle Trance notable raises the cap to 44 (PoB). Spinning keeps it full: average 43 of 44 in a boss fight (fight simulator).
 - **Armour and life:** Strength nodes, Armour nodes and the Iron Reflexes keystone (all your evasion becomes armour) make physical hits small.
 - **Master at Arms:** Manifold Master gives a free Weapon Mastery (we pick Conviction: your physical hits are Lucky, +12.4% damage in PoB). Pit Fighter, Abundance and Traditions of Combat are defence and sustain nodes PoB can't score (0% in PoB: not measured).
 
@@ -34,10 +34,10 @@ You play two skills on the way up: **Bloodied Blade** from level 1, **Cyclone** 
 
 | Your level | Press this | Why |
 |---|---|---|
-| 1–21 | **Bloodied Blade** (tier 1) for everything | Area sword strike. Ranked best of the Duelist's level-1 skills at level 12 (PoB: 74 DPS with its supports; Charged Slash 58, Sand Scour and Engage lower) |
+| 1–21 | **Bloodied Blade** (tier 1) for everything | Area sword strike. Moves you forward into the pack and swings twice (gem text). PoB counts one swing, 71 DPS at level 12; Engage and Sand Scour show 94 and Charged Slash 79, but Engage knocks enemies away and Sand Scour steps you backwards (gem text). If both swings land, Bloodied Blade is ahead (not checked in game) |
 | 22–100 | **Hold Cyclone** (tier 7, level 22) | Your only damage button from here. Needs a **two-handed sword** (PoB: Cyclone "requires both hands"; this guide uses two-handed swords from level 1) |
 | 10+ | **Herald of Blood** (tier 4, 30 Spirit) on the bar, always on | Ladder players use it for pack clear. PoB scores it 0% on a single boss: not measured for packs |
-| 58+ | **Berserk** (tier 14, Spirit) always on | +19.7% damage (PoB, budget gear) |
+| 58+ | **Berserk** (tier 14, Spirit), **only once you leech or regenerate enough life** | +19% damage on budget gear, but it drains 4.3% of your life every second while you spin (PoB). Read "Staying alive" first |
 
 You get Spirit from quests: +30 King in the Mists (Act 1), +30 Ignagduk (Act 3), +40 The Blighted (Act 5, optional quest in the Blighted Crypt). The first two: PoB quest data. The Act 5 one: our 1.0 campaign notes, not re-checked.
 
@@ -49,25 +49,28 @@ Every skill gem starts with 2 support sockets. A Lesser Jeweller's Orb adds a 3r
 
 | Skill | From | 1st | 2nd | 3rd | 4th | 5th |
 |---|---|---|---|---|---|---|
-| **Bloodied Blade** | 1 | Fire Attunement (tier 1) | Rage I (tier 1) |  |  |  |
-| **Cyclone** | 22 | Rage I (tier 1) | Chaos Attunement (tier 3); Fire Attunement until you find one | Rapid Attacks II (tier 4) |  |  |
-| **Cyclone** | 40 | Rage I | Pure Brutality (tier 5) | Heft (tier 5) | Close Combat II (tier 5) |  |
-| **Cyclone** | 62 | Rage I | Pure Brutality | Heft | Close Combat II | Rapid Attacks II |
-| **Cyclone** | 80 | Rage I | Pure Brutality | Heft | Close Combat II | **Rageforged II** (tier 5) instead of Rapid Attacks II |
+| **Bloodied Blade** | 1 | Rage I (tier 1) | Brutality I (tier 1), then Brutality II (tier 2) |  |  |  |
+| **Cyclone** | 22 | Rage I (tier 1) | Brutality II (tier 2) | Heavy Swing (tier 4); Chaos Attunement (tier 3) until you find one |  |  |
+| **Cyclone** | 40 | Rage I | Brutality II | Heavy Swing | Heft (tier 5) |  |
+| **Cyclone** | 62 | Rage I | Brutality II | Heavy Swing | Heft | Close Combat II (tier 5) |
+| **Cyclone** | 80 | Rage I | Brutality II | Heavy Swing | Heft | **Rageforged II** (tier 5) instead of Close Combat II |
 | **Herald of Blood**, **Berserk** | — | None |  |  |  |  |
 
-At 40, take Chaos Attunement and Rapid Attacks II out and put in the three tier-5 supports (Rapid Attacks II comes back at 62 when you have a 5th socket).
+You only ever add to this list; the one swap is Rageforged II at 80. **Don't upgrade Brutality II to Pure Brutality:** it removes all fire, cold, lightning and chaos damage from the skill (gem text), and it scored lower at every stage in PoB.
 
-**How these were picked (PoB, 18 Dec).** For each skill and stage, every support you can cut at that level was tried alone, then every set from the best ones (`stagesupports.lua`), on a level 12, 22, 40 and 62 version of this build with rare gear for that level.
+**Bosses only: Concentrated Area (tier 1).** It gives 30% more damage and 50% less area (gem text). Swapped in for Heavy Swing at 22 and 80, Heft at 40 or Close Combat II at 62, it adds 6 to 11% damage (PoB). We left it out because you clear packs by walking through them and half the area hurts that. Fine if you want to swap it in for a hard boss.
+
+**How these were picked (PoB 0.27, 22 Dec).** For each skill and stage, every support you can cut at that level was tried alone, then every set from the best ones (`stagesupports.lua`), on a level 12, 22, 40 and 62 version of this build with rare gear for that level.
 
 | Stage | Best set in PoB | DPS | Unsupported |
 |---|---|---|---|
-| Bloodied Blade, level 12 | Fire Attunement, Rage I | 74 | 50 |
-| Charged Slash, level 12 (not used) | Elemental Penetration, Lightning Attunement | 58 |  |
-| Cyclone, level 22 | Rage I, Chaos Attunement, Rapid Attacks II | 305 (Fire Attunement instead: 301) | 151 |
-| Cyclone, level 40 | Rage I, Pure Brutality, Heft, Close Combat II | 2,276 | 735 |
-| Cyclone, level 62 | + Rapid Attacks II | 10,340 | 2,367 |
-| Cyclone, finished | Rageforged II, Heft, Pure Brutality, Rage I, Close Combat II | 301,191 | 163,467 (the ladder player's supports) |
+| Bloodied Blade, level 12 | Rage I, Brutality II | 71 (Brutality I: 68; the old Fire Attunement: 66) | 41 |
+| Cyclone, level 22 | Rage I, Brutality II, Heavy Swing | 443 (Chaos Attunement instead of Heavy Swing: 414; with Concentrated Area: 471) | 195 |
+| Cyclone, level 40 | Rage I, Brutality II, Heavy Swing, Heft | 2,691 (with Concentrated Area: 2,865) | 844 |
+| Cyclone, level 62 | + Close Combat II | 12,197 (with Concentrated Area: 13,520) | 2,644 |
+| Cyclone, finished | Rage I, Brutality II, Heavy Swing, Heft, Rageforged II | 355,009 (with Concentrated Area for Heavy Swing: 382,732) | 111,350 |
+
+**What changed on 22 Dec.** The list used to be Rage I, Pure Brutality, Heft, Close Combat II. The game's gems are the same; Path of Building 0.27 now counts three supports it used to score wrong (Brutality II and Concentrated Area as 0%, Heavy Swing as a loss) and no longer lets Pure Brutality keep elemental damage. On 0.27 the old list does 14 to 30% less damage than the new one, depending on the stage.
 
 Not ranked, because PoB can't judge them fairly: Hit and Run, Ambrosia, Living Lightning, Deliberation (conditions PoB can't see), and Rage II/III (they change how Rage is gained, which the fight simulator covers with Rage I).
 
@@ -75,33 +78,33 @@ Not ranked, because PoB can't judge them fairly: Hit and Run, Ambrosia, Living L
 
 | Order | Support | Tier | Damage lost if you take it out (PoB) | What it does |
 |---|---|---|---|---|
-| 1 | Rage I | 1 | 22.1% | 3 Rage per hit; keeps Rage full |
-| 2 | Pure Brutality | 5 | 22.3% | More physical damage |
-| 3 | Heft | 5 | 22.7% | More physical damage |
-| 4 | Close Combat II | 5 | 19.1% | More damage to enemies close to you (always, with Cyclone) |
-| 5 | Rageforged II | 5 | 37.1% | Spends Rage for more damage. Rage I refills it (not checked in game, see the last section) |
+| 1 | Rage I | 1 | 18.0% | 3 Rage per hit; keeps Rage full |
+| 2 | Brutality II | 2 | 22.7% | Extra physical damage, less elemental damage |
+| 3 | Heavy Swing | 4 | 17.8% | More physical damage, 10% slower hits |
+| 4 | Heft | 5 | 18.8% | Higher maximum physical damage |
+| 5 | Rageforged II | 5 | 26.4% | Spends Rage for more damage. Rage I refills it (not checked in game, see the last section) |
 
 ### Which gems to level first
 
-Only skill gems gain levels. Keep **Cyclone** at the highest level you can, then Berserk, then Herald of Blood. Quality on Cyclone helps too.
+Only skill gems gain levels. Keep **Cyclone** at the highest level you can, then Herald of Blood, then Berserk if you use it. Quality on Cyclone helps too.
 
 ## Leveling: level 1 to maps
 
 | Stage | Level (about) | Do this |
 |---|---|---|
-| Start | 1 | Make a **Duelist**. Socket **Bloodied Blade**, add Fire Attunement then Rage I as you find support gems. Equip any sword; switch to a **two-handed sword** as soon as one drops (the leveling filter highlights them). |
+| Start | 1 | Make a **Duelist**. Socket **Bloodied Blade**, add Rage I then Brutality I as you find support gems. Equip any sword; switch to a **two-handed sword** as soon as one drops (the leveling filter highlights them). |
 | Act 1 | 10 | **Herald of Blood** (tier 4) once King in the Mists gives you 30 Spirit. |
 | Act 1–2 | 12–20 | Points 1–24 on the tree. First weapon set points arrive in Act 1 (see the box under Passive tree order): spend them on the next numbers too. |
 | 1st trial | ~22 | **Trial of the Sekhemas or Trial of Chaos**: pick **Master at Arms**. Take Armour and Evasion, then **Pit Fighter**. |
-| Cyclone | 22 | Cut a level-22 uncut skill gem into **Cyclone**. Supports: Rage I, Chaos Attunement (Fire Attunement until found), Rapid Attacks II. Drop Bloodied Blade. From now on: **hold Cyclone**. |
+| Cyclone | 22 | Cut a level-22 uncut skill gem into **Cyclone**. Supports: Rage I, Brutality II, Heavy Swing (Chaos Attunement until found). Drop Bloodied Blade. From now on: **hold Cyclone**. |
 | 2nd trial | ~36 | Passive Points, then **Manifold Master**. It asks you to pick a Weapon Mastery: **Conviction**. |
-| Tier 5 supports | ~40 | Cyclone: Rage I, Pure Brutality, Heft, Close Combat II. |
+| Tier 5 supports | ~40 | Add **Heft** as the 4th Cyclone support. |
 | Blood Price | 51+ | Optional: **Blood Price** helmet (~9 Chaos, level 51). Spinning then costs life instead of mana. Read "Staying alive" first. |
-| Berserk | 58 | Socket **Berserk** (tier 14). |
-| 5th socket | ~62 | Add Rapid Attacks II back as the 5th Cyclone support. |
+| Berserk | 58+ | **Berserk** (tier 14) only when your life stays up while you spin. On cheap gear leave it off ("Staying alive"). |
+| 5th socket | ~62 | Add Close Combat II as the 5th Cyclone support. |
 | 3rd trial | ~65 (after 60 in 1.0) | Armour and Evasion, then **Abundance**. |
 | 4th trial | ~75 | Attack Damage, then **Traditions of Combat** → pick **Karui Artefacts**. |
-| Rageforged II | 80 | Swap Rapid Attacks II for Rageforged II. |
+| Rageforged II | 80 | Swap Close Combat II for Rageforged II. |
 
 Resistances are the most common reason new players die late in the campaign. Check them after every act: aim for 75% fire, cold and lightning before maps.
 
@@ -165,15 +168,15 @@ Jewel sockets at points 28, 89 and 121.
 
 | Gear | DPS | EHP |
 |---|---|---|
-| All rares (budget) | 39,951 | 6,385 |
-| + Blood Price helmet | 44,390 | 7,067 |
-| + weapon with +3 melee skill levels | 51,354 | 7,067 |
-| + amulet with +3 melee skill levels | 57,153 | 7,067 |
-| Top player's full gear | 300,693 | 39,720 |
+| All rares (budget) | 47,579 (39,894 without Berserk) | 6,385 |
+| + Blood Price helmet | 52,866 | 7,067 |
+| + weapon with +3 melee skill levels | 60,986 | 7,067 |
+| + amulet with +3 melee skill levels | 67,747 | 7,067 |
+| Top player's full gear | 355,009 | 39,720 |
 
 ### Upgrade order once you have currency
 
-Swapping each top-gear item for its budget version, one at a time (PoB): weapon −68.9% damage, amulet −22.1%, gloves −14.0% (and −32.7% toughness), helmet −10%, belt (Mageblood) −7.1% damage and −40.1% toughness, body (Morior Invictus) −5.3% damage and −40.4% toughness, boots 0% damage and −20.5% toughness, rings about −2% each. So: **weapon, amulet, gloves, then the defensive uniques.**
+Swapping each top-gear item for its budget version, one at a time (PoB): weapon −67.9% damage, amulet −21.1%, gloves −14.1% (and −32.7% toughness), helmet −10.0%, belt (Mageblood) −6.4% damage and −41.6% toughness, body (Morior Invictus) −5.3% damage and −40.4% toughness, boots 0% damage and −22.9% toughness, rings about −3% each. So: **weapon, amulet, gloves, then the defensive uniques.**
 
 ### The top player's items, for reference
 
@@ -199,7 +202,7 @@ Not tested in game yet. If nothing lights up, try one word at a time.
 
 ### Boss rotation (fight simulator)
 
-The fight simulator (`lua/fightsim.lua`, 60 s boss fight, every skill's numbers from PoB) tried every order of your bar skills. At every stage (22, 40, 62, finished) the best rotation is the same: **hold Cyclone, nothing else.** Rage stays full from Rage I (finished build: average 43.4 of 44 Rage, fight DPS 302,129; level 40: 2,221).
+The fight simulator (`lua/fightsim.lua`, 60 s boss fight, every skill's numbers from PoB) tried every order of your bar skills. At every stage (22, 40, 62, finished) the best rotation is the same: **hold Cyclone, nothing else.** Rage stays full from Rage I (finished build: average 43.3 of 44 Rage, fight DPS 356,149; level 40: 2,693; level 62: 12,216).
 
 1. Walk up to the boss holding Cyclone.
 2. Keep holding. Walk out of big ground effects while spinning; you keep hitting.
@@ -212,7 +215,8 @@ Hold Cyclone and walk through packs. Herald of Blood helps clear (ladder players
 ### Staying alive
 
 - **Mana while leveling (PoB).** Spinning costs mana faster than you regenerate it: at level 22, 18 mana per second against 5 regenerated (132 mana = about 10 s of spinning); at level 62, 61 against 12. Spin in bursts between packs, keep a **mana flask** on 1 and press it, and pick mana leech or mana regeneration on rings. Perpetual Motion (point 79) makes channelling 25% cheaper.
-- **Blood Price (from 51) moves that cost to life** (91 life per second on budget gear: PoB). PoB shows budget leech and regeneration (about 12 per second) well short of that, so on budget gear life drains while you spin. The finished build sustains it (life regeneration 103 + leech 106 per second vs 174 cost: PoB). Wear Blood Price once you have a life leech ring, and watch your life bar the first time. If it drains, go back to a normal helmet. **Not checked in game.**
+- **Berserk (from 58) drains your life while you spin** (corrected 22 Dec; this guide used to say "always on"). It takes 0.1% of maximum life per Rage every second while you aren't losing Rage (gem text), and Cyclone never lets Rage drop. At full Rage that is 4.3% per second: 58 of 1,357 life at level 62, 102 of 2,375 on budget gear at 100 (PoB). With no leech or regeneration, nonstop spinning kills you in about 23 seconds. It is worth +17% damage at 62 and +19% on budget gear (PoB), which is not worth dying for. **Leave it off until your life stays level while you hold Cyclone on a rare or boss.** Life leech on a ring and life regeneration are what fix it.
+- **Blood Price (from 51) moves the mana cost to life** (76 life per second on budget gear: PoB). PoB shows budget leech at 34 to 40 per second, short of that, so on budget gear life drains while you spin: about 42 per second without Berserk, 143 with it. **Never use Blood Price and Berserk together on budget gear.** The finished build sustains both (leech up to 259 per second against 145 cost and 45 net drain: PoB). Wear Blood Price once you have a life leech ring, and watch your life bar the first time. If it drains, go back to a normal helmet. **Not checked in game.**
 - Keep fire, cold and lightning resistance at 75%.
 - Armour makes physical hits small, not elemental ones. Tempered Defences (point 64) helps against elemental hits.
 
@@ -234,19 +238,19 @@ Build uniques (Blood Price, Morior Invictus, Mageblood) show with a pink beam an
 
 **PoB codes** (Path of Building → Import/Export → Import from code):
 
-- meatloaf-pob-code (finished build, top gear).txt: optimised tree and the top player's gear, 300,693 DPS / 39,720 EHP.
-- meatloaf-pob-code (budget rares).txt: same tree, rare gear only, 39,951 DPS / 6,385 EHP.
+- meatloaf-pob-code (finished build, top gear).txt: optimised tree and the top player's gear, 355,009 DPS / 39,720 EHP (Berserk on).
+- meatloaf-pob-code (budget rares).txt: same tree, rare gear only, 47,579 DPS / 6,385 EHP (Berserk on; 39,894 with it off).
 
 ## What's checked and what isn't
 
-All numbers come from Path of Building 0.25.0 run headless on a standard boss test (pinnacle boss, quest rewards on, no buffs). Ladder snapshot from poe.ninja, 18 Dec 2026 (Conquerors of Wraeclast, 2,297 Cyclone Masters at Arms seen; three top characters re-scored). The build profile assumes only that Cyclone is held (Rage from Rage I comes from the fight simulator).
+All numbers come from Path of Building 0.27.0 (22 Dec) run headless on a standard boss test (pinnacle boss, quest rewards on, no buffs). Ladder snapshot from poe.ninja, 18 Dec 2026 (Conquerors of Wraeclast, 2,297 Cyclone Masters at Arms seen; three top characters re-scored). The build profile assumes only that Cyclone is held (Rage from Rage I comes from the fight simulator).
 
 | Check | Result |
 |---|---|
-| Ladder re-score (standard config) | Base character DuelPenetration (level 96): 167,974 DPS, 39,998 EHP, the toughest of the top three |
-| Tree | Optimised from that character (multistart): 240,334 DPS, same toughness; + Conviction mastery and best supports: 300,693 |
+| Ladder re-score (standard config) | Base character DuelPenetration (level 96), the toughest of the top three: 274,309 DPS on PoB 0.27 (167,974 on 0.25, which scored Medved's Felling and area damage too low), 39,998 EHP. The other two were not re-scored on 0.27 |
+| Tree | Optimised from that character (multistart, on PoB 0.25): 326,286 DPS on 0.27, same toughness; + Conviction mastery and best supports: 355,009. The tree search was not re-run on 0.27 |
 | Supports | Every stage ranked in PoB (tables above) |
-| Fight simulator | Hold Cyclone at every stage; finished fight DPS 302,129 |
+| Fight simulator | Hold Cyclone at every stage; finished fight DPS 356,149 |
 | Lock checks | Cyclone tier 7 (22), two-handed sword; supports tier 1–5; Herald of Blood tier 4 (10); Berserk tier 14 (58); Blood Price level 51; trials 22 / 36 / after 60 / ~75; no ascendancy-locked tree nodes (all PoB) |
 
 **Not yet checked in game:**
@@ -255,7 +259,7 @@ All numbers come from Path of Building 0.25.0 run headless on a standard boss te
 - Mana and life sustain while spinning: PoB says budget gear can't sustain it (Staying alive). How fast it drains in practice isn't measured.
 - Herald of Blood, Blood of the Arena, Pit Fighter, Abundance and Karui Artefacts: PoB scores 0% on a single boss. Kept because nearly every ladder player takes them (poe.ninja: Pit Fighter 97%, Manifold Master 98%, Traditions of Combat 91–93%), not because we measured them.
 - Bloodied Blade in PoB doesn't model its channel, so the level 1–21 number may be off. Which weapon a new Duelist starts with isn't checked.
-- Spirit from The Blighted (Act 5): our 1.0 campaign notes, not re-checked here. Weapon set point quests after Act 4 may differ from PoB's list (PoB still names Interlude quests).
+- Spirit from The Blighted (Act 5): our 1.0 campaign notes, not re-checked here. Weapon set point quests after Act 4 may differ from PoB's list (PoB 0.27 has quest rewards on the tree, but not these).
 - Shop search lines: not tested.
 - Prices: poe.ninja, 18 Dec; they move during the league.
 

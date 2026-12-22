@@ -109,15 +109,15 @@ If you only have two of a support right now, put Explosive Grenade's first: it i
 
 ### Your Flameblast setup at 52 (add supports in this order)
 
-You won't have six sockets on day one. Each row is worth more than the one below it (damage lost if you take it out of the finished build).
+You won't have six sockets on day one. The percentages are the damage lost if you take that gem out of the finished build (PoB 0.27, 22 Dec).
 
 | Order | Support | Tier | Damage it adds | What it does |
 |---|---|---|---|---|
 | 1 | Searing Flame I, then II | 2 / 3 | 27% | Stronger Ignite |
-| 2 | Considered Casting | 2 | 26% | More spell damage, slower cast (fine for a channel) |
+| 2 | Considered Casting | 2 | 20% | More spell damage, slower cast (fine for a channel) |
 | 3 | Concentrated Area | 1 | 23% | Smaller explosion, more damage. Take it from Explosive Grenade |
 | 4 | Controlled Destruction | 1 | 17% | More spell damage, no crits (you don't need crits) |
-| 5 | Burgeon I, then II | 1 / 4 | 17% | More damage the longer you channel |
+| 5 (1st once a full channel takes 2 seconds or more) | Burgeon I, then II | 1 / 4 | 17 to 29% | More damage the longer you channel |
 
 ### Other skills in the finished build
 
@@ -175,7 +175,7 @@ Aim to raise fire and lightning resistance first. Act 2 has a lot of fire damage
 | 52 | Chiming Staff with +Fire or +Spell skill levels (weapon set 1) | Only the Chiming Staff gives Sigil of Power. Level 25 base, 46 Int. A +2 or +3 staff is cheap |
 | 52 | Your crossbow moves to weapon set 2 | For Oil Grenade |
 | Before maps | Blackflame ring (~14 Chaos on 13 Dec) | Doubles damage. Don't play maps without it |
-| Before maps | Doedre's Tenure gloves (~1 Chaos) | 100% increased Spell Damage |
+| Before maps | Doedre's Tenure gloves (~1 Chaos) | 100% increased Spell Damage: +22% damage over rare gloves on the finished build (PoB). Wait until fire, cold and lightning are at 75% |
 | Maps | Life, armour and resistances everywhere else; chaos resistance when you can | Chaos is the smallest hit you can take in maps |
 | When you have currency | Staff with more +Fire levels, then an amulet with +3 to Level of all Spell Skills | The big damage upgrades. Not needed to play the build |
 

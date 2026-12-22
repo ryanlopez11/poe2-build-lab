@@ -1,6 +1,6 @@
 # Grisst: your Flame Breath Oracle road map (from level 14)
 
-2026-12-13 ·
+2026-12-22 · Supports re-ranked on Path of Building 0.27 (levels 14 to 48): same picks
 
 ## You are here
 
@@ -130,7 +130,7 @@ Rend now. From 52, Flame Breath above everything, then Rend, then Oil Barrage. S
 | Act 5 (optional) | ~58 | Quest **The Blighted** (Blighted Crypt): Gemcrust Skull, +40 Spirit. 1.0 has no Interludes (source, not checked in game) |
 | **Early maps** | 60 | Resistances to 75% at the endgame penalty (-60%), read in a map: Shaman + Fire Resistance (2 points, +8 fire, PoB 0% damage), plus Lightning Resistance if lightning is short. The Blighted (Act 5, Blighted Crypt) for +40 Spirit (Eternal Rage). Flame Breath: Concentrated Area, Rageforged II, Elemental Armament II, Deliberation (PoB, fight simulator, +20% vs Burgeon II which PoB can't measure). Oil Barrage: Concentrated Area, Immolate, Elemental Armament II, Elemental Focus. Rend: Rage II, Concentrated Area, Immolate |
 | **4th trial** | Early maps, ~60-75 | Passive Point, then **Entwined Realities**. Take Unforgiving (+4 max Rage) |
-| Maps | 79 | A **Maji Talisman** base becomes wearable (100 Str, 67 Int) |
+| Maps | 79 | A **Maji Talisman** base becomes wearable (100 Str, 67 Int). Flame Breath: Concentrated Area, Rageforged II, Elemental Armament II, Deliberation, then Burgeon II as the 5th. This replaces the ladder player's Rapid Attacks II and Momentum: +38% on your level 82 code (PoB, which counts Momentum as 0). Momentum adds 40% once you have moved 2 metres in the breath (gem text), so if you always walk while breathing, use it in place of Deliberation |
 
 Check your resistances after every act. Aim for 75% fire, cold and lightning before maps, and pick up chaos resistance when gear offers it. Deaths in the late campaign are almost always low resistances.
 
@@ -171,7 +171,7 @@ Your first 50 points from here are all unlocked, and they add about +58% damage 
 | When affordable | Yoke of Suffering amulet | About +24% damage |
 | 79 | Maji Talisman base | The final weapon base. Any Talisman you can wield until then |
 
-**Skip Crown of Eyes.** Half the Flame Breath Oracles on poe.ninja wear it, but it lowers this build's overall score by 8%.
+**Skip Crown of Eyes.** Half the Flame Breath Oracles on poe.ninja wear it, but it lowers this build's overall score by 7% (PoB 0.27).
 
 ## Shop search (vendor windows)
 
@@ -222,14 +222,14 @@ From `lua/fightsim.lua` on your level 56 code (60 s boss fight, every skill's nu
 | Number | How sure |
 |---|---|
 | Rend 426 DPS, the support values, the next 50 points | PoB on your own code, Act 1 monsters. Solid for comparing options, not a promise of in-game numbers |
-| Flame Breath support order | Elemental Armament and Rapid Attacks measured. Rageforged, Burgeon and Momentum can't be measured in PoB |
+| Flame Breath support order | Elemental Armament and Rapid Attacks measured. Rageforged is counted by the fight simulator. Burgeon and Momentum can't be measured in PoB |
 | Trial levels (~22, ~36, ~50-60, ~60-75) | From the old guide. Typical, not fixed |
 | Devour at 14 | PoB game data: tier 5 = level 14 |
 | The Tivakai hook bug | From the old guide, not re-checked |
 | Support picks for Rend and Oil Barrage | Ranked in PoB on your level 48 code (every tier 1-4 support, then every 3-support set). Rage I assumes 15 to 30 Rage held; how much Rage you really hold depends on how often Rend hits |
 | Hit and Run, Ambrosia, Living Lightning | Not ranked: PoB can't judge them fairly |
 | Ferocious Roar's Rage | Game data: 2 Rage per enemy Power plus Raging Cry's 4 per 5 Power; a boss is 20 Power = 56 Rage (fight simulator). You saw it fill Rage in game |
-| Flame Breath endgame damage (790k) | A model of the channel, matching poe2db's data. Timed in game at ~52 with Rageforged I: about 7 s, 11 s Empowered = 4 s + 20 Rage at 6/s or 3/s (Rageforged spends 10 of your 30 at the start). The model now counts that. The cooldown starts when the breath starts (you, in game), so refilling Rage is the limit. Fight simulator: 93% uptime with Roar first at 56 |
+| Flame Breath endgame damage (670k on the finished gear, PoB 0.27; it was 790k when Blazing Critical was counted as always on) | A model of the channel, matching poe2db's data. Timed in game at ~52 with Rageforged I: about 7 s, 11 s Empowered = 4 s + 20 Rage at 6/s or 3/s (Rageforged spends 10 of your 30 at the start). The model now counts that. The cooldown starts when the breath starts (you, in game), so refilling Rage is the limit. Fight simulator: 93% uptime with Roar first at 56 |
 | Fight simulator assumptions you haven't tested | You can't use other skills while channelling. Every breath is Empowered. Every Rend hits. No inherent Rage loss during a breath. Tell me if any is wrong |
 
 
