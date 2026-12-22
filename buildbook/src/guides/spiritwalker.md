@@ -1,6 +1,6 @@
 # Minion Army Spirit Walker road map (from level 33)
 
-2026-12-14 · supports re-checked 2026-12-16 ·
+2026-12-14 · supports re-checked 2026-12-16, bear set re-checked 2026-12-22 on Path of Building 0.27 (same damage) ·
 
 This road map follows Maxroll's [Minion Army Spirit Walker guide](https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide) by Helm Breaker (updated 14 Dec 2026), checked against your PoB code from 14 Dec. The guide is the plan. This page tells you where you are on it and what to do next, in order. Gem lists, tree order and gear come from the guide's own build planner.
 

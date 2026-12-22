@@ -275,7 +275,8 @@ function lab.applyMechanics(profile)
 		local g = lab.findGroups(profile.skills)[1]
 		local o = build.calcsTab:GetMiscCalculator()({ mainSocketGroup = g.group }, false, nil, true)
 		if o.ChannelTime then
-			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = "Multiplier:ChannellingTime", type = "BASE", value = o.ChannelTime }
+			lab.releaseModel.time = { name = "Multiplier:ChannellingTime", type = "BASE", value = o.ChannelTime }
+			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = lab.releaseModel.time
 			lab.log(string.format("release model: channelling time %.2fs", o.ChannelTime))
 			build.configTab:BuildModList() lab.frames(2)
 		end
@@ -402,6 +403,14 @@ function lab.evaluator(profile)
 			ov.mainSocketGroup = g.group
 			-- EHP only needs computing once (it does not depend on the main skill)
 			out = calc(ov, false, nil, i > 1)
+			-- a swapped item, node or support can change the channel time; PoB counts whole seconds of it (Burgeon)
+			local ct = lab.releaseModel and lab.releaseModel.time
+			if ct and lab.RELEASE[g.name] and out.ChannelTime and math.floor(out.ChannelTime) ~= math.floor(ct.value) then
+				ct.value = out.ChannelTime
+				build.configTab:BuildModList()
+				calc = build.calcsTab:GetMiscCalculator()
+				out = calc(ov, false, nil, i > 1)
+			end
 			if i == 1 then skills._def = lab.defense(out) skills._out = out end
 			skills[g.name] = dpsOf(out, g.name)
 			logsum = logsum + math.log(math.max(skills[g.name], 1))

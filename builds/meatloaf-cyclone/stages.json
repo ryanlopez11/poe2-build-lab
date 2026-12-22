@@ -11,8 +11,8 @@
   "skills": [
    [
     "Bloodied Blade",
-    "Fire Attunement",
-    "Rage I"
+    "Rage I",
+    "Brutality II"
    ],
    [
     "Charged Slash"
@@ -48,13 +48,13 @@
    [
     "Cyclone",
     "Rage I",
-    "Chaos Attunement",
-    "Rapid Attacks II"
+    "Brutality II",
+    "Heavy Swing"
    ],
    [
     "Bloodied Blade",
-    "Fire Attunement",
-    "Rage I"
+    "Rage I",
+    "Brutality II"
    ],
    [
     "Herald of Blood"
@@ -78,9 +78,9 @@
    [
     "Cyclone",
     "Rage I",
-    "Pure Brutality",
-    "Heft",
-    "Close Combat II"
+    "Brutality II",
+    "Heavy Swing",
+    "Heft"
    ],
    [
     "Herald of Blood"
@@ -104,10 +104,10 @@
    [
     "Cyclone",
     "Rage I",
-    "Pure Brutality",
+    "Brutality II",
+    "Heavy Swing",
     "Heft",
-    "Close Combat II",
-    "Rapid Attacks II"
+    "Close Combat II"
    ],
    [
     "Herald of Blood"
@@ -138,11 +138,11 @@
   "skills": [
    [
     "Cyclone",
-    "Rageforged II",
-    "Heft",
-    "Pure Brutality",
     "Rage I",
-    "Close Combat II"
+    "Brutality II",
+    "Heavy Swing",
+    "Heft",
+    "Rageforged II"
    ],
    [
     "Blood of the Arena"
@@ -173,11 +173,11 @@
   "skills": [
    [
     "Cyclone",
-    "Rageforged II",
-    "Heft",
-    "Pure Brutality",
     "Rage I",
-    "Close Combat II"
+    "Brutality II",
+    "Heavy Swing",
+    "Heft",
+    "Rageforged II"
    ],
    [
     "Blood of the Arena"
@@ -208,11 +208,11 @@
   "skills": [
    [
     "Cyclone",
-    "Rageforged II",
-    "Heft",
-    "Pure Brutality",
     "Rage I",
-    "Close Combat II"
+    "Brutality II",
+    "Heavy Swing",
+    "Heft",
+    "Rageforged II"
    ],
    [
     "Blood of the Arena"
@@ -243,11 +243,11 @@
   "skills": [
    [
     "Cyclone",
-    "Rageforged II",
-    "Heft",
-    "Pure Brutality",
     "Rage I",
-    "Close Combat II"
+    "Brutality II",
+    "Heavy Swing",
+    "Heft",
+    "Rageforged II"
    ],
    [
     "Blood of the Arena"

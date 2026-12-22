@@ -18,20 +18,28 @@
    "text": "Your attack until 21. Add supports in the order listed.",
    "supports": [
     {
-     "gem": "Fire Attunement",
-     "levels": [
-      1,
-      21
-     ],
-     "text": "1st"
-    },
-    {
      "gem": "Rage I",
      "levels": [
       1,
       21
      ],
-     "text": "2nd: Rage makes every attack stronger"
+     "text": "1st: Rage makes every attack stronger"
+    },
+    {
+     "gem": "Brutality I",
+     "levels": [
+      1,
+      15
+     ],
+     "text": "2nd. Swap for Brutality II (tier 2) when you find one"
+    },
+    {
+     "gem": "Brutality II",
+     "levels": [
+      6,
+      21
+     ],
+     "text": "2nd, tier 2: replaces Brutality I"
     }
    ]
   },
@@ -52,28 +60,20 @@
      "text": "1st, always: keeps Rage full while you spin"
     },
     {
-     "gem": "Chaos Attunement",
+     "gem": "Brutality II",
      "levels": [
       22,
-      39
-     ],
-     "text": "2nd, tier 3 (Fire Attunement until you find one). Remove it at 40"
-    },
-    {
-     "gem": "Rapid Attacks II",
-     "levels": [
-      22,
-      79
-     ],
-     "text": "3rd, tier 4"
-    },
-    {
-     "gem": "Pure Brutality",
-     "levels": [
-      40,
       100
      ],
-     "text": "tier 5, from 40"
+     "text": "2nd, tier 2: extra physical damage"
+    },
+    {
+     "gem": "Heavy Swing",
+     "levels": [
+      22,
+      100
+     ],
+     "text": "3rd, tier 4. Until you find one: Chaos Attunement (tier 3)"
     },
     {
      "gem": "Heft",
@@ -81,15 +81,15 @@
       40,
       100
      ],
-     "text": "tier 5, from 40"
+     "text": "4th, tier 5"
     },
     {
      "gem": "Close Combat II",
      "levels": [
-      40,
-      100
+      62,
+      79
      ],
-     "text": "tier 5, from 40"
+     "text": "5th, tier 5"
     },
     {
      "gem": "Rageforged II",
@@ -97,7 +97,7 @@
       80,
       100
      ],
-     "text": "tier 5, endgame: replaces Rapid Attacks II"
+     "text": "tier 5, endgame: replaces Close Combat II"
     }
    ]
   },
@@ -115,7 +115,7 @@
     58,
     100
    ],
-   "text": "Spirit buff, tier 14: stronger Rage, +20% damage in PoB at full Rage. Costs life while Rage is not falling."
+   "text": "Spirit buff, tier 14: +17-19% damage (PoB), but drains 4.3% of your life every second while you spin. Leave it off until leech or regeneration keeps your life level."
   }
  ],
  "skipSkills": [

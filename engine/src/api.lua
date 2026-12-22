@@ -65,6 +65,11 @@ local function useContext(c)
 	lab.releaseModel, lab.pelletModel = c.release, c.pellet
 end
 
+-- The evaluator can rebuild the config mods for a new channel time; keep the lists that go with that value
+local function rememberMods(c)
+	c.modList, c.enemyModList = build.configTab.modList, build.configTab.enemyModList
+end
+
 -- Skills the build has out of the profile's list; falls back to the build's main skill.
 local function presentSkills(names)
 	local out = {}
@@ -79,6 +84,19 @@ local function presentSkills(names)
 	end
 	return out
 end
+
+-- PoB walks the whole tree again after every single node it takes or drops. Quest rewards hang off nothing, so for a
+-- batch of them once at the end is enough (saves 2-3 s per kept change).
+local function batchNodes(f, ...)
+	local spec = build.spec
+	spec.BuildAllDependsAndPaths = function() end
+	local ok, err = pcall(f, ...)
+	spec.BuildAllDependsAndPaths = nil -- back to the class's own
+	spec:BuildAllDependsAndPaths()
+	if not ok then error(err, 0) end
+end
+local applyQuests = lab.applyQuests
+function lab.applyQuests(...) batchNodes(applyQuests, ...) end
 
 -- Quest rewards are nodes on the tree since PoB 0.27. Codes made by it carry the ones the character has; older codes
 -- have none, so take the standard list, minus what a character of that level usually hasn't done (typical levels, the
@@ -145,6 +163,7 @@ local function contextNumbers(c)
 	useContext(c)
 	wipeGlobalCache()
 	local r = lab.evaluator(c.profile)()
+	rememberMods(c)
 	local o, main = r.out, c.profile.skills[1]
 	-- skills the page also wants a number for; they don't count towards the score
 	for _, name in ipairs(c.source.show or {}) do
@@ -437,7 +456,9 @@ local currentXML -- the same build as PoB saves it
 -- PoB writes its sidebar numbers into a saved build, so it needs one full frame first
 local function saveXML()
 	if questSource ~= "code" then -- rewards we only assumed don't belong in the character's code
-		for _, n in pairs(build.spec.nodes) do if lab.isQuest(n) and n.alloc then build.spec:DeallocNode(n) end end
+		batchNodes(function()
+			for _, n in pairs(build.spec.nodes) do if lab.isQuest(n) and n.alloc then build.spec:DeallocNode(n) end end
+		end)
 	end
 	useContext(contexts[1])
 	build.buildFlag = true
@@ -575,6 +596,7 @@ function api.measure(q)
 			useContext(c)
 			wipeGlobalCache()
 			local r = lab.evaluator(c.profile)(q.refund and { removeNodes = set } or { addNodes = set })
+			rememberMods(c)
 			out[i][c.name] = { dps = r.skills[c.profile.skills[1]], uptime = r.uptime, ehp = num(r.defense.ehp), minHit = num(r.defense.minMaxHit) }
 		end
 	end

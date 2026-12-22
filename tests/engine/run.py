@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SITE = os.path.join(ROOT, 'buildbook/site/engine')
 NATIVE = os.path.join(ROOT, 'engine/build/engine-native')
 BUILDS = [('flame-breath-oracle', 'Flame Breath'), ('flameblast-gemling', 'Flameblast')]
+ONLY_KEPT = ('gems', 'slots', 'canUndo', 'questList')  # not in a tried snapshot, or different by design
 fails = []
 
 
@@ -112,14 +113,13 @@ def changes(top):
         'take': [{'take': [near[5]['id'], near[-1]['id']]}], 'refund': [{'refund': [mine[2]['id']]}], 'level': [{'level': base['level'] + 1}],
         'together': [{'item': RING, 'slot': 'Ring 2'}, {'refund': [mine[3]['id']]}, {'take': [near[9]['id']]}, {'level': base['level'] + 1}],
     }
-    only_kept = ('gems', 'slots', 'canUndo', 'questList')
     for name, ch in tests.items():
         t = e.ask('tryChange', changes=ch)
         if 'after' not in t:
             check(False, f"{name}: {t['invalid']}")
             continue
-        check(bool(diff(base, t['after'], only_kept)), f'{name}: changed nothing')
-        d = diff(t['after'], e.ask('apply', changes=ch), only_kept)
+        check(bool(diff(base, t['after'], ONLY_KEPT)), f'{name}: changed nothing')
+        d = diff(t['after'], e.ask('apply', changes=ch), ONLY_KEPT)
         check(not d, f'{name}: trying and keeping disagree: {d[:4]}')
         d = diff(base, e.ask('undo'))
         check(not d, f'{name}: undo left {d[:4]}')
@@ -143,6 +143,19 @@ def changes(top):
     print(f'{len(tests)} changes: tried = kept, undo restores, exported code reloads the same')
 
 
+def channel(top):
+    """Flameblast's channel time follows gear, and the lab re-reads it: the answer must not depend on what was tried before."""
+    g = Engine(top)
+    base = g.ask('load', code=read('builds/flameblast-gemling/optimized-pob-code.txt'), contexts=[{'name': 'boss', 'profile': json.loads(read('builds/flameblast-gemling/profile.json'))}])
+    for slot in ('Gloves', 'Weapon 1', 'Ring 1'):
+        ch = [{'item': None, 'slot': slot}]
+        first, again = (g.ask('tryChange', changes=ch)['after'] for _ in range(2))
+        kept = g.ask('apply', changes=ch)
+        check(not diff(first, again, ONLY_KEPT) and not diff(first, kept, ONLY_KEPT) and not diff(base, g.ask('undo')),
+              f'Gemling without {slot}: {[x["contexts"]["boss"]["mainDps"] for x in (first, again, kept)]}')
+    print('Gemling swaps: same answer every time')
+
+
 def main():
     tmp = tempfile.mkdtemp()
     try:
@@ -161,7 +174,7 @@ def main():
         pinned = re.search(r'POB_VERSION=(\S+)', read('versions.lock')).group(1)
         check(json.load(open(os.path.join(SITE, 'pack.json')))['pob'] == pinned, f'the pack is not Path of Building {pinned}')
         with ThreadPoolExecutor() as ex:
-            jobs = [ex.submit(parity, b, s, top, tmp) for b, s in BUILDS] + [ex.submit(changes, top)]
+            jobs = [ex.submit(parity, b, s, top, tmp) for b, s in BUILDS] + [ex.submit(f, top) for f in (changes, channel)]
             for j in jobs:
                 j.result()
     finally:

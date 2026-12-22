@@ -739,25 +739,25 @@
       "id":"Metadata/Items/Gem/SkillGemWyvernFlameBreath",
       "level_interval":[52,100],
       "support_skills":[{
+          "id":"Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval":[52,100],
+          "additional_text":"1st: smaller breath, best single support when you unlock Flame Breath (PoB)"
+        },{
           "id":"Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
           "level_interval":[52,100],
-          "additional_text":"1st: +20% damage"
-        },{
-          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval":[52,100],
-          "additional_text":"2nd: +11% damage"
+          "additional_text":"2nd (PoB)"
         },{
           "id":"Metadata/Items/Gem/SupportGemRageforgedTwo",
           "level_interval":[52,100],
-          "additional_text":"3rd: longer channels (PoB can't measure it)"
+          "additional_text":"3rd (PoB). Use Rageforged I until you can cut II"
+        },{
+          "id":"Metadata/Items/Gem/SupportGemDeliberation",
+          "level_interval":[52,100],
+          "additional_text":"4th: +20% damage (PoB). You walk slower while breathing"
         },{
           "id":"Metadata/Items/Gem/SupportGemBurgeonTwo",
           "level_interval":[52,100],
-          "additional_text":"4th (PoB can't measure it)"
-        },{
-          "id":"Metadata/Items/Gems/SupportGemMomentum",
-          "level_interval":[52,100],
-          "additional_text":"5th (PoB can't measure it)"
+          "additional_text":"5th: +20% per second of breath, up to +40% (gem text; PoB can't measure it)"
         }],
       "additional_text":"The build. Channel on rares and bosses. Add supports in the order listed."
     },{

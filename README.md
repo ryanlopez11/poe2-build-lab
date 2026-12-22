@@ -61,7 +61,7 @@ python3 tools/snapshot.py rank snapshots/<file>.json --top 20 [--profile builds/
 ```
 
 Every character is re-evaluated under [configs/standard.json](configs/standard.json) (PoB defaults: pinnacle
-boss, endgame res penalty, no conditions/charges/buffs; quest rewards on, choice rewards set). Without
+boss, endgame res penalty, no conditions/charges/buffs; campaign quest rewards taken, with a fixed pick for each choice). Without
 a profile each character is scored on its own main skill. The table also shows the exporter's own
 number so you can see how much config inflated it. Writes `out/<snapshot>/ranking.md`.
 
@@ -81,7 +81,7 @@ number so you can see how much config inflated it. Writes `out/<snapshot>/rankin
   "uptime": 1.0,
   // "mechanics": { "pellets": { "Incendiary Shot": 3 } }  shotgun pellets hitting one target (GOTCHAS #63)                               // extra multiplier for skills not used 100% of the time
   "config": { "conditionEnemyIgnited": { "value": true, "why": "Flame Breath ignites on hit" } },
-  "questChoices": { }                         // optional per-build overrides of standard.json
+  "quests": { "Gemcrust Skull": { "value": false, "why": "level 33: not reached" } }  // optional; or "from code" to keep what the code has
 }
 ```
 
@@ -243,8 +243,8 @@ draws a close-up with the taken nodes in gold and the planned ones numbered (use
 Free Spirit? `bin/lab lua/spiritrank.lua --build=<char>.xml --profile=P.json --free=40 [--addspirit=40]
 [--only="War Banner,..."] [--set="bannerPlanted=true"]` adds each Spirit skill that fits, alone, and ranks it through the
 evaluator (fight simulator included). `--addspirit` covers Spirit PoB's quest list misses (GOTCHAS #99): without it PoB
-over-reserves and every row reads 0%. Buffs that need a config condition (banners: `bannerPlanted`) show 0% until it is set;
-Attrition and Berserk read 0% in PoB 0.25.0 (not modelled).
+over-reserves and every row reads 0%. PoB 0.27 knows the Gemcrust Skull's +40, so use it only for Spirit no quest node gives. Buffs that need a config condition (banners: `bannerPlanted`) show 0% until it is set;
+Attrition and Berserk read 0% in PoB 0.25.0 (not modelled; not re-checked on 0.27).
 
 Genesis Tree (Breach) routes: `python3 tools/genesisroute.py [builds/<slug>/genesis/routes.json] [out/genesis]` checks each route step links to the womb or an earlier step (layout from poe2db 1.0, `snapshots/genesis-tree/layout-1.0.txt`) and draws one SVG per womb; render with `node tools/svg2png.js` (GOTCHAS #96).
 
@@ -322,9 +322,13 @@ the Lua pin change. The service worker keeps the 5 MB pack across site updates u
 
 1. Change `POB_COMMIT` (and `POB_VERSION`) in `versions.lock`.
 2. `./setup.sh` - if a patch no longer applies, fix the patch.
-3. Re-run step 4 on `builds/flame-breath-oracle` and compare with its README numbers. Note any change.
-4. `bin/lab lua/dumpbases.lua` again.
-5. `engine/build.sh`, then commit `buildbook/site/engine/` (13c).
+3. `tests/run.sh`. It runs every regression from a clean `out/`; GitHub runs the same on each pull request (`.github/workflows/tests.yml`).
+4. Run step 4 on every `builds/*/` code on the old and the new pin (keep the old checkout next to this one) and trace
+   each change to a gem, a mod or a config box before believing it (GOTCHAS #101-#103). Read eval's "off, but this build reacts to them" line.
+5. Re-run `lua/stagesupports.lua` for every guide and stage: the best supports can change when the gem data did not (GOTCHAS #103).
+   List changed **advice** apart from changed numbers.
+6. `bin/lab lua/dumpbases.lua` and `lua/dumpgamedata.lua` again, then `python3 tools/guidecheck.py`.
+7. `engine/build.sh`, then commit `buildbook/site/engine/` (13c).
 
 ## Layout
 
