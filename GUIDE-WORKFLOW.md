@@ -23,6 +23,9 @@ Read from it: **class** (or ascendancy), **budget** (default: low budget path + 
 (Ryan / a friend; beginner by default), and whether a **PoB code** of a current character came with it.
 Ask only if the class is missing.
 
+**Asked for an original build instead of a class?** Use `tools/ideas.py` (README 16) for steps 1-3: it ends in three rare builds
+for Ryan to pick from, each with a short in-game test. Go on at step 4 only after the test held up.
+
 ## Steps
 
 Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the snapshot as you go.

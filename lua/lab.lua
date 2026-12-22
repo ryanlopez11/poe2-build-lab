@@ -154,6 +154,11 @@ function lab.untickedConditions()
 	return out
 end
 
+function lab.dropFight()
+	lab.fightSig = nil
+	if package.loaded.fight then package.loaded.fight.reset() end
+end
+
 -- Apply the standard config (configs/standard.json) then the build profile's justified overrides.
 -- Returns a list of {var, value, why} that were set on top of PoB defaults.
 function lab.applyStandardConfig(profile, standardPath)
@@ -183,6 +188,7 @@ function lab.applyStandardConfig(profile, standardPath)
 		set(var, e.value, e.why)
 	end
 	table.sort(applied, function(a, b) return a.var < b.var end)
+	lab.dropFight() -- a fight simulated under another config is not this one (GOTCHAS #109)
 	build.configTab:BuildModList()
 	lab.frames(3)
 	return applied
@@ -192,6 +198,7 @@ function lab.restoreConfig(saved)
 	local input = build.configTab.input
 	for k in pairs(input) do input[k] = nil end
 	for k, v in pairs(saved) do input[k] = v end
+	lab.dropFight()
 	build.configTab:BuildModList()
 	lab.frames(3)
 end
@@ -315,7 +322,7 @@ end
 -- the fight simulator (lua/fight.lua), which plays the profile's fight bar (profile.fight.skills) with PoB's
 -- numbers and picks the best rotation. It replaced a hand-written formula in 2026-12 (GOTCHAS #84, #85).
 -- The bar is described once and reused while its gems and max Rage stay the same.
-local fightSig, fightUp, fightRage
+local fightUp, fightRage
 local function fightModel(profile, Rmax)
 	local F = require("fight")
 	local names = (profile.fight and profile.fight.skills) or profile.skills
@@ -330,9 +337,9 @@ local function fightModel(profile, Rmax)
 		end
 	end
 	sig = table.concat(sig, ",")
-	if sig ~= fightSig then
+	if sig ~= lab.fightSig then
 		fightUp, fightRage = F.channelModel(profile, true)
-		fightSig = sig
+		lab.fightSig = sig
 	end
 	return fightUp, fightRage
 end

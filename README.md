@@ -323,8 +323,8 @@ python3 tools/check_item.py --char grisst --item item.txt
 setup.sh, versions.lock, patches/   pinned, patched PoB headless
 bin/lab                             runs a lab script under the pinned LuaJIT
 lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
-lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua stagesupports.lua grouptoggle.lua dumpgamedata.lua resview.lua resquests.lua resnodes.lua fight.lua fightsim.lua
-tools/decode.py snapshot.py multistart.py filter.py check_build.py pathimage.py ninja_extract.js
+lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua stagesupports.lua grouptoggle.lua dumpgamedata.lua resview.lua resquests.lua resnodes.lua fight.lua fightsim.lua ideas.lua
+tools/decode.py snapshot.py multistart.py filter.py check_build.py pathimage.py ninja_extract.js ideas.py
 configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
 snapshots/                          committed ladder snapshots
@@ -411,3 +411,25 @@ Skills that do no damage themselves (buffs, curses, marks, Pain Offering) score 
 skill itself with `bin/lab lua/grouptoggle.lua --build=B --profile=P` (disables each group alone, prints score and
 per-skill change), and put every damage group from `groupsprofile.lua` in the profile first.
 
+## 16. Find an original build (`ideas.py`)
+
+Looks for skills that are strong in PoB and that almost nobody plays. About two hours on 4 cores; every step can be run
+again to continue.
+
+```bash
+U=snapshots/<date>-<league>-skill-usage.json          # poe.ninja skill percentages, read in the browser pane
+python3 tools/ideas.py screen --out out/ideas --usage $U   # every rare skill gem alone, same gear budget, best 5 supports
+python3 tools/ideas.py short  --out out/ideas --usage $U   # drops what PoB can't judge (triggers, minions, corpses)
+python3 tools/ideas.py ascend --out out/ideas              # every ascendancy
+python3 tools/ideas.py tree   --out out/ideas              # grows a 100-point tree (optimize.lua --points)
+python3 tools/ideas.py finish --out out/ideas --only "A,B,Ice Shot"   # supports, Spirit buffs, attributes; mana and healing count
+python3 tools/ideas.py report --out out/ideas --usage $U
+tests/ideas/run.sh
+```
+
+`finish` halves a build's score for every 3 s of mana short of 10 s, every 1% of life lost per second and every 15
+attribute points missing, so it gives up damage for a build that can be played. Always finish a few played skills the same way.
+
+Before showing a candidate to Ryan: read the skill's description and PoB's hit count (GOTCHAS #114-117), search the web for
+a published version, and write the shortest in-game test that would prove the number wrong. A pick then goes through
+GUIDE-WORKFLOW steps 4-15 like any other build; the trees here are first drafts.

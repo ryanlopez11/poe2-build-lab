@@ -3,8 +3,9 @@
 -- Usage:
 --   bin/lab lua/optimize.lua --build=BASE --profile=P.json --out=out/x/start1 [--tree-from=DONOR]
 --                            [--time-limit=500] [--iters=400] [--kmax=12] [--reach=14] [--cands=6] [--patience=4]
---                            [--new-jewels=0] [--style=swap] [--resume]
+--                            [--new-jewels=0] [--style=swap] [--points=N] [--resume]
 --
+-- --points=N: grow BASE's tree to N main points first (idea finder: BASE has gear and an ascendancy but no tree yet).
 -- BASE gives gear, gems, jewels and config. --tree-from replaces BASE's tree with DONOR's tree (same class) as the
 -- starting point, so several top players' trees can be tried on one gear set (see tools/multistart.py). Two moves:
 --   SWAP   remove the branch that costs least per point, refill the freed points greedily (long paths allowed)
@@ -287,11 +288,11 @@ local function branch(n) -- everything that goes when n goes, or nil if somethin
 end
 
 -- Spend `budget` main points greedily by objective gained per point.
-local function fill(budget)
+local function fill(budget, maxLen)
 	local target, added, guard, known = mainCount() + budget, {}, 0, setmetatable({}, { __index = gains })
 	while mainCount() < target and guard < 200 do
 		guard = guard + 1
-		local left = target - mainCount()
+		local left = math.min(target - mainCount(), maxLen or math.huge)
 		local base, v0 = cur()
 		local rows = {}
 		for id, n in pairs(build.spec.nodes) do
@@ -381,6 +382,16 @@ if not state and A["tree-from"] then
 		lab.write(A.out .. ".xml", build:SaveDB("lab"))
 		return
 	end
+end
+if not state and A.points then
+	local n = tonumber(A.points) - mainCount()
+	assert(n > 0, "--points is below BASE's own count")
+	pickAttributes(fill(n, REACH))
+	-- a bare character may lack attributes for its gems; the finished one may not
+	guards.attr, guards.main = 0, mainCount()
+	local ids = {}
+	for id, node in pairs(build.spec.allocNodes) do if node.isAttribute then ids[#ids + 1] = id end end
+	pickAttributes(ids)
 end
 state = state or { tabu = {}, start = A["tree-from"] or A.build, base = A.build }
 state.tabu = state.tabu or {}

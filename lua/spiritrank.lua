@@ -42,7 +42,9 @@ for id, gd in pairs(build.data.gems) do
 			table.insert(build.skillsTab.socketGroupList, g)
 			build.skillsTab:ProcessSocketGroup(g) build.buildFlag = true lab.frames(2)
 			local ok, r = pcall(ev)
-			table.remove(build.skillsTab.socketGroupList)
+			-- by identity: PoB may have put a group of its own after this one (GOTCHAS #118)
+			local list = build.skillsTab.socketGroupList
+			for i = #list, 1, -1 do if list[i] == g then table.remove(list, i) end end
 			build.buildFlag = true lab.frames(2)
 			if ok and r then
 				local parts = {}
