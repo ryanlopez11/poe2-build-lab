@@ -256,9 +256,11 @@
     const b = S.base, tab = (k, t) => `<button class="lvC" data-lvtab="${k}" aria-pressed="${S.tab === k}">${t}</button>`;
     el.innerHTML = head + `<div class="lvTop"><span>Level <span class="lvStep"><button data-lvlevel="-1" aria-label="Level down">−</button><span>${(S.basket.find(c => c.level && !c.gem) || b).level}</span><button data-lvlevel="1" aria-label="Level up">+</button></span> ${esc(b.ascendancy && b.ascendancy !== 'None' ? b.ascendancy : b.class)} · ${b.points.used} passives</span>
         <span class="links"><button class="btn" data-lv="undo"${b.canUndo && !S.busy ? '' : ' disabled'}>Undo</button><button class="btn" data-lv="copy">Copy code</button>${ctx.original() && ctx.original() !== S.code ? '<button class="btn" data-lv="reset">Back to pasted code</button>' : ''}</span></div>
-      ${numbers()}${quests()}
+      
       <div class="lvWork"><div><div class="lvChips">${tab('item', 'Item')}${tab('gems', 'Gems')}${tab('tree', 'Passives')}</div>${S.tab === 'item' ? itemTab() : S.tab === 'gems' ? gemTab() : treeTab()}</div>
-        <div class="lvSide">${busy}${err}${basket() || (S.busy ? '' : '<p class="meta">Try something on the left. Changes add up, so you can test a new ring and the passive that fixes its resistances together. Nothing is kept until you press Keep it.</p>')}</div></div>${LICENSE}`;
+        <div class="lvSide">${busy}${err}${basket() || (S.busy ? '' : '<p class="meta">Try something on the left. Changes add up, so you can test a new ring and the passive that fixes its resistances together. Nothing is kept until you press Keep it.</p>')}</div></div>
+      <div id="bbStats"></div><details data-lv="all"${S.allOpen ? ' open' : ''}><summary>Every number</summary>${numbers()}</details>${quests()}${LICENSE}`;
+    BBStats.draw(el.querySelector('#bbStats'), S.base, S.res && S.res.after, { id: S.id, esc, tryGem: (gem, level) => put({ gem, level }) });
     if (hold) { const t = el.querySelector('#' + hold.id); if (t) { t.focus(); try { t.setSelectionRange(hold.a, hold.b); } catch (e) { /* number and search boxes */ } } }
   }
 
@@ -318,7 +320,7 @@
       ctx = c; esc = c.esc;
       if (node !== el) {
         el = node; el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('change', onChange);
-        el.addEventListener('toggle', e => { if (!S) return; if (e.target.dataset.lv === 'worn') S.worn = e.target.open; if (e.target.dataset.lv === 'quests') S.questsOpen = e.target.open; }, true);
+        el.addEventListener('toggle', e => { if (!S) return; if (e.target.dataset.lv === 'worn') S.worn = e.target.open; if (e.target.dataset.lv === 'quests') S.questsOpen = e.target.open; if (e.target.dataset.lv === 'all') S.allOpen = e.target.open; }, true);
       } else if (S && S.id === c.char.id && S.code === c.code) return;   // the page re-renders often; keep what is being typed
       el.style.display = c.char.engine ? '' : 'none';
       const wasOpen = S && S.id === c.char.id && S.base;

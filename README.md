@@ -310,6 +310,7 @@ code out. Numbers are the lab's own (`tests/engine/run.sh` compares every one of
 | `engine/patches/`, `engine/versions.lock` | pinned Lua fork + the LuaJIT syntax PoB uses |
 | `buildbook/site/engine/` | the built files the site serves; `bbengine.js` is the page's API (documented at its top) |
 | `buildbook/site/live.js` | the card; fires `bb:snapshot` on `document` with `{before, after, notes, problems}` |
+| `buildbook/site/stats.js` | the pictures in that card (hit slider + life globe, resistances, damage, healing, gem levels), drawn from the before/after snapshots |
 | `buildbook/src/engine.json` | which lab profile scores each character |
 
 Two fights: damage against the standard pinnacle boss, toughness and resistances against an ordinary boss of the
