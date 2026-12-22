@@ -4,7 +4,29 @@ Source: `pob-code.txt` (the 1.0 Flame Breath Oracle code from the earlier projec
 PoB 868135ae47 (v0.25.0), LuaJIT 2460b3ff, standard config v1, `profile.json`. These numbers are the regression
 check when PoB is updated (README "Updating Path of Building").
 
-## Evaluation (`lua/eval.lua --sweep`)
+**2026-12-22, PoB fe64d19f40 (v0.27.0), standard config v2.** Current regression numbers. Tables further down marked
+2026-12-13 are from 0.25 unless listed here.
+
+| View | Flame Breath DPS | TotalEHP | Smallest max hit |
+|---|---:|---:|---:|
+| Ladder tree (`pob-code.txt`) | 707,994 | 5,706 | |
+| Optimised (`optimized-pob-code.txt`) | 670,047 | 6,923 | 3,218 |
+
+The drop from 747,923 is Blazing Critical (GOTCHAS #101), not a nerf: 0.27 gave it its own checkbox and it lasts 5 s after a
+Rend crit. Gear re-tested: Kaom's Heart +13.4% score, Crown of Eyes -7.4%, Astramentis -18.1%, Yoke to rare amulet -24% DPS.
+Uptime 0.653 on the ladder bar. Budget kit not re-run (its hand-written items were never saved): the guide's 188k is 670k x 0.28.
+
+Flame Breath supports (uptime included, PoB counts Burgeon II's ramp and Momentum as 0; the ignited boss is assumed):
+
+| Set | DPS |
+|---|---:|
+| Ladder: Burgeon II, Momentum, Rageforged II, Elemental Armament II, Rapid Attacks II | 437,764 |
+| Same with Concentrated Area for Rapid Attacks II | 506,998 |
+| Concentrated Area, Rageforged II, Elemental Armament II, Deliberation, Burgeon II | 607,835 |
+| ... Rapid Attacks II for Burgeon II | 684,228 |
+| ... Immolate / Elemental Focus for Burgeon II (both stop its own ignite) | 704,352 / 757,948 |
+
+## Evaluation (`lua/eval.lua --sweep`), 2026-12-13, PoB 0.25
 
 | View | Flame Breath DPS | TotalEHP | Smallest max hit | Life | ES |
 |---|---:|---:|---:|---:|---:|

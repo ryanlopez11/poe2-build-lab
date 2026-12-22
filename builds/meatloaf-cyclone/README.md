@@ -3,20 +3,20 @@
 Beginner guide for Ryan's friend (fresh Duelist, new to ARPGs). Build Book page: `buildbook/src/guides/meatloaf.md`.
 
 Source: poe.ninja 1.0 ladder 18 Dec 2026 (`snapshots/2026-12-18-conquerorsofwraeclast-masteratarms-cyclone.json`), base character DuelPenetration (level 96).
-PoB 0.25.0 (868135ae47), standard config, profile `profile.json` (Cyclone, Rage from Rage I via the fight simulator).
+Re-run 2026-12-22 on PoB 0.27.0 (fe64d19f40), standard config v2, profile `profile.json` (Cyclone, Rage from Rage I via the fight simulator).
 
 | Build | DPS | EHP | Notes |
 |---|---|---|---|
-| Ladder Macdonc_X | 199,713 | 11,476 | Eviscerate main; too fragile |
-| Ladder DuelPenetration | 167,974 | 39,998 | Base |
-| Ladder cCraBbina | 148,759 |  |  |
-| Multistart tree | 240,334 | 39,720 | `optimized-pob-code.txt` |
-| + Conviction, best supports (`meatloaf-final.xml`) | 300,693 | 39,720 | `final-pob-code.txt` |
-| Budget rares, all passives | 39,951 | 6,385 | `budget-pob-code.txt` |
-| + Blood Price / +3 weapon / +3 amulet | 44,390 / 51,354 / 57,153 | 7,067 |  |
+| Ladder Macdonc_X (PoB 0.25) | 199,713 | 11,476 | Eviscerate main; too fragile |
+| Ladder DuelPenetration (PoB 0.25) | 167,974 | 39,998 | Base |
+| Ladder cCraBbina (PoB 0.25) | 148,759 |  |  |
+| Multistart tree (PoB 0.25) | 240,334 | 39,720 | `optimized-pob-code.txt` |
+| + Conviction, best supports (`meatloaf-final.xml`) | 355,009 | 39,720 | `final-pob-code.txt` |
+| Budget rares, all passives | 47,579 | 6,385 | `budget-pob-code.txt` |
+| + Blood Price / +3 weapon / +3 amulet | 52,866 / 60,986 / 67,747 | 7,067 |  |
 
-Stages (`stages.json`, `tools/stagebuild.py`): 12 Bloodied Blade 74 (ranked set), 22 Cyclone 313, 40 Cyclone 2,200, 62 Cyclone 10,334.
-Fight simulator: hold Cyclone at every stage; finished fight DPS 302,129, Rage 43.4/44.
+Stages (`stages.json`, `tools/stagebuild.py`): 12 Bloodied Blade 71, 22 Cyclone 443, 40 Cyclone 2,691, 62 Cyclone 12,197 (supports re-ranked; Heavy Swing and Brutality II became good in 0.27, GOTCHAS #103).
+Fight simulator: hold Cyclone at every stage; finished fight DPS 356,149, Rage 43.3/44. Berserk drains 4.3% of life per second at full Rage (GOTCHAS #104).
 
 Open: mana/life sustain while spinning (PoB: budget can't sustain), Rageforged on a mana channel, ascendancy notables 0% in PoB.
 

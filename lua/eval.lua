@@ -2,7 +2,7 @@
 -- Usage: bin/lab lua/eval.lua --build=FILE [--profile=builds/x/profile.json] [--skills="A,B"]
 --                           [--out=out/x/eval.json] [--sweep] [--name=label]
 -- Prints the build's numbers three ways:
---   exported : the exporter's own config (only quest checkboxes fixed) - NOT comparable between players
+--   exported : the exporter's own config (only quest rewards fixed) - NOT comparable between players
 --   standard : configs/standard.json + the profile's justified toggles - use this for ranking
 --   sweep    : standard + each of the exporter's toggles alone, to see what each one is worth
 local lab = require("lab")
@@ -30,14 +30,11 @@ local function pack(r)
 	return { skills = r.skills, dps = r.dps, uptime = r.uptime, D = r.D, score = r.score, defense = r.defense, attrDeficit = r.attrDeficit }
 end
 
--- 1. as exported (quest checkboxes only; choice quests left as the exporter had them)
+-- 1. as exported (standard quest rewards, the exporter's own config)
 local exported = lab.exportedConfig()
 do
-	local input = build.configTab.input
-	for k, vd in pairs(require("Modules.ConfigOptions")) do
-		if type(vd) == "table" and vd.var and vd.var:match("^quest") and vd.type == "check" then input[vd.var] = true end
-	end
-	build.configTab:BuildModList() lab.frames(3)
+	lab.applyQuests(profile)
+	lab.frames(3)
 	local ev = lab.evaluator(profile)
 	result.exported = pack(ev())
 	lab.say("EXPORTED  %s", lab.summaryLine(ev()))
@@ -51,13 +48,17 @@ local std = ev()
 result.standard = pack(std)
 lab.say("STANDARD  %s", lab.summaryLine(std))
 for _, a in ipairs(result.standardConfig) do lab.say("  config %-40s = %-10s %s", a.var, tostring(a.value), a.why) end
+result.unticked = lab.untickedConditions()
+if #result.unticked > 0 then
+	lab.say("  off, but this build reacts to them (tick only with a why): %s", table.concat(result.unticked, ", "))
+end
 
 -- 3. sweep: each exporter toggle that differs from the standard state, one at a time
 if A.sweep then
 	result.sweep = {}
 	local base = lab.exportedConfig()
 	for var, val in pairs(exported) do
-		if not var:match("^quest") and base[var] ~= val and lab.isConfigVar(var) then
+		if base[var] ~= val and lab.isConfigVar(var) then
 			build.configTab.input[var] = val
 			build.configTab:BuildModList() lab.frames(2)
 			local r = lab.evaluator(profile)()

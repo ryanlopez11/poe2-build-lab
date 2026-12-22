@@ -1,24 +1,26 @@
 # Flame Breath Oracle: Complete Guide (PoE2 1.0, updated Dec 2026)
 
-2026-12-13 ·
+2026-12-22 · Numbers re-checked on Path of Building 0.27; one support swapped (Concentrated Area for Rapid Attacks II)
 
 ## At a glance
 
-Flame Breath Oracle is a Druid that turns into a wyvern and channels a jet of fire. It levels with Rend until the Flame Breath gem unlocks at level 52, then scales hard with a good Talisman. Every number below is Path of Building (PoB v0.25.0), checked on 13 Dec 2026 against one fixed test fight: a pinnacle boss with the endgame resistance penalty.
+Flame Breath Oracle is a Druid that turns into a wyvern and channels a jet of fire. It levels with Rend until the Flame Breath gem unlocks at level 52, then scales hard with a good Talisman. Every number below is Path of Building (PoB v0.27.0), re-checked on 22 Dec 2026 unless it says otherwise, against one fixed test fight: a pinnacle boss with the endgame resistance penalty.
 
 |  | Damage per second | Effective HP | Smallest hit that kills you | Life | Energy Shield |
 |---|---|---|---|---|---|
-| Top player's character (level 86) | 790,000 | 5,706 | 2,637 | 1,878 | 832 |
-| **This guide's tree** (optimised) | **748,000** | **6,923** | **3,218** | 1,899 | 832 |
-| This guide's tree on mid-tier rares (no Divines) | 216,000 | 6,068 | 2,831 |  |  |
+| Top player's character (level 86) | 708,000 | 5,706 | 2,637 | 1,878 | 832 |
+| **This guide's tree** (optimised) | **670,000** | **6,923** | **3,218** | 1,899 | 832 |
+| This guide's tree on mid-tier rares (no Divines), estimate | 188,000 | 6,068 | 2,831 |  |  |
 
-**Where it stands.** On full gear it matches the best Mercenary builds the lab has tested (Arc and Plasma Blast Gemling). On budget rares it still beats every non-Gemling Mercenary tested. It is niche: on poe.ninja, 20 of 1,099 Oracles use Flame Breath, and 3 of them are level 90+.
+**Why the numbers went down.** It is not a nerf: Flame Breath's own numbers are the same in the game data. The old test counted Blazing Critical as always on. It is a Rend support that lasts 5 seconds after a Rend crit, so it only covers the start of a breath; it now counts as 0 (+8% during those seconds). The budget row is the old 72% drop applied to the new number, not a new test.
+
+**Where it stands.** On 13 Dec it matched the lab's Arc and Plasma Blast Gemling tests on full gear, and on budget rares it beat every non-Gemling Mercenary tested. Those builds were not re-scored on PoB 0.27. It is niche: on poe.ninja, 20 of 1,099 Oracles use Flame Breath, and 3 of them are level 90+.
 
 **What is not certain**
 
-- **The damage is a model.** Flame Breath has a 6-second cooldown, but it starts when the channel **starts** (Ryan, in game), so after a 6 s+ channel it is ready at once: the real limit is refilling Rage. Stock PoB caps it at 6,198 DPS. The lab's fight simulator plays the whole bar with PoB's numbers: **95% uptime with Ferocious Roar** for full Rage between breaths, 84% with Rage II on Rend instead, 62% on Eternal Rage alone (see Boss rotation). The game data on poe2db matches the model when the channel is Empowered by a Power Charge. The finished build almost always is, but only once it has Forced Outcome and Voll's Protector (level 59). Without a charge, damage would be 12-15% lower. Ryan timed it at level ~52 with Rageforged I: about 7 s, 11 s Empowered. Rageforged spends 10 Rage when the breath starts, so it ran on 20: 4 + 20/6 and 4 + 20/3, matching the game data.
+- **The damage is a model.** Flame Breath has a 6-second cooldown, but it starts when the channel **starts** (Ryan, in game), so after a 6 s+ channel it is ready at once: the real limit is refilling Rage. Stock PoB caps it at 6,198 DPS. The lab's fight simulator plays the whole bar with PoB's numbers: **95% uptime with Ferocious Roar** for full Rage between breaths, 84% with Rage II on Rend instead, 65% on Eternal Rage alone (see Boss rotation). The game data on poe2db matches the model when the channel is Empowered by a Power Charge. The finished build almost always is, but only once it has Forced Outcome and Voll's Protector (level 59). Without a charge, damage would be 12-15% lower. Ryan timed it at level ~52 with Rageforged I: about 7 s, 11 s Empowered. Rageforged spends 10 Rage when the breath starts, so it ran on 20: 4 + 20/6 and 4 + 20/3, matching the game data.
 - **The budget gear is a guess.** The "mid-tier rares" were written by hand, and prices were not checked.
-- **Crown of Eyes is a trap here.** Half of the Flame Breath Oracles on poe.ninja wear it, but on this tree it loses 8% of the overall score.
+- **Crown of Eyes is a trap here.** Half of the Flame Breath Oracles on poe.ninja wear it, but on this tree it loses 7% of the overall score.
 
 ## How the build works
 
@@ -124,13 +126,13 @@ This is the order with the final gear. While leveling, Grisst's own review put *
 
 ## Gems: final setup
 
-Flame Breath carries the damage. Eternal Rage regenerates Rage between channels (Rend makes none), and the weapon-swap staff is there for Freezing Mark. This is the top player's level 86 setup, minus Sigil of Power (spell-only buff, no effect on this build).
+Flame Breath carries the damage. Eternal Rage regenerates Rage between channels (Rend makes none), and the weapon-swap staff is there for Freezing Mark. This is the top player's level 86 setup, minus Sigil of Power (spell-only buff, no effect on this build), with the Flame Breath supports ranked by us.
 
 | Skill | Supports | Role |
 |---|---|---|
-| **Flame Breath** | Burgeon II, Momentum, Rageforged II, Elemental Armament II, Rapid Attacks II | Main damage, a channel that ignites |
+| **Flame Breath** | Concentrated Area, Rageforged II, Elemental Armament II, Burgeon II, then Momentum if you keep walking while you breathe, or Deliberation if you stand still | Main damage, a channel that ignites. See the note below |
 | **Rend** | **Rage II**, Rapid Attacks II, Elemental Armament II, Blazing Critical | Pack clear and the backup Rage refill: 5 Rage per hit. On bosses Ferocious Roar refills faster (see Boss rotation) |
-| **Ferocious Roar** | Raging Cry | Full Rage between breaths on bosses: 95% Flame Breath uptime vs 62% without (fight simulator). Not on the ladder player's bar |
+| **Ferocious Roar** | Raging Cry | Full Rage between breaths on bosses: 95% Flame Breath uptime vs 65% without (fight simulator). Not on the ladder player's bar |
 | **Oil Barrage** | Rapid Attacks II, Elemental Armament II, Burgeon II, Retreat III, Ricochet II | Ranged clear |
 | **Cross Slash** | Elemental Armament II, Magnified Area II, Cooldown Recovery II, Close Combat II, Heavy Swing | Stun and burst |
 | **Wing Blast** | Concentrated Area, Impact Shockwave | Knockback when swarmed |
@@ -140,11 +142,13 @@ Flame Breath carries the damage. Eternal Rage regenerates Rage between channels 
 | **Eternal Rage** |  | Spirit buff, Rage |
 | **Pounce** |  | Movement |
 
-Support tiers (PoB): Rage I 1, Burgeon II 4, Momentum 2, Rageforged II 5, Elemental Armament II 2, Rapid Attacks II 4, Close Combat II 5, Blazing Critical 4, Retreat III 5, Ricochet II 4, Magnified Area II 3, Cooldown Recovery II 4, Heavy Swing 4, Concentrated Area 1, Impact Shockwave 1, Charged Mark 5, Eternal Mark 3, Prolonged Duration II 3, Mark for Death II 4.
+**Flame Breath's supports (changed 22 Dec).** The top player runs Rapid Attacks II. Concentrated Area in its place is +16% damage (PoB 0.27, boss rotation included), for half the area. PoB can't count two of the others, so these are gem-text numbers, not PoB: Burgeon II adds 20% per second of breath up to 40%, about +36% over a 16-second breath; Momentum adds 40% once you have moved 2 metres during the breath. Deliberation is +20% (PoB) but slows you while you breathe, so don't pair it with Momentum. Close Combat II instead of Rageforged II is another +6% (PoB), but only right next to the boss: the bonus is full at 1 metre and gone at 3.5. Elemental Focus and Immolate score well in PoB, but both stop Flame Breath from igniting, and the test assumes something keeps the boss burning.
+
+Support tiers (PoB): Deliberation 3, Rage I 1, Burgeon II 4, Momentum 2, Rageforged II 5, Elemental Armament II 2, Rapid Attacks II 4, Close Combat II 5, Blazing Critical 4, Retreat III 5, Ricochet II 4, Magnified Area II 3, Cooldown Recovery II 4, Heavy Swing 4, Concentrated Area 1, Impact Shockwave 1, Charged Mark 5, Eternal Mark 3, Prolonged Duration II 3, Mark for Death II 4.
 
 ## Gear
 
-Spend on the Talisman first. A mid-tier rare Talisman halves the build's damage, and no other slot comes close. With 0 Divines, all five main slots on mid-tier rares gives **216,000 DPS (-72%)** with only 12% less EHP.
+Spend on the Talisman first. A mid-tier rare Talisman halves the build's damage, and no other slot comes close. With 0 Divines, all five main slots on mid-tier rares cost **72% of the damage** with only 12% less EHP (13 Dec test on PoB 0.25).
 
 **Budget kit to aim for** (hand-written mid-tier rares; prices not checked)
 
@@ -159,9 +163,9 @@ Spend on the Talisman first. A mid-tier rare Talisman halves the build's damage,
 
 **Traps and swaps**
 
-- **Crown of Eyes: don't.** -7.8% score on this tree (-1.4% DPS, -19.2% EHP), even though half of the ladder's Flame Breath Oracles wear it.
-- **Kaom's Heart instead of Voll's Protector:** +15.6% score, all from +30% EHP.
-- **Astramentis:** -19.6% score. Avoid.
+- **Crown of Eyes: don't.** -7.4% score on this tree (-0.4% DPS, -22.7% EHP), even though half of the ladder's Flame Breath Oracles wear it.
+- **Kaom's Heart instead of Voll's Protector:** +13.4% score, all from +24% EHP.
+- **Astramentis:** -18.1% score. Avoid.
 - Chaos resistance is the smallest max hit, so +chaos resistance is a top addition on most slots.
 
 ## Item filter
@@ -208,7 +212,7 @@ From `lua/fightsim.lua` on the ladder build plus Ferocious Roar (Raging Cry): 60
 |---|---|
 | **Roar + Flame Breath** | **95%** |
 | Rend with Rage II as the refill, no Roar | 84% |
-| The ladder player's bar (Eternal Rage only) | 62% |
+| The ladder player's bar (Eternal Rage only) | 65% |
 
 With Roar, Eternal Rage adds nothing in a boss fight (the simulator's result is the same with it off), so its 100 Spirit could go elsewhere; not ranked yet. Keep Rage II on Rend for packs where Roar has too little to count.
 
@@ -233,17 +237,17 @@ With Roar, Eternal Rage adds nothing in a boss fight (the simulator's result is 
 
 ## How I checked
 
-All numbers come from Path of Building v0.25.0 (commit 868135ae47), run headless in the build lab (ryanlopez11/poe2-build-lab). Tree, gems and gear start from a real level 86 ladder character.
+All numbers come from Path of Building v0.27.0 (commit fe64d19f40), run headless in the build lab (ryanlopez11/poe2-build-lab). Tree, gems and gear start from a real level 86 ladder character.
 
 | Check | Result |
 |---|---|
 | One standard fight for every build | Pinnacle boss, endgame -60% resistances, every campaign quest done, no buffs or conditions except two with a stated reason: enemy ignited (Flame Breath ignites on hit) and crit recently (it crits several times a second) |
 | Quest choice rewards actually applied | ES 706 → 832. The old guide never applied Tribal Medicine |
-| Tree optimiser | 4 swaps from the player's tree: DPS -5.3%, EHP +21%, score +4.4%. Weapon-set points unchanged (24 and 22) |
-| Cooldown cap and uptime | Stock PoB: 6,198 DPS. The cooldown starts when the channel starts (Ryan, in game), so Rage refill is the limit. The fight simulator (`lua/fight.lua`) plays the bar: 95% uptime with Ferocious Roar, 84% with Rage II on Rend only, 62% on Eternal Rage alone. It matches Ryan's timed breaths at level 56 (11.0 s Empowered, 7.6 s not) |
+| Tree optimiser | 4 swaps from the player's tree: DPS -5.4%, EHP +21%, score +5.2% (search run on PoB 0.25, both trees re-scored on 0.27). Weapon-set points unchanged (24 and 22) |
+| Cooldown cap and uptime | Stock PoB: 6,198 DPS. The cooldown starts when the channel starts (Ryan, in game), so Rage refill is the limit. The fight simulator (`lua/fight.lua`) plays the bar: 95% uptime with Ferocious Roar, 84% with Rage II on Rend only, 65% on Eternal Rage alone. It matches Ryan's timed breaths at level 56 (11.0 s Empowered, 7.6 s not) |
 | Fight simulator assumptions not tested in game | You can't use other skills while channelling. Flame Breath is Empowered every breath. Every Rend hits. Inherent Rage loss doesn't apply during a channel. Each is a quick test in game |
 | Model vs game data | poe2db: Rage cost ignored for the first 4 s (+up to 1 s from quality), then 6 Rage/s, 50% less while Empowered, 6 s cooldown. Empowered with quality matches the model. Not Empowered would be 12-15% lower. The finished build crits every hit (Forced Outcome, 2nd trial) and Voll's Protector (level 59) gives a 25% Power Charge chance on crit, so it should almost always be Empowered |
-| Gear check | Each mod removed, the best addable mods at two tiers, popular uniques tested. Crown of Eyes -7.8%, Kaom's Heart instead of Voll's Protector +15.6% (all from EHP) |
+| Gear check | Each mod removed, the best addable mods at two tiers, popular uniques tested. Crown of Eyes -7.4%, Kaom's Heart instead of Voll's Protector +13.4% (all from EHP). Those three uniques were re-tested on PoB 0.27, the rest on 0.25 |
 | Ladder | poe.ninja, Conquerors of Wraeclast, 13 Dec 2026: 20 of 1,099 Oracles use Flame Breath, 3 at level 90+ |
 
 **Timed in game (Ryan, 16 Dec, level ~52, Rageforged I, quality 5%):** about 7 s without a Power Charge, 11 s Empowered. Rageforged I spends 10 of his 30 Rage at the start, so the breath runs on 20: 4 s + 20 ÷ 6 = 7.3 s and 4 s + 20 ÷ 3 = 10.7 s. The game data holds; the lab model now subtracts Rageforged's cost.

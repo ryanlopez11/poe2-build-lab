@@ -1,51 +1,53 @@
 {
- "name": "Meatloaf Cyclone, level 40 stage (act boss)",
- "skills": [
-  "Cyclone"
- ],
- "defense": {
-  "metric": "blend",
-  "weight": 0.5
- },
- "config": {
-  "questAct 4Eye of HinekoraSilent Hall": {
-   "value": false,
-   "why": "level 40: quest usually done around level 50 (typical, not checked)"
-  },
-  "questInterlude 2Khari CrossingMolten Shrine": {
-   "value": false,
-   "why": "level 40: quest usually done around level 57 (typical, not checked)"
-  },
-  "questInterlude 3Kriar VillageLythara": {
-   "value": false,
-   "why": "level 40: quest usually done around level 60 (typical, not checked)"
-  },
-  "enemyIsBoss": {
-   "value": "Boss",
-   "why": "campaign act boss: where a new player gets stuck, and single-target is what supports change most"
-  },
-  "enemyLevel": {
-   "value": 42,
-   "why": "level 40 character, area level about 42"
-  },
-  "resistancePenalty": {
-   "value": 0,
-   "why": "campaign: penalty not modelled; resistances tracked separately"
-  }
- },
- "notes": "Stage view for support ranking and the fight simulator, built by tools/stagebuild.py from builds/meatloaf-cyclone/stages.json. Not a ranking config.",
- "mechanics": {
-  "rage": "channel"
- },
- "fight": {
+  "name": "Meatloaf Cyclone, level 40 stage (act boss)",
   "skills": [
-   "Cyclone",
-   "Engage",
-   "Charged Slash",
-   "Bloodied Blade"
+    "Cyclone"
   ],
-  "channel": "Cyclone",
-  "seconds": 60,
-  "why": "Boss bar: Cyclone plus the attacks that can carry a Rage support. Skills the stage lacks are skipped."
- }
+  "defense": {
+    "metric": "blend",
+    "weight": 0.5
+  },
+  "config": {
+    "enemyIsBoss": {
+      "value": "Boss",
+      "why": "campaign act boss: where a new player gets stuck, and single-target is what supports change most"
+    },
+    "enemyLevel": {
+      "value": 42,
+      "why": "level 40 character, area level about 42"
+    },
+    "resistancePenalty": {
+      "value": 0,
+      "why": "campaign: penalty not modelled; resistances tracked separately"
+    }
+  },
+  "notes": "Stage view for support ranking and the fight simulator, built by tools/stagebuild.py from builds/meatloaf-cyclone/stages.json. Not a ranking config.",
+  "mechanics": {
+    "rage": "channel"
+  },
+  "fight": {
+    "skills": [
+      "Cyclone",
+      "Engage",
+      "Charged Slash",
+      "Bloodied Blade"
+    ],
+    "channel": "Cyclone",
+    "seconds": 60,
+    "why": "Boss bar: Cyclone plus the attacks that can carry a Rage support. Skills the stage lacks are skipped."
+  },
+  "quests": {
+    "Eye of Hinekora": {
+      "value": false,
+      "why": "level 40: quest usually done around level 50 (typical, not checked)"
+    },
+    "Mysterious Vial": {
+      "value": false,
+      "why": "level 40: quest usually done around level 57 (typical, not checked)"
+    },
+    "Gemcrust Skull": {
+      "value": false,
+      "why": "level 40: quest usually done around level 60 (typical, not checked)"
+    }
+  }
 }

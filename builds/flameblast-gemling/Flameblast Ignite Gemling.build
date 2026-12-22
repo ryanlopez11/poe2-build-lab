@@ -757,7 +757,7 @@
         },{
           "id":"Metadata/Items/Gem/SupportGemConsideredCasting",
           "level_interval":[52,100],
-          "additional_text":"2nd: +26%"
+          "additional_text":"2nd: +20%"
         },{
           "id":"Metadata/Items/Gems/SupportGemConcentratedEffect",
           "level_interval":[52,100],
@@ -769,7 +769,7 @@
         },{
           "id":"Metadata/Items/Gem/SupportGemBurgeonTwo",
           "level_interval":[52,100],
-          "additional_text":"5th: +17% (Burgeon I until you find II)"
+          "additional_text":"5th: +17% (Burgeon I until you find II). Move it to 1st once a full channel takes 2 seconds or longer: +29%"
         }],
       "additional_text":"The build. Needs a level-13 uncut gem, a Chiming Staff in weapon set 1 and about 92 Intelligence. Add supports in the order listed (move Concentrated Area over from Explosive Grenade). Remove Explosive Grenade, Gas Grenade, Incendiary Shot and Frost Bomb."
     },{

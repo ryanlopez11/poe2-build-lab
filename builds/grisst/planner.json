@@ -20,11 +20,11 @@
     { "gem": "Lingering Illusion", "levels": [31, 57], "text": "Uses the +30 Spirit from Ignagduk (Act 3). Swap for Eternal Rage at 58." },
     { "gem": "Flame Breath", "levels": [52, 100], "text": "The build. Channel on rares and bosses. Add supports in the order listed.",
       "supports": [
-        { "gem": "Elemental Armament II", "text": "1st: +20% damage" },
-        { "gem": "Rapid Attacks II", "text": "2nd: +11% damage" },
-        { "gem": "Rageforged II", "text": "3rd: longer channels (PoB can't measure it)" },
-        { "gem": "Burgeon II", "text": "4th (PoB can't measure it)" },
-        { "gem": "Momentum", "text": "5th (PoB can't measure it)" } ] },
+        { "gem": "Concentrated Area", "text": "1st: smaller breath, best single support when you unlock Flame Breath (PoB)" },
+        { "gem": "Elemental Armament II", "text": "2nd (PoB)" },
+        { "gem": "Rageforged II", "text": "3rd (PoB). Use Rageforged I until you can cut II" },
+        { "gem": "Deliberation", "text": "4th: +20% damage (PoB). You walk slower while breathing" },
+        { "gem": "Burgeon II", "text": "5th: +20% per second of breath, up to +40% (gem text; PoB can't measure it)" } ] },
     { "gem": "Voltaic Mark", "levels": [52, 100], "text": "Second mark for bosses.", "finalSupportsFrom": 52 },
     { "gem": "Eternal Rage", "levels": [58, 100], "text": "Uses Spirit. More Rage for longer channels." }
   ],

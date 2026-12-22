@@ -1,0 +1,22 @@
+# Runs the lab's own tests on every pull request and on main when the lab changes.
+name: Lab tests
+on:
+  pull_request:
+    paths: &lab ['lua/**', 'tools/**', 'tests/**', 'configs/**', 'builds/**', 'patches/**', 'filters/gamedata/**', 'buildbook/src/**', 'setup.sh', 'bin/**', 'versions.lock', '.github/workflows/tests.yml']
+  push:
+    branches: [main]
+    paths: *lab
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('versions.lock', 'patches/**', 'setup.sh') }}
+      - run: ./setup.sh
+      - run: tests/run.sh

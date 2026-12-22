@@ -21,7 +21,7 @@ local function kind(n) return n.type == "Keystone" and "Keystone" or ((n.type ==
 lab.load(A.target, "target")
 local final, attrChoice = {}, {}
 for id, n in pairs(build.spec.allocNodes) do
-	if not n.ascendancyName and n.type ~= "ClassStart" and (n.allocMode or 0) == 0 then
+	if not n.ascendancyName and not lab.isQuest(n) and n.type ~= "ClassStart" and (n.allocMode or 0) == 0 then
 		final[id] = true
 		if n.isAttribute then attrChoice[id] = n.dn end
 	end
@@ -38,7 +38,7 @@ lab.say("CURRENT  %s", lab.summaryLine(base))
 
 local have = {}
 for id, n in pairs(spec.allocNodes) do
-	if not n.ascendancyName and n.type ~= "ClassStart" then
+	if not n.ascendancyName and not lab.isQuest(n) and n.type ~= "ClassStart" then
 		local r = ev({ removeNodes = { [n] = true } })
 		have[#have + 1] = { id = id, name = n.dn, kind = kind(n), text = text(n), inTarget = final[id] == true,
 			valuePct = (base.score / math.max(r.score, 1e-9) - 1) * 100, dpsPct = (base.dps / math.max(r.dps, 1e-9) - 1) * 100 }

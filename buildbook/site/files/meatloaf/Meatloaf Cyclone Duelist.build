@@ -528,61 +528,77 @@
       "level_interval":[75,100],
       "additional_text":"<b>{Ascendancy trial 4}<grey>{ (about level 75). Take Attack Damage, then Traditions of Combat, then Karui Artefacts.}"
     }],
-  "skills":[{
+  "skills":[
+    {
       "id":"Metadata/Items/Gems/SkillGemBloodiedBlade",
       "level_interval":[1,21],
-      "support_skills":[{
-          "id":"Metadata/Items/Gems/SupportGemFireInfusion",
-          "level_interval":[1,21],
-          "additional_text":"1st"
-        },{
+      "support_skills":[
+        {
           "id":"Metadata/Items/Gems/SupportGemRage",
           "level_interval":[1,21],
-          "additional_text":"2nd: Rage makes every attack stronger"
-        }],
+          "additional_text":"1st: Rage makes every attack stronger"
+        },
+        {
+          "id":"Metadata/Items/Gems/SupportGemBrutality",
+          "level_interval":[1,15],
+          "additional_text":"2nd. Swap for Brutality II (tier 2) when you find one"
+        },
+        {
+          "id":"Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval":[6,21],
+          "additional_text":"2nd, tier 2: replaces Brutality I"
+        }
+      ],
       "additional_text":"Your attack until 21. Add supports in the order listed."
-    },{
+    },
+    {
       "id":"Metadata/Items/Gem/SkillGemCyclone",
       "level_interval":[22,100],
-      "support_skills":[{
+      "support_skills":[
+        {
           "id":"Metadata/Items/Gems/SupportGemRage",
           "level_interval":[22,100],
           "additional_text":"1st, always: keeps Rage full while you spin"
-        },{
-          "id":"Metadata/Items/Gems/SupportGemChaosInfusion",
-          "level_interval":[22,39],
-          "additional_text":"2nd, tier 3 (Fire Attunement until you find one). Remove it at 40"
-        },{
-          "id":"Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval":[22,79],
-          "additional_text":"3rd, tier 4"
-        },{
-          "id":"Metadata/Items/Gems/SupportGemBrutalityThree",
-          "level_interval":[40,100],
-          "additional_text":"tier 5, from 40"
-        },{
+        },
+        {
+          "id":"Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval":[22,100],
+          "additional_text":"2nd, tier 2: extra physical damage"
+        },
+        {
+          "id":"Metadata/Items/Gems/SupportGemHeavySwing",
+          "level_interval":[22,100],
+          "additional_text":"3rd, tier 4. Until you find one: Chaos Attunement (tier 3)"
+        },
+        {
           "id":"Metadata/Items/Gem/SupportGemHeft",
           "level_interval":[40,100],
-          "additional_text":"tier 5, from 40"
-        },{
+          "additional_text":"4th, tier 5"
+        },
+        {
           "id":"Metadata/Items/Gems/SupportGemCloseCombatTwo",
-          "level_interval":[40,100],
-          "additional_text":"tier 5, from 40"
-        },{
+          "level_interval":[62,79],
+          "additional_text":"5th, tier 5"
+        },
+        {
           "id":"Metadata/Items/Gem/SupportGemRageforgedTwo",
           "level_interval":[80,100],
-          "additional_text":"tier 5, endgame: replaces Rapid Attacks II"
-        }],
+          "additional_text":"tier 5, endgame: replaces Close Combat II"
+        }
+      ],
       "additional_text":"Hold to spin. Your only damage button from 22. Supports in the order listed; swap as you find higher tiers."
-    },{
+    },
+    {
       "id":"Metadata/Items/Gem/SkillGemHeraldOfBlood",
       "level_interval":[10,100],
       "additional_text":"Spirit buff: enemies you kill explode. Map clear only; no single-target value in PoB."
-    },{
+    },
+    {
       "id":"Metadata/Items/Gem/SkillGemBerserk",
       "level_interval":[58,100],
-      "additional_text":"Spirit buff, tier 14: stronger Rage, +20% damage in PoB at full Rage. Costs life while Rage is not falling."
-    }],
+      "additional_text":"Spirit buff, tier 14: +17-19% damage (PoB), but drains 4.3% of your life every second while you spin. Leave it off until leech or regeneration keeps your life level."
+    }
+  ],
   "inventory_slots":[{
       "inventory_id":"Amulet1",
       "level_interval":[80,100],

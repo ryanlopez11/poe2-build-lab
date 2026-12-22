@@ -1,60 +1,62 @@
 {
- "name": "audit out/friend-audit/prof22.json",
- "skills": [
-  "Explosive Grenade",
-  "Incendiary Shot",
-  "Gas Grenade",
-  "Oil Grenade"
- ],
- "defense": {
-  "metric": "blend",
-  "weight": 0.5
- },
- "config": {
-  "questAct 2Spires of DesharSisters of Garukhan Shrine": {
-   "value": false,
-   "why": "level 22: quest not reached yet"
+  "name": "audit out/friend-audit/prof22.json",
+  "skills": [
+    "Explosive Grenade",
+    "Incendiary Shot",
+    "Gas Grenade",
+    "Oil Grenade"
+  ],
+  "defense": {
+    "metric": "blend",
+    "weight": 0.5
   },
-  "questAct 3Azak BogIgnagduk": {
-   "value": false,
-   "why": "level 22: quest not reached yet"
+  "config": {
+    "enemyIsBoss": {
+      "value": "None",
+      "why": "leveling view: normal Act 2 monsters"
+    },
+    "enemyLevel": {
+      "value": 40,
+      "why": "level 40 projection, Act 3-4 monsters"
+    },
+    "resistancePenalty": {
+      "value": -30,
+      "why": "after Act 2/3 the -resistance penalty applies (estimate)"
+    }
   },
-  "questAct 3Jiquani's MachinariumBlackjaw": {
-   "value": false,
-   "why": "level 22: quest not reached yet"
+  "notes": "Not a ranking config. Act 2 monsters, Act 1 quest rewards. Scores pack clear (Explosive Grenade) and single target (Incendiary Shot) equally (geometric mean).",
+  "mechanics": {
+    "pellets": {
+      "Incendiary Shot": 3,
+      "Fragmentation Rounds": 3,
+      "Permafrost Bolts": 3
+    },
+    "pelletsWhy": "10-pellet crossbow shotgun skills; 3 pellets hit one target at mid range is a guess (point blank ~7). Not measured in game yet (GOTCHAS #63)."
   },
-  "questAct 4Eye of HinekoraSilent Hall": {
-   "value": false,
-   "why": "level 22: quest not reached yet"
-  },
-  "questInterlude 2Khari CrossingMolten Shrine": {
-   "value": false,
-   "why": "level 22: quest not reached yet"
-  },
-  "questInterlude 3Kriar VillageLythara": {
-   "value": false,
-   "why": "level 22: quest not reached yet"
-  },
-  "enemyIsBoss": {
-   "value": "None",
-   "why": "leveling view: normal Act 2 monsters"
-  },
-  "enemyLevel": {
-   "value": 40,
-   "why": "level 40 projection, Act 3-4 monsters"
-  },
-  "resistancePenalty": {
-   "value": -30,
-   "why": "after Act 2/3 the -resistance penalty applies (estimate)"
+  "quests": {
+    "Sisters of Garukhan": {
+      "value": false,
+      "why": "level 22: quest not reached yet"
+    },
+    "Gemrot Skull": {
+      "value": false,
+      "why": "level 22: quest not reached yet"
+    },
+    "The Flame Core": {
+      "value": false,
+      "why": "level 22: quest not reached yet"
+    },
+    "Eye of Hinekora": {
+      "value": false,
+      "why": "level 22: quest not reached yet"
+    },
+    "Mysterious Vial": {
+      "value": false,
+      "why": "level 22: quest not reached yet"
+    },
+    "Gemcrust Skull": {
+      "value": false,
+      "why": "level 22: quest not reached yet"
+    }
   }
- },
- "notes": "Not a ranking config. Act 2 monsters, Act 1 quest rewards. Scores pack clear (Explosive Grenade) and single target (Incendiary Shot) equally (geometric mean).",
- "mechanics": {
-  "pellets": {
-   "Incendiary Shot": 3,
-   "Fragmentation Rounds": 3,
-   "Permafrost Bolts": 3
-  },
-  "pelletsWhy": "10-pellet crossbow shotgun skills; 3 pellets hit one target at mid range is a guess (point blank ~7). Not measured in game yet (GOTCHAS #63)."
- }
 }

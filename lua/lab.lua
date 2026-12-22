@@ -97,6 +97,63 @@ function lab.exportedConfig()
 	return t
 end
 
+-- Quest rewards are nodes on the passive tree since PoB 0.27 (GOTCHAS #100), not config inputs. They cost no
+-- point and hang off nothing, so tools that count or move passive points must skip them: lab.isQuest(node).
+function lab.isQuest(n) return n.isQuestReward == true end
+
+-- Take exactly the rewards configs/standard.json lists ("take": true, false, or the choice by name or stat text),
+-- after the profile's own "quests": { "<node name>": { "value": ..., "why": ... } }. A profile with
+-- "quests": "from code" keeps what the character's code has (codes made by PoB 0.27+ carry the real rewards).
+function lab.applyQuests(profile, std)
+	std = std or lab.readJSON(lab.ROOT .. "/configs/standard.json")
+	local own = profile and profile.quests or {}
+	if own == "from code" then return end
+	local spec, seen = build.spec, {}
+	local mode = spec.allocMode
+	spec.allocMode = 0
+	for id, n in pairs(spec.nodes) do
+		if lab.isQuest(n) then
+			-- the tree's own node: spec nodes take the chosen option's name
+			local name = spec.tree.nodes[id].dn
+			local q = assert(std.quests[name], "quest reward missing from configs/standard.json: " .. tostring(name))
+			seen[name] = true
+			local want = q.take
+			if own[name] ~= nil then
+				assert(own[name].why and own[name].why ~= "", "profile quest " .. name .. " needs a 'why'")
+				want = own[name].value
+				if want == true then want = q.take or true end
+			end
+			if want and not n.alloc then spec:AllocNode(n)
+			elseif not want and n.alloc then spec:DeallocNode(n) end
+			if want and spec.tree.nodes[id].isMultipleChoiceVariant then
+				local effect
+				for _, o in ipairs(spec.tree.nodes[id].options) do
+					if o.dn == want or (o.sd and o.sd[1] == want) then effect = effect or o.effectId end
+				end
+				assert(effect, string.format("quest %s: %q is not a choice", name, tostring(want)))
+				spec:SwitchVariantNode(id, effect)
+			end
+			assert((n.alloc or false) == (want and true or false), "could not set quest reward " .. name)
+		end
+	end
+	spec.allocMode = mode
+	for name in pairs(own) do assert(seen[name], "unknown quest reward in profile: " .. name) end
+	spec:BuildAllDependsAndPaths()
+end
+
+-- Config checkboxes this build's gems, items or tree react to that are off. A new PoB version can split a
+-- condition into its own box (0.27: Blazing Critical), which silently lowers the numbers (GOTCHAS #101).
+function lab.untickedConditions()
+	local used, out = build.calcsTab.mainEnv.conditionsUsed or {}, {}
+	for var, vd in pairs(configVars()) do
+		if vd.type == "check" and type(vd.ifCond) == "string" and used[vd.ifCond] and not build.configTab.input[var] then
+			out[#out + 1] = var
+		end
+	end
+	table.sort(out)
+	return out
+end
+
 -- Apply the standard config (configs/standard.json) then the build profile's justified overrides.
 -- Returns a list of {var, value, why} that were set on top of PoB defaults.
 function lab.applyStandardConfig(profile, standardPath)
@@ -111,17 +168,8 @@ function lab.applyStandardConfig(profile, standardPath)
 		if vd.defaultIndex then input[var] = vd.list[vd.defaultIndex].val
 		elseif vd.defaultState ~= nil then input[var] = vd.defaultState end
 	end
-	-- 2. quest rewards: checkboxes on, choice rewards set to an explicit option
-	for var, vd in pairs(configVars()) do
-		if var:match("^quest") then
-			if vd.type == "check" then input[var] = true
-			elseif vd.type == "list" then
-				local choice = (profile and profile.questChoices and profile.questChoices[var]) or std.questChoices[var]
-				if choice then input[var] = checkListValue(var, choice)
-				else lab.log("WARN no quest choice for " .. var) end
-			end
-		end
-	end
+	-- 2. quest rewards: tree nodes since PoB 0.27 (GOTCHAS #100)
+	lab.applyQuests(profile, std)
 	-- 3. standard fight settings, then the build's own justified toggles
 	local function set(var, val, why)
 		assert(configVars()[var], "unknown config var " .. var)
@@ -160,11 +208,11 @@ function lab.loadProfile(path)
 	return p
 end
 
--- Channel-and-release skills that PoB shows as "average damage per release" (showAverage) and whose
--- stage count PoB 0.25 has no config input for (GOTCHAS #39). The lab injects the stage multiplier and
--- scores DPS = hit per release / (channel time + end animation) + sustained DoT.
+-- Channel-and-release skills that PoB shows as "average damage per release" (showAverage). The lab sets the
+-- gem's own stage count (PoB's "Stages" box, 1 by default) and scores
+-- DPS = hit per release / (channel time + end animation) + sustained DoT (GOTCHAS #39, #102).
 lab.RELEASE = {
-	Flameblast = { stageVar = "Multiplier:FlameblastStage", maxStages = 10, endAnim = 0.6 },
+	Flameblast = { maxStages = 10, endAnim = 0.6 },
 }
 
 -- Extra raw mods added after every configTab:BuildModList (so sweeps and rebuilds keep them).
@@ -207,7 +255,10 @@ function lab.applyMechanics(profile)
 		local r = lab.RELEASE[name]
 		if r then
 			local stages = profile.mechanics.releaseStages or r.maxStages
-			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = r.stageVar, type = "BASE", value = stages }
+			for _, sg in ipairs(build.skillsTab.socketGroupList) do
+				local gem = sg.gemList[1]
+				if gem and gem.nameSpec == name then gem.skillStageCount = stages gem.skillStageCountCalcs = stages end
+			end
 			-- one release lands per cycle, so about one ignite per ignite duration: PoB otherwise counts
 			-- per-stage "hits" (~16 per duration) and takes the strongest roll, crits included (GOTCHAS #39)
 			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = "Multiplier:IgniteStacks", type = "BASE", value = 1, enemy = true }
@@ -224,7 +275,8 @@ function lab.applyMechanics(profile)
 		local g = lab.findGroups(profile.skills)[1]
 		local o = build.calcsTab:GetMiscCalculator()({ mainSocketGroup = g.group }, false, nil, true)
 		if o.ChannelTime then
-			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = { name = "Multiplier:ChannellingTime", type = "BASE", value = o.ChannelTime }
+			lab.releaseModel.time = { name = "Multiplier:ChannellingTime", type = "BASE", value = o.ChannelTime }
+			LAB_EXTRAMODS[#LAB_EXTRAMODS + 1] = lab.releaseModel.time
 			lab.log(string.format("release model: channelling time %.2fs", o.ChannelTime))
 			build.configTab:BuildModList() lab.frames(2)
 		end
@@ -351,6 +403,14 @@ function lab.evaluator(profile)
 			ov.mainSocketGroup = g.group
 			-- EHP only needs computing once (it does not depend on the main skill)
 			out = calc(ov, false, nil, i > 1)
+			-- a swapped item, node or support can change the channel time; PoB counts whole seconds of it (Burgeon)
+			local ct = lab.releaseModel and lab.releaseModel.time
+			if ct and lab.RELEASE[g.name] and out.ChannelTime and math.floor(out.ChannelTime) ~= math.floor(ct.value) then
+				ct.value = out.ChannelTime
+				build.configTab:BuildModList()
+				calc = build.calcsTab:GetMiscCalculator()
+				out = calc(ov, false, nil, i > 1)
+			end
 			if i == 1 then skills._def = lab.defense(out) skills._out = out end
 			skills[g.name] = dpsOf(out, g.name)
 			logsum = logsum + math.log(math.max(skills[g.name], 1))

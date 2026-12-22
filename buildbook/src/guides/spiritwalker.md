@@ -1,6 +1,6 @@
 # Minion Army Spirit Walker road map (from level 33)
 
-2026-12-14 · supports re-checked 2026-12-16 ·
+2026-12-14 · supports re-checked 2026-12-16, bear and monkey re-ranked 2026-12-22 on Path of Building 0.27 (same damage; Brutality II is now a small upgrade) ·
 
 This road map follows Maxroll's [Minion Army Spirit Walker guide](https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide) by Helm Breaker (updated 14 Dec 2026), checked against your PoB code from 14 Dec. The guide is the plan. This page tells you where you are on it and what to do next, in order. Gem lists, tree order and gear come from the guide's own build planner.
 
@@ -55,9 +55,9 @@ Damage supports were ranked in Path of Building for each stage (boss, level 35-3
 
 | Skill | Supports | From | Tag |
 |---|---|---|---|
-| Wild Protector, 3 sockets (33) | Feeding Frenzy II, Hulking Minions, Chaos Attunement | now | PoB: 4,981 vs 2,918 for your current Splash + Lightning Attunement (+71%) |
-| Wild Protector, 4 sockets (35+) | + Rapid Attacks II | 35 | PoB: 5,681. The guide's Splash + Feeding Frenzy I + Brutality II (+ Hulking at 40) is 3,341 / 4,026 (29-41% less). Brutality II scores 0% here |
-| Tamed monkey (from 35) | Feeding Frenzy II, Hulking Minions, Chaos Attunement, Fire Attunement | 35 | PoB: 3,289. Guide's set 2,833 at 35, 3,028 at 40 (8-14% less). Hulking costs the monkey 22 more Spirit (PoB); short on Spirit? Rapid Attacks II instead (3,123, 5% less) |
+| Wild Protector, 3 sockets (33) | Feeding Frenzy II, Hulking Minions, Chaos Attunement | now | PoB: 4,981 vs 2,918 for your current Splash + Lightning Attunement (+71%). Brutality II instead of Chaos Attunement: 5,078 (+2%, optional) |
+| Wild Protector, 4 sockets (35+) | + Rapid Attacks II | 35 | PoB: 5,681. Brutality II instead of Rapid Attacks II: 5,847 (+3%, optional). The guide's Splash + Feeding Frenzy I + Brutality II (+ Hulking at 40) is 3,341 / 4,026 (29-41% less; PoB 0.25) |
+| Tamed monkey (from 35) | Feeding Frenzy II, Hulking Minions, Chaos Attunement, Fire Attunement | 35 | PoB: 3,290. Brutality II instead of Fire Attunement: 3,407 (+4%, optional). Guide's set 2,833 at 35, 3,028 at 40 (8-14% less). Hulking costs the monkey 22 more Spirit (PoB); short on Spirit? Rapid Attacks II instead (3,123, 5% less) |
 | Rage III (guide, 50+) | not picked | - | PoB: +7% alone, ranks 14th. Minion Rage may be modelled only partly: not checked in game |
 | Minion Splash I / II (guide) | packs only | - | Not measurable: it adds area, PoB scores single target. Swap it in for Chaos Attunement if clearing feels slow (PoB: -16% on bosses, 4,981 → 4,198) |
 | Skeletal Warrior | Last Gasp, Meat Shield I; Deathmarch (40), Meat Shield II | now | Source. Skeletons are 2-3% of your damage in PoB, so the guide picks survival supports; damage picks would add little |

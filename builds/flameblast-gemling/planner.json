@@ -193,7 +193,7 @@
         },
         {
           "gem": "Considered Casting",
-          "text": "2nd: +26%"
+          "text": "2nd: +20%"
         },
         {
           "gem": "Concentrated Area",
@@ -205,7 +205,7 @@
         },
         {
           "gem": "Burgeon II",
-          "text": "5th: +17% (Burgeon I until you find II)"
+          "text": "5th: +17% (Burgeon I until you find II). Move it to 1st once a full channel takes 2 seconds or longer: +29%"
         }
       ]
     },

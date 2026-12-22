@@ -279,7 +279,8 @@ class Checker:
     def cmp_quest(self, where, who, n):
         qs = [q for q in self.d["quests"] if "Spirit" in (q.get("stat") or "")]
         for q in qs:
-            if q["info"].lower() in who.lower() or who.lower() in q["info"].lower():
+            giver = (q.get("from") or "").split(", ", 1)[-1].lower()  # "Act 3, Ignagduk"
+            if any(x and (x in who.lower() or who.lower() in x) for x in (q["name"].lower(), giver)):
                 if f"+{n} to Spirit" != q["stat"]:
                     self.report("ERROR", "QUEST", where, f"{who} +{n} Spirit, PoB says {q['stat']}")
                 return

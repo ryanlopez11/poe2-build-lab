@@ -8,10 +8,6 @@
   "weight": 0.5
  },
  "config": {
-  "questInterlude 3Kriar VillageLythara": {
-   "value": false,
-   "why": "level 58: quest usually done around level 60 (typical, not checked)"
-  },
   "enemyIsBoss": {
    "value": "None",
    "why": "leveling view: normal monsters near the character's level"
@@ -25,5 +21,11 @@
    "why": "campaign: penalty not modelled; resistances are tracked on the Stats card"
   }
  },
- "notes": "Not a ranking config. Made automatically from the code's level for the Build Book gear numbers."
+ "notes": "Not a ranking config. Made automatically from the code's level for the Build Book gear numbers.",
+ "quests": {
+  "Gemcrust Skull": {
+   "value": false,
+   "why": "level 58: quest usually done around level 60 (typical, not checked)"
+  }
+ }
 }

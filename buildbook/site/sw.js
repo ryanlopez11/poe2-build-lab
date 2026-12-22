@@ -1,5 +1,5 @@
 // Build Book service worker: works offline, picks up new versions automatically.
-const V = '20261221T2214';
+const V = '20261222T0401';
 const CACHE = 'bb-' + V;
 const SHELL = ['./', './index.html', './content.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
