@@ -1,0 +1,249 @@
+{
+ "plan": {
+  "final": "optimized-pob-code.txt",
+  "planner": "Flameblast Ignite Gemling.build",
+  "profile": "profile.json",
+  "gear": {
+   "armour": "str_int",
+   "weapons": {
+    "Weapon 1": {
+     "base": "Chiming Staff"
+    },
+    "Weapon 1 Swap": "Crossbow"
+   },
+   "items": {
+    "Ring 2": "Rarity: UNIQUE\nBlackflame\nAmethyst Ring\nItem Level: 44\nImplicits: 1\n+10% to Chaos Resistance\n30% increased Mana Regeneration Rate\nIgnite you inflict deals Chaos Damage instead of Fire Damage\n85% increased Ignite Magnitude\n70% reduced Ignite Duration on Enemies\nWithered you inflict also increases Fire Hit Damage Taken\nWithered does not expire on Enemies Ignited by you",
+    "Gloves": "Rarity: UNIQUE\nDoedre's Tenure\nStitched Gloves\nItem Level: 73\nImplicits: 0\n+25 to maximum Energy Shield\n100% increased Spell Damage\n+13 to Intelligence\nSpells have +0.1 seconds to Total Cast Time"
+   }
+  }
+ },
+ "14": {
+  "profile": "../friend-gemling/profile-leveling.json",
+  "gear": {
+   "armour": "str_dex",
+   "weapons": {
+    "Weapon 1": "Crossbow"
+   }
+  },
+  "skills": [
+   [
+    "Explosive Grenade",
+    "Concentrated Area",
+    "Fire Attunement",
+    "Cooldown Recovery I"
+   ],
+   [
+    "Incendiary Shot",
+    "Fire Attunement",
+    "Elemental Armament I"
+   ],
+   [
+    "Gas Grenade",
+    "Fire Attunement",
+    "Concentrated Area"
+   ]
+  ],
+  "main": "Explosive Grenade"
+ },
+ "31": {
+  "profile": "../friend-gemling/profile-leveling.json",
+  "gear": {
+   "armour": "str_dex",
+   "weapons": {
+    "Weapon 1": "Crossbow"
+   }
+  },
+  "skills": [
+   [
+    "Explosive Grenade",
+    "Concentrated Area",
+    "Fire Attunement",
+    "Cooldown Recovery II",
+    "Elemental Armament II"
+   ],
+   [
+    "Incendiary Shot",
+    "Fire Attunement",
+    "Elemental Armament II",
+    "Streamlined Rounds",
+    "Rapid Attacks II"
+   ],
+   [
+    "Gas Grenade",
+    "Fire Attunement",
+    "Concentrated Area",
+    "Cooldown Recovery II"
+   ],
+   [
+    "Oil Grenade",
+    "Fire Attunement",
+    "Cooldown Recovery II"
+   ]
+  ],
+  "main": "Explosive Grenade"
+ },
+ "45": {
+  "profile": "../friend-gemling/profile-leveling.json",
+  "gear": {
+   "armour": "str_dex",
+   "weapons": {
+    "Weapon 1": "Crossbow"
+   }
+  },
+  "skills": [
+   [
+    "Explosive Grenade",
+    "Concentrated Area",
+    "Fire Attunement",
+    "Cooldown Recovery II",
+    "Elemental Armament II"
+   ],
+   [
+    "Incendiary Shot",
+    "Fire Attunement",
+    "Elemental Armament II",
+    "Double Barrel III",
+    "Rapid Attacks II"
+   ],
+   [
+    "Gas Grenade",
+    "Fire Attunement",
+    "Concentrated Area",
+    "Cooldown Recovery II"
+   ],
+   [
+    "Oil Grenade",
+    "Fire Attunement",
+    "Cooldown Recovery II"
+   ]
+  ],
+  "main": "Explosive Grenade"
+ },
+ "52": {
+  "gear": {
+   "armour": "str_int",
+   "weapons": {
+    "Weapon 1": {
+     "base": "Chiming Staff"
+    },
+    "Weapon 1 Swap": "Crossbow"
+   }
+  },
+  "skills": [
+   [
+    "Flameblast",
+    "Searing Flame II",
+    "Considered Casting",
+    "Concentrated Area",
+    "Controlled Destruction",
+    "Burgeon II"
+   ],
+   [
+    "Withering Presence"
+   ],
+   [
+    "Oil Grenade"
+   ]
+  ],
+  "main": "Flameblast"
+ },
+ "58": {
+  "gear": {
+   "armour": "str_int",
+   "weapons": {
+    "Weapon 1": {
+     "base": "Chiming Staff"
+    },
+    "Weapon 1 Swap": "Crossbow"
+   },
+   "items": {
+    "Ring 2": "Rarity: UNIQUE\nBlackflame\nAmethyst Ring\nItem Level: 44\nImplicits: 1\n+10% to Chaos Resistance\n30% increased Mana Regeneration Rate\nIgnite you inflict deals Chaos Damage instead of Fire Damage\n85% increased Ignite Magnitude\n70% reduced Ignite Duration on Enemies\nWithered you inflict also increases Fire Hit Damage Taken\nWithered does not expire on Enemies Ignited by you",
+    "Gloves": "Rarity: UNIQUE\nDoedre's Tenure\nStitched Gloves\nItem Level: 73\nImplicits: 0\n+25 to maximum Energy Shield\n100% increased Spell Damage\n+13 to Intelligence\nSpells have +0.1 seconds to Total Cast Time"
+   }
+  },
+  "skills": [
+   [
+    "Flameblast",
+    "Searing Flame II",
+    "Considered Casting",
+    "Concentrated Area",
+    "Controlled Destruction",
+    "Burgeon II"
+   ],
+   [
+    "Withering Presence",
+    "Chaos Mastery"
+   ],
+   [
+    "Oil Grenade"
+   ]
+  ],
+  "main": "Flameblast"
+ },
+ "66": {
+  "gear": {
+   "armour": "str_int",
+   "weapons": {
+    "Weapon 1": {
+     "base": "Chiming Staff"
+    },
+    "Weapon 1 Swap": "Crossbow"
+   },
+   "items": {
+    "Ring 2": "Rarity: UNIQUE\nBlackflame\nAmethyst Ring\nItem Level: 44\nImplicits: 1\n+10% to Chaos Resistance\n30% increased Mana Regeneration Rate\nIgnite you inflict deals Chaos Damage instead of Fire Damage\n85% increased Ignite Magnitude\n70% reduced Ignite Duration on Enemies\nWithered you inflict also increases Fire Hit Damage Taken\nWithered does not expire on Enemies Ignited by you",
+    "Gloves": "Rarity: UNIQUE\nDoedre's Tenure\nStitched Gloves\nItem Level: 73\nImplicits: 0\n+25 to maximum Energy Shield\n100% increased Spell Damage\n+13 to Intelligence\nSpells have +0.1 seconds to Total Cast Time"
+   }
+  },
+  "skills": [
+   [
+    "Flameblast",
+    "Searing Flame II",
+    "Considered Casting",
+    "Concentrated Area",
+    "Controlled Destruction",
+    "Burgeon II"
+   ],
+   [
+    "Withering Presence",
+    "Chaos Mastery"
+   ],
+   [
+    "Oil Grenade"
+   ]
+  ],
+  "main": "Flameblast"
+ },
+ "80": {
+  "gear": {
+   "armour": "str_int",
+   "weapons": {
+    "Weapon 1": {
+     "base": "Chiming Staff"
+    },
+    "Weapon 1 Swap": "Crossbow"
+   },
+   "items": {
+    "Ring 2": "Rarity: UNIQUE\nBlackflame\nAmethyst Ring\nItem Level: 44\nImplicits: 1\n+10% to Chaos Resistance\n30% increased Mana Regeneration Rate\nIgnite you inflict deals Chaos Damage instead of Fire Damage\n85% increased Ignite Magnitude\n70% reduced Ignite Duration on Enemies\nWithered you inflict also increases Fire Hit Damage Taken\nWithered does not expire on Enemies Ignited by you",
+    "Gloves": "Rarity: UNIQUE\nDoedre's Tenure\nStitched Gloves\nItem Level: 73\nImplicits: 0\n+25 to maximum Energy Shield\n100% increased Spell Damage\n+13 to Intelligence\nSpells have +0.1 seconds to Total Cast Time"
+   }
+  },
+  "skills": [
+   [
+    "Flameblast",
+    "Searing Flame II",
+    "Considered Casting",
+    "Concentrated Area",
+    "Controlled Destruction",
+    "Burgeon II"
+   ],
+   [
+    "Withering Presence",
+    "Chaos Mastery"
+   ],
+   [
+    "Oil Grenade"
+   ]
+  ],
+  "main": "Flameblast"
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "What the tree optimizer (lua/optimize.lua) may do with each keystone. 'add': PoB counts the downside too, so the search may take it. 'drop': its whole benefit is in the score, so the search may remove it from a tree that has it. A keystone that isn't listed is left alone. A build profile can override this: \"optimize\": { \"add\": [\"Name\"], \"drop\": [\"Name\"], \"keep\": [\"Name\"] }, each with a reason in \"why\".",
+  "keystones": {
+    "Mind Over Matter": { "add": true, "drop": true, "why": "PoB counts mana as life in the hit pool; the mana guard covers the halved mana recovery" },
+    "Eldritch Battery": { "add": true, "drop": true, "why": "Doubled mana costs are covered by the mana guard" },
+    "Blood Magic": { "add": true, "drop": true, "why": "Costs paid in life are covered by the recovery guard" },
+    "Chaos Inoculation": { "add": true, "drop": true, "why": "PoB sets life to 1 and counts the chaos immunity" },
+    "Iron Reflexes": { "add": true, "drop": true, "why": "Armour and evasion are both in the EHP number" },
+    "Glancing Blows": { "add": true, "drop": true, "why": "PoB counts evade and deflect chance in EHP" },
+    "Avatar of Fire": { "add": true, "drop": true, "why": "Damage only, fully in PoB" },
+    "Resolute Technique": { "add": true, "drop": true, "why": "Accuracy and crit are fully in PoB" },
+    "Blackflame Covenant": { "add": true, "drop": true, "why": "Damage only, fully in PoB" },
+    "Crimson Assault": { "add": true, "drop": true, "why": "Damage only, fully in PoB" },
+    "Withering Disintegration": { "add": true, "drop": true, "why": "Damage only, fully in PoB" },
+    "Wildsurge Incantation": { "add": true, "drop": true, "why": "PoB counts the damage and the shorter duration" },
+    "Vaal Pact": { "add": false, "drop": false, "why": "Life flasks and regeneration stop working. PoB doesn't put flasks in EHP, so it looks free when it isn't" },
+    "Unwavering Stance": { "add": false, "drop": false, "why": "Stun immunity isn't in any PoB score" },
+    "Heartstopper": { "add": false, "drop": false, "why": "Depends on when the damage over time started; PoB uses a checkbox" },
+    "Pain Attunement": { "add": false, "drop": false, "why": "Needs Low Life, which PoB doesn't check for itself" },
+    "Zealot's Oath": { "add": false, "drop": false, "why": "Changes recovery only, which the score doesn't reward" }
+  }
+}

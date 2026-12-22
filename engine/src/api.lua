@@ -281,12 +281,31 @@ local function points()
 	return { used = used, ascendancy = asc }
 end
 
+-- A tried change can alter attack speed or cooldowns, and with them the simulated fight: play it again for this change
+-- only. Returns the undo.
+local function replayFight(c)
+	if c.profile.mechanics.rage ~= "channel" then return function() end end
+	local kept = { input = c.input, modList = c.modList, enemyModList = c.enemyModList }
+	c.input = {}
+	for k, v in pairs(kept.input) do c.input[k] = v end
+	useContext(c)
+	lab.dropFight()
+	lab.applyRage(c.profile)
+	rememberMods(c)
+	return function()
+		for k, v in pairs(kept) do c[k] = v end
+		lab.dropFight()
+	end
+end
+
 local function snapshot(light)
 	local s = { level = build.characterLevel, class = build.spec.curClassName, ascendancy = build.spec.curAscendClassName,
 		pob = launch.versionNumber, quests = questSource, canUndo = #history > 0, contexts = {}, order = {} }
 	local first
 	for i, c in ipairs(contexts) do
+		local back = light and replayFight(c)
 		local t, o = contextNumbers(c)
+		if back then back() end
 		t.profile = c.profile.name
 		s.contexts[c.name], s.order[i], first = t, c.name, first or o
 	end
@@ -582,7 +601,8 @@ function api.nodes()
 end
 
 -- {ids, refund} -> [{id, dps, uptime, ehp, minHit}] per passive, each on its own with the way there. PoB's node
--- override leaves the tree alone, so this is several times faster than tryChange, with the same numbers. Refunds: only
+-- override leaves the tree alone, so this is several times faster than tryChange, with the same damage and EHP. uptime is
+-- the current fight's: only tryChange plays the fight again (GOTCHAS #120). Refunds: only
 -- for passives nothing else hangs on (no alsoLost); PoB drops more than n.depends when a whole branch goes.
 function api.measure(q)
 	if not current then fail("Load a character first.") end

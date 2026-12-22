@@ -154,6 +154,11 @@ function lab.untickedConditions()
 	return out
 end
 
+function lab.dropFight()
+	lab.fightSig = nil
+	if package.loaded.fight then package.loaded.fight.reset() end
+end
+
 -- Apply the standard config (configs/standard.json) then the build profile's justified overrides.
 -- Returns a list of {var, value, why} that were set on top of PoB defaults.
 function lab.applyStandardConfig(profile, standardPath)
@@ -183,6 +188,7 @@ function lab.applyStandardConfig(profile, standardPath)
 		set(var, e.value, e.why)
 	end
 	table.sort(applied, function(a, b) return a.var < b.var end)
+	lab.dropFight() -- a fight simulated under another config is not this one (GOTCHAS #109)
 	build.configTab:BuildModList()
 	lab.frames(3)
 	return applied
@@ -192,6 +198,7 @@ function lab.restoreConfig(saved)
 	local input = build.configTab.input
 	for k in pairs(input) do input[k] = nil end
 	for k, v in pairs(saved) do input[k] = v end
+	lab.dropFight()
 	build.configTab:BuildModList()
 	lab.frames(3)
 end
@@ -206,6 +213,34 @@ function lab.loadProfile(path)
 	p.defense = p.defense or {}
 	p.mechanics = p.mechanics or {}
 	return p
+end
+
+-- Leveling view of a profile: the act boss a level-N character meets, with that act's resistance penalty and only
+-- the quest rewards of finished acts. Fills in only what the profile doesn't set itself. Area levels per act are
+-- PoB's (Data/WorldAreas.lua, 1.0); a reward counts once its act is done, so a real character can be slightly ahead.
+lab.ACT_END = { 15, 32, 45, 53, 60, 64 }
+function lab.actAt(level)
+	for act, last in ipairs(lab.ACT_END) do if level <= last then return act end end
+	return 7
+end
+function lab.stageView(profile, level)
+	local act = lab.actAt(level)
+	local function default(var, value, why) profile.config[var] = profile.config[var] or { value = value, why = why } end
+	if act <= 6 then
+		default("enemyIsBoss", "Boss", "campaign act boss")
+		default("resistancePenalty", -10 * (act - 1), "PoB's penalty for act " .. act)
+	end
+	default("enemyLevel", math.min(level + 2, 82), "a boss two levels above the character")
+	if type(profile.quests) ~= "string" then
+		profile.quests = profile.quests or {}
+		for name, q in pairs(lab.readJSON(lab.ROOT .. "/configs/standard.json").quests) do
+			local a = tonumber((q.from or ""):match("^Act (%d)"))
+			if a and a >= act and q.take and profile.quests[name] == nil then
+				profile.quests[name] = { value = false, why = "act " .. a .. " is not finished at level " .. level }
+			end
+		end
+	end
+	return act
 end
 
 -- Channel-and-release skills that PoB shows as "average damage per release" (showAverage). The lab sets the
@@ -287,7 +322,7 @@ end
 -- the fight simulator (lua/fight.lua), which plays the profile's fight bar (profile.fight.skills) with PoB's
 -- numbers and picks the best rotation. It replaced a hand-written formula in 2026-12 (GOTCHAS #84, #85).
 -- The bar is described once and reused while its gems and max Rage stay the same.
-local fightSig, fightUp, fightRage
+local fightUp, fightRage
 local function fightModel(profile, Rmax)
 	local F = require("fight")
 	local names = (profile.fight and profile.fight.skills) or profile.skills
@@ -302,9 +337,9 @@ local function fightModel(profile, Rmax)
 		end
 	end
 	sig = table.concat(sig, ",")
-	if sig ~= fightSig then
+	if sig ~= lab.fightSig then
 		fightUp, fightRage = F.channelModel(profile, true)
-		fightSig = sig
+		lab.fightSig = sig
 	end
 	return fightUp, fightRage
 end
@@ -438,6 +473,31 @@ function lab.applyRage(profile)
 	local _, rage = fightModel(profile, build.calcsTab.mainOutput.MaximumRage or 0)
 	build.configTab.input.multiplierRage = math.floor(rage + 0.5)
 	build.configTab:BuildModList() lab.frames(2)
+end
+
+-- What comes back without a flask while the skill is used: regeneration (negative when a buff drains), leech and
+-- on-hit gain, minus the skill's own cost. gem = the skill's gem instance (for channels charged once per use).
+function lab.sustain(o, gem)
+	local function n(k) return tonumber(o[k]) or 0 end
+	-- a channel that charges its mana once per use (Flame Breath): PoB multiplies that cost by the hit rate (GOTCHAS #107)
+	local manaCost = n("ManaPerSecondCost")
+	local ge = gem and gem.gemData and gem.gemData.grantedEffect
+	local c1 = ge and ge.levels and ge.levels[1] and ge.levels[1].cost
+	if c1 and c1.Mana and not c1.ManaPerMinute and ge.skillTypes[SkillType.Channel] then
+		manaCost = n("ManaCost") / math.max(n("Cooldown"), 1)
+	end
+	local s = {
+		life = n("Life"), lifePool = n("LifeUnreserved"), lifeCost = n("LifePerSecondCost"),
+		lifeIn = (o.NetLifeRegen and n("NetLifeRegen") or n("LifeRegenRecovery")) + n("LifeLeechGainRate"),
+		mana = n("ManaUnreserved"), manaCost = manaCost,
+		manaIn = (o.NetManaRegen and n("NetManaRegen") or n("ManaRegenRecovery")) + n("ManaLeechGainRate"),
+	}
+	local lifeNet, manaNet = s.lifeIn - s.lifeCost, s.manaIn - s.manaCost
+	s.lifeNet = lifeNet
+	s.lifeNetPct = s.life > 0 and lifeNet / s.life * 100 or 0
+	s.manaSeconds = manaNet < 0 and s.mana / -manaNet or nil -- nil: never runs out
+	s.lifeSeconds = lifeNet < 0 and s.lifePool / -lifeNet or nil
+	return s
 end
 
 function lab.attrDeficit(o)

@@ -1,0 +1,60 @@
+{
+  "description": "What real characters have at each level, for lua/stagecheck.lua. Read from 11 PoB codes of three players (Grisst at 14, 31, 48, 56, 66 and 82, a friend's Gemling at 13, 18, 58 and 61, a friend's Spirit Walker at 33; December 2026, 1.0). Small sample: replace the numbers when more codes come in. 'supports' = most supports on one skill, 'tier' = highest support tier on the bar. Between two rows the lower row counts.",
+  "steps": [
+    {
+      "level": 1,
+      "supports": 2,
+      "tier": 1
+    },
+    {
+      "level": 31,
+      "supports": 2,
+      "tier": 2
+    },
+    {
+      "level": 48,
+      "supports": 3,
+      "tier": 3
+    },
+    {
+      "level": 56,
+      "supports": 4,
+      "tier": 5
+    },
+    {
+      "level": 80,
+      "supports": 5,
+      "tier": 5
+    }
+  ],
+  "reference": {
+    "why": "Grisst's own codes, best skill, act-boss view (lua/stagecheck.lua --gear=own). Grisst cleared the campaign on these numbers, so half of them is where a stage gets a warning.",
+    "rows": [
+      {
+        "level": 14,
+        "dps": 271,
+        "ehp": 508
+      },
+      {
+        "level": 31,
+        "dps": 734,
+        "ehp": 1630
+      },
+      {
+        "level": 48,
+        "dps": 13599,
+        "ehp": 1930
+      },
+      {
+        "level": 56,
+        "dps": 24606,
+        "ehp": 2658
+      },
+      {
+        "level": 66,
+        "dps": 33300,
+        "ehp": 3605
+      }
+    ]
+  }
+}

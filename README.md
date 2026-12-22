@@ -106,15 +106,23 @@ python3 tools/multistart.py --base builds/flame-breath-oracle/pob-code.txt \
 ```
 
 The base build's gear and gems stay fixed; its own tree is start 0 and the top N same-ascendancy trees from
-the snapshot are the other starts. Each start runs `lua/optimize.lua` (swap search: remove the cheapest
-branch, refill greedily, keep if better; guards in GOTCHAS #14-22). **It stops after `--budget` seconds
-(default 540) - re-run the same command until it prints the summary.** Output: `best.xml`,
-`best-code.txt` (import into PoB), `summary.md`.
+the snapshot are the other starts. Starts run side by side, one per CPU core, and each runs twice with a different
+order of moves. Each run is `lua/optimize.lua` with two moves: **SWAP** (remove the cheapest branch, refill greedily)
+and **REACH** (walk to a far keystone, jewel socket or notable first, then trim the cheapest points elsewhere). It
+keeps a move only if the score goes up, and tries every failed move again on the finished tree. **It stops after
+`--budget` seconds (default 540) - re-run the same command until it prints the summary.** Output: `best.xml`,
+`best-code.txt` (import into PoB), `summary.md` (with the passives, keystones and jewels that changed).
+
+- Keystones: `configs/keystones.json` lists the ones PoB judges fully. The rest (stun immunity, Vaal Pact...) are never
+  added or removed; override per build with `"optimize": { "add": [], "drop": [], "keep": [], "why": "..." }` in the profile.
+- Jewels: the base's jewels move freely between sockets. `--extra="--new-jewels=1"` also prices in one more rare jewel
+  (3 mods, average rolls) and names its mods. Compare it with a run without, because it is gear the player has to find.
 
 Score = DPS × uptime × D^weight, D = sqrt(TotalEHP × smallest max hit) by default. A finished tree must have
-guard violation 0 (resists not below the base tree's, Spirit ≥ 0, attribute requirements met).
+guard violation 0 (resists not below the base tree's, Spirit ≥ 0, attribute requirements met, healing and mana
+no worse than the base up to what a flask covers).
 
-Single start by hand: `bin/lab lua/optimize.lua --build=B --profile=P --out=out/x/s0 [--tree-from=D] [--resume]`.
+Single start by hand: `bin/lab lua/optimize.lua --build=B --profile=P --out=out/x/s0 [--tree-from=D] [--new-jewels=1] [--resume]`.
 
 ### 6. Gear check
 
@@ -339,8 +347,8 @@ the Lua pin change. The service worker keeps the 5 MB pack across site updates u
 setup.sh, versions.lock, patches/   pinned, patched PoB headless
 bin/lab                             runs a lab script under the pinned LuaJIT
 lua/lab.lua                         shared: load, standard config, mechanics, evaluator, score
-lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua stagesupports.lua grouptoggle.lua dumpgamedata.lua resview.lua resquests.lua resnodes.lua fight.lua fightsim.lua
-tools/decode.py snapshot.py multistart.py filter.py check_build.py pathimage.py ninja_extract.js
+lua/eval.lua optimize.lua gearcheck.lua pointorder.lua groups.lua groupsprofile.lua nextpoints.lua supportcheck.lua supportorder.lua combos.lua buildplanner.lua dumpbases.lua selftest.lua stagesupports.lua grouptoggle.lua dumpgamedata.lua resview.lua resquests.lua resnodes.lua fight.lua fightsim.lua ideas.lua crossfight.lua
+tools/decode.py snapshot.py multistart.py filter.py check_build.py pathimage.py ninja_extract.js ideas.py
 configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
 snapshots/                          committed ladder snapshots
@@ -351,6 +359,25 @@ out/                                generated (git-ignored)
 ```
 
 Never edit or add game files. Filters are the only thing that goes into the game folder, and Ryan places them.
+
+## 14a. Can a normal player play every stage? (`stagecheck.py`)
+
+```bash
+python3 tools/stagecheck.py builds/<slug>            # typical self-found gear; report in out/<slug>/stages-typical.md
+python3 tools/stagecheck.py builds/<slug> --gear thin --only 22,40
+bin/lab lua/stagecheck.lua --build=CODE.txt --profile=P.json --skills="Rend" --gear=own   # a real character's code
+tests/stagecheck/run.sh
+```
+
+Every stage of `builds/<slug>/stages.json` is rebuilt at its level, dressed by `lua/stagegear.lua` in rares a player
+would have found by then (3 useful mods, one tier below the best, average rolls), limited to the sockets and support
+tiers real characters had (`configs/player.json`), and put against that act's boss with only the quest rewards of
+finished acts (`lab.stageView`). It reports damage, toughness, healing, mana, attributes, Spirit and resistances, plays the
+old skill at the new level where the main skill changes (SWITCH), and compares with Grisst at the same level.
+
+`stages.json` needs a `"plan"` (final code, planner file, profile, gear kinds; see `--help`). Write one for every new guide.
+Gear fit on 11 real codes (22 Dec 2026, `tests/stagecheck/gearfit.lua`): median damage 1.2x, life 1.13x, EHP 1.11x the real
+character. Unique-dependent stages read low unless the unique is in `"items"`. No flasks, charms or runes are counted.
 
 ## 14. Guide fact check and per-stage support ranking
 
@@ -409,3 +436,32 @@ Skills that do no damage themselves (buffs, curses, marks, Pain Offering) score 
 skill itself with `bin/lab lua/grouptoggle.lua --build=B --profile=P` (disables each group alone, prints score and
 per-skill change), and put every damage group from `groupsprofile.lua` in the profile first.
 
+## 16. Find an original build (`ideas.py`)
+
+Looks for skills that are strong in PoB and that almost nobody plays. About two hours on 4 cores; every step can be run
+again to continue.
+
+```bash
+U=snapshots/<date>-<league>-skill-usage.json          # poe.ninja skill percentages, read in the browser pane
+python3 tools/ideas.py screen --out out/ideas --usage $U   # every rare skill gem alone, same gear budget, best 5 supports
+python3 tools/ideas.py short  --out out/ideas --usage $U   # drops what PoB can't judge (triggers, minions, corpses)
+python3 tools/ideas.py ascend --out out/ideas              # every ascendancy
+python3 tools/ideas.py tree   --out out/ideas              # grows a 100-point tree (optimize.lua --points)
+python3 tools/ideas.py finish --out out/ideas --only "A,B,Ice Shot"   # supports, Spirit buffs, attributes; mana and healing count
+python3 tools/ideas.py report --out out/ideas --usage $U
+tests/ideas/run.sh
+```
+
+`finish` halves a build's score for every 3 s of mana short of 10 s, every 1% of life lost per second and every 15
+attribute points missing, so it gives up damage for a build that can be played. Always finish a few played skills the same way.
+
+Crossbow build? `lua/crossfight.lua` plays a boss fight bolt by bolt (clips, reloads, one charged shot, Fresh Clip) with dodge
+pauses, because PoB assumes you never stop firing:
+
+```bash
+bin/lab lua/crossfight.lua --build=$PWD/A.xml --profile=$PWD/P.json --clip="Galvanic Rounds" --shot="Plasma Blast" --clip-from=$PWD/B.xml
+```
+
+Before showing a candidate to Ryan: read the skill's description and PoB's hit count (GOTCHAS #114-117), search the web for
+a published version, and write the shortest in-game test that would prove the number wrong. A pick then goes through
+GUIDE-WORKFLOW steps 4-15 like any other build; the trees here are first drafts.

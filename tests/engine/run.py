@@ -127,8 +127,10 @@ def changes(top):
         for m in e.ask('measure', ids=ids, refund=refund):
             t = e.ask('tryChange', changes=[{'refund' if refund else 'take': [m['id']]}])['after']['contexts']
             for c in ('boss', 'maps'):
-                check(same(m[c]['dps'], t[c]['mainDps']) and same(m[c]['ehp'], t[c]['ehp']) and same(m[c]['uptime'], t[c]['uptime']),
+                check(same(m[c]['dps'], t[c]['mainDps']) and same(m[c]['ehp'], t[c]['ehp']),
                       f"passive {m['id']} measured {m[c]} but tried {t[c]['mainDps']}, {t[c]['ehp']}")
+                # measure keeps the current fight, tryChange plays it again: one passive may only shift it a little
+                check(abs(m[c]['uptime'] - t[c]['uptime']) <= 0.03, f"passive {m['id']} uptime {m[c]['uptime']} but tried {t[c]['uptime']}")
     q = e.ask('setQuests', quests={'The Flame Core': False})  # +10% to Fire Resistance
     check(base['contexts']['maps']['types']['Fire']['resTotal'] - q['contexts']['maps']['types']['Fire']['resTotal'] == 10, 'unticking a quest reward did not remove it')
     d = diff(base, e.ask('setQuests', quests={}))

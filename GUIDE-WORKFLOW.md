@@ -23,6 +23,9 @@ Read from it: **class** (or ascendancy), **budget** (default: low budget path + 
 (Ryan / a friend; beginner by default), and whether a **PoB code** of a current character came with it.
 Ask only if the class is missing.
 
+**Asked for an original build instead of a class?** Use `tools/ideas.py` (README 16) for steps 1-3: it ends in three rare builds
+for Ryan to pick from, each with a short in-game test. Go on at step 4 only after the test held up.
+
 ## Steps
 
 Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the snapshot as you go.
@@ -34,10 +37,11 @@ Keep a checklist in the thread with these steps. Commit `builds/<slug>/` and the
 | 2 | Rank | README 2, **standard config only** | `ranking.md`; top 3 per ascendancy noted |
 | 3 | Ryan picks | Decision card: top 3 with DPS, EHP, how many players run it, rough cost, one-line playstyle each. Recommend one. | Ryan's choice |
 | 4 | Profile + verified numbers | README 3-4. Every config toggle has a `why`. | `eval.json`; sweep read |
-| 5 | Optimise tree | README 5, `--budget 540`, re-run until summary | Guard violation 0 |
+| 5 | Optimise tree | README 5, `--budget 540`, re-run until summary. Then once more with `--extra="--new-jewels=1"` to see what another jewel is worth | Guard violation 0; every keystone or jewel the summary added is explained in the guide |
 | 6 | Gear + budget path | README 6. Price key items on the trade site / poe.ninja in the browser pane (date them). Run a "remove the expensive mods" table. | Budget DPS and full DPS both known |
 | 7 | Gems + supports | `stagesupports.lua` (README 14) for **every damage skill at every stage** (gem tier allowed at that level, the stage's PoB code or profile): every support it could take, then every full set. Rage supports at two Rage levels (held and mixed). Save each `--json` to `out/<slug>/rank-<skill>-<level>.json`. Also `groups.lua` for the rest of the bar (GOTCHAS #64, #75) | The guide's pick per skill per stage is the top set, or the guide says why not (game-tested, PoB can't model it) |
 | 7b | Fight simulation | README 14b: `fightsim.lua` for the boss bar at each stage where timing matters (cooldowns, channels, Rage, warcries, charges). Put every skill that gives a resource or fills time in `profile.fight.skills` | The guide's boss rotation is the simulator's best rotation, and every open assumption it prints is in "What's checked" with its in-game test |
+| 7c | **Realistic stages** | README 14a: write `builds/<slug>/stages.json` with a `plan` and every stage of the guide, then `tools/stagecheck.py builds/<slug>` | 0 errors. Every WARN is fixed in the guide or explained in it (a drain gets a named fix, a weak stage is said out loud) |
 | 8 | Lock check | GOTCHAS #44-48, #53: trial order, ascendancy-only nodes (`unlockConstraint`), attribute needs of off-class gems, gem tiers vs level, item level and base requirements, weapon-implicit skills, which weapon set each skill is used from (#70: in-game weapon rules can be missing from PoB/poe2db) | Every locked thing has a "Locked until" note |
 | 9 | Point order + Build Planner file | README 7 and 9 (`pointorder.lua --unlock-at`, `buildplanner.lua`, `check_build.py`) | `.build` passes the checker |
 | 10 | Numbered tree picture | README 10 (`treedump.lua`, `treeimage.py`, `svg2png.js`) from the `.build` file | PNG + `web-tree.webp`, numbers match the planner |
