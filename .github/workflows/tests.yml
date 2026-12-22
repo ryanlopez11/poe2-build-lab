@@ -2,7 +2,7 @@
 name: Lab tests
 on:
   pull_request:
-    paths: &lab ['lua/**', 'tools/**', 'tests/**', 'configs/**', 'builds/**', 'patches/**', 'filters/gamedata/**', 'buildbook/src/**', 'setup.sh', 'bin/**', 'versions.lock', '.github/workflows/tests.yml']
+    paths: &lab ['lua/**', 'engine/**', 'buildbook/site/engine/**', 'tools/**', 'tests/**', 'configs/**', 'builds/**', 'patches/**', 'filters/gamedata/**', 'buildbook/src/**', 'setup.sh', 'bin/**', 'versions.lock', '.github/workflows/tests.yml']
   push:
     branches: [main]
     paths: *lab

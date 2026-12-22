@@ -298,12 +298,33 @@ python3 tools/refresh_gear.py --char grisst --code code.txt
 python3 tools/check_item.py --char grisst --item item.txt
 ```
 
+### 13c. Live numbers (Path of Building inside the Build Book)
+The Play view's **Live numbers** card runs PoB itself in the browser: its Lua files plus this repo's `lua/lab.lua`,
+`lua/fight.lua` and `configs/standard.json`, on Lua compiled to WebAssembly, in a background worker. No server, no key.
+Players paste a code once, then change items, gem levels, supports, passives, level and quest rewards, undo, and copy the
+code out. Numbers are the lab's own (`tests/engine/run.sh` compares every one of them with LuaJIT).
+
+| Piece | What it is |
+|---|---|
+| `engine/src/host.c`, `prelude.lua`, `api.lua` | C host, LuaJIT look-alike, and the questions the page can ask (load, tryChange, apply, undo, measure, ...) |
+| `engine/patches/`, `engine/versions.lock` | pinned Lua fork + the LuaJIT syntax PoB uses |
+| `buildbook/site/engine/` | the built files the site serves; `bbengine.js` is the page's API (documented at its top) |
+| `buildbook/site/live.js` | the card; fires `bb:snapshot` on `document` with `{before, after, notes, problems}` |
+| `buildbook/src/engine.json` | which lab profile scores each character |
+
+Two fights: damage against the standard pinnacle boss, toughness and resistances against an ordinary boss of the
+character's level (area level 80 from level 65). Below 65 the act resistance penalty isn't modelled.
+**After changing `lua/lab.lua`, `lua/fight.lua`, `configs/standard.json`, `engine/src/` or PoB: `engine/build.sh`, commit
+`buildbook/site/engine/`** (the test fails otherwise). `engine/build.sh --wasm` is only needed when host.c, the patches or
+the Lua pin change. The service worker keeps the 5 MB pack across site updates until its version changes.
+
 ## Updating Path of Building
 
 1. Change `POB_COMMIT` (and `POB_VERSION`) in `versions.lock`.
 2. `./setup.sh` - if a patch no longer applies, fix the patch.
 3. Re-run step 4 on `builds/flame-breath-oracle` and compare with its README numbers. Note any change.
 4. `bin/lab lua/dumpbases.lua` again.
+5. `engine/build.sh`, then commit `buildbook/site/engine/` (13c).
 
 ## Layout
 
@@ -317,6 +338,7 @@ configs/standard.json               the standard fight
 builds/<slug>/                      per-build profile, filter spec, code, verified numbers
 snapshots/                          committed ladder snapshots
 filters/neversink/                  NeverSink base filter (version in file name)
+engine/                             Path of Building for the browser (13c)
 buildbook/                          Build Book site source: guides by class, level-by-level road maps
 out/                                generated (git-ignored)
 ```
