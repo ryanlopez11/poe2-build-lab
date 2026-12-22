@@ -2,3 +2,4 @@ vendor/
 out/
 *.pyc
 __pycache__/
+engine/build/
