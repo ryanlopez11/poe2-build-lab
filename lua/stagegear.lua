@@ -61,9 +61,10 @@ function G.baseNamed(want)
 end
 
 -- best tier of every mod group this base can roll at item level `lvl`, `down` tiers below the top
-function G.groups(base, lvl, down)
+-- (pool: data.itemMods.Item for gear, data.itemMods.Jewel for jewels)
+function G.groups(base, lvl, down, pool)
 	local by = {}
-	for _, m in pairs(data.itemMods.Item) do
+	for _, m in pairs(pool or data.itemMods.Item) do
 		if (m.type == "Prefix" or m.type == "Suffix") and m[1] and (m.level or 1) <= lvl and G.eligible(m, base.tags or {}) then
 			by[m.group] = by[m.group] or {}
 			table.insert(by[m.group], m)

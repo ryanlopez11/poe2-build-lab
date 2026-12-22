@@ -90,34 +90,17 @@ local skills = {}
 for _, g in ipairs(groups) do
 	local o = calc({ mainSocketGroup = g.group }, false, nil, false)
 	local gem = build.skillsTab.socketGroupList[g.group].gemList[1]
-	local function n(k) return tonumber(o[k]) or 0 end
-	-- recovery that needs no flask: regeneration (negative when a buff drains), leech and on-hit gain
-	-- a channel that charges its mana once per use (Flame Breath): PoB multiplies that cost by the hit rate
-	local manaCost = n("ManaPerSecondCost")
-	local ge = gem.gemData and gem.gemData.grantedEffect
-	local c1 = ge and ge.levels and ge.levels[1] and ge.levels[1].cost
-	if c1 and c1.Mana and not c1.ManaPerMinute and ge.skillTypes[SkillType.Channel] then
-		manaCost = n("ManaCost") / math.max(n("Cooldown"), 1)
-	end
-	local lifeIn = (o.NetLifeRegen and n("NetLifeRegen") or n("LifeRegenRecovery")) + n("LifeLeechGainRate")
-	local manaIn = (o.NetManaRegen and n("NetManaRegen") or n("ManaRegenRecovery")) + n("ManaLeechGainRate")
-	skills[#skills + 1] = {
-		name = g.name, gemLevel = gem.level, dps = r.skills[g.name], uptime = r.uptime,
-		life = n("Life"), lifePool = n("LifeUnreserved"), lifeIn = lifeIn, lifeCost = n("LifePerSecondCost"),
-		mana = n("ManaUnreserved"), manaIn = manaIn, manaCost = manaCost,
-		speed = n("Speed"), hitChance = n("AccuracyHitChance"),
-	}
+	local s = lab.sustain(o, gem)
+	s.name, s.gemLevel, s.dps, s.uptime = g.name, gem.level, r.skills[g.name], r.uptime
+	s.speed, s.hitChance = tonumber(o.Speed) or 0, tonumber(o.AccuracyHitChance) or 0
+	skills[#skills + 1] = s
 end
 
 ---------------------------------------------------------------- healing and mana
 for _, s in ipairs(skills) do
-	local lifeNet, manaNet = s.lifeIn - s.lifeCost, s.manaIn - s.manaCost
-	s.lifeNetPct = s.life > 0 and lifeNet / s.life * 100 or 0
-	s.manaSeconds = manaNet < 0 and s.mana / -manaNet or nil
-	s.lifeSeconds = lifeNet < 0 and s.lifePool / -lifeNet or nil
 	if s.lifeSeconds then
 		find(s.lifeSeconds < 20 and "ERROR" or "WARN", "LIFE", "%s: using it costs more life than comes back (%.0f per second, %.1f%% of life): %.0f seconds from full to dead with no enemy",
-			s.name, lifeNet, s.lifeNetPct, s.lifeSeconds)
+			s.name, s.lifeNet, s.lifeNetPct, s.lifeSeconds)
 	end
 	if not s.lifeSeconds and act >= 3 and s.lifeNetPct < 0.7 then
 		find("WARN", "HEALING", "%s: only %.1f%% of life comes back per second without a flask (real characters here: 1 to 11%%)", s.name, s.lifeNetPct)

@@ -106,15 +106,23 @@ python3 tools/multistart.py --base builds/flame-breath-oracle/pob-code.txt \
 ```
 
 The base build's gear and gems stay fixed; its own tree is start 0 and the top N same-ascendancy trees from
-the snapshot are the other starts. Each start runs `lua/optimize.lua` (swap search: remove the cheapest
-branch, refill greedily, keep if better; guards in GOTCHAS #14-22). **It stops after `--budget` seconds
-(default 540) - re-run the same command until it prints the summary.** Output: `best.xml`,
-`best-code.txt` (import into PoB), `summary.md`.
+the snapshot are the other starts. Starts run side by side, one per CPU core, and each runs twice with a different
+order of moves. Each run is `lua/optimize.lua` with two moves: **SWAP** (remove the cheapest branch, refill greedily)
+and **REACH** (walk to a far keystone, jewel socket or notable first, then trim the cheapest points elsewhere). It
+keeps a move only if the score goes up, and tries every failed move again on the finished tree. **It stops after
+`--budget` seconds (default 540) - re-run the same command until it prints the summary.** Output: `best.xml`,
+`best-code.txt` (import into PoB), `summary.md` (with the passives, keystones and jewels that changed).
+
+- Keystones: `configs/keystones.json` lists the ones PoB judges fully. The rest (stun immunity, Vaal Pact...) are never
+  added or removed; override per build with `"optimize": { "add": [], "drop": [], "keep": [], "why": "..." }` in the profile.
+- Jewels: the base's jewels move freely between sockets. `--extra="--new-jewels=1"` also prices in one more rare jewel
+  (3 mods, average rolls) and names its mods. Compare it with a run without, because it is gear the player has to find.
 
 Score = DPS × uptime × D^weight, D = sqrt(TotalEHP × smallest max hit) by default. A finished tree must have
-guard violation 0 (resists not below the base tree's, Spirit ≥ 0, attribute requirements met).
+guard violation 0 (resists not below the base tree's, Spirit ≥ 0, attribute requirements met, healing and mana
+no worse than the base up to what a flask covers).
 
-Single start by hand: `bin/lab lua/optimize.lua --build=B --profile=P --out=out/x/s0 [--tree-from=D] [--resume]`.
+Single start by hand: `bin/lab lua/optimize.lua --build=B --profile=P --out=out/x/s0 [--tree-from=D] [--new-jewels=1] [--resume]`.
 
 ### 6. Gear check
 

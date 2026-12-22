@@ -468,6 +468,31 @@ function lab.applyRage(profile)
 	build.configTab:BuildModList() lab.frames(2)
 end
 
+-- What comes back without a flask while the skill is used: regeneration (negative when a buff drains), leech and
+-- on-hit gain, minus the skill's own cost. gem = the skill's gem instance (for channels charged once per use).
+function lab.sustain(o, gem)
+	local function n(k) return tonumber(o[k]) or 0 end
+	-- a channel that charges its mana once per use (Flame Breath): PoB multiplies that cost by the hit rate (GOTCHAS #107)
+	local manaCost = n("ManaPerSecondCost")
+	local ge = gem and gem.gemData and gem.gemData.grantedEffect
+	local c1 = ge and ge.levels and ge.levels[1] and ge.levels[1].cost
+	if c1 and c1.Mana and not c1.ManaPerMinute and ge.skillTypes[SkillType.Channel] then
+		manaCost = n("ManaCost") / math.max(n("Cooldown"), 1)
+	end
+	local s = {
+		life = n("Life"), lifePool = n("LifeUnreserved"), lifeCost = n("LifePerSecondCost"),
+		lifeIn = (o.NetLifeRegen and n("NetLifeRegen") or n("LifeRegenRecovery")) + n("LifeLeechGainRate"),
+		mana = n("ManaUnreserved"), manaCost = manaCost,
+		manaIn = (o.NetManaRegen and n("NetManaRegen") or n("ManaRegenRecovery")) + n("ManaLeechGainRate"),
+	}
+	local lifeNet, manaNet = s.lifeIn - s.lifeCost, s.manaIn - s.manaCost
+	s.lifeNet = lifeNet
+	s.lifeNetPct = s.life > 0 and lifeNet / s.life * 100 or 0
+	s.manaSeconds = manaNet < 0 and s.mana / -manaNet or nil -- nil: never runs out
+	s.lifeSeconds = lifeNet < 0 and s.lifePool / -lifeNet or nil
+	return s
+end
+
 function lab.attrDeficit(o)
 	local d = 0
 	for _, a in ipairs({ "Str", "Dex", "Int" }) do d = d + math.max(0, (o["Req" .. a] or 0) - (o[a] or 0)) end
