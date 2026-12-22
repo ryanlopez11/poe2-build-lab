@@ -13,6 +13,8 @@ Checked 2026-12-21 on his **level 61** Path of Building code, numbers updated 22
 
 **All five: damage +76%, toughness +42%, about 10 Chaos + 3 Exalted + 1 Regal** (trade prices on 21 Dec; they change). Source: PoB for every number, live trade search for prices.
 
+**Free damage first: swap one support.** On Flameblast, put **Burgeon II** (tier 4) in place of Controlled Destruction: 30,486 to 35,866 (+18%, PoB). With a 5th socket, keep both: 42,694 (+40%, PoB). It only works if you charge fully, and PoB counts whole seconds of charging, so in game it can differ (not checked).
+
 **What to check before you click buy**
 - The item's **Requires** line: level 61 or lower and attributes you have (you have 58 Str, 63 Dex after the amulet, 114 Int). PoB.
 - Same price, more of a stat? Take the one with **more fire resistance**. After all five buys fire is still 27% short of 75% (48%), cold 10% and lightning 11%. PoB.
