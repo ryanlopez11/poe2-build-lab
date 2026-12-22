@@ -1,7 +1,10 @@
 /* Live numbers card: change gear, gems and passives and see Path of Building's own numbers at once (engine/bbengine.js).
+     BBLive.start(); BBLive.tryItem(text)   the page's paste box hands a character or an item over with these
      BBLive.render(el, { char, code, level, esc, toast, saveCode, original })
    char = content.json character, code = its PoB code or '', saveCode(code) keeps a changed build,
-   original() -> the code as it was last pasted; quests() / saveQuests(q) = {reward: true|false} set by the player. Fires "bb:snapshot" on document with {before, after, notes, problems}. */
+   original() -> the code as it was last pasted; quests() / saveQuests(q) = {reward: true|false} set by the player. Fires "bb:snapshot" on document with
+   {before, after, notes, problems, itemSlot, verdict} (itemSlot: where the pasted item is tried, null = no longer tried) and "bb:failed" when it can't start;
+   {itemSlot: null, error} when the pasted item can't be tried. */
 (() => {
   const WORN = { 'Weapon 1': 'Main hand', 'Weapon 2': 'Off hand', 'Weapon 1 Swap': 'Main hand, weapon set 2', 'Weapon 2 Swap': 'Off hand, weapon set 2' };
   const slotName = s => WORN[s] || s;
@@ -82,14 +85,17 @@
   async function tryBasket() {
     const s = S, mine = ++run;
     s.error = '';
-    if (!s.basket.length) { s.res = null; s.busy = ''; draw(); return publish({ before: s.base }); }
+    if (!s.basket.length) { s.res = null; s.busy = ''; draw(); return publish({ before: s.base, itemSlot: null }); }
     s.busy = 'Calculating…'; draw();
     try {
       const r = await BBEngine.tryChange(wire(s.basket));
       if (mine !== run || s !== S) return;
       s.busy = '';
-      if (r.invalid) { s.basket.pop(); await tryBasket(); s.error = r.invalid; draw(); return; }
-      s.res = r; draw(); publish(r);
+      if (r.invalid) { s.basket.pop(); await tryBasket(); s.error = r.invalid; draw(); return publish({ itemSlot: null, error: s.error }); }
+      s.res = r; draw();
+      const i = s.basket.findIndex(c => c.item && c.item === s.itemText), [cls, word] = verdict(s.base, r.after);
+      publish({ ...r, itemSlot: i < 0 ? null : s.basket[i].slot, verdict: { cls, word, items: s.basket.length, damage: sg(pct(dmg(s.base), dmg(r.after))), toughness: sg(pct(tough(s.base), tough(r.after))),
+        slot: i < 0 ? '' : slotName(s.basket[i].slot), name: s.options ? s.options.name : '' } });
     } catch (e) { if (s === S) { s.busy = ''; s.error = e.message; draw(); } }
   }
 
@@ -101,12 +107,12 @@
       s.base = await work();
       s.code = await BBEngine.exportCode();
       s.basket = []; s.res = null; s.nodes = null; s.options = null; s.itemText = ''; s.busy = '';
-      if (s === S) { ctx.saveCode(s.code); draw(); publish({ before: s.base }); if (s.tab === 'tree') loadNodes(); }
+      if (s === S) { ctx.saveCode(s.code); draw(); publish({ before: s.base, itemSlot: null }); if (s.tab === 'tree') loadNodes(); }
     } catch (e) { s.busy = ''; s.error = e.message; if (s === S) draw(); }
   }
 
   async function open(code) {
-    const s = S = fresh(); s.code = code; ++run;
+    const pending = S && S.pending, s = S = fresh(); s.code = code; s.pending = pending; ++run;
     s.busy = 'Starting Path of Building…'; draw();
     try {
       await BBEngine.start(p => {
@@ -119,10 +125,17 @@
       s.base = await BBEngine.load(code, contexts(), ctx.quests());
       if (s !== S) return;
       s.busy = ''; draw(); publish({ before: s.base });
-    } catch (e) { if (s === S) { s.busy = ''; s.error = e.message; draw(); } }
+      if (s.pending) takeItem();
+    } catch (e) { if (s === S) { s.busy = ''; s.error = e.message; draw(); document.dispatchEvent(new CustomEvent('bb:failed')); } }
   }
 
   /* ---------- item ---------- */
+  // the item from the page's paste box replaces the one pasted before it
+  function takeItem() {
+    const text = S.pending; S.pending = '';
+    S.tab = 'item'; S.basket = S.basket.filter(c => !c.item || c.item !== S.itemText);
+    return tryItem(text);
+  }
   async function tryItem(text) {
     const s = S; s.itemText = text; s.options = null; s.error = '';
     if (!text.trim()) return draw();
@@ -139,13 +152,13 @@
       const usable = slots.filter(x => x.gain != null), first = usable.filter(x => !/Swap/.test(x.slot));
       const best = (first.length ? first : usable).reduce((a, b) => (!a || b.gain > a.gain ? b : a), null);
       s.options = { name: o.item.name, slots };
-      if (!best) { s.busy = ''; s.error = `${o.item.name} can't be worn with the rest of this gear.`; return draw(); }
+      if (!best) { s.busy = ''; s.error = `${o.item.name} can't be worn with the rest of this gear.`; draw(); return publish({ itemSlot: null, error: s.error }); }
       await put({ item: text, slot: best.slot, label: `${o.item.name} in ${slotName(best.slot)}` });
-    } catch (e) { if (s === S && mine === run) { s.busy = ''; s.error = e.message; draw(); } }
+    } catch (e) { if (s === S && mine === run) { s.busy = ''; s.error = e.message; draw(); publish({ itemSlot: null, error: s.error }); } }
   }
   function itemTab() {
     const o = S.options, inUse = S.basket.filter(c => c.slot).map(c => c.slot);
-    return `<textarea id="lvItem" placeholder="In game: hover the item, press Ctrl+C, then paste here (Ctrl+V). Weapons work too." aria-label="Item text from the game">${esc(S.itemText)}</textarea>
+    return `<p class="meta">${o ? `Trying <b>${esc(o.name)}</b>. Paste another item to replace it.` : 'Paste an item in the box at the top, or press Ctrl+V anywhere on this page.'}</p>
       ${o && o.slots.length > 1 ? `<div class="lvChips">${o.slots.map(x => `<button class="lvC" data-lvslot="${esc(x.slot)}" aria-pressed="${inUse.includes(x.slot)}"${x.gain == null ? ' disabled' : ''}>${esc(slotName(x.slot))}${x.worn ? ` · replaces ${esc(x.worn)}` : ' · empty'}${x.gain == null ? '' : ` <b class="${dir(x.gain)}">${sg(x.gain)}</b>`}</button>`).join('')}</div>` : ''}
       <details data-lv="worn"${S.worn ? ' open' : ''}><summary>What you're wearing</summary><ul class="lvL">${S.base.slots.filter(x => !x.jewelNode).map(x =>
         `<li><span><small>${esc(slotName(x.slot))}</small>${esc(x.name)}<small>${esc((x.lines || []).join(' · '))}</small></span><button class="btn" data-lvoff="${esc(x.slot)}">Try without</button></li>`).join('')}</ul></details>`;
@@ -216,11 +229,6 @@
   function drawNodes() { const b = el.querySelector('#lvNodes'); if (b) b.innerHTML = nodeRows(); }
 
   /* ---------- the card ---------- */
-  const HOWTO = `<details><summary>Get a code without Path of Building</summary><ol>
-      <li>Open <a href="https://poe.ninja/account" target="_blank" rel="noopener">poe.ninja/account</a> and sign in with your Path of Exile account. The sign-in happens on the official Path of Exile site.</li>
-      <li>Open your character there. If it isn't listed, use <b>Add your character</b>.</li>
-      <li>Copy the code in the box <b>Import Code for Path of Building</b> and paste it above.</li></ol>
-      <p class="meta">You need this once. After that, change your character here as you play. poe.ninja is a fan site and shows your character as it was at its last update.</p></details>`;
   const LICENSE = `<details class="lvLic"><summary>About these numbers</summary><p class="meta">Calculated on this device by <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener">Path of Building Community (PoE2)</a>, with the same settings as this site's guides. Damage is against a pinnacle boss, toughness and resistances against an ordinary boss of your level. Nothing about your character is sent anywhere.
       Path of Building, <a href="https://github.com/atty303/lua" target="_blank" rel="noopener">Lua</a> and luautf8 are under the MIT license, zlib under the zlib license: <a href="engine/LICENSES.txt" target="_blank">license texts</a>.</p></details>`;
 
@@ -248,9 +256,8 @@
     const busy = `<p class="lvBusy" role="status">${esc(S.busy)}</p>`, err = S.error ? `<p class="err" role="alert">${esc(S.error)}</p>` : '';
     if (!S.base) {
       el.innerHTML = head + (S.busy ? busy : `${S.code
-        ? `<p style="margin-top:0">Uses the character you pasted. Downloads 5 MB the first time, then works offline.</p><div class="links"><button class="btn primary" data-lv="start">Start</button></div>`
-        : `<p style="margin-top:0">Paste your character once. After that you can change it here without Path of Building.</p>
-           <textarea id="lvCode" placeholder="Paste the character's code here" aria-label="Character code"></textarea><div class="links" style="margin-top:8px"><button class="btn primary" data-lv="paste">Start</button></div>`}`) + err + (S.busy ? '' : HOWTO + LICENSE);
+        ? `<p style="margin-top:0">Exact numbers for the character you pasted. Downloads 5 MB the first time, then works offline.</p><div class="links"><button class="btn primary" data-lv="start">Start</button></div>`
+        : `<p style="margin-top:0">Paste your character's code in the box above and its numbers show up here.</p>`}`) + err + (S.busy ? '' : LICENSE);
       return;
     }
     const b = S.base, tab = (k, t) => `<button class="lvC" data-lvtab="${k}" aria-pressed="${S.tab === k}">${t}</button>`;
@@ -266,7 +273,6 @@
 
   const act = {
     start: () => open(S.code),
-    paste: () => { const t = el.querySelector('#lvCode').value.trim(); if (!t) { S.error = 'Paste the code first.'; return draw(); } openPasted(t); },
     keep: () => commit('Keeping it…', () => BBEngine.apply(wire(S.basket))),
     undo: () => commit('Undoing…', () => BBEngine.undo()),
     reset: () => commit('Going back…', () => BBEngine.load(ctx.original(), contexts(), ctx.quests())),
@@ -274,12 +280,6 @@
     rank: rankNodes,
     copy: () => navigator.clipboard.writeText(S.code).then(() => ctx.toast('Code copied'), () => { S.error = "The browser didn't allow copying."; draw(); }),
   };
-  // a first paste also becomes the character of the rest of the page
-  async function openPasted(t) {
-    try { await ctx.importCode(t); } catch (e) { S.error = e.message; return draw(); }
-    if (ctx.code) open(ctx.code);
-  }
-
   function onClick(e) {
     const b = e.target.closest('button'); if (!b || !S) return; const d = b.dataset;
     if (d.lv) return act[d.lv]();
@@ -296,10 +296,8 @@
     }
     if (d.lvlevel) return put({ level: Math.max(1, Math.min(100, (S.basket.find(c => c.level && !c.gem) || S.base).level + +d.lvlevel)) });
   }
-  let typing;
   function onInput(e) {
     const t = e.target; if (!S) return;
-    if (t.id === 'lvItem') { clearTimeout(typing); const v = t.value; typing = setTimeout(() => { S.basket = S.basket.filter(c => !c.item || c.item !== S.itemText); tryItem(v); }, 250); }
     if (t.id === 'lvQ') { S.q = t.value; drawNodes(); }
   }
   function onChange(e) {
@@ -316,6 +314,8 @@
   }
 
   window.BBLive = {
+    start() { if (S && S.code && !S.base && !S.busy) open(S.code); },
+    tryItem(text) { if (!S) return; S.pending = text; if (S.base) takeItem(); else this.start(); },
     render(node, c) {
       ctx = c; esc = c.esc;
       if (node !== el) {

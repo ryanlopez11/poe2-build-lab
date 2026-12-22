@@ -1,5 +1,5 @@
 {
- "_doc": "One-button gear refresh (tools/refresh_gear.py, .github/workflows/lab-button.yml). Per Build Book character: build folder and which skills the gear numbers score, by level. First matching 'to' wins. Skills missing from the code are dropped; if none are left, the code's main skill is used. 'users': GitHub logins (besides the repo owner) allowed to press Refresh numbers / Exact check for that character.",
+ "_doc": "One-button gear refresh (tools/refresh_gear.py, .github/workflows/lab-button.yml). Per Build Book character: build folder and which skills the gear numbers score, by level. First matching 'to' wins. Skills missing from the code are dropped; if none are left, the code's main skill is used. 'users': GitHub logins (besides the repo owner) allowed to press Measure again for that character.",
  "grisst": {
   "dir": "builds/grisst",
   "skills": [
