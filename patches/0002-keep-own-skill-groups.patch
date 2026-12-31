@@ -1,0 +1,14 @@
+diff --git a/src/Modules/CalcSetup.lua b/src/Modules/CalcSetup.lua
+index 0136f31..7cd93ff 100644
+--- a/src/Modules/CalcSetup.lua
++++ b/src/Modules/CalcSetup.lua
+@@ -2007,7 +2007,8 @@ function calcs.initEnv(build, mode, override, specEnv)
+ 					elseif gemInstance and gemInstance.skillId == grantedSkill.skillId then
+ 						if socketGroup.slot == grantedSkill.slotName and socketGroup.source == grantedSkill.source then
+ 							group = socketGroup
+-						elseif not legacyGroup and not markList[socketGroup] and not socketGroup.source
++						-- poe2-build-lab: LAB_KEEPGROUPS leaves the lab's own copy of a granted skill alone (lua/ideas.lua)
++						elseif not LAB_KEEPGROUPS and not legacyGroup and not markList[socketGroup] and not socketGroup.source
+ 							and (grantedSkill.source ~= "Default Attack" or build.skillsTab:IsSocketGroupInAllWeaponSets(socketGroup)
+ 								or build.skillsTab:GetSocketGroupWeaponSet(socketGroup) == build.itemsTab.slots[grantedSkill.slotName].weaponSet) then
+ 							local matchingLevel = grantedSkill.source == "Default Attack" or gemInstance.level == grantedSkill.level

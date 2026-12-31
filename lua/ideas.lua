@@ -2,17 +2,23 @@
 -- Usage: bin/lab lua/ideas.lua --stage=screen --out=DIR --part=1/4 [--only="Skill A,Skill B"] [--skip=names.json] [--level=90]
 --        bin/lab lua/ideas.lua --stage=ascend --out=DIR --build=DIR/screen/Skill.xml --skill="Skill" [--level=90]
 --
--- screen: every skill gem a player can own, each alone on a bare character: weapons it can be used with, self-found
+-- screen: every skill a player can have, each alone on a bare character: weapons it can be used with, self-found
 --   gear for the level (lua/stagegear.lua, mods picked for this skill), the best 5 supports found greedily, no
 --   passives. Same gear budget for every skill, so the numbers compare. Writes DIR/screen/<skill>.xml and .json.
+--   Skills that come with a weapon base, a unique or an ascendancy are worn or taken with their source (lua/grants.lua);
+--   --kind=gems or --kind=granted measures only one half.
 -- finish: --build=DIR/tree/X.xml --skill="Skill" --name=X: new gear, supports and Spirit buffs chosen for the grown tree, with
---   mana and healing counted. Writes DIR/finish/X.xml.
+--   mana and healing counted. Writes DIR/finish/X.xml. --gear=strong: six top-tier mods
+--   per item instead of self-found ones, in DIR/finish-strong.
 -- ascend: what each ascendancy adds to the finished screen build (its best notables, each with its path).
 --
 -- PoB's damage is one skill used without pause on one boss. Skills PoB can't judge that way are marked in "flags":
 -- they need a corpse, a trigger, a cooldown or minions. Nothing here has been played.
 local lab = require("lab")
 local G = require("stagegear")
+local grants = require("grants")
+LAB_KEEPGROUPS = true -- the skill under test stays our own group when its item or passive is there too (GOTCHAS #122)
+LAB_CRITAILMENT = true -- crit-only bleed, poison and ignite size counts for crits only (GOTCHAS #123)
 local A = lab.args()
 assert(A.out and A.stage, "need --out and --stage")
 local level = tonumber(A.level or 90)
@@ -29,10 +35,87 @@ local SETS = {
 	["One Hand Sword"] = { ["Weapon 1"] = "One Hand Sword", ["Weapon 2"] = "One Hand Sword" },
 	["One Hand Axe"] = { ["Weapon 1"] = "One Hand Axe", ["Weapon 2"] = "One Hand Axe" },
 	["One Hand Mace"] = { ["Weapon 1"] = "One Hand Mace", ["Weapon 2"] = "One Hand Mace" },
-	None = {},
+	Trap = { ["Weapon 1"] = "Trap" }, None = {},
 }
 local CASTER = { { name = "Caster staff", w = { ["Weapon 1"] = "Staff" } }, { name = "Wand + focus", w = { ["Weapon 1"] = "Wand", ["Weapon 2"] = "Focus" } } }
 local MINION = { { name = "Sceptre + focus", w = { ["Weapon 1"] = "Sceptre", ["Weapon 2"] = "Focus" } } }
+
+---------------------------------------------------------------- what there is to measure
+-- Basic attacks come free with a weapon. The one-handed versions are left out: two weapons beat one.
+local BASIC = { ["2HSword"] = "Two Hand Sword", ["2HMace"] = "Two Hand Mace", Bow = "Bow", Crossbow = "Crossbow", Quarterstaff = "Staff", Spear = "Spear",
+	SpearThrow = "Spear", SwordSword = "One Hand Sword", MaceMace = "One Hand Mace", DaggerDagger = "Dagger" }
+local ATTR = { "strength", "dexterity", "intelligence" }
+local function main_attr(s, d, i) s, d, i = s or 0, d or 0, i or 0 return s >= math.max(d, i) and 1 or d >= i and 2 or 3 end
+-- every skill: { id, gd, label (its name; with the source when two share a name), sources (granted skills only) }
+local function entries()
+	local src, list, count = grants.sources(), {}, {}
+	for id, gd in pairs(data.gems) do
+		local ge = gd.grantedEffect
+		if ge and not ge.support then
+			local basic = id:match("SkillGemPlayerDefault(%w+)$")
+			local e = { id = id, gd = gd, basic = basic and BASIC[basic] or id:match("SkillGemShrapnelTrap$") and "Trap" }
+			if (gd.Tier or 0) < 1 then e.sources = src[id] end
+			if (gd.Tier or 0) >= 1 or e.sources or e.basic then list[#list + 1] = e count[gd.name] = (count[gd.name] or 0) + 1 end
+		end
+	end
+	table.sort(list, function(a, b) return a.id < b.id end)
+	for _, e in ipairs(list) do
+		local from = e.basic or e.sources and e.sources[1].name
+		e.label = (count[e.gd.name] > 1 and from and e.gd.name .. " (" .. from .. ")" or e.gd.name):gsub(",", "") -- --only is a comma list
+	end
+	-- still two of a kind (Byrnabas' cold and lightning storms): PoB's id tells them apart
+	local seen = {}
+	for _, e in ipairs(list) do if seen[e.label] then e.label = e.label .. " " .. e.id:match("(%w+)$") end seen[e.label] = true end
+	return list
+end
+local function entry(label) for _, e in ipairs(entries()) do if e.label == label then return e end end error("no such skill: " .. tostring(label)) end
+-- ways to hold it: { name, w = weapons for G.wear, fixed = uniques for G.wear, source }
+local function setups(e)
+	local own = {}
+	if e.basic then return { { name = e.basic, w = SETS[e.basic] } } end
+	for w in pairs(e.gd.grantedEffect.weaponTypes or {}) do if SETS[w] then own[#own + 1] = { name = w, w = SETS[w] } end end
+	if #own == 0 then own = e.gd.tags.minion and MINION or CASTER end
+	table.sort(own, function(a, b) return a.name < b.name end)
+	if not e.sources then return own end
+	local out, n = {}, {}
+	for _, s in ipairs(e.sources) do
+		n[s.kind] = (n[s.kind] or 0) + 1
+		-- the newest base and the first uniques; more would only cost time
+		if s.level <= level - 4 and n[s.kind] <= (s.kind == "unique" and 4 or 1) then
+			local function add(w, name) out[#out + 1] = { name = name and s.name .. " + " .. name or s.name, w = w, fixed = s.kind == "unique" and { [s.slot] = s.raw } or nil, source = s } end
+			if s.kind == "ascendancy" then for _, o in ipairs(own) do out[#out + 1] = { name = o.name, w = o.w, source = s } end
+			elseif s.slot == "Weapon 1" or s.slot == "Weapon 2" then
+				local b = G.baseNamed(s.base)
+				local other = s.slot == "Weapon 1" and "Weapon 2" or "Weapon 1"
+				local with
+				if b.type == "Wand" or b.type == "Sceptre" then with = { "Focus" }
+				elseif s.slot == "Weapon 1" then with = { SETS[b.type] and SETS[b.type][other] or false }
+				elseif b.type == "Quiver" then with = { "Bow" }
+				elseif b.type == "Focus" then with = { "Wand" }
+				else
+					with = {}
+					for _, o in ipairs(own) do local t = o.w["Weapon 1"] if type(t) == "string" and (t:match("^One Hand") or t == "Spear" or t == "Flail" or t == "Claw" or t == "Dagger" or t == "Wand") then with[#with + 1] = t end end
+				end
+				for _, t in ipairs(with) do
+					local w = { [other] = t or nil }
+					if s.kind == "base" then w[s.slot] = { type = b.type, base = s.base } end
+					add(w, t)
+				end
+			else for _, o in ipairs(own) do add(o.w, o.name) end end
+		end
+	end
+	return out
+end
+-- the attribute the character is built on: the gem's, else its item's, else its class's
+local function attribute(e, source)
+	local gd = e.gd
+	if math.max(gd.reqStr or 0, gd.reqDex or 0, gd.reqInt or 0) > 0 or not source then return ATTR[main_attr(gd.reqStr, gd.reqDex, gd.reqInt)] end
+	if source.kind == "ascendancy" then
+		for _, c in pairs(build.spec.tree.classes) do for _, a in pairs(c.classes or {}) do if a.name == source.name then return ATTR[main_attr(c.base_str, c.base_dex, c.base_int)] end end end
+	end
+	local req = source.base and G.baseNamed(source.base).req or {}
+	return ATTR[main_attr(req.str, req.dex, req.int)]
+end
 
 ---------------------------------------------------------------- a bare character
 local profile = { skills = {}, mechanics = { releaseStages = 10 }, defense = {}, config = {
@@ -58,13 +141,15 @@ local function bare(classId)
 	build.characterLevel = level
 	lab.frames(2)
 end
+local subject -- the entry under test
 local function setSkill(id, supports)
 	local list = build.skillsTab.socketGroupList
-	local g = list[1] or { enabled = true, label = "", includeInFullDPS = true }
+	local g = list[1]
+	if not g or g.source then g = { enabled = true, includeInFullDPS = true } table.insert(list, 1, g) end
+	g.label = subject.label
 	g.gemList = { gemInstance(id, gemLevel(data.gems[id], level)) }
 	for _, s in ipairs(supports or {}) do g.gemList[#g.gemList + 1] = gemInstance(s, 1) end
-	list[1] = g
-	profile.skills = { data.gems[id].name }
+	profile.skills = { subject.label }
 	build.skillsTab:ProcessSocketGroup(g)
 	lab.frames(1)
 end
@@ -103,9 +188,11 @@ local EXCLUDE = {
 	Hourglass = true, -- the cooldown it adds
 	["Hit and Run"] = true, -- the skill only works after walking a set distance
 	Extraction = true, -- sacrifices life on every cast
+	["Minion Instability"] = true, -- PoB counts the minion's death as steady damage
 }
-local function bestSupports(id, again)
+local function bestSupports(id, again, source)
 	setSkill(id, {})
+	if source and source.noSupports then local d = measure() return {}, {}, d, d end
 	local act = active()
 	local base = measure()
 	local cands = {}
@@ -141,15 +228,24 @@ end
 
 ---------------------------------------------------------------- screen
 local function safe(name) return (name:gsub("[^%w]+", "_")) end
-local function flagsOf(gd, act, o)
+local function flagsOf(gd, act, o, source)
 	local t, f = gd.tags or {}, {}
-	if t.trigger or t.meta then f[#f + 1] = "triggered" end
+	if t.trigger or t.meta or source and source.triggered or act and act.skillTypes and act.skillTypes[SkillType.InbuiltTrigger] then f[#f + 1] = "triggered" end
 	if t.minion then f[#f + 1] = "minion" end
 	if t.totem then f[#f + 1] = "totem" end
 	if t.persistent then f[#f + 1] = "persistent" end
 	if t.channelling then f[#f + 1] = "channelling" end
 	if t.payoff then f[#f + 1] = "payoff" end
-	if act and act.skillTypes and act.skillTypes[SkillType.RequiresCorpse or -1] then f[#f + 1] = "corpse" end
+	-- what the skill uses up, which PoB assumes is always there
+	local ge = gd.grantedEffect
+	if act and act.skillTypes and act.skillTypes[SkillType.RequiresCorpse or -1] or (ge.description or ""):find("Consume a Corpse", 1, true) then f[#f + 1] = "corpse" end
+	for _, set in ipairs(ge.statSets or {}) do
+		for _, c in ipairs(set.constantStats or {}) do
+			if c[1] == "active_skill_requires_X_glory" and not f.glory then f.glory = true f[#f + 1] = "glory" end
+			if c[1] == "flask_throw_base_charges_used" and not f.flask then f.flask = true f[#f + 1] = "flask charges" end
+		end
+	end
+	f.glory, f.flask = nil, nil
 	if o and (o.Cooldown or 0) > 0 then f[#f + 1] = string.format("cooldown %.1fs", o.Cooldown) end
 	return f
 end
@@ -161,58 +257,57 @@ if A.stage == "screen" then
 	local only = {} for _, n in ipairs(lab.split(A.only)) do only[n] = true end
 	local skip = {} for _, n in ipairs(A.skip and lab.readJSON(A.skip) or {}) do skip[n] = true end
 	local list = {}
-	for id, gd in pairs(data.gems) do
-		local ge = gd.grantedEffect
-		if ge and not ge.support and (gd.Tier or 0) >= 1 and (not next(only) or only[gd.name]) and not skip[gd.name] then list[#list + 1] = id end
+	for _, e in ipairs(entries()) do
+		local granted = (e.gd.Tier or 0) < 1
+		if (not A.kind or (A.kind == "granted") == granted) and (not next(only) or only[e.label]) and not skip[e.gd.name] then list[#list + 1] = e end
 	end
-	table.sort(list, A.reverse and function(a, b) return a > b end or nil) -- --reverse: a helper that starts at the far end
-	for i, id in ipairs(list) do
-		local gd = data.gems[id]
-		local file = A.out .. "/screen/" .. safe(gd.name)
+	if A.reverse then table.sort(list, function(a, b) return a.id > b.id end) end -- a helper that starts at the far end
+	for i, e in ipairs(list) do
+		local id, gd = e.id, e.gd
+		subject = e
+		local file = A.out .. "/screen/" .. safe(e.label)
 		local done = io.open(file .. ".json")
 		if done then done:close()
 		elseif i % tonumber(parts) == tonumber(part) % tonumber(parts) then
 			local t0 = os.clock()
-			local attr = (gd.reqStr or 0) >= math.max(gd.reqDex or 0, gd.reqInt or 0) and "strength" or (gd.reqDex or 0) >= (gd.reqInt or 0) and "dexterity" or "intelligence"
-			local sets = {}
-			for w in pairs(gd.grantedEffect.weaponTypes or {}) do if SETS[w] then sets[#sets + 1] = { name = w, w = SETS[w] } end end
-			if #sets == 0 then sets = gd.tags.minion and MINION or CASTER end
-			table.sort(sets, function(a, b) return a.name < b.name end)
+			local sets = setups(e)
 			local best
 			local ok, err = pcall(function()
 				-- pick the weapon on quick gear (weapon only), then dress and support the winner
 				local quick = {}
 				for _, s in ipairs(sets) do
-					bare(CLASS[attr]) setSkill(id, {}) lab.applyMechanics(profile) lab.applyStandardConfig(profile)
+					bare(CLASS[attribute(e, s.source)]) setSkill(id, {}) lab.applyMechanics(profile) lab.applyStandardConfig(profile)
 					local keep = {} for _, sl in ipairs(G.SLOTS) do keep[sl] = true end
-					G.wear(level, { quality = "typical", weapons = s.w, keep = keep, profile = profile })
+					G.wear(level, { quality = "typical", weapons = s.w, fixed = s.fixed, keep = keep, profile = profile })
 					quick[#quick + 1] = { s = s, d = dps() }
 				end
 				table.sort(quick, function(a, b) if a.d ~= b.d then return a.d > b.d end return a.s.name < b.s.name end)
+				if not quick[1] then best = { dps = 0, weapon = "" } return end
 				if quick[1].d <= 1 then best = { dps = 0, weapon = quick[1].s.name } return end
 				local s = quick[1].s
+				local attr = attribute(e, s.source)
 				bare(CLASS[attr]) setSkill(id, {}) lab.applyMechanics(profile) lab.applyStandardConfig(profile)
 				-- supports first: they decide which gear mods are worth having
-				G.wear(level, { quality = "typical", weapons = s.w, keep = (function() local k = {} for _, sl in ipairs(G.SLOTS) do k[sl] = true end return k end)(), profile = profile })
-				local front = bestSupports(id)
-				G.wear(level, { quality = "typical", weapons = s.w, armour = ARMOUR[attr], profile = profile })
-				local _, names, base = bestSupports(id, front)
+				G.wear(level, { quality = "typical", weapons = s.w, fixed = s.fixed, keep = (function() local k = {} for _, sl in ipairs(G.SLOTS) do k[sl] = true end return k end)(), profile = profile })
+				local front = bestSupports(id, nil, s.source)
+				G.wear(level, { quality = "typical", weapons = s.w, fixed = s.fixed, armour = ARMOUR[attr], profile = profile })
+				local _, names, base = bestSupports(id, front, s.source)
 				lab.applyMechanics(profile)
 				local d, r = dps()
 				local o = r.out
 				local su = lab.sustain(o, build.skillsTab.socketGroupList[1].gemList[1])
 				best = { dps = d, bare = base, weapon = s.name, supports = names, ehp = r.defense.ehp, mana = su.manaSeconds, manaCost = su.manaCost,
-					speed = o.Speed, cooldown = o.Cooldown, flags = flagsOf(gd, active(), o),
+					speed = o.Speed, cooldown = o.Cooldown, flags = flagsOf(gd, active(), o, s.source), source = s.source and { kind = s.source.kind, name = s.source.name, node = s.source.node, id = s.source.id, effect = s.source.effect, level = s.source.level },
 					parts = { hit = o.TotalDPS, dot = o.TotalDotDPS, ignite = o.IgniteDPS, poison = o.PoisonDPS, bleed = o.BleedDPS, crit = o.CritChance, area = o.AreaOfEffectRadiusMetres } }
 				lab.write(file .. ".xml", build:SaveDB("lab"))
 			end)
 			best = best or {}
 			if not ok then best.error = tostring(err):sub(1, 300) end
-			best.name, best.tier, best.type = gd.name, gd.Tier, gd.gemType
+			best.name, best.skill, best.tier, best.type = e.label, gd.name, gd.Tier, gd.gemType
 			best.tags = {} for t in pairs(gd.tags or {}) do best.tags[#best.tags + 1] = t end table.sort(best.tags)
 			best.seconds = os.clock() - t0
 			lab.write(file .. ".json", lab.json(best))
-			lab.say("%-28s %12.0f  %-16s %s %s  %.0fs", gd.name, best.dps or 0, best.weapon or "", table.concat(best.supports or {}, ", "), best.error or "", best.seconds)
+			lab.say("%-28s %12.0f  %-16s %s %s  %.0fs", e.label, best.dps or 0, best.weapon or "", table.concat(best.supports or {}, ", "), best.error or "", best.seconds)
 			if A["time-limit"] and os.clock() > tonumber(A["time-limit"]) then lab.say("time limit") return end
 		end
 	end
@@ -225,6 +320,9 @@ if A.stage == "ascend" then
 	lab.load(A.build)
 	profile.skills = { A.skill }
 	lab.applyMechanics(profile) lab.applyStandardConfig(profile)
+	-- a skill that is an ascendancy passive belongs to that ascendancy, and the passive is part of the 8 points
+	local source = lab.readJSON(string.format("%s/screen/%s.json", A.out, safe(A.skill))).source
+	if source and source.kind ~= "ascendancy" then source = nil end
 	local spec, rows = build.spec, {}
 	local ev = lab.evaluator(profile)
 	local function used() local _, a = spec:CountAllocNodes() return a end
@@ -235,6 +333,12 @@ if A.stage == "ascend" then
 		local base = ev()
 		local names, budget = {}, 8
 		local start = used()
+		if source then
+			if source.effect then spec:SwitchVariantNode(source.id, source.effect) end
+			spec:AllocNode(spec.nodes[source.id]) lab.frames(1)
+			assert(spec.nodes[source.id].alloc, "can't take " .. source.node)
+			names[1] = source.node
+		end
 		while used() - start < budget do
 			local now, left = ev().score, budget - (used() - start)
 			local best, bestG
@@ -261,7 +365,7 @@ if A.stage == "ascend" then
 	end
 	for classId, c in pairs(spec.tree.classes) do
 		for ascId, a in pairs(c.classes or {}) do
-			if ascId ~= 0 and a.name ~= "None" then rows[#rows + 1] = dress(classId, ascId) end
+			if ascId ~= 0 and a.name ~= "None" and (not source or a.name == source.name) then rows[#rows + 1] = dress(classId, ascId) end
 		end
 	end
 	table.sort(rows, function(a, b) if a.score ~= b.score then return a.score > b.score end return a.name < b.name end)
@@ -271,7 +375,7 @@ if A.stage == "ascend" then
 		lab.write(rows[i].xml, build:SaveDB("lab"))
 	end
 	lab.write(string.format("%s/ascend/%s.json", A.out, safe(A.skill)), lab.json({ skill = A.skill, rows = rows }))
-	lab.write(string.format("%s/ascend/%s.profile.json", A.out, safe(A.skill)), lab.json({ name = A.skill, skills = { A.skill }, mechanics = { releaseStages = 10 },
+	lab.write(string.format("%s/ascend/%s.profile.json", A.out, safe(A.skill)), lab.json({ name = A.skill, skills = { A.skill }, keepGroups = true, critAilment = true, mechanics = { releaseStages = 10 },
 		defense = { metric = "blend", weight = 0.5 }, config = profile.config, notes = "Idea finder: nothing switched on." }))
 	for i = 1, math.min(8, #rows) do local r = rows[i] lab.say("%-22s score %+6.0f%%  damage %+6.0f%%  EHP %7.0f  %s", r.name, r.gain * 100, r.dpsGain * 100, r.ehp, table.concat(r.names, ", ")) end
 end
@@ -285,12 +389,12 @@ if A.stage == "finish" then
 	profile.skills = { A.skill }
 	lab.applyMechanics(profile) lab.applyStandardConfig(profile)
 	measure = playable
-	local id, gd
-	for i, g in pairs(data.gems) do if g.name == A.skill and not g.grantedEffect.support then id, gd = i, g end end
-	local weapons
-	for _, s in ipairs(CASTER) do if s.name == screen.weapon then weapons = s.w end end
-	weapons = weapons or SETS[screen.weapon]
-	local attr = (gd.reqStr or 0) >= math.max(gd.reqDex or 0, gd.reqInt or 0) and "strength" or (gd.reqDex or 0) >= (gd.reqInt or 0) and "dexterity" or "intelligence"
+	local e = entry(A.skill)
+	subject = e
+	local id, wear = e.id, nil
+	for _, x in ipairs(setups(e)) do if x.name == screen.weapon then wear = x end end
+	assert(wear, "the screen's weapons are gone: " .. tostring(screen.weapon))
+	local attr = attribute(e, wear.source)
 	local function show(tag)
 		local _, r, su = playable()
 		lab.say("%-9s %s | life %+.1f%%/s | mana %s | Spirit left %d | attributes short %d", tag, lab.summaryLine(r), su.lifeNetPct, su.manaSeconds and string.format("%.0f s", su.manaSeconds) or "ok", r.defense.spiritUnreserved, r.attrDeficit)
@@ -314,9 +418,9 @@ if A.stage == "finish" then
 		end
 	end
 	show("tree")
-	G.wear(level, { quality = "typical", weapons = weapons, armour = A.armour or ARMOUR[attr], profile = profile })
+	G.wear(level, { quality = A.gear == "strong" and G.QUALITY.strong or "typical", weapons = wear.w, fixed = wear.fixed, armour = A.armour or ARMOUR[attr], profile = profile })
 	show("gear")
-	local front, names = bestSupports(id)
+	local front, names = bestSupports(id, nil, wear.source)
 	show("supports")
 	attributes()
 	show("attribs")
@@ -357,14 +461,15 @@ if A.stage == "finish" then
 		list[#list + 1] = g build.skillsTab:ProcessSocketGroup(g) lab.frames(1)
 		lab.say("  buff %s %+.0f%%", buffs[#buffs], (bestJ / base - 1) * 100)
 	end
-	local _, names2 = bestSupports(id, front)
+	local _, names2 = bestSupports(id, front, wear.source)
 	attributes()
 	local r, su = show("finished")
 	local o = r.out
 	local own = 0
 	for _, g in ipairs(list) do if not g.source then own = own + 1 end end
-	lab.write(string.format("%s/finish/%s.xml", A.out, A.name), build:SaveDB("lab"))
-	lab.write(string.format("%s/finish/%s.json", A.out, A.name), lab.json({ name = A.name, skill = A.skill, dps = r.dps, defense = r.defense, sustain = su,
+	local dir = A.gear == "strong" and "finish-strong" or "finish"
+	lab.write(string.format("%s/%s/%s.xml", A.out, dir, A.name), build:SaveDB("lab"))
+	lab.write(string.format("%s/%s/%s.json", A.out, dir, A.name), lab.json({ name = A.name, skill = A.skill, dps = r.dps, defense = r.defense, sustain = su,
 		supports = names2, buffs = buffs, groups = own, attr = { Str = o.Str, Dex = o.Dex, Int = o.Int, reqStr = o.ReqStr, reqDex = o.ReqDex, reqInt = o.ReqInt } }))
 	lab.say("supports %s | buffs %s | Str %d/%d Dex %d/%d Int %d/%d", table.concat(names2, ", "), table.concat(buffs, ", "), o.Str or 0, o.ReqStr or 0, o.Dex or 0, o.ReqDex or 0, o.Int or 0, o.ReqInt or 0)
 end
