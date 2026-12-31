@@ -443,14 +443,20 @@ again to continue.
 
 ```bash
 U=snapshots/<date>-<league>-skill-usage.json          # poe.ninja skill percentages, read in the browser pane
-python3 tools/ideas.py screen --out out/ideas --usage $U   # every rare skill gem alone, same gear budget, best 5 supports
+python3 tools/ideas.py screen --out out/ideas --usage $U   # every rare skill alone, same gear budget, best 5 supports
 python3 tools/ideas.py short  --out out/ideas --usage $U   # drops what PoB can't judge (triggers, minions, corpses)
 python3 tools/ideas.py ascend --out out/ideas              # every ascendancy
 python3 tools/ideas.py tree   --out out/ideas              # grows a 100-point tree (optimize.lua --points)
 python3 tools/ideas.py finish --out out/ideas --only "A,B,Ice Shot"   # supports, Spirit buffs, attributes; mana and healing count
+python3 tools/ideas.py finish --out out/ideas --gear strong --only "A,B,Ice Shot"   # again with six top-tier mods per item (needs the first finish)
 python3 tools/ideas.py report --out out/ideas --usage $U
 tests/ideas/run.sh
 ```
+
+It measures gems, basic attacks, and skills that come with a weapon base, a unique or an ascendancy passive (`lua/grants.lua`;
+`screen --kind granted` for only those). A granted skill is measured with its source: the item is worn, or the passive is taken and only
+that ascendancy is tried. Not covered: minion armies, triggers, uniques that change a skill without granting one, two-skill
+combinations, charges and curses. The rows it can't judge stay in `shortlist.md` with the reason.
 
 `finish` halves a build's score for every 3 s of mana short of 10 s, every 1% of life lost per second and every 15
 attribute points missing, so it gives up damage for a build that can be played. Always finish a few played skills the same way.

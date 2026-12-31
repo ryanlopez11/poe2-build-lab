@@ -1,0 +1,21 @@
+diff --git a/src/Modules/CalcOffence.lua b/src/Modules/CalcOffence.lua
+index 6e4895a..2d7e51b 100644
+--- a/src/Modules/CalcOffence.lua
++++ b/src/Modules/CalcOffence.lua
+@@ -5848,6 +5848,16 @@ function calcs.offence(env, actor, activeSkill)
+ 			-- Over-stacking stacks increases the chance a critical is present
+ 			local ailmentCritChance = 100 * (1 - m_pow(1 - output.CritChance / 100, m_max(globalOutput[ailment .. "StackPotential"], 1)))
+ 			globalOutput[ailment .. "MagnitudeEffect"] = calcLib.mod(skillModList, dotCfg, "AilmentMagnitude")
++			-- poe2-build-lab: LAB_CRITAILMENT counts "magnitude of ailments you inflict with critical hits" only for the
++			-- share of the damage that comes from crits; PoB gives it to every application
++			if LAB_CRITAILMENT then
++				local hitCfg = setmetatable({ skillCond = setmetatable({ CriticalStrike = false }, critMetatable) }, { __index = dotCfg })
++				local fromCrit = critAvg * ailmentCritChance * output[ailment .. "ChanceOnCrit"]
++				local fromHit = hitAvg * (100 - ailmentCritChance) * output[ailment .. "ChanceOnHit"]
++				if fromCrit + fromHit > 0 then
++					globalOutput[ailment .. "MagnitudeEffect"] = (globalOutput[ailment .. "MagnitudeEffect"] * fromCrit + calcLib.mod(skillModList, hitCfg, "AilmentMagnitude") * fromHit) / (fromCrit + fromHit)
++				end
++			end
+ 			local ailmentPercentBase = data.misc[ailment .. "PercentBase"] * globalOutput[ailment .. "MagnitudeEffect"]
+ 			-- A single application, unlike baseVal which favours the strongest of overlapping ailments
+ 			local applicationVal = calcAilmentDamage(ailment, output.CritChance, (hitMin + hitMax) / 2, (critMin + critMax) / 2, true) * ailmentPercentBase

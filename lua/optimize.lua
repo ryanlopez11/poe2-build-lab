@@ -40,6 +40,7 @@ local EXTRA = 4 -- REACH moves take this many points too many, so a cluster can 
 local profile = lab.loadProfile(A.profile)
 if A.skills then profile.skills = lab.split(A.skills) end
 assert(#profile.skills > 0, "profile needs skills to score")
+LAB_KEEPGROUPS, LAB_CRITAILMENT = profile.keepGroups, profile.critAilment -- idea finder (GOTCHAS #122, #123)
 
 local stateFile = A.out .. ".state.json"
 local state = A.resume and lab.readJSON(stateFile) or nil

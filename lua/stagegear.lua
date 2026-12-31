@@ -13,6 +13,7 @@ G.QUALITY = {
 	thin    = { mods = 2, tier = 2, age = 6 },
 	typical = { mods = 3, tier = 1, age = 4 },
 	good    = { mods = 4, tier = 0, age = 2 },
+	strong  = { mods = 6, tier = 0, age = 2 }, -- what money buys: six best mods, average rolls
 }
 
 -- slots in the order resistances are handed out
@@ -56,7 +57,8 @@ function G.base(itemType, lvl, armour, subType)
 	return bestB, best
 end
 
-function G.baseNamed(want)
+function G.baseNamed(want) -- a base's name, or its key in PoB when several share the name
+	if data.itemBases[want] then return data.itemBases[want] end
 	for key, b in pairs(data.itemBases) do if (b.name or key) == want then return b end end
 end
 
@@ -111,14 +113,24 @@ local function plain(profile)
 end
 
 -- Dress the build. opts.keep = { [slot] = true } leaves a slot as it is; opts.weapons = { [slot] = type or
--- { type=, subType=, base= } }. Returns a list of { slot, base, mods }.
+-- { type=, subType=, base= } }; opts.fixed = { [slot] = item text }: a unique the build is made around. Returns a list of { slot, base, mods }.
 function G.wear(level, opts)
 	local q = type(opts.quality) == "table" and opts.quality or G.QUALITY[opts.quality or "typical"]
 	local ilvl = math.max(1, level - q.age)
 	local ev = plain(opts.profile)
-	local keep, worn = opts.keep or {}, {}
+	local keep, worn = {}, {}
+	for slot, v in pairs(opts.keep or {}) do keep[slot] = v end
+	for slot in pairs(opts.fixed or {}) do keep[slot] = false end
 	for name, slot in pairs(build.itemsTab.slots) do
 		if not slot.nodeId and not keep[name] and not name:match("Flask") and not name:match("Charm") then G.unequip(name) end
+	end
+	local fixed = {}
+	for slot in pairs(opts.fixed or {}) do fixed[#fixed + 1] = slot end
+	table.sort(fixed)
+	for _, slot in ipairs(fixed) do
+		local it = assert(G.item(opts.fixed[slot]), "bad unique for " .. slot)
+		G.equip(slot, it) keep[slot] = true
+		worn[#worn + 1] = { slot = slot, base = it.title or it.name, mods = {} }
 	end
 	lab.frames(1)
 	-- the best damage mods of an item, measured on this build
@@ -158,7 +170,7 @@ function G.wear(level, opts)
 			local w = opts.weapons[slotName]
 			if type(w) == "string" then w = { type = w } end
 			local base, name
-			if w.base then base, name = G.baseNamed(w.base), w.base else base, name = G.base(w.type, ilvl, w.armour, w.subType) end
+			if w.base then base = G.baseNamed(w.base) name = base and (base.name or w.base) else base, name = G.base(w.type, ilvl, w.armour, w.subType) end
 			assert(base, "no base for " .. slotName .. " at level " .. ilvl)
 			put(slotName, name, base, damageMods(slotName, name, base, G.groups(base, ilvl, q.tier), {}, q.mods))
 		end
